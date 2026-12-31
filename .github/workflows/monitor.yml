@@ -14,6 +14,10 @@ on:
         description: 'Dry run without network fetches'
         required: false
         default: 'false'
+      update_baseline:
+        description: 'Refresh persisted patrol baseline hashes after manual review'
+        required: false
+        default: 'false'
 
 permissions:
   contents: read
@@ -64,6 +68,9 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             npm run patrol:sources -- --dry-run
             EXIT_CODE=$?
+          elif [ "${{ inputs.update_baseline }}" = "true" ]; then
+            npm run patrol:sources -- --update
+            EXIT_CODE=$?
           else
             npm run patrol:sources
             EXIT_CODE=$?
@@ -80,7 +87,12 @@ jobs:
             echo "report_body=Dry run completed cleanly with exit code $EXIT_CODE." >> "$GITHUB_OUTPUT"
           fi
 
-          if [ "$EXIT_CODE" -eq 2 ]; then
+          if [ "${{ inputs.update_baseline }}" = "true" ] && { [ "$EXIT_CODE" -eq 0 ] || [ "$EXIT_CODE" -eq 2 ] || [ "$EXIT_CODE" -eq 3 ]; }; then
+            echo "needs_open=false" >> "$GITHUB_OUTPUT"
+            echo "needs_close=false" >> "$GITHUB_OUTPUT"
+            echo "incident_key=PATROL:$MONTH" >> "$GITHUB_OUTPUT"
+            echo "incident_title=[Tax Monitor $MONTH] Baseline Refreshed" >> "$GITHUB_OUTPUT"
+          elif [ "$EXIT_CODE" -eq 2 ]; then
             echo "needs_open=true" >> "$GITHUB_OUTPUT"
             echo "needs_close=false" >> "$GITHUB_OUTPUT"
             echo "incident_key=PATROL:$MONTH" >> "$GITHUB_OUTPUT"
