@@ -43,13 +43,18 @@ jobs:
     steps:
       - name: Upsert or close deduplicated incident issue
         uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        env:
+          INCIDENT_KEY: ${{ inputs.incident_key }}
+          INCIDENT_TITLE: ${{ inputs.title }}
+          INCIDENT_BODY: ${{ inputs.body }}
+          INCIDENT_ACTION: ${{ inputs.action || 'open' }}
         with:
           script: |
-            const key = `${{ inputs.incident_key }}`;
+            const key = process.env.INCIDENT_KEY || '';
             const marker = `<!-- incident-key:${key} -->`;
-            const title = `${{ inputs.title }}`;
-            const body = `${marker}\n${{ inputs.body }}`;
-            const action = `${{ inputs.action }}`;
+            const title = process.env.INCIDENT_TITLE || `[Tax Monitor] ${key}`;
+            const body = `${marker}\n${process.env.INCIDENT_BODY || ''}`;
+            const action = process.env.INCIDENT_ACTION || 'open';
 
             const { data: issues } = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
