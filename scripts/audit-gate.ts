@@ -335,7 +335,29 @@ function runSitemapAndPrerenderGate(): void {
   }
 
   check(fs.existsSync(path.join(distDir, 'build-info.json')), 'Missing built dist/build-info.json');
-  check(fs.existsSync(path.join(distDir, 'llms.txt')), 'Missing built dist/llms.txt');
+  const distLlmsPath = path.join(distDir, 'llms.txt');
+  check(fs.existsSync(distLlmsPath), 'Missing built dist/llms.txt');
+  if (fs.existsSync(distLlmsPath)) {
+    const distLlms = fs.readFileSync(distLlmsPath, 'utf8');
+    check(
+      distLlms.includes(`${SITE_ORIGIN}/rule-manifest.json`),
+      `dist/llms.txt missing ${SITE_ORIGIN}/rule-manifest.json`
+    );
+  }
+  const distHeadersPath = path.join(distDir, '_headers');
+  check(fs.existsSync(distHeadersPath), 'Missing built dist/_headers');
+  if (fs.existsSync(distHeadersPath)) {
+    const distHeaders = fs.readFileSync(distHeadersPath, 'utf8');
+    check(
+      distHeaders.includes('! Cache-Control'),
+      'dist/_headers must detach inherited Cache-Control with "! Cache-Control" on path overrides'
+    );
+    check(
+      distHeaders.includes('https://:project.pages.dev/*') &&
+        distHeaders.includes('X-Robots-Tag: noindex'),
+      'dist/_headers must set X-Robots-Tag: noindex for https://:project.pages.dev/*'
+    );
+  }
   check(fs.existsSync(path.join(distDir, 'sitemap.xml')), 'Missing built dist/sitemap.xml');
   if (fs.existsSync(path.join(distDir, 'sitemap.xml'))) {
     const distSitemapLocs = (fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8').match(/<loc>/g) ?? []).length;
