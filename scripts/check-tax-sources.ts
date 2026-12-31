@@ -74,17 +74,12 @@ function normalizeRuleBody(rawHtml: string): string {
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
-    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
-    .replace(/<form[\s\S]*?<\/form>/gi, ' ')
-    .replace(/<input[^>]*>/gi, ' ')
     .replace(/<header[\s\S]*?<\/header>/gi, ' ')
     .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
     .replace(/<footer[\s\S]*?<\/footer>/gi, ' ')
     .replace(/<aside[\s\S]*?<\/aside>/gi, ' ')
+    .replace(/<input[^>]*type=["']hidden["'][^>]*>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/\b(last\s+updated|today\s+is|generated\s+at)\b[^.|;\n]{0,48}/gi, ' ')
-    .replace(/\b\d{1,2}:\d{2}(:\d{2})?\s*(am|pm|utc|est|edt|cst|cdt|mst|mdt|pst|pdt)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

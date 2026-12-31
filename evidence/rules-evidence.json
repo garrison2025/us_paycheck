@@ -2,8 +2,8 @@
   "schemaVersion": "1.4.0",
   "provenanceScope": "Maps structured rule artifacts to sources/registry.json sourceIds, urlPrecision, and regression test IDs. Portal entries require deep PDF link confirmation during live patrol.",
   "totalSourcesRegistered": 72,
-  "documentPrecisionSources": 50,
-  "portalNeedsDeepLinkSources": 22,
+  "documentPrecisionSources": 45,
+  "portalNeedsDeepLinkSources": 27,
   "artifactEvidence": [
     {
       "artifact": "rules/federal-2026.json",
@@ -45,7 +45,7 @@
     },
     {
       "artifact": "rules/states-2026.json",
-      "sha256": "23f7cb93a65c69aefc0c1a8b37165291b973d3a078f497b2d5763956b8ab7168",
+      "sha256": "943954c1ebc3956b095e5af17fabe7ac15a356cd70c9eda1fd613b1bad78298e",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -127,7 +127,7 @@
     },
     {
       "artifact": "rules/states-2027.json",
-      "sha256": "82e7cb547e85d46326b781376fd643032b84aa486dcf078b9e7210774b6d8c45",
+      "sha256": "2e7935269c54ed947e8777abf8564fb13a9ca9a6a524707061168ecce2d05f3a",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -209,7 +209,7 @@
     },
     {
       "artifact": "rules/locals-2026.json",
-      "sha256": "70ff0b65ab6faceef50d16cc8910a35132f3290c6b77508548160452bf3d685d",
+      "sha256": "b122b5d7c155be087f52ec60ad7c6b04595878830ee63cc4221a91e9fdc3deba",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"

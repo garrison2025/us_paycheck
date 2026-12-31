@@ -252,7 +252,7 @@ export function buildPhase2StatesForYear(
     LA: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://revenue.louisiana.gov/TaxManuals',
+      source_url: 'https://revenue.louisiana.gov/',
       source_label: 'Louisiana Department of Revenue (Act 11)',
       status: 'verified',
       code: 'LA',
@@ -1111,7 +1111,7 @@ export function buildPhase2StatesForYear(
     OH: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://tax.ohio.gov/business/ohio-business-taxes/employer-withholding',
+      source_url: 'https://tax.ohio.gov/',
       source_label: 'Ohio Department of Taxation (H.B. 96)',
       status: 'verified',
       code: 'OH',
@@ -1475,7 +1475,7 @@ export function buildPhase2StatesForYear(
     WI: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://www.revenue.wi.gov/Pages/HTS/withhold.aspx',
+      source_url: 'https://www.revenue.wi.gov/',
       source_label: 'Wisconsin Department of Revenue',
       status: 'verified',
       code: 'WI',

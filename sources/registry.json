@@ -546,8 +546,8 @@
       "jurisdiction": "LA",
       "group": "state-income-tax",
       "agency": "Louisiana Department of Revenue (Act 11)",
-      "indexUrl": "https://revenue.louisiana.gov/TaxManuals",
-      "documentUrl": "https://revenue.louisiana.gov/TaxManuals",
+      "indexUrl": "https://revenue.louisiana.gov/",
+      "documentUrl": "https://revenue.louisiana.gov/",
       "allowedDomains": [
         "revenue.louisiana.gov"
       ],
@@ -555,7 +555,7 @@
       "parserVersion": "1.0.0",
       "locator": "LA personal income tax withholding rates, brackets & exemptions",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
-      "urlPrecision": "document",
+      "urlPrecision": "portal-needs-deep-link",
       "checkCadence": "monthly",
       "nextCheckAt": "2027-01-01T06:23:00Z"
     },
@@ -794,8 +794,8 @@
       "jurisdiction": "NJ",
       "group": "state-income-tax",
       "agency": "NJ Division of Taxation & Dept. of Labor",
-      "indexUrl": "https://www.nj.gov/treasury/taxation/individuals/git-rates.shtml",
-      "documentUrl": "https://www.nj.gov/treasury/taxation/individuals/git-rates.shtml",
+      "indexUrl": "https://www.nj.gov/treasury/taxation/",
+      "documentUrl": "https://www.nj.gov/treasury/taxation/",
       "allowedDomains": [
         "nj.gov",
         "www.nj.gov"
@@ -804,7 +804,7 @@
       "parserVersion": "1.0.0",
       "locator": "NJ personal income tax withholding rates, brackets & exemptions",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
-      "urlPrecision": "document",
+      "urlPrecision": "portal-needs-deep-link",
       "checkCadence": "weekly",
       "windowRule": "year-end-30d",
       "nextCheckAt": "2027-01-05T05:37:00Z"
@@ -872,8 +872,8 @@
       "jurisdiction": "OH",
       "group": "state-income-tax",
       "agency": "Ohio Department of Taxation (H.B. 96)",
-      "indexUrl": "https://tax.ohio.gov/business/ohio-business-taxes/employer-withholding",
-      "documentUrl": "https://tax.ohio.gov/business/ohio-business-taxes/employer-withholding",
+      "indexUrl": "https://tax.ohio.gov/",
+      "documentUrl": "https://tax.ohio.gov/",
       "allowedDomains": [
         "tax.ohio.gov"
       ],
@@ -881,7 +881,7 @@
       "parserVersion": "1.0.0",
       "locator": "OH personal income tax withholding rates, brackets & exemptions",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
-      "urlPrecision": "document",
+      "urlPrecision": "portal-needs-deep-link",
       "checkCadence": "monthly",
       "nextCheckAt": "2027-01-01T06:23:00Z"
     },
@@ -1114,8 +1114,8 @@
       "jurisdiction": "WI",
       "group": "state-income-tax",
       "agency": "Wisconsin Department of Revenue",
-      "indexUrl": "https://www.revenue.wi.gov/Pages/HTS/withhold.aspx",
-      "documentUrl": "https://www.revenue.wi.gov/Pages/HTS/withhold.aspx",
+      "indexUrl": "https://www.revenue.wi.gov/",
+      "documentUrl": "https://www.revenue.wi.gov/",
       "allowedDomains": [
         "www.revenue.wi.gov",
         "revenue.wi.gov"
@@ -1124,7 +1124,7 @@
       "parserVersion": "1.0.0",
       "locator": "WI personal income tax withholding rates, brackets & exemptions",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
-      "urlPrecision": "document",
+      "urlPrecision": "portal-needs-deep-link",
       "checkCadence": "monthly",
       "nextCheckAt": "2027-01-01T06:23:00Z"
     },
@@ -1284,8 +1284,8 @@
       "jurisdiction": "NY",
       "group": "local-nyc",
       "agency": "NY Dept. of Taxation \u2014 NYC Tax Rates",
-      "indexUrl": "https://www.tax.ny.gov/forms/withholding/pubs_and_bulletins.htm",
-      "documentUrl": "https://www.tax.ny.gov/forms/withholding/pubs_and_bulletins.htm",
+      "indexUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
+      "documentUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
       "allowedDomains": [
         "www.tax.ny.gov",
         "tax.ny.gov"
@@ -1380,8 +1380,8 @@
       "jurisdiction": "MO",
       "group": "local-stl",
       "agency": "City of St. Louis Collector of Revenue",
-      "indexUrl": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax-information.cfm",
-      "documentUrl": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax-information.cfm",
+      "indexUrl": "https://www.stlouis-mo.gov/government/departments/collector/",
+      "documentUrl": "https://www.stlouis-mo.gov/government/departments/collector/",
       "allowedDomains": [
         "www.stlouis-mo.gov",
         "stlouis-mo.gov"
@@ -1390,7 +1390,7 @@
       "parserVersion": "1.0.0",
       "locator": "St. Louis 1.00% municipal earnings tax (resident & non-resident)",
       "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
-      "urlPrecision": "document",
+      "urlPrecision": "portal-needs-deep-link",
       "checkCadence": "weekly",
       "nextCheckAt": "2027-01-05T05:37:00Z"
     }

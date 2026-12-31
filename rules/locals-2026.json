@@ -125,7 +125,7 @@
       "rateDecimal": null,
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.tax.ny.gov/forms/withholding/pubs_and_bulletins.htm",
+      "sourceUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
       "sourceIds": [
         "state-ny-primary",
         "state-ny-nyc-rates",
@@ -419,7 +419,7 @@
       "rateDecimal": "0.01",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.stlouis-mo.gov/collector/earnings-tax-forms-info.cfm",
+      "sourceUrl": "https://www.stlouis-mo.gov/government/departments/collector/",
       "sourceIds": [
         "state-mo-primary",
         "state-mo-kcmo",
@@ -437,7 +437,7 @@
       "rateDecimal": "0",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://tax.ohio.gov/business/ohio-business-taxes/employer-withholding",
+      "sourceUrl": "https://tax.ohio.gov/",
       "sourceIds": [
         "state-oh-primary"
       ]

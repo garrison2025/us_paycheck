@@ -468,7 +468,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
     NJ: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://www.nj.gov/treasury/taxation/individuals/git-rates.shtml',
+      source_url: 'https://www.nj.gov/treasury/taxation/',
       source_label: 'NJ Division of Taxation & Dept. of Labor',
       status: 'verified',
       code: 'NJ',
