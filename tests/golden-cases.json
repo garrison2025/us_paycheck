@@ -1,0 +1,303 @@
+{
+  "version": 1,
+  "formula_sources": [
+    {
+      "id": "irs-rp-2025-32",
+      "source": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "version": "Tax Year 2026",
+      "applicability": "Federal annual tax brackets and standard deductions (2026)",
+      "update_trigger": "IRS releases updated Revenue Procedure",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "irs-p15t",
+      "source": "https://www.irs.gov/publications/p15t",
+      "version": "2026",
+      "applicability": "Federal payroll withholding Percentage Method tables",
+      "update_trigger": "Annual IRS Pub 15-T revision",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "irs-p15",
+      "source": "https://www.irs.gov/publications/p15",
+      "version": "2026",
+      "applicability": "Federal supplemental wage flat 22% / 37% withholding rules",
+      "update_trigger": "Annual IRS Pub 15 revision",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "ssa-cbb-2026",
+      "source": "https://www.ssa.gov/oact/cola/cbb.html",
+      "version": "2026 ($184,500) / 2027 ($192,300)",
+      "applicability": "OASDI 6.2% Social Security wage base cap",
+      "update_trigger": "Annual SSA October announcement",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "irs-notice-2025-69",
+      "source": "https://www.irs.gov/newsroom/questions-and-answers-about-the-new-deduction-for-qualified-overtime-compensation",
+      "version": "Schedule 1-A (2026)",
+      "applicability": "OBBBA qualified overtime and tip deductions and $100 per $1,000 ceiling phase-out",
+      "update_trigger": "IRS Notice or Form 1040 Schedule 1-A revision",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "irc-199a",
+      "source": "https://www.irs.gov/publications/p535",
+      "version": "2026",
+      "applicability": "IRC § 199A QBI deduction, SSTB phase-out, and W-2/UBIA limit",
+      "update_trigger": "Annual IRS inflation adjustment for § 199A threshold",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "pa-dced-act32",
+      "source": "https://dced.pa.gov/local-government/local-income-tax-information/",
+      "version": "2026",
+      "applicability": "PA Act 32 1% EIT baseline and $52 LST with $12,000 low-income exemption",
+      "update_trigger": "PA DCED or statutory LST threshold change",
+      "checked_on": "2026-12-31"
+    },
+    {
+      "id": "phila-wage-2026",
+      "source": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+      "version": "FY2027 eff. 2026-07-01",
+      "applicability": "Philadelphia Non-Resident Wage Tax 3.425% effective July 1, 2026",
+      "update_trigger": "City of Philadelphia FY wage tax ordinance",
+      "checked_on": "2026-12-31"
+    }
+  ],
+  "cases": [
+    {
+      "id": "pw-normal-tx-260k-chk1",
+      "tool": "paycheck_withholding",
+      "kind": "normal",
+      "formula_source_ids": ["irs-p15t", "ssa-cbb-2026"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "payFrequency": "biweekly", "annualSalary": 260000, "singleCheckFicaMode": true },
+      "expected": { "grossPeriod": 10000, "socialSecurityPeriod": 620, "medicarePeriod": 145, "additionalMedicarePeriod": 0 },
+      "tolerance": { "grossPeriod": 0.01, "socialSecurityPeriod": 0.01, "medicarePeriod": 0.01, "additionalMedicarePeriod": 0.01 },
+      "independent_reference": { "method": "10000 * 0.062 = 620.00; 10000 * 0.0145 = 145.00; YTD $0 < $200,000 -> $0 Addl Medicare", "evidence": "https://www.ssa.gov/oact/cola/cbb.html" }
+    },
+    {
+      "id": "pw-boundary-ss-cap",
+      "tool": "paycheck_withholding",
+      "kind": "boundary",
+      "formula_source_ids": ["irs-p15t", "ssa-cbb-2026"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "payFrequency": "biweekly", "annualSalary": 260000, "ytdSsWages": 182000, "ytdMedWages": 195000 },
+      "expected": { "grossPeriod": 10000, "socialSecurityPeriod": 155, "medicarePeriod": 145, "additionalMedicarePeriod": 45 },
+      "tolerance": { "grossPeriod": 0.01, "socialSecurityPeriod": 0.01, "medicarePeriod": 0.01, "additionalMedicarePeriod": 0.01 },
+      "independent_reference": { "method": "SS remaining room = 184500-182000 = 2500 * 0.062 = 155.00; Addl Med = (195000+10000-200000)*0.009 = 45.00", "evidence": "https://www.ssa.gov/oact/cola/cbb.html" }
+    },
+    {
+      "id": "pw-invalid-year",
+      "tool": "paycheck_withholding",
+      "kind": "invalid",
+      "formula_source_ids": ["irs-p15t"],
+      "inputs": { "taxYear": 2028, "stateCode": "TX", "filingStatus": "single", "payFrequency": "biweekly", "annualSalary": 100000 },
+      "expected_error": "UNSUPPORTED_TAX_YEAR",
+      "independent_reference": { "method": "Unverified year 2028 must throw instead of silently falling back to 2027", "evidence": "src/lib/tax/federal.ts" }
+    },
+    {
+      "id": "pa-normal-tx-100k",
+      "tool": "paycheck_annual",
+      "kind": "normal",
+      "formula_source_ids": ["irs-rp-2025-32", "ssa-cbb-2026"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "annualSalary": 100000 },
+      "expected": { "grossAnnual": 100000, "federalIncomeTaxAnnual": 13170, "socialSecurityAnnual": 6200, "stateIncomeTaxAnnual": 0 },
+      "tolerance": { "grossAnnual": 0.01, "federalIncomeTaxAnnual": 0.05, "socialSecurityAnnual": 0.01, "stateIncomeTaxAnnual": 0.01 },
+      "independent_reference": { "method": "Taxable=100000-16100=83900: 12400*0.10 + 38000*0.12 + 33500*0.22 = 1240+4560+7370 = 13170.00", "evidence": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" }
+    },
+    {
+      "id": "pa-boundary-ss-cap",
+      "tool": "paycheck_annual",
+      "kind": "boundary",
+      "formula_source_ids": ["irs-rp-2025-32", "ssa-cbb-2026"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "annualSalary": 184500 },
+      "expected": { "grossAnnual": 184500, "socialSecurityAnnual": 11439, "stateIncomeTaxAnnual": 0 },
+      "tolerance": { "grossAnnual": 0.01, "socialSecurityAnnual": 0.01, "stateIncomeTaxAnnual": 0.01 },
+      "independent_reference": { "method": "184500 * 0.062 = 11439.00", "evidence": "https://www.ssa.gov/oact/cola/cbb.html" }
+    },
+    {
+      "id": "pa-invalid-negative-salary",
+      "tool": "paycheck_annual",
+      "kind": "invalid",
+      "formula_source_ids": ["irs-rp-2025-32"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "annualSalary": -1 },
+      "expected_error": "NEGATIVE_SALARY",
+      "independent_reference": { "method": "Reject negative gross annual salary", "evidence": "scripts/export-observed-cases.ts" }
+    },
+    {
+      "id": "rev-normal-tx-80k",
+      "tool": "reverse_net_to_gross",
+      "kind": "normal",
+      "formula_source_ids": ["irs-rp-2025-32", "ssa-cbb-2026"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "targetNetAmount": 80000 },
+      "expected": { "roundTripError": 0 },
+      "tolerance": { "roundTripError": 0.05 },
+      "independent_reference": { "method": "Monotonic binary search guarantees |forward(gross) - targetNet| < $0.05", "evidence": "src/lib/calc/reverse.ts" }
+    },
+    {
+      "id": "rev-boundary-zero",
+      "tool": "reverse_net_to_gross",
+      "kind": "boundary",
+      "formula_source_ids": ["irs-rp-2025-32"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "targetNetAmount": 0 },
+      "expected": { "requiredGrossAnnual": 0, "roundTripError": 0 },
+      "tolerance": { "requiredGrossAnnual": 0.01, "roundTripError": 0.01 },
+      "independent_reference": { "method": "$0 target net requires $0 gross salary", "evidence": "src/lib/calc/reverse.ts" }
+    },
+    {
+      "id": "rev-invalid-target",
+      "tool": "reverse_net_to_gross",
+      "kind": "invalid",
+      "formula_source_ids": ["irs-rp-2025-32"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "targetNetAmount": -500 },
+      "expected_error": "INVALID_NET_TARGET",
+      "independent_reference": { "method": "Reject negative target net pay", "evidence": "scripts/export-observed-cases.ts" }
+    },
+    {
+      "id": "bon-normal-10k",
+      "tool": "bonus_withholding",
+      "kind": "normal",
+      "formula_source_ids": ["irs-p15", "ssa-cbb-2026"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "regularAnnualSalary": 100000, "bonusAmount": 10000, "ytdSsWages": 60000, "ytdMedWages": 60000 },
+      "expected": { "flatFederalWithholding": 2200, "socialSecurityWithholding": 620, "netBonusFlat": 7035 },
+      "tolerance": { "flatFederalWithholding": 0.01, "socialSecurityWithholding": 0.01, "netBonusFlat": 0.01 },
+      "independent_reference": { "method": "10000 - 2200(22%) - 620(6.2%) - 145(1.45%) = 7035.00", "evidence": "https://www.irs.gov/publications/p15" }
+    },
+    {
+      "id": "bon-boundary-over-1m",
+      "tool": "bonus_withholding",
+      "kind": "boundary",
+      "formula_source_ids": ["irs-p15", "ssa-cbb-2026"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "regularAnnualSalary": 200000, "bonusAmount": 100000, "ytdBonusWages": 950000, "ytdSsWages": 950000, "ytdMedWages": 950000 },
+      "expected": { "flatFederalWithholding": 29500, "socialSecurityWithholding": 0, "netBonusFlat": 68150 },
+      "tolerance": { "flatFederalWithholding": 0.01, "socialSecurityWithholding": 0.01, "netBonusFlat": 0.01 },
+      "independent_reference": { "method": "50000*0.22 + 50000*0.37 = 11000+18500 = 29500; Med(1.45%+0.9%)=2350; net=100000-29500-2350=68150", "evidence": "https://www.irs.gov/publications/p15" }
+    },
+    {
+      "id": "bon-invalid-neg",
+      "tool": "bonus_withholding",
+      "kind": "invalid",
+      "formula_source_ids": ["irs-p15"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "bonusAmount": -100 },
+      "expected_error": "INVALID_BONUS_AMOUNT",
+      "independent_reference": { "method": "Reject negative bonus payment", "evidence": "scripts/export-observed-cases.ts" }
+    },
+    {
+      "id": "ot-normal-box12",
+      "tool": "overtime_obbba",
+      "kind": "normal",
+      "formula_source_ids": ["irs-notice-2025-69"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "magi": 100000, "amountEntered": 8000 },
+      "expected": { "eligible": true, "phaseoutReductionAmount": 0, "allowableFederalDeduction": 8000 },
+      "tolerance": { "phaseoutReductionAmount": 0.01, "allowableFederalDeduction": 0.01 },
+      "independent_reference": { "method": "Under $150K MAGI and $12.5K cap -> full $8,000 deduction", "evidence": "https://www.irs.gov/newsroom/questions-and-answers-about-the-new-deduction-for-qualified-overtime-compensation" }
+    },
+    {
+      "id": "ot-boundary-ceil-phaseout",
+      "tool": "overtime_obbba",
+      "kind": "boundary",
+      "formula_source_ids": ["irs-notice-2025-69"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "magi": 150500, "amountEntered": 10000 },
+      "expected": { "eligible": true, "phaseoutReductionAmount": 100, "allowableFederalDeduction": 9900 },
+      "tolerance": { "phaseoutReductionAmount": 0.01, "allowableFederalDeduction": 0.01 },
+      "independent_reference": { "method": "IRC § 225: ceil(500/1000) * 100 = $100 reduction -> $9,900", "evidence": "https://www.irs.gov/newsroom/questions-and-answers-about-the-new-deduction-for-qualified-overtime-compensation" }
+    },
+    {
+      "id": "ot-invalid-neg",
+      "tool": "overtime_obbba",
+      "kind": "invalid",
+      "formula_source_ids": ["irs-notice-2025-69"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "magi": 80000, "amountEntered": -50 },
+      "expected_error": "INVALID_OVERTIME_AMOUNT",
+      "independent_reference": { "method": "Reject negative overtime amount", "evidence": "scripts/export-observed-cases.ts" }
+    },
+    {
+      "id": "tip-normal-w2",
+      "tool": "tip_obbba",
+      "kind": "normal",
+      "formula_source_ids": ["irs-notice-2025-69"],
+      "inputs": { "taxYear": 2026, "stateCode": "NV", "filingStatus": "single", "magi": 80000, "reportedVoluntaryTips": 20000, "isSelfEmployed": false },
+      "expected": { "eligible": true, "phaseoutReductionAmount": 0, "allowableFederalDeduction": 20000, "ficaTaxOnTips": 1530 },
+      "tolerance": { "phaseoutReductionAmount": 0.01, "allowableFederalDeduction": 0.01, "ficaTaxOnTips": 0.01 },
+      "independent_reference": { "method": "W-2 FICA = 20000 * 0.0765 = 1530.00; full $20,000 <= $25,000 cap", "evidence": "https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you" }
+    },
+    {
+      "id": "tip-boundary-ceil-phaseout",
+      "tool": "tip_obbba",
+      "kind": "boundary",
+      "formula_source_ids": ["irs-notice-2025-69"],
+      "inputs": { "taxYear": 2026, "stateCode": "NV", "filingStatus": "single", "magi": 150001, "reportedVoluntaryTips": 25000, "isSelfEmployed": false },
+      "expected": { "eligible": true, "phaseoutReductionAmount": 100, "allowableFederalDeduction": 24900, "ficaTaxOnTips": 1912.5 },
+      "tolerance": { "phaseoutReductionAmount": 0.01, "allowableFederalDeduction": 0.01, "ficaTaxOnTips": 0.01 },
+      "independent_reference": { "method": "IRC § 224: ceil(1/1000)*100 = $100 reduction -> $24,900; FICA = 25000*0.0765 = 1912.50", "evidence": "https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you" }
+    },
+    {
+      "id": "tip-invalid-neg",
+      "tool": "tip_obbba",
+      "kind": "invalid",
+      "formula_source_ids": ["irs-notice-2025-69"],
+      "inputs": { "taxYear": 2026, "stateCode": "NV", "filingStatus": "single", "magi": 80000, "reportedVoluntaryTips": -10 },
+      "expected_error": "INVALID_TIPS_AMOUNT",
+      "independent_reference": { "method": "Reject negative tips amount", "evidence": "scripts/export-observed-cases.ts" }
+    },
+    {
+      "id": "c1099-normal-tx",
+      "tool": "contractor_vs_w2",
+      "kind": "normal",
+      "formula_source_ids": ["ssa-cbb-2026", "irc-199a"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "gross1099Annual": 100000, "businessExpensesAnnual": 0, "includeQbiDeduction": true, "isSstb": false },
+      "expected": { "seTaxTotal": 14129.55, "stateIncomeTax": 0, "localTax": 0 },
+      "tolerance": { "seTaxTotal": 0.05, "stateIncomeTax": 0.01, "localTax": 0.01 },
+      "independent_reference": { "method": "100000 * 0.9235 * 0.153 = 14129.55", "evidence": "https://www.ssa.gov/oact/cola/cbb.html" }
+    },
+    {
+      "id": "c1099-boundary-pa-lst-exempt",
+      "tool": "contractor_vs_w2",
+      "kind": "boundary",
+      "formula_source_ids": ["pa-dced-act32", "irc-199a"],
+      "inputs": { "taxYear": 2026, "stateCode": "PA", "localId": "PA_EIT_LST", "filingStatus": "single", "gross1099Annual": 10000, "solo401kAnnual": 2000, "includeQbiDeduction": false },
+      "expected": { "stateIncomeTax": 307, "localTax": 100 },
+      "tolerance": { "stateIncomeTax": 0.01, "localTax": 0.01 },
+      "independent_reference": { "method": "PA 3.07% on $10K net profit (no Solo 401k deduction) = $307; 1% EIT = $100; $0 LST <= $12,000", "evidence": "https://dced.pa.gov/local-government/local-income-tax-information/" }
+    },
+    {
+      "id": "c1099-invalid-neg",
+      "tool": "contractor_vs_w2",
+      "kind": "invalid",
+      "formula_source_ids": ["ssa-cbb-2026"],
+      "inputs": { "taxYear": 2026, "stateCode": "TX", "filingStatus": "single", "gross1099Annual": -1000 },
+      "expected_error": "INVALID_1099_REVENUE",
+      "independent_reference": { "method": "Reject negative 1099 revenue", "evidence": "scripts/export-observed-cases.ts" }
+    },
+    {
+      "id": "cmp-normal-nj-philly",
+      "tool": "compare_offers",
+      "kind": "normal",
+      "formula_source_ids": ["phila-wage-2026"],
+      "inputs": { "taxYear": 2026, "workState": "PA", "residenceState": "NJ", "workLocalId": "PA_PHILA_NONRES", "filingStatus": "single", "annualSalary": 120000 },
+      "expected": { "workLocalTaxAnnual": 4110 },
+      "tolerance": { "workLocalTaxAnnual": 0.05 },
+      "independent_reference": { "method": "120000 * 0.03425 = 4110.00 (effective July 1, 2026)", "evidence": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/" }
+    },
+    {
+      "id": "cmp-boundary-tx-zero",
+      "tool": "compare_offers",
+      "kind": "boundary",
+      "formula_source_ids": ["irs-rp-2025-32"],
+      "inputs": { "taxYear": 2026, "workState": "TX", "residenceState": "TX", "filingStatus": "single", "annualSalary": 0 },
+      "expected": { "workLocalTaxAnnual": 0, "stateIncomeTaxAnnual": 0, "totalNetAnnual": 0 },
+      "tolerance": { "workLocalTaxAnnual": 0.01, "stateIncomeTaxAnnual": 0.01, "totalNetAnnual": 0.01 },
+      "independent_reference": { "method": "$0 salary yields $0 tax and $0 net cash", "evidence": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" }
+    },
+    {
+      "id": "cmp-invalid-neg",
+      "tool": "compare_offers",
+      "kind": "invalid",
+      "formula_source_ids": ["irs-rp-2025-32"],
+      "inputs": { "taxYear": 2026, "workState": "TX", "residenceState": "TX", "filingStatus": "single", "annualSalary": -1 },
+      "expected_error": "NEGATIVE_SALARY",
+      "independent_reference": { "method": "Reject negative offer salary", "evidence": "scripts/export-observed-cases.ts" }
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-blueprint: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FCFCFA;
+    color: #0B0D0E;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+}
+
+/* Warp-inspired vertical architectural blueprint columns */
+.bg-warp-columns {
+  background-image:
+    linear-gradient(to right, rgba(11, 13, 14, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 13, 14, 0.025) 1px, transparent 1px);
+  background-size: 96px 48px;
+}
+
+.bg-editorial-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 13, 14, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 13, 14, 0.025) 1px, transparent 1px);
+  background-size: 96px 48px;
+}
+
+/* Warp obsidian & chartreuse precision top rule */
+.accent-top-rule {
+  background: linear-gradient(90deg, #0B0D0E 0%, #0B0D0E 58%, #C4F82A 100%);
+}
+
+/* Warp Precision Blueprint motion keyframes (compositor-only: transform & opacity) */
+@keyframes warp-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes warp-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes warp-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.warp-panel-enter {
+  animation: warp-panel-in 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.warp-dropdown-enter {
+  animation: warp-dropdown-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: top center;
+}
+
+.warp-page-enter {
+  animation: warp-page-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Crisp architectural hover elevation & mechanical press feedback */
+.warp-card-lift {
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.warp-card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -14px rgba(11, 13, 14, 0.24);
+}
+
+.warp-card-lift:active {
+  transform: translateY(0);
+}
+
+.warp-btn-press {
+  transition:
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease;
+}
+
+.warp-btn-press:active {
+  transform: scale(0.98);
+}
+
+.warp-row-hover {
+  transition: background-color 130ms ease;
+}
+
+.warp-row-hover:hover {
+  background-color: #F7F7F3;
+}
+
+/* Smooth bidirectional accordion expand/collapse (open & close without height snapping) */
+.warp-accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 240ms;
+}
+
+.warp-accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 190ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.warp-accordion-inner {
+  overflow: hidden;
+}
+
+/* Warp obsidian & chartreuse precision range slider with dynamic filled track */
+input[type="range"].warp-slider,
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 1px;
+  background: linear-gradient(
+    to right,
+    #0B0D0E 0%,
+    #0B0D0E var(--slider-pct, 0%),
+    #E2E2DC var(--slider-pct, 0%),
+    #E2E2DC 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].warp-slider:focus-visible,
+input[type="range"].studio-slider:focus-visible {
+  box-shadow: 0 0 0 2px #FCFCFA, 0 0 0 4px #0B0D0E;
+}
+
+input[type="range"].warp-slider::-webkit-slider-thumb,
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #0B0D0E;
+  border: 2px solid #C4F82A;
+  box-shadow: 0 2px 6px rgba(11, 13, 14, 0.28);
+  cursor: pointer;
+  transition: transform 130ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 130ms ease;
+}
+
+input[type="range"].warp-slider::-webkit-slider-thumb:hover,
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 3px 10px rgba(11, 13, 14, 0.36);
+}
+
+input[type="range"].warp-slider::-webkit-slider-thumb:active,
+input[type="range"].studio-slider::-webkit-slider-thumb:active {
+  transform: scale(1.03);
+}
+
+input[type="range"].warp-slider::-moz-range-thumb,
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #0B0D0E;
+  border: 2px solid #C4F82A;
+  box-shadow: 0 2px 6px rgba(11, 13, 14, 0.28);
+  cursor: pointer;
+  transition: transform 130ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 130ms ease;
+}
+
+input[type="range"].warp-slider::-moz-range-thumb:hover,
+input[type="range"].studio-slider::-moz-range-thumb:hover {
+  transform: scale(1.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  header,
+  footer,
+  a[href="#main-content"],
+  nav[aria-label^="Related"],
+  input[type="range"] {
+    display: none !important;
+  }
+  body,
+  .bg-warp-columns {
+    background: #FFFFFF !important;
+    background-image: none !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  [data-testid="pay-stub-preview"],
+  [data-testid="pay-stub-preview"] > div {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  [data-testid="annual-schedule-scroll"] {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  [data-testid="annual-schedule-scroll"] thead,
+  [data-testid="annual-schedule-scroll"] tfoot {
+    position: static !important;
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "kind": "keyword-coverage",
+  "status": "PASS",
+  "source_ref": "us_paycheck_state_tax_studio_v1.4.md#section-1-2",
+  "source_sha256": "4e1e9a0125c1c71806449613f8c7cfedf10fb3d4b81734a1b793baba53169b0d",
+  "approved_count": 28,
+  "mapped_count": 28,
+  "errors": [],
+  "rows": [
+    {
+      "id": "kw-home",
+      "keyword": "us paycheck calculator",
+      "route": "/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-hourly",
+      "keyword": "hourly paycheck calculator",
+      "route": "/hourly-paycheck-calculator/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-reverse",
+      "keyword": "net to gross calculator",
+      "route": "/net-to-gross-calculator/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-paystub",
+      "keyword": "pay stub calculator",
+      "route": "/pay-stub-calculator/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-1099",
+      "keyword": "1099 vs w2 calculator",
+      "route": "/1099-vs-w2-calculator/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-overtime",
+      "keyword": "overtime tax calculator",
+      "route": "/overtime-tax-calculator/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-tips",
+      "keyword": "no tax on tips calculator",
+      "route": "/tip-tax-calculator/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-bonus",
+      "keyword": "bonus tax calculator",
+      "route": "/bonus-tax-calculator/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-compare",
+      "keyword": "relocation salary comparison calculator",
+      "route": "/compare/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-methodology",
+      "keyword": "2026 2027 federal tax brackets irs pub 15-t",
+      "route": "/methodology/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-tx",
+      "keyword": "texas paycheck calculator",
+      "route": "/paycheck-calculator/texas/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-ca",
+      "keyword": "california paycheck calculator",
+      "route": "/paycheck-calculator/california/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-ny",
+      "keyword": "nyc paycheck calculator",
+      "route": "/paycheck-calculator/new-york/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-fl",
+      "keyword": "florida paycheck calculator",
+      "route": "/paycheck-calculator/florida/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-il",
+      "keyword": "illinois paycheck calculator",
+      "route": "/paycheck-calculator/illinois/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-ga",
+      "keyword": "georgia paycheck calculator",
+      "route": "/paycheck-calculator/georgia/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-nc",
+      "keyword": "north carolina paycheck calculator",
+      "route": "/paycheck-calculator/north-carolina/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-nj",
+      "keyword": "new jersey paycheck calculator",
+      "route": "/paycheck-calculator/new-jersey/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-pa",
+      "keyword": "pa paycheck calculator",
+      "route": "/paycheck-calculator/pennsylvania/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-va",
+      "keyword": "virginia paycheck calculator",
+      "route": "/paycheck-calculator/virginia/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-wa",
+      "keyword": "washington paycheck calculator",
+      "route": "/paycheck-calculator/washington/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-in",
+      "keyword": "indiana paycheck calculator",
+      "route": "/paycheck-calculator/indiana/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-co",
+      "keyword": "colorado paycheck calculator",
+      "route": "/paycheck-calculator/colorado/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-md",
+      "keyword": "maryland paycheck calculator",
+      "route": "/paycheck-calculator/maryland/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-az",
+      "keyword": "arizona paycheck calculator",
+      "route": "/paycheck-calculator/arizona/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-ma",
+      "keyword": "massachusetts paycheck calculator",
+      "route": "/paycheck-calculator/massachusetts/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-mo",
+      "keyword": "missouri paycheck calculator",
+      "route": "/paycheck-calculator/missouri/",
+      "status": "MAPPED",
+      "problems": []
+    },
+    {
+      "id": "kw-nv",
+      "keyword": "nevada paycheck calculator",
+      "route": "/paycheck-calculator/nevada/",
+      "status": "MAPPED",
+      "problems": []
+    }
+  ],
+  "scope": "Source reconciliation, built route presence and recorded intent evidence only; not proof of semantic quality, independent review, indexing or rankings."
+}

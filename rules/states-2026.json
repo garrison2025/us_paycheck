@@ -1,0 +1,1232 @@
+{
+  "schemaVersion": "1.4.0",
+  "taxYear": 2026,
+  "effectiveFrom": "2026-01-01",
+  "effectiveToExclusive": "2027-01-01",
+  "jurisdictions": [
+    {
+      "ruleId": "AL:state:2026",
+      "jurisdiction": "AL",
+      "name": "Alabama",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.revenue.alabama.gov/individual-corporate/",
+      "sourceIds": [
+        "state-al-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 300000,
+        "mfs": 150000,
+        "mfj": 850000,
+        "hoh": 520000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "AK:state:2026",
+      "jurisdiction": "AK",
+      "name": "Alaska",
+      "taxType": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.alaska.gov/",
+      "sourceIds": [
+        "state-ak-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "AZ:state:2026",
+      "jurisdiction": "AZ",
+      "name": "Arizona",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://azdor.gov/individual-income-tax-information",
+      "sourceIds": [
+        "state-az-primary"
+      ],
+      "flatRateDecimal": "0.025",
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "AR:state:2026",
+      "jurisdiction": "AR",
+      "name": "Arkansas",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.dfa.arkansas.gov/income-tax/individual-income-tax/",
+      "sourceIds": [
+        "state-ar-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 241000,
+        "mfs": 241000,
+        "mfj": 482000,
+        "hoh": 241000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "CA:state:2026",
+      "jurisdiction": "CA",
+      "name": "California",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+      "sourceIds": [
+        "state-ca-primary",
+        "state-ca-ftb"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 570600,
+        "mfs": 570600,
+        "mfj": 1141200,
+        "hoh": 1141200
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "CA_SDI",
+          "totalRateDecimal": "0.013",
+          "employeeRateDecimal": "0.013",
+          "wageCapCents": null,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "CO:state:2026",
+      "jurisdiction": "CO",
+      "name": "Colorado",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.colorado.gov/",
+      "sourceIds": [
+        "state-co-primary",
+        "state-co-famli"
+      ],
+      "flatRateDecimal": "0.044",
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "CO_FAMLI",
+          "totalRateDecimal": "0.0088",
+          "employeeRateDecimal": "0.0044",
+          "wageCapCents": 18450000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "CT:state:2026",
+      "jurisdiction": "CT",
+      "name": "Connecticut",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://portal.ct.gov/drs/individuals/individual-income-tax-portal",
+      "sourceIds": [
+        "state-ct-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "CT_PL",
+          "totalRateDecimal": "0.005",
+          "employeeRateDecimal": "0.005",
+          "wageCapCents": 18450000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "DE:state:2026",
+      "jurisdiction": "DE",
+      "name": "Delaware",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://revenue.delaware.gov/",
+      "sourceIds": [
+        "state-de-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 325000,
+        "mfs": 325000,
+        "mfj": 650000,
+        "hoh": 325000
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "DE_PFML",
+          "totalRateDecimal": "0.008",
+          "employeeRateDecimal": "0.004",
+          "wageCapCents": 18450000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "DC:state:2026",
+      "jurisdiction": "DC",
+      "name": "District of Columbia",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://otr.cfo.dc.gov/page/individual-income-tax-filing-faqs",
+      "sourceIds": [
+        "state-dc-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "FL:state:2026",
+      "jurisdiction": "FL",
+      "name": "Florida",
+      "taxType": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://floridarevenue.com/taxes/",
+      "sourceIds": [
+        "state-fl-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "GA:state:2026",
+      "jurisdiction": "GA",
+      "name": "Georgia",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://dor.georgia.gov/taxes/important-tax-updates",
+      "sourceIds": [
+        "state-ga-primary"
+      ],
+      "flatRateDecimal": "0.0499",
+      "standardDeductionCents": {
+        "single": 1500000,
+        "mfs": 1500000,
+        "mfj": 3000000,
+        "hoh": 1500000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "HI:state:2026",
+      "jurisdiction": "HI",
+      "name": "Hawaii",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.hawaii.gov/",
+      "sourceIds": [
+        "state-hi-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 440000,
+        "mfs": 440000,
+        "mfj": 880000,
+        "hoh": 642400
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "HI_TDI",
+          "totalRateDecimal": "0.005",
+          "employeeRateDecimal": "0.005",
+          "wageCapCents": 7540000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "ID:state:2026",
+      "jurisdiction": "ID",
+      "name": "Idaho",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.idaho.gov/taxes/income-tax/individual-income/",
+      "sourceIds": [
+        "state-id-primary"
+      ],
+      "flatRateDecimal": "0.053",
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "IL:state:2026",
+      "jurisdiction": "IL",
+      "name": "Illinois",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.illinois.gov/",
+      "sourceIds": [
+        "state-il-primary"
+      ],
+      "flatRateDecimal": "0.0495",
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "IN:state:2026",
+      "jurisdiction": "IN",
+      "name": "Indiana",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.in.gov/dor/tax-forms/withholding-tax-forms/",
+      "sourceIds": [
+        "state-in-primary",
+        "state-in-county"
+      ],
+      "flatRateDecimal": "0.0295",
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "IA:state:2026",
+      "jurisdiction": "IA",
+      "name": "Iowa",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax",
+      "sourceIds": [
+        "state-ia-primary"
+      ],
+      "flatRateDecimal": "0.038",
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "KS:state:2026",
+      "jurisdiction": "KS",
+      "name": "Kansas",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.ksrevenue.gov/perstaxtypes.html",
+      "sourceIds": [
+        "state-ks-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 360500,
+        "mfs": 360500,
+        "mfj": 824000,
+        "hoh": 618000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "KY:state:2026",
+      "jurisdiction": "KY",
+      "name": "Kentucky",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://revenue.ky.gov/Individual/Pages/default.aspx",
+      "sourceIds": [
+        "state-ky-primary"
+      ],
+      "flatRateDecimal": "0.035",
+      "standardDeductionCents": {
+        "single": 336000,
+        "mfs": 336000,
+        "mfj": 672000,
+        "hoh": 336000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "LA:state:2026",
+      "jurisdiction": "LA",
+      "name": "Louisiana",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://revenue.louisiana.gov/IndividualIncomeTax",
+      "sourceIds": [
+        "state-la-primary"
+      ],
+      "flatRateDecimal": "0.03",
+      "standardDeductionCents": {
+        "single": 1250000,
+        "mfs": 1250000,
+        "mfj": 2500000,
+        "hoh": 1250000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "ME:state:2026",
+      "jurisdiction": "ME",
+      "name": "Maine",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.maine.gov/revenue/taxes/income-estate-tax/individual-income-tax-1040me",
+      "sourceIds": [
+        "state-me-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "ME_PFML",
+          "totalRateDecimal": "0.01",
+          "employeeRateDecimal": "0.005",
+          "wageCapCents": 18450000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "MD:state:2026",
+      "jurisdiction": "MD",
+      "name": "Maryland",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "sourceIds": [
+        "state-md-primary",
+        "state-md-comptroller"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 270000,
+        "mfs": 270000,
+        "mfj": 545000,
+        "hoh": 270000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "MA:state:2026",
+      "jurisdiction": "MA",
+      "name": "Massachusetts",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.mass.gov/orgs/massachusetts-department-of-revenue",
+      "sourceIds": [
+        "state-ma-primary"
+      ],
+      "flatRateDecimal": "0.05",
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "MA_PFML",
+          "totalRateDecimal": "0.0088",
+          "employeeRateDecimal": "0.0046",
+          "wageCapCents": 18450000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "MI:state:2026",
+      "jurisdiction": "MI",
+      "name": "Michigan",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.michigan.gov/taxes/iit",
+      "sourceIds": [
+        "state-mi-primary"
+      ],
+      "flatRateDecimal": "0.0425",
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "MN:state:2026",
+      "jurisdiction": "MN",
+      "name": "Minnesota",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets",
+      "sourceIds": [
+        "state-mn-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1495000,
+        "mfs": 1495000,
+        "mfj": 2990000,
+        "hoh": 2250000
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "MN_PFML",
+          "totalRateDecimal": "0.0088",
+          "employeeRateDecimal": "0.0044",
+          "wageCapCents": 18450000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "MS:state:2026",
+      "jurisdiction": "MS",
+      "name": "Mississippi",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.dor.ms.gov/individual",
+      "sourceIds": [
+        "state-ms-primary"
+      ],
+      "flatRateDecimal": "0.04",
+      "standardDeductionCents": {
+        "single": 230000,
+        "mfs": 230000,
+        "mfj": 460000,
+        "hoh": 340000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "MO:state:2026",
+      "jurisdiction": "MO",
+      "name": "Missouri",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://dor.mo.gov/taxation/individual/tax-types/income/",
+      "sourceIds": [
+        "state-mo-primary",
+        "state-mo-kcmo",
+        "state-mo-stl"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "MT:state:2026",
+      "jurisdiction": "MT",
+      "name": "Montana",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://mtrevenue.gov/taxes/individual-income-tax/",
+      "sourceIds": [
+        "state-mt-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "NE:state:2026",
+      "jurisdiction": "NE",
+      "name": "Nebraska",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://revenue.nebraska.gov/individuals",
+      "sourceIds": [
+        "state-ne-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 860000,
+        "mfs": 860000,
+        "mfj": 1720000,
+        "hoh": 1265000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "NV:state:2026",
+      "jurisdiction": "NV",
+      "name": "Nevada",
+      "taxType": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.nv.gov/",
+      "sourceIds": [
+        "state-nv-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "NH:state:2026",
+      "jurisdiction": "NH",
+      "name": "New Hampshire",
+      "taxType": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.revenue.nh.gov/",
+      "sourceIds": [
+        "state-nh-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "NJ:state:2026",
+      "jurisdiction": "NJ",
+      "name": "New Jersey",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.nj.gov/treasury/taxation/njit.shtml",
+      "sourceIds": [
+        "state-nj-primary",
+        "state-nj-labor"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "NJ_FLI",
+          "totalRateDecimal": "0.0033",
+          "employeeRateDecimal": "0.0033",
+          "wageCapCents": 16540000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        },
+        {
+          "id": "NJ_TDI",
+          "totalRateDecimal": "0.0023",
+          "employeeRateDecimal": "0.0023",
+          "wageCapCents": 16540000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "NM:state:2026",
+      "jurisdiction": "NM",
+      "name": "New Mexico",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/",
+      "sourceIds": [
+        "state-nm-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "NY:state:2026",
+      "jurisdiction": "NY",
+      "name": "New York",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
+      "sourceIds": [
+        "state-ny-primary",
+        "state-ny-nyc-rates",
+        "state-ny-pfl"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 800000,
+        "mfs": 800000,
+        "mfj": 1605000,
+        "hoh": 1120000
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "NY_PFL",
+          "totalRateDecimal": "0.00388",
+          "employeeRateDecimal": "0.00388",
+          "wageCapCents": 9137400,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "NC:state:2026",
+      "jurisdiction": "NC",
+      "name": "North Carolina",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.ncdor.gov/taxes-forms/individual-income-tax",
+      "sourceIds": [
+        "state-nc-primary"
+      ],
+      "flatRateDecimal": "0.0399",
+      "standardDeductionCents": {
+        "single": 1275000,
+        "mfs": 1275000,
+        "mfj": 2550000,
+        "hoh": 1912500
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "ND:state:2026",
+      "jurisdiction": "ND",
+      "name": "North Dakota",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.tax.nd.gov/individual",
+      "sourceIds": [
+        "state-nd-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "OH:state:2026",
+      "jurisdiction": "OH",
+      "name": "Ohio",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.ohio.gov/individual/resources/annual-tax-rates",
+      "sourceIds": [
+        "state-oh-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "OK:state:2026",
+      "jurisdiction": "OK",
+      "name": "Oklahoma",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://oklahoma.gov/tax/individuals/income-tax.html",
+      "sourceIds": [
+        "state-ok-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 635000,
+        "mfs": 635000,
+        "mfj": 1270000,
+        "hoh": 935000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "OR:state:2026",
+      "jurisdiction": "OR",
+      "name": "Oregon",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.oregon.gov/dor/programs/individuals/pages/default.aspx",
+      "sourceIds": [
+        "state-or-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 283500,
+        "mfs": 283500,
+        "mfj": 567000,
+        "hoh": 456000
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "OR_PLO",
+          "totalRateDecimal": "0.01",
+          "employeeRateDecimal": "0.006",
+          "wageCapCents": 18450000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        },
+        {
+          "id": "OR_STT",
+          "totalRateDecimal": "0.001",
+          "employeeRateDecimal": "0.001",
+          "wageCapCents": null,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "PA:state:2026",
+      "jurisdiction": "PA",
+      "name": "Pennsylvania",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+      "sourceIds": [
+        "state-pa-primary",
+        "state-pa-dor",
+        "state-pa-dced"
+      ],
+      "flatRateDecimal": "0.0307",
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "RI:state:2026",
+      "jurisdiction": "RI",
+      "name": "Rhode Island",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.ri.gov/tax-sections/personal-income-tax",
+      "sourceIds": [
+        "state-ri-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1090000,
+        "mfs": 1090000,
+        "mfj": 2180000,
+        "hoh": 1635000
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "RI_TDI",
+          "totalRateDecimal": "0.013",
+          "employeeRateDecimal": "0.013",
+          "wageCapCents": 8920000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "SC:state:2026",
+      "jurisdiction": "SC",
+      "name": "South Carolina",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://dor.sc.gov/tax/individual-income",
+      "sourceIds": [
+        "state-sc-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1610000,
+        "mfs": 1610000,
+        "mfj": 3220000,
+        "hoh": 2415000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "SD:state:2026",
+      "jurisdiction": "SD",
+      "name": "South Dakota",
+      "taxType": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://dor.sd.gov/",
+      "sourceIds": [
+        "state-sd-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "TN:state:2026",
+      "jurisdiction": "TN",
+      "name": "Tennessee",
+      "taxType": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.tn.gov/revenue.html",
+      "sourceIds": [
+        "state-tn-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "TX:state:2026",
+      "jurisdiction": "TX",
+      "name": "Texas",
+      "taxType": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://comptroller.texas.gov/taxes/",
+      "sourceIds": [
+        "state-tx-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "UT:state:2026",
+      "jurisdiction": "UT",
+      "name": "Utah",
+      "taxType": "flat",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://incometax.utah.gov/",
+      "sourceIds": [
+        "state-ut-primary"
+      ],
+      "flatRateDecimal": "0.045",
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "VT:state:2026",
+      "jurisdiction": "VT",
+      "name": "Vermont",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.vermont.gov/individuals/income-tax-rates",
+      "sourceIds": [
+        "state-vt-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 740000,
+        "mfs": 740000,
+        "mfj": 1480000,
+        "hoh": 1110000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "VA:state:2026",
+      "jurisdiction": "VA",
+      "name": "Virginia",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.tax.virginia.gov/individual-income-tax",
+      "sourceIds": [
+        "state-va-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 850000,
+        "mfs": 850000,
+        "mfj": 1700000,
+        "hoh": 850000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "WA:state:2026",
+      "jurisdiction": "WA",
+      "name": "Washington",
+      "taxType": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://paidleave.wa.gov/estimate-your-paid-leave-payments/",
+      "sourceIds": [
+        "state-wa-primary",
+        "state-wa-cares"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": [
+        {
+          "id": "WA_CARES",
+          "totalRateDecimal": "0.0058",
+          "employeeRateDecimal": "0.0058",
+          "wageCapCents": null,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        },
+        {
+          "id": "WA_PFML",
+          "totalRateDecimal": "0.0113",
+          "employeeRateDecimal": "0.008072",
+          "wageCapCents": 18450000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
+    },
+    {
+      "ruleId": "WV:state:2026",
+      "jurisdiction": "WV",
+      "name": "West Virginia",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://tax.wv.gov/Individuals/Pages/Individuals.aspx",
+      "sourceIds": [
+        "state-wv-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "WI:state:2026",
+      "jurisdiction": "WI",
+      "name": "Wisconsin",
+      "taxType": "progressive",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx",
+      "sourceIds": [
+        "state-wi-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 1356000,
+        "mfs": 1193000,
+        "mfj": 2511000,
+        "hoh": 1751000
+      },
+      "mandatoryPrograms": []
+    },
+    {
+      "ruleId": "WY:state:2026",
+      "jurisdiction": "WY",
+      "name": "Wyoming",
+      "taxType": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2027-01-01",
+      "sourceUrl": "https://revenue.wyo.gov/",
+      "sourceIds": [
+        "state-wy-primary"
+      ],
+      "flatRateDecimal": null,
+      "standardDeductionCents": {
+        "single": 0,
+        "mfs": 0,
+        "mfj": 0,
+        "hoh": 0
+      },
+      "mandatoryPrograms": []
+    }
+  ]
+}

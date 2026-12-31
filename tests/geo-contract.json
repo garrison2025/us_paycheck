@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "brand": "PAYCHECK STUDIO",
+  "measurement_plan": "Track zero-PII organic landing pages, GSC impressions/clicks, and aggregate pageviews via Cloudflare Web Analytics without transmitting salary, tax, YTD, or W-4 inputs.",
+  "distribution_plan": "Submit sitemap.xml to Google Search Console and Bing Webmaster Tools after production domain launch; maintain llms.txt and rule-manifest.json for transparent provenance.",
+  "crawler_policy": "Allow all standard search and AI answer crawlers on canonical production routes via robots.txt; keep preview *.pages.dev deployments noindex via X-Robots-Tag.",
+  "robots_directives": [
+    "User-agent: *",
+    "Allow: /",
+    "Sitemap: https://uspaycheckstudio.com/sitemap.xml"
+  ],
+  "llms_path": "llms.txt",
+  "routes": [
+    {
+      "route": "/",
+      "html": "index.html",
+      "visible_phrases": [
+        "184,500",
+        "192,300",
+        "Publication 15-T",
+        "Section 125"
+      ],
+      "proof_assets": [
+        {
+          "claim": "2026 and 2027 Social Security OASDI wage bases are $184,500 and $192,300.",
+          "method": "Direct statutory parameter encoding from SSA Contribution and Benefit Base tables.",
+          "source_version": "SSA CBB 2026/2027 & IRS Rev. Proc. 2025-32 / 2026-35",
+          "limitations": "Assumes single employer unless YTD override is entered; Medicare 1.45% remains uncapped.",
+          "license": "Public domain US government tax figures; studio code proprietary.",
+          "reproduction": "Inspect /methodology/ and run npm test (T01-T18 golden suite).",
+          "update_trigger": "Annual SSA October announcement or IRS Rev. Proc. update.",
+          "visible_excerpt": "$184,500 in 2026",
+          "url": "https://uspaycheckstudio.com/methodology/"
+        }
+      ]
+    },
+    {
+      "route": "/paycheck-calculator/california/",
+      "html": "paycheck-calculator/california/index.html",
+      "visible_phrases": [
+        "California",
+        "1.30%",
+        "HSA"
+      ],
+      "proof_assets": [
+        {
+          "claim": "California applies uncapped 1.30% CA SDI and does not conform to federal HSA pre-tax deductions.",
+          "method": "Layer 4 state conformity override verified against CA EDD and CA Rev. & Tax. Code § 17024.5.",
+          "source_version": "CA 2026 verified; 2027 pending EDD notice",
+          "limitations": "Local San Francisco payroll ordinances are employer-side and excluded from employee withholding.",
+          "license": "Public domain statutory rates.",
+          "reproduction": "Open /paycheck-calculator/california/ and inspect Layer 4 conformity note.",
+          "update_trigger": "California EDD annual SDI rate notice or FTB indexing update.",
+          "visible_excerpt": "1.30%",
+          "url": "https://uspaycheckstudio.com/methodology/"
+        }
+      ]
+    },
+    {
+      "route": "/paycheck-calculator/new-york/",
+      "html": "paycheck-calculator/new-york/index.html",
+      "visible_phrases": [
+        "New York",
+        "NYC"
+      ],
+      "proof_assets": [
+        {
+          "claim": "New York State workbench includes NYC resident brackets and Yonkers local tax selectors in a single canonical page.",
+          "method": "Consolidated parent-state routing with ?loc=NY_NYC deep links to prevent NYC/NY keyword cannibalization.",
+          "source_version": "NY DTF Pub 15-T equivalent / NYC resident brackets 2026",
+          "limitations": "2027 NY state carryover remains pending official DTF update.",
+          "license": "Public domain statutory tables.",
+          "reproduction": "Open /paycheck-calculator/new-york/?loc=NY_NYC.",
+          "update_trigger": "NY DTF withholding revision or NY PFL rate announcement.",
+          "visible_excerpt": "NYC",
+          "url": "https://uspaycheckstudio.com/methodology/"
+        }
+      ]
+    },
+    {
+      "route": "/paycheck-calculator/texas/",
+      "html": "paycheck-calculator/texas/index.html",
+      "visible_phrases": [
+        "Texas",
+        "0%"
+      ],
+      "proof_assets": [
+        {
+          "claim": "Texas levies 0% state personal income tax.",
+          "method": "Explicitly approved zero-tax jurisdiction entry under Texas Constitution Art. VIII § 24-a.",
+          "source_version": "2026 and 2027 verified",
+          "limitations": "Federal income tax, FICA, and voluntary benefit deductions still apply.",
+          "license": "Public domain constitutional provision.",
+          "reproduction": "Run npm test (T01a).",
+          "update_trigger": "Annual Texas Comptroller verification check.",
+          "visible_excerpt": "0%",
+          "url": "https://uspaycheckstudio.com/methodology/"
+        }
+      ]
+    },
+    {
+      "route": "/bonus-tax-calculator/",
+      "html": "bonus-tax-calculator/index.html",
+      "visible_phrases": [
+        "22%",
+        "Aggregate",
+        "Pub 15"
+      ],
+      "proof_assets": [
+        {
+          "claim": "Federal supplemental wage flat withholding is 22% up to $1M YTD and 37% above $1M under IRS Pub 15 preconditions.",
+          "method": "Dual Flat vs. Aggregate withholding calculation with YTD FICA cap handling.",
+          "source_version": "IRS Pub 15 Section 7 (2026–2027)",
+          "limitations": "Requires separately stated supplemental wage and current/prior year regular wage withholding.",
+          "license": "Public domain IRS guidance.",
+          "reproduction": "Run tests/golden-cases.json bonus_withholding cases.",
+          "update_trigger": "IRS Pub 15 revision.",
+          "visible_excerpt": "22%",
+          "url": "https://uspaycheckstudio.com/methodology/"
+        }
+      ]
+    },
+    {
+      "route": "/overtime-tax-calculator/",
+      "html": "overtime-tax-calculator/index.html",
+      "visible_phrases": [
+        "OBBBA",
+        "Notice 2025-69",
+        "12,500"
+      ],
+      "proof_assets": [
+        {
+          "claim": "OBBBA qualified overtime deduction caps at $12,500 Single / $25,000 MFJ and phases out by $100 per $1,000 (or fraction thereof) over MAGI threshold.",
+          "method": "IRC § 225 discrete ceiling-step phase-out formula using Math.ceil.",
+          "source_version": "IRS Notice 2025-69 / Schedule 1-A",
+          "limitations": "MFS ineligible; FICA payroll taxes still apply to full overtime compensation.",
+          "license": "Public domain federal statute.",
+          "reproduction": "Run npm test OBBBA Math.ceil phase-out test.",
+          "update_trigger": "IRS Notice / Form 1040 Schedule 1-A instructions update.",
+          "visible_excerpt": "Notice 2025-69",
+          "url": "https://uspaycheckstudio.com/methodology/"
+        }
+      ]
+    },
+    {
+      "route": "/1099-vs-w2-calculator/",
+      "html": "1099-vs-w2-calculator/index.html",
+      "visible_phrases": [
+        "Schedule SE",
+        "15.3%",
+        "199A"
+      ],
+      "proof_assets": [
+        {
+          "claim": "Self-employment tax applies 15.3% to 92.35% of net profit up to SSA wage base, and non-SSTB § 199A QBI applies W-2/UBIA limits above threshold.",
+          "method": "Schedule SE + Schedule 1 Line 15 + IRC § 199A phase-in formula.",
+          "source_version": "IRC § 1401, § 199A (2026–2027)",
+          "limitations": "Assumes Schedule C sole proprietor without S-Corp election.",
+          "license": "Public domain federal statute.",
+          "reproduction": "Run tests/golden-cases.json contractor_vs_w2 cases.",
+          "update_trigger": "Annual IRS inflation adjustment for § 199A thresholds.",
+          "visible_excerpt": "15.3%",
+          "url": "https://uspaycheckstudio.com/methodology/"
+        }
+      ]
+    },
+    {
+      "route": "/methodology/",
+      "html": "methodology/index.html",
+      "visible_phrases": [
+        "Rev. Proc. 2025-32",
+        "Rev. Proc. 2026-35",
+        "Notice 2026-66"
+      ],
+      "proof_assets": [
+        {
+          "claim": "All federal 2026 and 2027 parameters trace directly to named IRS Revenue Procedures, Notices, and SSA tables.",
+          "method": "Direct documentation page mirroring src/lib/tax/federal.ts and sources/registry.json.",
+          "source_version": "2026–2027 baseline",
+          "limitations": "2027 non-enacted carryover state tables remain status=pending until official notices are audited.",
+          "license": "Public domain government source citations.",
+          "reproduction": "Compare /methodology/ against rules/federal-2026.json and rules/federal-2027.json.",
+          "update_trigger": "Any federal or state rule change detected by patrol.",
+          "visible_excerpt": "Rev. Proc. 2025-32",
+          "url": "https://uspaycheckstudio.com/methodology/"
+        }
+      ]
+    }
+  ]
+}

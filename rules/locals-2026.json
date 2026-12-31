@@ -1,0 +1,734 @@
+{
+  "schemaVersion": "1.4.0",
+  "taxYear": 2026,
+  "localRules": [
+    {
+      "ruleId": "LOCAL:PA_NONE",
+      "jurisdiction": "PA",
+      "localId": "PA_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.revenue.pa.gov/",
+      "sourceIds": [
+        "state-pa-primary",
+        "state-pa-dor",
+        "state-pa-dced"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:PA_PHILA_RES",
+      "jurisdiction": "PA",
+      "localId": "PA_PHILA_RES",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-07-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": null,
+      "annualFlatTaxCents": null,
+      "versionedRates": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2026-07-01",
+          "rateDecimal": "0.0374"
+        },
+        {
+          "effectiveFrom": "2026-07-01",
+          "effectiveToExclusive": "2028-01-01",
+          "rateDecimal": "0.03735"
+        }
+      ],
+      "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+      "sourceIds": [
+        "state-pa-primary",
+        "state-pa-dor",
+        "state-pa-dced"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:PA_PHILA_NONRES",
+      "jurisdiction": "PA",
+      "localId": "PA_PHILA_NONRES",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-07-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": null,
+      "annualFlatTaxCents": null,
+      "versionedRates": [
+        {
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2026-07-01",
+          "rateDecimal": "0.0343"
+        },
+        {
+          "effectiveFrom": "2026-07-01",
+          "effectiveToExclusive": "2028-01-01",
+          "rateDecimal": "0.03425"
+        }
+      ],
+      "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+      "sourceIds": [
+        "state-pa-primary",
+        "state-pa-dor",
+        "state-pa-dced"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:PA_EIT_LST",
+      "jurisdiction": "PA",
+      "localId": "PA_EIT_LST",
+      "type": "pa_eit_lst",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.01",
+      "annualFlatTaxCents": 5200,
+      "versionedRates": [],
+      "sourceUrl": "https://dced.pa.gov/local-government/local-income-tax-information/",
+      "sourceIds": [
+        "state-pa-primary",
+        "state-pa-dor",
+        "state-pa-dced"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:NY_NONE",
+      "jurisdiction": "NY",
+      "localId": "NY_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
+      "sourceIds": [
+        "state-ny-primary",
+        "state-ny-nyc-rates",
+        "state-ny-pfl"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:NY_NYC",
+      "jurisdiction": "NY",
+      "localId": "NY_NYC",
+      "type": "progressive_nyc",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": null,
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.tax.ny.gov/pit/file/nyc_income_tax_rates.htm",
+      "sourceIds": [
+        "state-ny-primary",
+        "state-ny-nyc-rates",
+        "state-ny-pfl"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:NY_YONKERS_RES",
+      "jurisdiction": "NY",
+      "localId": "NY_YONKERS_RES",
+      "type": "surcharge_of_state",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.1675",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
+      "sourceIds": [
+        "state-ny-primary",
+        "state-ny-nyc-rates",
+        "state-ny-pfl"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:NY_YONKERS_NONRES",
+      "jurisdiction": "NY",
+      "localId": "NY_YONKERS_NONRES",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.005",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
+      "sourceIds": [
+        "state-ny-primary",
+        "state-ny-nyc-rates",
+        "state-ny-pfl"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MD_DORCHESTER",
+      "jurisdiction": "MD",
+      "localId": "MD_DORCHESTER",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.033",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "sourceIds": [
+        "state-md-primary",
+        "state-md-comptroller"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MD_KENT",
+      "jurisdiction": "MD",
+      "localId": "MD_KENT",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.033",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "sourceIds": [
+        "state-md-primary",
+        "state-md-comptroller"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MD_MONTGOMERY",
+      "jurisdiction": "MD",
+      "localId": "MD_MONTGOMERY",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.032",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "sourceIds": [
+        "state-md-primary",
+        "state-md-comptroller"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MD_BALTIMORE_CITY",
+      "jurisdiction": "MD",
+      "localId": "MD_BALTIMORE_CITY",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.032",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "sourceIds": [
+        "state-md-primary",
+        "state-md-comptroller"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MD_ANNE_ARUNDEL",
+      "jurisdiction": "MD",
+      "localId": "MD_ANNE_ARUNDEL",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.0281",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "sourceIds": [
+        "state-md-primary",
+        "state-md-comptroller"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MD_WORCESTER",
+      "jurisdiction": "MD",
+      "localId": "MD_WORCESTER",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.0225",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "sourceIds": [
+        "state-md-primary",
+        "state-md-comptroller"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MD_NONRESIDENT",
+      "jurisdiction": "MD",
+      "localId": "MD_NONRESIDENT",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.0225",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "sourceIds": [
+        "state-md-primary",
+        "state-md-comptroller"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:IN_MARION",
+      "jurisdiction": "IN",
+      "localId": "IN_MARION",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.0202",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.in.gov/dor/tax-forms/withholding-tax-forms/",
+      "sourceIds": [
+        "state-in-primary",
+        "state-in-county"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:IN_LAKE",
+      "jurisdiction": "IN",
+      "localId": "IN_LAKE",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.015",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.in.gov/dor/tax-forms/withholding-tax-forms/",
+      "sourceIds": [
+        "state-in-primary",
+        "state-in-county"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:IN_HAMILTON",
+      "jurisdiction": "IN",
+      "localId": "IN_HAMILTON",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.011",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.in.gov/dor/tax-forms/withholding-tax-forms/",
+      "sourceIds": [
+        "state-in-primary",
+        "state-in-county"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:IN_ALLEN",
+      "jurisdiction": "IN",
+      "localId": "IN_ALLEN",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.0159",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.in.gov/dor/tax-forms/withholding-tax-forms/",
+      "sourceIds": [
+        "state-in-primary",
+        "state-in-county"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:IN_NONE",
+      "jurisdiction": "IN",
+      "localId": "IN_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.in.gov/dor/",
+      "sourceIds": [
+        "state-in-primary",
+        "state-in-county"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MO_NONE",
+      "jurisdiction": "MO",
+      "localId": "MO_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://dor.mo.gov/",
+      "sourceIds": [
+        "state-mo-primary",
+        "state-mo-kcmo",
+        "state-mo-stl"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MO_KC",
+      "jurisdiction": "MO",
+      "localId": "MO_KC",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.01",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.kcmo.gov/city-hall/departments/finance/tax-home",
+      "sourceIds": [
+        "state-mo-primary",
+        "state-mo-kcmo",
+        "state-mo-stl"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MO_STL",
+      "jurisdiction": "MO",
+      "localId": "MO_STL",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.01",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.stlouis-mo.gov/collector/earnings-tax-forms-info.cfm",
+      "sourceIds": [
+        "state-mo-primary",
+        "state-mo-kcmo",
+        "state-mo-stl"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:OH_NONE",
+      "jurisdiction": "OH",
+      "localId": "OH_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://tax.ohio.gov/individual/resources/annual-tax-rates",
+      "sourceIds": [
+        "state-oh-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:OH_COLUMBUS",
+      "jurisdiction": "OH",
+      "localId": "OH_COLUMBUS",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.025",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.columbus.gov/Services/Taxes-Payments/Income-Tax",
+      "sourceIds": [
+        "state-oh-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:OH_CLEVELAND",
+      "jurisdiction": "OH",
+      "localId": "OH_CLEVELAND",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.025",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.ccatax.ci.cleveland.oh.us/",
+      "sourceIds": [
+        "state-oh-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:OH_CINCINNATI",
+      "jurisdiction": "OH",
+      "localId": "OH_CINCINNATI",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.018",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.cincinnati-oh.gov/finance/income-taxes/",
+      "sourceIds": [
+        "state-oh-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MI_NONE",
+      "jurisdiction": "MI",
+      "localId": "MI_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.michigan.gov/taxes/iit",
+      "sourceIds": [
+        "state-mi-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MI_DETROIT_RES",
+      "jurisdiction": "MI",
+      "localId": "MI_DETROIT_RES",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.024",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.michigan.gov/taxes/citytax/detroit",
+      "sourceIds": [
+        "state-mi-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MI_DETROIT_NONRES",
+      "jurisdiction": "MI",
+      "localId": "MI_DETROIT_NONRES",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.012",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.michigan.gov/taxes/citytax/detroit",
+      "sourceIds": [
+        "state-mi-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MI_GRAND_RAPIDS_RES",
+      "jurisdiction": "MI",
+      "localId": "MI_GRAND_RAPIDS_RES",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.015",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.grandrapidsmi.gov/Government/Departments/Income-Tax-Department",
+      "sourceIds": [
+        "state-mi-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:MI_GRAND_RAPIDS_NONRES",
+      "jurisdiction": "MI",
+      "localId": "MI_GRAND_RAPIDS_NONRES",
+      "type": "flat_taxable",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.0075",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.grandrapidsmi.gov/Government/Departments/Income-Tax-Department",
+      "sourceIds": [
+        "state-mi-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:KY_NONE",
+      "jurisdiction": "KY",
+      "localId": "KY_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://revenue.ky.gov/Individual/Pages/default.aspx",
+      "sourceIds": [
+        "state-ky-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:KY_LOUISVILLE",
+      "jurisdiction": "KY",
+      "localId": "KY_LOUISVILLE",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.022",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.metrorevenue.org/",
+      "sourceIds": [
+        "state-ky-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:KY_LOUISVILLE_NONRES",
+      "jurisdiction": "KY",
+      "localId": "KY_LOUISVILLE_NONRES",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.0145",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.metrorevenue.org/",
+      "sourceIds": [
+        "state-ky-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:KY_LEXINGTON",
+      "jurisdiction": "KY",
+      "localId": "KY_LEXINGTON",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.0225",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.lexingtonky.gov/departments/revenue",
+      "sourceIds": [
+        "state-ky-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:DE_NONE",
+      "jurisdiction": "DE",
+      "localId": "DE_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://revenue.delaware.gov/",
+      "sourceIds": [
+        "state-de-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:DE_WILMINGTON",
+      "jurisdiction": "DE",
+      "localId": "DE_WILMINGTON",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.0125",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.wilmingtonde.gov/residents/city-taxes",
+      "sourceIds": [
+        "state-de-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:AL_NONE",
+      "jurisdiction": "AL",
+      "localId": "AL_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.revenue.alabama.gov/individual-corporate/",
+      "sourceIds": [
+        "state-al-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:AL_BIRMINGHAM",
+      "jurisdiction": "AL",
+      "localId": "AL_BIRMINGHAM",
+      "type": "flat_gross",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0.01",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.birminghamal.gov/finance/",
+      "sourceIds": [
+        "state-al-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:OR_NONE",
+      "jurisdiction": "OR",
+      "localId": "OR_NONE",
+      "type": "none",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": "0",
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.oregon.gov/dor/",
+      "sourceIds": [
+        "state-or-primary"
+      ]
+    },
+    {
+      "ruleId": "LOCAL:OR_PORTLAND_METRO",
+      "jurisdiction": "OR",
+      "localId": "OR_PORTLAND_METRO",
+      "type": "progressive_nyc",
+      "status": "verified",
+      "effectiveFrom": "2026-01-01",
+      "effectiveToExclusive": "2028-01-01",
+      "rateDecimal": null,
+      "annualFlatTaxCents": null,
+      "versionedRates": [],
+      "sourceUrl": "https://www.portland.gov/revenue/personal-tax",
+      "sourceIds": [
+        "state-or-primary"
+      ]
+    }
+  ]
+}

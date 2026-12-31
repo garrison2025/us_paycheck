@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "results": [
+    {
+      "id": "pw-normal-tx-260k-chk1",
+      "status": "ok",
+      "outputs": {
+        "grossPeriod": 10000,
+        "socialSecurityPeriod": 620,
+        "medicarePeriod": 145,
+        "additionalMedicarePeriod": 0
+      }
+    },
+    {
+      "id": "pw-boundary-ss-cap",
+      "status": "ok",
+      "outputs": {
+        "grossPeriod": 10000,
+        "socialSecurityPeriod": 155,
+        "medicarePeriod": 145,
+        "additionalMedicarePeriod": 45
+      }
+    },
+    {
+      "id": "pw-invalid-year",
+      "status": "error",
+      "error": "UNSUPPORTED_TAX_YEAR"
+    },
+    {
+      "id": "pa-normal-tx-100k",
+      "status": "ok",
+      "outputs": {
+        "grossAnnual": 100000,
+        "federalIncomeTaxAnnual": 13170,
+        "socialSecurityAnnual": 6200,
+        "stateIncomeTaxAnnual": 0
+      }
+    },
+    {
+      "id": "pa-boundary-ss-cap",
+      "status": "ok",
+      "outputs": {
+        "grossAnnual": 184500,
+        "socialSecurityAnnual": 11439,
+        "stateIncomeTaxAnnual": 0
+      }
+    },
+    {
+      "id": "pa-invalid-negative-salary",
+      "status": "error",
+      "error": "NEGATIVE_SALARY"
+    },
+    {
+      "id": "rev-normal-tx-80k",
+      "status": "ok",
+      "outputs": {
+        "roundTripError": 0
+      }
+    },
+    {
+      "id": "rev-boundary-zero",
+      "status": "ok",
+      "outputs": {
+        "requiredGrossAnnual": 0,
+        "roundTripError": 0
+      }
+    },
+    {
+      "id": "rev-invalid-target",
+      "status": "error",
+      "error": "INVALID_NET_TARGET"
+    },
+    {
+      "id": "bon-normal-10k",
+      "status": "ok",
+      "outputs": {
+        "flatFederalWithholding": 2200,
+        "socialSecurityWithholding": 620,
+        "netBonusFlat": 7035
+      }
+    },
+    {
+      "id": "bon-boundary-over-1m",
+      "status": "ok",
+      "outputs": {
+        "flatFederalWithholding": 29500,
+        "socialSecurityWithholding": 0,
+        "netBonusFlat": 68150
+      }
+    },
+    {
+      "id": "bon-invalid-neg",
+      "status": "error",
+      "error": "INVALID_BONUS_AMOUNT"
+    },
+    {
+      "id": "ot-normal-box12",
+      "status": "ok",
+      "outputs": {
+        "eligible": true,
+        "phaseoutReductionAmount": 0,
+        "allowableFederalDeduction": 8000
+      }
+    },
+    {
+      "id": "ot-boundary-ceil-phaseout",
+      "status": "ok",
+      "outputs": {
+        "eligible": true,
+        "phaseoutReductionAmount": 100,
+        "allowableFederalDeduction": 9900
+      }
+    },
+    {
+      "id": "ot-invalid-neg",
+      "status": "error",
+      "error": "INVALID_OVERTIME_AMOUNT"
+    },
+    {
+      "id": "tip-normal-w2",
+      "status": "ok",
+      "outputs": {
+        "eligible": true,
+        "phaseoutReductionAmount": 0,
+        "allowableFederalDeduction": 20000,
+        "ficaTaxOnTips": 1530
+      }
+    },
+    {
+      "id": "tip-boundary-ceil-phaseout",
+      "status": "ok",
+      "outputs": {
+        "eligible": true,
+        "phaseoutReductionAmount": 100,
+        "allowableFederalDeduction": 24900,
+        "ficaTaxOnTips": 1912.5
+      }
+    },
+    {
+      "id": "tip-invalid-neg",
+      "status": "error",
+      "error": "INVALID_TIPS_AMOUNT"
+    },
+    {
+      "id": "c1099-normal-tx",
+      "status": "ok",
+      "outputs": {
+        "seTaxTotal": 14129.55,
+        "stateIncomeTax": 0,
+        "localTax": 0
+      }
+    },
+    {
+      "id": "c1099-boundary-pa-lst-exempt",
+      "status": "ok",
+      "outputs": {
+        "stateIncomeTax": 307,
+        "localTax": 100
+      }
+    },
+    {
+      "id": "c1099-invalid-neg",
+      "status": "error",
+      "error": "INVALID_1099_REVENUE"
+    },
+    {
+      "id": "cmp-normal-nj-philly",
+      "status": "ok",
+      "outputs": {
+        "workLocalTaxAnnual": 4110
+      }
+    },
+    {
+      "id": "cmp-boundary-tx-zero",
+      "status": "ok",
+      "outputs": {
+        "workLocalTaxAnnual": 0,
+        "stateIncomeTaxAnnual": 0,
+        "totalNetAnnual": 0
+      }
+    },
+    {
+      "id": "cmp-invalid-neg",
+      "status": "error",
+      "error": "NEGATIVE_SALARY"
+    }
+  ]
+}

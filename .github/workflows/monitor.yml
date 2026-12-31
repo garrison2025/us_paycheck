@@ -1,0 +1,136 @@
+name: V1.4 Tax Source & Freshness Monitor
+
+on:
+  schedule:
+    # Daily 04:17 UTC freshness & announcement check
+    - cron: '17 4 * * *'
+    # Weekly Tuesday 05:37 UTC full jurisdiction scan
+    - cron: '37 5 * * 2'
+    # Monthly 1st 06:23 UTC full no-cache replay
+    - cron: '23 6 1 * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run without network fetches'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: tax-monitor-lock
+  cancel-in-progress: false
+
+jobs:
+  patrol:
+    runs-on: ubuntu-latest
+    outputs:
+      needs_open: ${{ steps.run_patrol.outputs.needs_open }}
+      needs_close: ${{ steps.run_patrol.outputs.needs_close }}
+      incident_key: ${{ steps.run_patrol.outputs.incident_key }}
+      incident_title: ${{ steps.run_patrol.outputs.incident_title }}
+      report_body: ${{ steps.run_patrol.outputs.report_body }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Restore persisted patrol baseline (source-hashes & maintenance-status)
+        if: inputs.dry_run != 'true'
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            scripts/source-hashes.json
+            maintenance-status.json
+          key: v14-patrol-baseline-${{ github.run_id }}
+          restore-keys: |
+            v14-patrol-baseline-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run V1.4 source patrol
+        id: run_patrol
+        run: |
+          set +e
+          MONTH="$(date -u +%Y-%m)"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            npm run patrol:sources -- --dry-run
+            EXIT_CODE=$?
+          else
+            npm run patrol:sources
+            EXIT_CODE=$?
+          fi
+          set -e
+          echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+          if [ -f patrol-report.md ]; then
+            {
+              echo "report_body<<EOF_PATROL"
+              cat patrol-report.md
+              echo "EOF_PATROL"
+            } >> "$GITHUB_OUTPUT"
+          else
+            echo "report_body=Dry run completed cleanly with exit code $EXIT_CODE." >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ "$EXIT_CODE" -eq 2 ]; then
+            echo "needs_open=true" >> "$GITHUB_OUTPUT"
+            echo "needs_close=false" >> "$GITHUB_OUTPUT"
+            echo "incident_key=PATROL:$MONTH" >> "$GITHUB_OUTPUT"
+            echo "incident_title=[Tax Monitor $MONTH] Official Tax Source Changes Requiring Review" >> "$GITHUB_OUTPUT"
+          elif [ "$EXIT_CODE" -eq 3 ]; then
+            echo "needs_open=true" >> "$GITHUB_OUTPUT"
+            echo "needs_close=false" >> "$GITHUB_OUTPUT"
+            echo "incident_key=PATROL-FETCH-ERROR:$MONTH" >> "$GITHUB_OUTPUT"
+            echo "incident_title=[Tax Monitor $MONTH] Official Tax Source Fetch / Validation Failures" >> "$GITHUB_OUTPUT"
+          elif [ "$EXIT_CODE" -eq 0 ]; then
+            echo "needs_open=false" >> "$GITHUB_OUTPUT"
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              echo "needs_close=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "needs_close=true" >> "$GITHUB_OUTPUT"
+            fi
+            echo "incident_key=PATROL:$MONTH" >> "$GITHUB_OUTPUT"
+            echo "incident_title=[Tax Monitor $MONTH] Recovered" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error::Tax source patrol exited unexpectedly with code $EXIT_CODE."
+            exit "$EXIT_CODE"
+          fi
+
+      - name: Upload patrol report and status ledger artifact
+        if: always() && inputs.dry_run != 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: v14-patrol-status-${{ github.run_id }}
+          if-no-files-found: ignore
+          path: |
+            scripts/source-hashes.json
+            maintenance-status.json
+            patrol-report.md
+
+  open-incident:
+    needs: [patrol]
+    if: needs.patrol.outputs.needs_open == 'true'
+    uses: ./.github/workflows/incidents.yml
+    with:
+      incident_key: ${{ needs.patrol.outputs.incident_key }}
+      title: ${{ needs.patrol.outputs.incident_title }}
+      body: ${{ needs.patrol.outputs.report_body }}
+      action: open
+
+  close-change-incident:
+    needs: [patrol]
+    if: needs.patrol.outputs.needs_close == 'true'
+    uses: ./.github/workflows/incidents.yml
+    with:
+      incident_key: ${{ needs.patrol.outputs.incident_key }}
+      title: ${{ needs.patrol.outputs.incident_title }}
+      body: 'Automated patrol verified all registered sources with zero unresolved drifts or errors.'
+      action: close

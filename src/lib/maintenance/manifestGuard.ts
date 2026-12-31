@@ -1,0 +1,390 @@
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
+import {
+  BUILD_ENGINE_VERSION,
+  BUILD_RELEASE_ID,
+  BUILD_RULE_DIGESTS,
+} from './buildStamp';
+import {
+  UNAVAILABLE_TAKE_HOME_MESSAGE,
+  evaluateRuntimeRuleAccess,
+  type RuleManifest,
+} from './decision';
+
+export interface ManifestGuardState {
+  status: 'loading' | 'verified' | 'blocked';
+  manifest: RuleManifest | null;
+  initialReleaseId: string | null;
+  reasons: string[];
+  message: string | null;
+  lastCheckedAt: string | null;
+  revalidate: () => Promise<void>;
+}
+
+export interface RuntimeScopeQuery {
+  jurisdiction?: string;
+  localId?: string;
+  taxYear?: number;
+  payDate?: string;
+  dependencyMissing?: boolean;
+}
+
+export interface RuntimeScopeAccess {
+  blocked: boolean;
+  message: string | null;
+  reasons: string[];
+  revalidate: () => Promise<void>;
+}
+
+const MANIFEST_URL = '/rule-manifest.json';
+const FETCH_TIMEOUT_MS = 6000;
+
+const DEFAULT_GUARD_STATE: ManifestGuardState = {
+  status: 'loading',
+  manifest: null,
+  initialReleaseId: null,
+  reasons: [],
+  message: null,
+  lastCheckedAt: null,
+  revalidate: async () => {},
+};
+
+const RuleManifestContext = createContext<ManifestGuardState>(DEFAULT_GUARD_STATE);
+
+export function RuleManifestProvider({
+  guard,
+  children,
+}: {
+  guard: ManifestGuardState;
+  children: React.ReactNode;
+}): React.ReactElement {
+  return React.createElement(RuleManifestContext.Provider, { value: guard }, children);
+}
+
+/**
+ * Fetches same-origin `/rule-manifest.json` with `no-store` and verifies
+ * freshness (<= 14 days), version consistency, and disabled scopes on mount
+ * and whenever the user returns to the tab (V1.4 Section 13).
+ */
+export function useRuleManifestGuard(jurisdiction?: string): ManifestGuardState {
+  const [status, setStatus] = useState<'loading' | 'verified' | 'blocked'>('loading');
+  const [manifest, setManifest] = useState<RuleManifest | null>(null);
+  const [reasons, setReasons] = useState<string[]>([]);
+  const [message, setMessage] = useState<string | null>(null);
+  const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null);
+
+  const revalidate = useCallback(async () => {
+    if (typeof window === 'undefined' || typeof fetch === 'undefined') {
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+
+    try {
+      const response = await fetch(MANIFEST_URL, {
+        cache: 'no-store',
+        headers: { 'Cache-Control': 'no-cache' },
+        signal: controller.signal,
+      });
+
+      if (!response.ok) {
+        throw new Error(`Manifest HTTP ${response.status}`);
+      }
+
+      const data = (await response.json()) as RuleManifest;
+
+      const evaluation = evaluateRuntimeRuleAccess({
+        manifest: data,
+        expectedEngineVersion: BUILD_ENGINE_VERSION,
+        jurisdiction,
+        expectedReleaseId: BUILD_RELEASE_ID,
+        expectedRuleDigests: BUILD_RULE_DIGESTS,
+      });
+
+      setManifest(data);
+      setReasons(evaluation.reasons);
+      setMessage(evaluation.message);
+      setStatus(evaluation.serve === 'SERVE' ? 'verified' : 'blocked');
+      setLastCheckedAt(new Date().toISOString());
+    } catch {
+      setStatus('blocked');
+      setReasons(['manifest_fetch_failed']);
+      setMessage(UNAVAILABLE_TAKE_HOME_MESSAGE);
+      setLastCheckedAt(new Date().toISOString());
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }, [jurisdiction]);
+
+  useEffect(() => {
+    void revalidate();
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        void revalidate();
+      }
+    };
+    const onFocus = () => {
+      void revalidate();
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('focus', onFocus);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, [revalidate]);
+
+  return {
+    status,
+    manifest,
+    initialReleaseId: BUILD_RELEASE_ID,
+    reasons,
+    message,
+    lastCheckedAt,
+    revalidate,
+  };
+}
+
+/**
+ * Evaluates whether a specific calculator scope (jurisdiction, localId, taxYear, payDate)
+ * may display net-pay results, reverse gross-up results, or exports (V1.4 Section 13 / M07-M10).
+ * During SSR or initial mount before fetch resolves, returns `blocked: false` to preserve
+ * zero-flash hydration and static prerendering.
+ */
+export function useRuleManifestScope(scope: RuntimeScopeQuery): RuntimeScopeAccess {
+  const guard = useContext(RuleManifestContext);
+
+  return useMemo(() => {
+    if (typeof window === 'undefined' || guard.status === 'loading') {
+      return {
+        blocked: false,
+        message: null,
+        reasons: [],
+        revalidate: guard.revalidate,
+      };
+    }
+
+    if (!guard.manifest) {
+      return {
+        blocked: guard.status === 'blocked',
+        message: guard.message ?? UNAVAILABLE_TAKE_HOME_MESSAGE,
+        reasons: guard.reasons,
+        revalidate: guard.revalidate,
+      };
+    }
+
+    const evaluation = evaluateRuntimeRuleAccess({
+      manifest: guard.manifest,
+      expectedEngineVersion: BUILD_ENGINE_VERSION,
+      jurisdiction: scope.jurisdiction,
+      localId: scope.localId,
+      taxYear: scope.taxYear,
+      payDate: scope.payDate,
+      dependencyMissing: scope.dependencyMissing,
+      expectedReleaseId: BUILD_RELEASE_ID,
+      expectedRuleDigests: BUILD_RULE_DIGESTS,
+    });
+
+    return {
+      blocked: evaluation.serve !== 'SERVE',
+      message: evaluation.message,
+      reasons: evaluation.reasons,
+      revalidate: guard.revalidate,
+    };
+  }, [
+    guard.initialReleaseId,
+    guard.manifest,
+    guard.message,
+    guard.reasons,
+    guard.revalidate,
+    guard.status,
+    scope.dependencyMissing,
+    scope.jurisdiction,
+    scope.localId,
+    scope.payDate,
+    scope.taxYear,
+  ]);
+}
+
+/**
+ * Evaluates multiple calculator scopes (e.g., multi-offer state comparisons) in a single
+ * hook call and blocks if any active scope fails V1.4 runtime verification.
+ */
+export function useRuleManifestScopes(scopes: RuntimeScopeQuery[]): RuntimeScopeAccess {
+  const guard = useContext(RuleManifestContext);
+  const scopeKey = JSON.stringify(scopes);
+
+  return useMemo(() => {
+    if (typeof window === 'undefined' || guard.status === 'loading') {
+      return {
+        blocked: false,
+        message: null,
+        reasons: [],
+        revalidate: guard.revalidate,
+      };
+    }
+
+    if (!guard.manifest) {
+      return {
+        blocked: guard.status === 'blocked',
+        message: guard.message ?? UNAVAILABLE_TAKE_HOME_MESSAGE,
+        reasons: guard.reasons,
+        revalidate: guard.revalidate,
+      };
+    }
+
+    const targets = scopes.length > 0 ? scopes : [{}];
+    const combinedReasons = new Set<string>();
+    let firstMessage: string | null = null;
+    let anyBlocked = false;
+
+    for (const scope of targets) {
+      const evaluation = evaluateRuntimeRuleAccess({
+        manifest: guard.manifest,
+        expectedEngineVersion: BUILD_ENGINE_VERSION,
+        jurisdiction: scope.jurisdiction,
+        localId: scope.localId,
+        taxYear: scope.taxYear,
+        payDate: scope.payDate,
+        dependencyMissing: scope.dependencyMissing,
+        expectedReleaseId: BUILD_RELEASE_ID,
+        expectedRuleDigests: BUILD_RULE_DIGESTS,
+      });
+      if (evaluation.serve !== 'SERVE') {
+        anyBlocked = true;
+        if (!firstMessage && evaluation.message) {
+          firstMessage = evaluation.message;
+        }
+        for (const r of evaluation.reasons) {
+          combinedReasons.add(r);
+        }
+      }
+    }
+
+    return {
+      blocked: anyBlocked,
+      message: anyBlocked ? (firstMessage ?? UNAVAILABLE_TAKE_HOME_MESSAGE) : null,
+      reasons: Array.from(combinedReasons),
+      revalidate: guard.revalidate,
+    };
+  }, [
+    guard.initialReleaseId,
+    guard.manifest,
+    guard.message,
+    guard.reasons,
+    guard.revalidate,
+    guard.status,
+    scopeKey,
+  ]);
+}
+
+export function RuleManifestBanner({
+  guard,
+}: {
+  guard: ManifestGuardState;
+}): React.ReactElement | null {
+  if (guard.status !== 'blocked') {
+    return null;
+  }
+
+  return React.createElement(
+    'div',
+    {
+      role: 'alert',
+      'data-testid': 'rule-manifest-blocked-banner',
+      className:
+        'bg-[#1B1D1E] text-[#FCFCFA] border-b border-[#C4F82A]/50 px-4 py-3 text-sm',
+    },
+    React.createElement(
+      'div',
+      {
+        className:
+          'max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3',
+      },
+      React.createElement(
+        'p',
+        { className: 'font-medium' },
+        guard.message ?? UNAVAILABLE_TAKE_HOME_MESSAGE
+      ),
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          onClick: () => {
+            void guard.revalidate();
+          },
+          className:
+            'px-3 py-1 rounded-[4px] bg-[#C4F82A] text-[#0B0D0E] font-mono text-xs font-semibold hover:opacity-90 cursor-pointer',
+        },
+        'Re-verify Rules'
+      )
+    )
+  );
+}
+
+/**
+ * Hard-blocking replacement card rendered in place of take-home pay readouts,
+ * reverse net-to-gross results, and CSV/Print exports whenever the active scope
+ * fails V1.4 runtime verification.
+ */
+export function RuleUnavailablePanel({
+  access,
+  scopeLabel,
+}: {
+  access: RuntimeScopeAccess;
+  scopeLabel?: string;
+}): React.ReactElement {
+  return React.createElement(
+    'div',
+    {
+      role: 'alert',
+      'data-testid': 'rule-manifest-blocked-panel',
+      className:
+        'bg-[#0B0D0E] text-[#FCFCFA] rounded-[4px] border border-[#C4F82A]/60 p-6 space-y-4',
+    },
+    React.createElement(
+      'div',
+      { className: 'space-y-1.5' },
+      React.createElement(
+        'p',
+        { className: 'font-mono text-[11px] uppercase tracking-[0.14em] text-[#C4F82A]' },
+        scopeLabel ? `[ rule verification hold · ${scopeLabel} ]` : '[ rule verification hold ]'
+      ),
+      React.createElement(
+        'p',
+        { className: 'text-base font-semibold text-white leading-relaxed' },
+        access.message ?? UNAVAILABLE_TAKE_HOME_MESSAGE
+      ),
+      React.createElement(
+        'p',
+        { className: 'text-xs text-[#A2A8AC] leading-relaxed' },
+        'Net-pay figures, reverse gross-up results, and CSV/print exports are hidden for this scope until verified tax rules are confirmed. You may switch to another verified state or pay date, or retry verification below.'
+      )
+    ),
+    React.createElement(
+      'div',
+      { className: 'flex flex-wrap items-center gap-3 pt-1' },
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          onClick: () => {
+            void access.revalidate();
+          },
+          className:
+            'px-4 py-2 rounded-[3px] bg-[#C4F82A] text-[#0B0D0E] font-mono text-xs font-semibold hover:opacity-90 cursor-pointer',
+        },
+        'Re-verify Rules'
+      )
+    )
+  );
+}

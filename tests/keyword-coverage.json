@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "rows": [
+    {
+      "id": "kw-home",
+      "route": "/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route / verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-hourly",
+      "route": "/hourly-paycheck-calculator/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /hourly-paycheck-calculator/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-reverse",
+      "route": "/net-to-gross-calculator/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /net-to-gross-calculator/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-paystub",
+      "route": "/pay-stub-calculator/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /pay-stub-calculator/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-1099",
+      "route": "/1099-vs-w2-calculator/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /1099-vs-w2-calculator/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-overtime",
+      "route": "/overtime-tax-calculator/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /overtime-tax-calculator/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-tips",
+      "route": "/tip-tax-calculator/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /tip-tax-calculator/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-bonus",
+      "route": "/bonus-tax-calculator/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /bonus-tax-calculator/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-compare",
+      "route": "/compare/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /compare/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-methodology",
+      "route": "/methodology/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /methodology/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-tx",
+      "route": "/paycheck-calculator/texas/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/texas/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-ca",
+      "route": "/paycheck-calculator/california/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/california/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-ny",
+      "route": "/paycheck-calculator/new-york/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/new-york/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-fl",
+      "route": "/paycheck-calculator/florida/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/florida/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-il",
+      "route": "/paycheck-calculator/illinois/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/illinois/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-ga",
+      "route": "/paycheck-calculator/georgia/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/georgia/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-nc",
+      "route": "/paycheck-calculator/north-carolina/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/north-carolina/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-nj",
+      "route": "/paycheck-calculator/new-jersey/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/new-jersey/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-pa",
+      "route": "/paycheck-calculator/pennsylvania/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/pennsylvania/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-va",
+      "route": "/paycheck-calculator/virginia/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/virginia/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-wa",
+      "route": "/paycheck-calculator/washington/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/washington/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-in",
+      "route": "/paycheck-calculator/indiana/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/indiana/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-co",
+      "route": "/paycheck-calculator/colorado/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/colorado/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-md",
+      "route": "/paycheck-calculator/maryland/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/maryland/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-az",
+      "route": "/paycheck-calculator/arizona/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/arizona/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-ma",
+      "route": "/paycheck-calculator/massachusetts/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/massachusetts/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-mo",
+      "route": "/paycheck-calculator/missouri/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/missouri/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
+      "id": "kw-nv",
+      "route": "/paycheck-calculator/nevada/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /paycheck-calculator/nevada/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    }
+  ]
+}

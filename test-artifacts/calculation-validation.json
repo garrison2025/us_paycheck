@@ -1,0 +1,127 @@
+{
+  "scope": "actual runtime outputs compared to independent golden fixtures",
+  "cases_checked": 24,
+  "status": "PASS",
+  "errors": [],
+  "formula_source_review": {
+    "status": "DOCUMENTED",
+    "scope": "Metadata and fixture linkage only; source truth, current applicability and independent review not established",
+    "records": [
+      {
+        "id": "irs-rp-2025-32",
+        "source": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+        "version": "Tax Year 2026",
+        "checked_on": "2026-12-31",
+        "applicability": "Federal annual tax brackets and standard deductions (2026)",
+        "update_trigger": "IRS releases updated Revenue Procedure",
+        "golden_case_ids": [
+          "pa-normal-tx-100k",
+          "pa-boundary-ss-cap",
+          "pa-invalid-negative-salary",
+          "rev-normal-tx-80k",
+          "rev-boundary-zero",
+          "rev-invalid-target",
+          "cmp-boundary-tx-zero",
+          "cmp-invalid-neg"
+        ]
+      },
+      {
+        "id": "irs-p15t",
+        "source": "https://www.irs.gov/publications/p15t",
+        "version": "2026",
+        "checked_on": "2026-12-31",
+        "applicability": "Federal payroll withholding Percentage Method tables",
+        "update_trigger": "Annual IRS Pub 15-T revision",
+        "golden_case_ids": [
+          "pw-normal-tx-260k-chk1",
+          "pw-boundary-ss-cap",
+          "pw-invalid-year"
+        ]
+      },
+      {
+        "id": "irs-p15",
+        "source": "https://www.irs.gov/publications/p15",
+        "version": "2026",
+        "checked_on": "2026-12-31",
+        "applicability": "Federal supplemental wage flat 22% / 37% withholding rules",
+        "update_trigger": "Annual IRS Pub 15 revision",
+        "golden_case_ids": [
+          "bon-normal-10k",
+          "bon-boundary-over-1m",
+          "bon-invalid-neg"
+        ]
+      },
+      {
+        "id": "ssa-cbb-2026",
+        "source": "https://www.ssa.gov/oact/cola/cbb.html",
+        "version": "2026 ($184,500) / 2027 ($192,300)",
+        "checked_on": "2026-12-31",
+        "applicability": "OASDI 6.2% Social Security wage base cap",
+        "update_trigger": "Annual SSA October announcement",
+        "golden_case_ids": [
+          "pw-normal-tx-260k-chk1",
+          "pw-boundary-ss-cap",
+          "pa-normal-tx-100k",
+          "pa-boundary-ss-cap",
+          "rev-normal-tx-80k",
+          "bon-normal-10k",
+          "bon-boundary-over-1m",
+          "c1099-normal-tx",
+          "c1099-invalid-neg"
+        ]
+      },
+      {
+        "id": "irs-notice-2025-69",
+        "source": "https://www.irs.gov/newsroom/questions-and-answers-about-the-new-deduction-for-qualified-overtime-compensation",
+        "version": "Schedule 1-A (2026)",
+        "checked_on": "2026-12-31",
+        "applicability": "OBBBA qualified overtime and tip deductions and $100 per $1,000 ceiling phase-out",
+        "update_trigger": "IRS Notice or Form 1040 Schedule 1-A revision",
+        "golden_case_ids": [
+          "ot-normal-box12",
+          "ot-boundary-ceil-phaseout",
+          "ot-invalid-neg",
+          "tip-normal-w2",
+          "tip-boundary-ceil-phaseout",
+          "tip-invalid-neg"
+        ]
+      },
+      {
+        "id": "irc-199a",
+        "source": "https://www.irs.gov/publications/p535",
+        "version": "2026",
+        "checked_on": "2026-12-31",
+        "applicability": "IRC § 199A QBI deduction, SSTB phase-out, and W-2/UBIA limit",
+        "update_trigger": "Annual IRS inflation adjustment for § 199A threshold",
+        "golden_case_ids": [
+          "c1099-normal-tx",
+          "c1099-boundary-pa-lst-exempt"
+        ]
+      },
+      {
+        "id": "pa-dced-act32",
+        "source": "https://dced.pa.gov/local-government/local-income-tax-information/",
+        "version": "2026",
+        "checked_on": "2026-12-31",
+        "applicability": "PA Act 32 1% EIT baseline and $52 LST with $12,000 low-income exemption",
+        "update_trigger": "PA DCED or statutory LST threshold change",
+        "golden_case_ids": [
+          "c1099-boundary-pa-lst-exempt"
+        ]
+      },
+      {
+        "id": "phila-wage-2026",
+        "source": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+        "version": "FY2027 eff. 2026-07-01",
+        "checked_on": "2026-12-31",
+        "applicability": "Philadelphia Non-Resident Wage Tax 3.425% effective July 1, 2026",
+        "update_trigger": "City of Philadelphia FY wage tax ordinance",
+        "golden_case_ids": [
+          "cmp-normal-nj-philly"
+        ]
+      }
+    ],
+    "issues": [],
+    "unlinked_case_ids": []
+  }
+}

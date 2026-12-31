@@ -1,0 +1,1394 @@
+{
+  "schemaVersion": "1.4.0",
+  "updatedAt": "2026-12-31T02:00:00Z",
+  "core18States": [
+    "TX",
+    "CA",
+    "NY",
+    "FL",
+    "IL",
+    "GA",
+    "NC",
+    "NJ",
+    "PA",
+    "VA",
+    "WA",
+    "IN",
+    "CO",
+    "MD",
+    "AZ",
+    "MA",
+    "MO",
+    "NV"
+  ],
+  "sources": [
+    {
+      "sourceId": "fed-irs-p15t",
+      "jurisdiction": "US",
+      "group": "federal-withholding",
+      "agency": "Internal Revenue Service",
+      "indexUrl": "https://www.irs.gov/publications/p15t",
+      "documentUrl": "https://www.irs.gov/publications/p15t",
+      "correctionsUrl": "https://www.irs.gov/forms-pubs/about-publication-15-t",
+      "allowedDomains": [
+        "www.irs.gov",
+        "irs.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "Percentage Method Tables for Automated Payroll Systems (W-4 Step 2/3/4)",
+      "keyFootnotes": "Annualized withholding brackets separate from Rev. Proc. annual tax brackets.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "fed-irs-p15",
+      "jurisdiction": "US",
+      "group": "federal-supplemental",
+      "agency": "Internal Revenue Service",
+      "indexUrl": "https://www.irs.gov/publications/p15",
+      "documentUrl": "https://www.irs.gov/publications/p15",
+      "correctionsUrl": "https://www.irs.gov/forms-pubs/about-publication-15",
+      "allowedDomains": [
+        "www.irs.gov",
+        "irs.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "Section 7 \u2014 Supplemental Wages (22% optional flat / 37% over )",
+      "keyFootnotes": "Separately stated & prior/current regular wage withholding preconditions.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "fed-irs-rp-2025-32",
+      "jurisdiction": "US",
+      "group": "federal-brackets-2026",
+      "agency": "Internal Revenue Service",
+      "indexUrl": "https://www.irs.gov/newsroom",
+      "documentUrl": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf",
+      "correctionsUrl": "https://www.irs.gov/newsroom",
+      "allowedDomains": [
+        "www.irs.gov",
+        "irs.gov"
+      ],
+      "format": "pdf",
+      "parserVersion": "1.0.0",
+      "locator": "Section 3 \u2014 2026 Tax Rate Tables & Standard Deduction",
+      "keyFootnotes": "Tax year 2026 annual income tax brackets and standard deduction amounts.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "fed-irs-rp-2026-35",
+      "jurisdiction": "US",
+      "group": "federal-brackets-2027",
+      "agency": "Internal Revenue Service",
+      "indexUrl": "https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts",
+      "documentUrl": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+      "correctionsUrl": "https://www.irs.gov/newsroom",
+      "allowedDomains": [
+        "www.irs.gov",
+        "irs.gov"
+      ],
+      "format": "pdf",
+      "parserVersion": "1.0.0",
+      "locator": "Section 3 \u2014 2027 Tax Rate Tables & Standard Deduction",
+      "keyFootnotes": "Tax year 2027 annual income tax brackets and standard deduction amounts.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "fed-irs-notice-2026-66",
+      "jurisdiction": "US",
+      "group": "federal-retirement-2027",
+      "agency": "Internal Revenue Service",
+      "indexUrl": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "documentUrl": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+      "correctionsUrl": "https://www.irs.gov/retirement-plans/cola-increases-for-dollar-limitations-on-benefits-and-contributions",
+      "allowedDomains": [
+        "www.irs.gov",
+        "irs.gov"
+      ],
+      "format": "html",
+      "parserVersion": "1.0.0",
+      "locator": "2027 401(k)/403(b)/457(b) elective deferral & catch-up limits",
+      "keyFootnotes": "457(b) limit is independent of 401(k)/403(b) deferral cap.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "fed-irs-rp-2025-19-hsa",
+      "jurisdiction": "US",
+      "group": "federal-hsa-2026",
+      "agency": "Internal Revenue Service",
+      "indexUrl": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+      "documentUrl": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+      "correctionsUrl": "https://www.irs.gov/publications/p969",
+      "allowedDomains": [
+        "www.irs.gov",
+        "irs.gov"
+      ],
+      "format": "pdf",
+      "parserVersion": "1.0.0",
+      "locator": "2026 HSA self-only (,400) and family (,750) contribution limits",
+      "keyFootnotes": "CA and NJ do not conform to federal HSA pre-tax exclusion.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "fed-irs-obbba-overtime",
+      "jurisdiction": "US",
+      "group": "federal-obbba-overtime",
+      "agency": "Internal Revenue Service",
+      "indexUrl": "https://www.irs.gov/newsroom/questions-and-answers-about-the-new-deduction-for-qualified-overtime-compensation",
+      "documentUrl": "https://www.irs.gov/newsroom/questions-and-answers-about-the-new-deduction-for-qualified-overtime-compensation",
+      "correctionsUrl": "https://www.irs.gov/newsroom",
+      "allowedDomains": [
+        "www.irs.gov",
+        "irs.gov"
+      ],
+      "format": "html",
+      "parserVersion": "1.0.0",
+      "locator": "Notice 2025-69 qualified 0.5x FLSA overtime premium & Schedule 1-A phase-out",
+      "keyFootnotes": " per ,000 (or fraction thereof) MAGI phase-out; MFS ineligible; FICA still applies.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "fed-irs-obbba-tips",
+      "jurisdiction": "US",
+      "group": "federal-obbba-tips",
+      "agency": "Internal Revenue Service",
+      "indexUrl": "https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you",
+      "documentUrl": "https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you",
+      "correctionsUrl": "https://www.irs.gov/newsroom",
+      "allowedDomains": [
+        "www.irs.gov",
+        "irs.gov"
+      ],
+      "format": "html",
+      "parserVersion": "1.0.0",
+      "locator": " qualified voluntary tips cap, occupation list & MAGI phase-out",
+      "keyFootnotes": "Mandatory service charges excluded; W-2 FICA / Schedule SE still applies.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "fed-ssa-cbb",
+      "jurisdiction": "US",
+      "group": "fica-wage-base",
+      "agency": "Social Security Administration",
+      "indexUrl": "https://www.ssa.gov/oact/cola/cbb.html",
+      "documentUrl": "https://www.ssa.gov/oact/cola/cbb.html",
+      "correctionsUrl": "https://www.ssa.gov/oact/cola/cbb.html",
+      "allowedDomains": [
+        "www.ssa.gov",
+        "ssa.gov"
+      ],
+      "format": "html",
+      "parserVersion": "1.0.0",
+      "locator": "Contribution and Benefit Base table (2026=,500; 2027=,300)",
+      "keyFootnotes": "OASDI 6.2% employee cap; Medicare 1.45% remains uncapped.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ak-primary",
+      "jurisdiction": "AK",
+      "group": "state-income-tax",
+      "agency": "Alaska Department of Revenue \u2013 Tax Division",
+      "indexUrl": "https://tax.alaska.gov/",
+      "documentUrl": "https://tax.alaska.gov/",
+      "allowedDomains": [
+        "tax.alaska.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "AK personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-al-primary",
+      "jurisdiction": "AL",
+      "group": "state-income-tax",
+      "agency": "Alabama Department of Revenue",
+      "indexUrl": "https://www.revenue.alabama.gov/individual-corporate/",
+      "documentUrl": "https://www.revenue.alabama.gov/individual-corporate/",
+      "allowedDomains": [
+        "revenue.alabama.gov",
+        "www.revenue.alabama.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "AL personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-ar-primary",
+      "jurisdiction": "AR",
+      "group": "state-income-tax",
+      "agency": "Arkansas Dept. of Finance and Administration",
+      "indexUrl": "https://www.dfa.arkansas.gov/income-tax/individual-income-tax/",
+      "documentUrl": "https://www.dfa.arkansas.gov/income-tax/individual-income-tax/",
+      "allowedDomains": [
+        "dfa.arkansas.gov",
+        "www.dfa.arkansas.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "AR personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-az-primary",
+      "jurisdiction": "AZ",
+      "group": "state-income-tax",
+      "agency": "Arizona Department of Revenue",
+      "indexUrl": "https://azdor.gov/individual-income-tax-information",
+      "documentUrl": "https://azdor.gov/individual-income-tax-information",
+      "allowedDomains": [
+        "azdor.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "AZ personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ca-primary",
+      "jurisdiction": "CA",
+      "group": "state-income-tax",
+      "agency": "California FTB & EDD Payroll Taxes",
+      "indexUrl": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+      "documentUrl": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+      "allowedDomains": [
+        "edd.ca.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "CA personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-co-primary",
+      "jurisdiction": "CO",
+      "group": "state-income-tax",
+      "agency": "Colorado Dept. of Revenue & FAMLI Division",
+      "indexUrl": "https://tax.colorado.gov/",
+      "documentUrl": "https://tax.colorado.gov/",
+      "allowedDomains": [
+        "tax.colorado.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "CO personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ct-primary",
+      "jurisdiction": "CT",
+      "group": "state-income-tax",
+      "agency": "Connecticut DRS & CT Paid Leave Authority",
+      "indexUrl": "https://portal.ct.gov/drs/individuals/individual-income-tax-portal",
+      "documentUrl": "https://portal.ct.gov/drs/individuals/individual-income-tax-portal",
+      "allowedDomains": [
+        "portal.ct.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "CT personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-dc-primary",
+      "jurisdiction": "DC",
+      "group": "state-income-tax",
+      "agency": "DC Office of Tax and Revenue (OTR)",
+      "indexUrl": "https://otr.cfo.dc.gov/page/individual-income-tax-filing-faqs",
+      "documentUrl": "https://otr.cfo.dc.gov/page/individual-income-tax-filing-faqs",
+      "allowedDomains": [
+        "otr.cfo.dc.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "DC personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-de-primary",
+      "jurisdiction": "DE",
+      "group": "state-income-tax",
+      "agency": "Delaware Division of Revenue & DE Paid Leave",
+      "indexUrl": "https://revenue.delaware.gov/",
+      "documentUrl": "https://revenue.delaware.gov/",
+      "allowedDomains": [
+        "revenue.delaware.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "DE personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-fl-primary",
+      "jurisdiction": "FL",
+      "group": "state-income-tax",
+      "agency": "Florida Department of Revenue",
+      "indexUrl": "https://floridarevenue.com/taxes/",
+      "documentUrl": "https://floridarevenue.com/taxes/",
+      "allowedDomains": [
+        "floridarevenue.com"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "FL personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ga-primary",
+      "jurisdiction": "GA",
+      "group": "state-income-tax",
+      "agency": "Georgia Department of Revenue (H.B. 463)",
+      "indexUrl": "https://dor.georgia.gov/taxes/important-tax-updates",
+      "documentUrl": "https://dor.georgia.gov/taxes/important-tax-updates",
+      "allowedDomains": [
+        "dor.georgia.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "GA personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-hi-primary",
+      "jurisdiction": "HI",
+      "group": "state-income-tax",
+      "agency": "Hawaii Dept. of Taxation & DLIR",
+      "indexUrl": "https://tax.hawaii.gov/",
+      "documentUrl": "https://tax.hawaii.gov/",
+      "allowedDomains": [
+        "tax.hawaii.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "HI personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-ia-primary",
+      "jurisdiction": "IA",
+      "group": "state-income-tax",
+      "agency": "Iowa Department of Revenue",
+      "indexUrl": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax",
+      "documentUrl": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax",
+      "allowedDomains": [
+        "revenue.iowa.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "IA personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-id-primary",
+      "jurisdiction": "ID",
+      "group": "state-income-tax",
+      "agency": "Idaho State Tax Commission",
+      "indexUrl": "https://tax.idaho.gov/taxes/income-tax/individual-income/",
+      "documentUrl": "https://tax.idaho.gov/taxes/income-tax/individual-income/",
+      "allowedDomains": [
+        "tax.idaho.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "ID personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-il-primary",
+      "jurisdiction": "IL",
+      "group": "state-income-tax",
+      "agency": "Illinois Department of Revenue",
+      "indexUrl": "https://tax.illinois.gov/",
+      "documentUrl": "https://tax.illinois.gov/",
+      "allowedDomains": [
+        "tax.illinois.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "IL personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-in-primary",
+      "jurisdiction": "IN",
+      "group": "state-income-tax",
+      "agency": "Indiana Department of Revenue",
+      "indexUrl": "https://www.in.gov/dor/tax-forms/withholding-tax-forms/",
+      "documentUrl": "https://www.in.gov/dor/tax-forms/withholding-tax-forms/",
+      "allowedDomains": [
+        "in.gov",
+        "www.in.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "IN personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ks-primary",
+      "jurisdiction": "KS",
+      "group": "state-income-tax",
+      "agency": "Kansas Department of Revenue (S.B. 1)",
+      "indexUrl": "https://www.ksrevenue.gov/perstaxtypes.html",
+      "documentUrl": "https://www.ksrevenue.gov/perstaxtypes.html",
+      "allowedDomains": [
+        "ksrevenue.gov",
+        "www.ksrevenue.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "KS personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-ky-primary",
+      "jurisdiction": "KY",
+      "group": "state-income-tax",
+      "agency": "Kentucky Department of Revenue",
+      "indexUrl": "https://revenue.ky.gov/Individual/Pages/default.aspx",
+      "documentUrl": "https://revenue.ky.gov/Individual/Pages/default.aspx",
+      "allowedDomains": [
+        "revenue.ky.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "KY personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-la-primary",
+      "jurisdiction": "LA",
+      "group": "state-income-tax",
+      "agency": "Louisiana Department of Revenue (Act 11)",
+      "indexUrl": "https://revenue.louisiana.gov/IndividualIncomeTax",
+      "documentUrl": "https://revenue.louisiana.gov/IndividualIncomeTax",
+      "allowedDomains": [
+        "revenue.louisiana.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "LA personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-ma-primary",
+      "jurisdiction": "MA",
+      "group": "state-income-tax",
+      "agency": "Massachusetts Dept. of Revenue & DFML",
+      "indexUrl": "https://www.mass.gov/orgs/massachusetts-department-of-revenue",
+      "documentUrl": "https://www.mass.gov/orgs/massachusetts-department-of-revenue",
+      "allowedDomains": [
+        "mass.gov",
+        "www.mass.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "MA personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-md-primary",
+      "jurisdiction": "MD",
+      "group": "state-income-tax",
+      "agency": "Maryland Comptroller & DLS Local Tax Rates",
+      "indexUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "documentUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
+      "allowedDomains": [
+        "dls.maryland.gov"
+      ],
+      "format": "pdf",
+      "parserVersion": "1.0.0",
+      "locator": "MD personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-me-primary",
+      "jurisdiction": "ME",
+      "group": "state-income-tax",
+      "agency": "Maine Revenue Services & ME Dept. of Labor",
+      "indexUrl": "https://www.maine.gov/revenue/taxes/income-estate-tax/individual-income-tax-1040me",
+      "documentUrl": "https://www.maine.gov/revenue/taxes/income-estate-tax/individual-income-tax-1040me",
+      "allowedDomains": [
+        "maine.gov",
+        "www.maine.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "ME personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-mi-primary",
+      "jurisdiction": "MI",
+      "group": "state-income-tax",
+      "agency": "Michigan Department of Treasury",
+      "indexUrl": "https://www.michigan.gov/taxes/iit",
+      "documentUrl": "https://www.michigan.gov/taxes/iit",
+      "allowedDomains": [
+        "michigan.gov",
+        "www.michigan.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "MI personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-mn-primary",
+      "jurisdiction": "MN",
+      "group": "state-income-tax",
+      "agency": "Minnesota Dept. of Revenue & DEED Paid Leave",
+      "indexUrl": "https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets",
+      "documentUrl": "https://www.revenue.state.mn.us/minnesota-income-tax-rates-and-brackets",
+      "allowedDomains": [
+        "revenue.state.mn.us",
+        "www.revenue.state.mn.us"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "MN personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-mo-primary",
+      "jurisdiction": "MO",
+      "group": "state-income-tax",
+      "agency": "Missouri Department of Revenue",
+      "indexUrl": "https://dor.mo.gov/taxation/individual/tax-types/income/",
+      "documentUrl": "https://dor.mo.gov/taxation/individual/tax-types/income/",
+      "allowedDomains": [
+        "dor.mo.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "MO personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ms-primary",
+      "jurisdiction": "MS",
+      "group": "state-income-tax",
+      "agency": "Mississippi Department of Revenue",
+      "indexUrl": "https://www.dor.ms.gov/individual",
+      "documentUrl": "https://www.dor.ms.gov/individual",
+      "allowedDomains": [
+        "dor.ms.gov",
+        "www.dor.ms.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "MS personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-mt-primary",
+      "jurisdiction": "MT",
+      "group": "state-income-tax",
+      "agency": "Montana Department of Revenue",
+      "indexUrl": "https://mtrevenue.gov/taxes/individual-income-tax/",
+      "documentUrl": "https://mtrevenue.gov/taxes/individual-income-tax/",
+      "allowedDomains": [
+        "mtrevenue.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "MT personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-nc-primary",
+      "jurisdiction": "NC",
+      "group": "state-income-tax",
+      "agency": "North Carolina Department of Revenue",
+      "indexUrl": "https://www.ncdor.gov/taxes-forms/individual-income-tax",
+      "documentUrl": "https://www.ncdor.gov/taxes-forms/individual-income-tax",
+      "allowedDomains": [
+        "ncdor.gov",
+        "www.ncdor.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NC personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-nd-primary",
+      "jurisdiction": "ND",
+      "group": "state-income-tax",
+      "agency": "North Dakota Office of State Tax Commissioner",
+      "indexUrl": "https://www.tax.nd.gov/individual",
+      "documentUrl": "https://www.tax.nd.gov/individual",
+      "allowedDomains": [
+        "tax.nd.gov",
+        "www.tax.nd.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "ND personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-ne-primary",
+      "jurisdiction": "NE",
+      "group": "state-income-tax",
+      "agency": "Nebraska Department of Revenue (LB 754)",
+      "indexUrl": "https://revenue.nebraska.gov/individuals",
+      "documentUrl": "https://revenue.nebraska.gov/individuals",
+      "allowedDomains": [
+        "revenue.nebraska.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NE personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-nh-primary",
+      "jurisdiction": "NH",
+      "group": "state-income-tax",
+      "agency": "New Hampshire Department of Revenue Administration",
+      "indexUrl": "https://www.revenue.nh.gov/",
+      "documentUrl": "https://www.revenue.nh.gov/",
+      "allowedDomains": [
+        "revenue.nh.gov",
+        "www.revenue.nh.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NH personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-nj-primary",
+      "jurisdiction": "NJ",
+      "group": "state-income-tax",
+      "agency": "NJ Division of Taxation & Dept. of Labor",
+      "indexUrl": "https://www.nj.gov/treasury/taxation/njit.shtml",
+      "documentUrl": "https://www.nj.gov/treasury/taxation/njit.shtml",
+      "allowedDomains": [
+        "nj.gov",
+        "www.nj.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NJ personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-nm-primary",
+      "jurisdiction": "NM",
+      "group": "state-income-tax",
+      "agency": "New Mexico Taxation and Revenue Department",
+      "indexUrl": "https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/",
+      "documentUrl": "https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/",
+      "allowedDomains": [
+        "tax.newmexico.gov",
+        "www.tax.newmexico.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NM personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-nv-primary",
+      "jurisdiction": "NV",
+      "group": "state-income-tax",
+      "agency": "Nevada Department of Taxation",
+      "indexUrl": "https://tax.nv.gov/",
+      "documentUrl": "https://tax.nv.gov/",
+      "allowedDomains": [
+        "tax.nv.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NV personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ny-primary",
+      "jurisdiction": "NY",
+      "group": "state-income-tax",
+      "agency": "NY Dept. of Taxation & Finance",
+      "indexUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
+      "documentUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
+      "allowedDomains": [
+        "tax.ny.gov",
+        "www.tax.ny.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NY personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-oh-primary",
+      "jurisdiction": "OH",
+      "group": "state-income-tax",
+      "agency": "Ohio Department of Taxation (H.B. 96)",
+      "indexUrl": "https://tax.ohio.gov/individual/resources/annual-tax-rates",
+      "documentUrl": "https://tax.ohio.gov/individual/resources/annual-tax-rates",
+      "allowedDomains": [
+        "tax.ohio.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "OH personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-ok-primary",
+      "jurisdiction": "OK",
+      "group": "state-income-tax",
+      "agency": "Oklahoma Tax Commission (H.B. 2764)",
+      "indexUrl": "https://oklahoma.gov/tax/individuals/income-tax.html",
+      "documentUrl": "https://oklahoma.gov/tax/individuals/income-tax.html",
+      "allowedDomains": [
+        "oklahoma.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "OK personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-or-primary",
+      "jurisdiction": "OR",
+      "group": "state-income-tax",
+      "agency": "Oregon Dept. of Revenue & Paid Leave Oregon",
+      "indexUrl": "https://www.oregon.gov/dor/programs/individuals/pages/default.aspx",
+      "documentUrl": "https://www.oregon.gov/dor/programs/individuals/pages/default.aspx",
+      "allowedDomains": [
+        "oregon.gov",
+        "www.oregon.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "OR personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-pa-primary",
+      "jurisdiction": "PA",
+      "group": "state-income-tax",
+      "agency": "PA Dept. of Revenue & City of Philadelphia",
+      "indexUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+      "documentUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
+      "allowedDomains": [
+        "phila.gov",
+        "www.phila.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "PA personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ri-primary",
+      "jurisdiction": "RI",
+      "group": "state-income-tax",
+      "agency": "Rhode Island Division of Taxation & DLT",
+      "indexUrl": "https://tax.ri.gov/tax-sections/personal-income-tax",
+      "documentUrl": "https://tax.ri.gov/tax-sections/personal-income-tax",
+      "allowedDomains": [
+        "tax.ri.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "RI personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-sc-primary",
+      "jurisdiction": "SC",
+      "group": "state-income-tax",
+      "agency": "South Carolina Department of Revenue",
+      "indexUrl": "https://dor.sc.gov/tax/individual-income",
+      "documentUrl": "https://dor.sc.gov/tax/individual-income",
+      "allowedDomains": [
+        "dor.sc.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "SC personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-sd-primary",
+      "jurisdiction": "SD",
+      "group": "state-income-tax",
+      "agency": "South Dakota Department of Revenue",
+      "indexUrl": "https://dor.sd.gov/",
+      "documentUrl": "https://dor.sd.gov/",
+      "allowedDomains": [
+        "dor.sd.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "SD personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-tn-primary",
+      "jurisdiction": "TN",
+      "group": "state-income-tax",
+      "agency": "Tennessee Department of Revenue",
+      "indexUrl": "https://www.tn.gov/revenue.html",
+      "documentUrl": "https://www.tn.gov/revenue.html",
+      "allowedDomains": [
+        "tn.gov",
+        "www.tn.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "TN personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-tx-primary",
+      "jurisdiction": "TX",
+      "group": "state-income-tax",
+      "agency": "Texas Comptroller of Public Accounts",
+      "indexUrl": "https://comptroller.texas.gov/taxes/",
+      "documentUrl": "https://comptroller.texas.gov/taxes/",
+      "allowedDomains": [
+        "comptroller.texas.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "TX personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ut-primary",
+      "jurisdiction": "UT",
+      "group": "state-income-tax",
+      "agency": "Utah State Tax Commission",
+      "indexUrl": "https://incometax.utah.gov/",
+      "documentUrl": "https://incometax.utah.gov/",
+      "allowedDomains": [
+        "incometax.utah.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "UT personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-va-primary",
+      "jurisdiction": "VA",
+      "group": "state-income-tax",
+      "agency": "Virginia Department of Taxation",
+      "indexUrl": "https://www.tax.virginia.gov/individual-income-tax",
+      "documentUrl": "https://www.tax.virginia.gov/individual-income-tax",
+      "allowedDomains": [
+        "tax.virginia.gov",
+        "www.tax.virginia.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "VA personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-vt-primary",
+      "jurisdiction": "VT",
+      "group": "state-income-tax",
+      "agency": "Vermont Department of Taxes",
+      "indexUrl": "https://tax.vermont.gov/individuals/income-tax-rates",
+      "documentUrl": "https://tax.vermont.gov/individuals/income-tax-rates",
+      "allowedDomains": [
+        "tax.vermont.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "VT personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-wa-primary",
+      "jurisdiction": "WA",
+      "group": "state-income-tax",
+      "agency": "Washington ESD Paid Leave & WA Cares Fund",
+      "indexUrl": "https://paidleave.wa.gov/estimate-your-paid-leave-payments/",
+      "documentUrl": "https://paidleave.wa.gov/estimate-your-paid-leave-payments/",
+      "allowedDomains": [
+        "paidleave.wa.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "WA personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-wi-primary",
+      "jurisdiction": "WI",
+      "group": "state-income-tax",
+      "agency": "Wisconsin Department of Revenue",
+      "indexUrl": "https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx",
+      "documentUrl": "https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx",
+      "allowedDomains": [
+        "revenue.wi.gov",
+        "www.revenue.wi.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "WI personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-wv-primary",
+      "jurisdiction": "WV",
+      "group": "state-income-tax",
+      "agency": "West Virginia Tax Division",
+      "indexUrl": "https://tax.wv.gov/Individuals/Pages/Individuals.aspx",
+      "documentUrl": "https://tax.wv.gov/Individuals/Pages/Individuals.aspx",
+      "allowedDomains": [
+        "tax.wv.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "WV personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-wy-primary",
+      "jurisdiction": "WY",
+      "group": "state-income-tax",
+      "agency": "Wyoming Department of Revenue",
+      "indexUrl": "https://revenue.wyo.gov/",
+      "documentUrl": "https://revenue.wyo.gov/",
+      "allowedDomains": [
+        "revenue.wyo.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "WY personal income tax withholding rates, brackets & exemptions",
+      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-pa-dor",
+      "jurisdiction": "PA",
+      "group": "state-withholding",
+      "agency": "Pennsylvania Department of Revenue",
+      "indexUrl": "https://www.revenue.pa.gov/",
+      "documentUrl": "https://www.revenue.pa.gov/",
+      "allowedDomains": [
+        "www.revenue.pa.gov",
+        "revenue.pa.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "PA 3.07% flat PIT withholding & non-conforming 401(k) gross base",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-pa-dced",
+      "jurisdiction": "PA",
+      "group": "local-eit-lst",
+      "agency": "PA Dept. of Community & Economic Development",
+      "indexUrl": "https://dced.pa.gov/local-government/local-income-tax-information/",
+      "documentUrl": "https://dced.pa.gov/local-government/local-income-tax-information/",
+      "allowedDomains": [
+        "dced.pa.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "Act 32 municipal EIT &  LST (,000 low-income exemption)",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z",
+      "windowRule": "year-end-30d"
+    },
+    {
+      "sourceId": "state-wa-cares",
+      "jurisdiction": "WA",
+      "group": "mandatory-wa-cares",
+      "agency": "WA Cares Fund",
+      "indexUrl": "https://wacaresfund.wa.gov/",
+      "documentUrl": "https://wacaresfund.wa.gov/",
+      "allowedDomains": [
+        "wacaresfund.wa.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "0.58% uncapped employee long-term care payroll deduction",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-in-county",
+      "jurisdiction": "IN",
+      "group": "local-counties",
+      "agency": "Indiana Department of Revenue (County Tax)",
+      "indexUrl": "https://www.in.gov/dor/i-am-a/business-corp/county-tax-information/",
+      "documentUrl": "https://www.in.gov/dor/i-am-a/business-corp/county-tax-information/",
+      "allowedDomains": [
+        "www.in.gov",
+        "in.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "County Local Income Tax (LIT) tables effective Jan 1 & Oct 1",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z",
+      "windowRule": "in-jan-oct-30d"
+    },
+    {
+      "sourceId": "state-co-famli",
+      "jurisdiction": "CO",
+      "group": "mandatory-famli",
+      "agency": "Colorado FAMLI Division",
+      "indexUrl": "https://famli.colorado.gov/",
+      "documentUrl": "https://famli.colorado.gov/",
+      "allowedDomains": [
+        "famli.colorado.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "CO FAMLI employee premium share & SSA wage cap",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ca-ftb",
+      "jurisdiction": "CA",
+      "group": "state-brackets",
+      "agency": "California Franchise Tax Board",
+      "indexUrl": "https://www.ftb.ca.gov/",
+      "documentUrl": "https://www.ftb.ca.gov/",
+      "allowedDomains": [
+        "www.ftb.ca.gov",
+        "ftb.ca.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "CA annual progressive brackets, standard deduction & HSA non-conformity",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ny-nyc-rates",
+      "jurisdiction": "NY",
+      "group": "local-nyc",
+      "agency": "NY Dept. of Taxation \u2014 NYC Tax Rates",
+      "indexUrl": "https://www.tax.ny.gov/pit/file/nyc_income_tax_rates.htm",
+      "documentUrl": "https://www.tax.ny.gov/pit/file/nyc_income_tax_rates.htm",
+      "allowedDomains": [
+        "www.tax.ny.gov",
+        "tax.ny.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NYC progressive resident tax brackets (3.078%\u20133.876%)",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-ny-pfl",
+      "jurisdiction": "NY",
+      "group": "mandatory-pfl",
+      "agency": "New York Paid Family Leave",
+      "indexUrl": "https://paidfamilyleave.ny.gov/",
+      "documentUrl": "https://paidfamilyleave.ny.gov/",
+      "allowedDomains": [
+        "paidfamilyleave.ny.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NY PFL annual employee rate & maximum annual cap",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z",
+      "windowRule": "year-end-30d"
+    },
+    {
+      "sourceId": "state-nj-labor",
+      "jurisdiction": "NJ",
+      "group": "mandatory-fli-tdi",
+      "agency": "NJ Dept. of Labor (TDI / FLI)",
+      "indexUrl": "https://www.nj.gov/labor/",
+      "documentUrl": "https://www.nj.gov/labor/",
+      "allowedDomains": [
+        "www.nj.gov",
+        "nj.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NJ employee TDI & FLI contribution rates and taxable wage caps",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z",
+      "windowRule": "year-end-30d"
+    },
+    {
+      "sourceId": "state-md-comptroller",
+      "jurisdiction": "MD",
+      "group": "state-withholding",
+      "agency": "Comptroller of Maryland",
+      "indexUrl": "https://www.marylandcomptroller.gov/",
+      "documentUrl": "https://www.marylandcomptroller.gov/",
+      "allowedDomains": [
+        "www.marylandcomptroller.gov",
+        "marylandcomptroller.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "MD employer withholding & Special Non-Resident Local Tax (2.25%)",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "portal-needs-deep-link",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-mo-kcmo",
+      "jurisdiction": "MO",
+      "group": "local-kc",
+      "agency": "City of Kansas City Finance Dept.",
+      "indexUrl": "https://www.kcmo.gov/city-hall/departments/finance/tax-home",
+      "documentUrl": "https://www.kcmo.gov/city-hall/departments/finance/tax-home",
+      "allowedDomains": [
+        "www.kcmo.gov",
+        "kcmo.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "Kansas City 1.00% municipal earnings tax (resident & non-resident)",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-mo-stl",
+      "jurisdiction": "MO",
+      "group": "local-stl",
+      "agency": "City of St. Louis Collector of Revenue",
+      "indexUrl": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax.cfm",
+      "documentUrl": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax.cfm",
+      "allowedDomains": [
+        "www.stlouis-mo.gov",
+        "stlouis-mo.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "St. Louis 1.00% municipal earnings tax (resident & non-resident)",
+      "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    }
+  ]
+}

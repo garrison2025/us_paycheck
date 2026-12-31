@@ -1,0 +1,97 @@
+name: V1.4 Incident Lifecycle (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      incident_key:
+        required: true
+        type: string
+      title:
+        required: true
+        type: string
+      body:
+        required: true
+        type: string
+      action:
+        required: false
+        type: string
+        default: 'open'
+  workflow_dispatch:
+    inputs:
+      incident_key:
+        required: true
+        type: string
+      title:
+        required: true
+        type: string
+      body:
+        required: true
+        type: string
+      action:
+        required: false
+        type: choice
+        default: 'open'
+        options: ['open', 'close']
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  manage-incident:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Upsert or close deduplicated incident issue
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const key = `${{ inputs.incident_key }}`;
+            const marker = `<!-- incident-key:${key} -->`;
+            const title = `${{ inputs.title }}`;
+            const body = `${marker}\n${{ inputs.body }}`;
+            const action = `${{ inputs.action }}`;
+
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'tax-maintenance',
+              per_page: 100
+            });
+
+            const existing = issues.find((i) => (i.body || '').includes(marker));
+
+            if (action === 'close') {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body: 'Resolved and verified by automated V1.4 patrol. Closing incident.'
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  state: 'closed'
+                });
+              }
+              return;
+            }
+
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ['tax-maintenance']
+              });
+            }

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.4.0",
+  "dataContract": "cents+decimal-string+half-open-interval",
+  "artifacts": {
+    "federal-2026.json": "f257ea9800c31f71c9e9b17291f3bd626619c68815a5630e0a3bf5ad0249db6d",
+    "federal-2027.json": "aef63ed592e16883c7669819347d28087f2e4face7e2131a3f7d503c31bb4f82",
+    "states-2026.json": "236fb7a0b3dd19e35aa808443b71e3f53dfd1163d5f184e2e28ef4272c769f4c",
+    "states-2027.json": "599153a8afc40ef85aa2215ca775f84dcbd0d220470042246284759f2e3037e9",
+    "locals-2026.json": "f13649446ef033bffaf6399b217d814acf394c5176619253588f68ffc356355b"
+  }
+}

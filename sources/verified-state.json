@@ -1,0 +1,8 @@
+{
+  "schemaVersion": "1.4.0",
+  "verifiedAt": "2026-12-31T02:00:00.000Z",
+  "freshUntil": "2027-01-14T02:00:00.000Z",
+  "maxFreshnessDays": 14,
+  "verifiedBy": "initial-audited-baseline",
+  "notes": "Updated ONLY after successful full source patrol (--refresh-verified) or audited rule release. Routine npm run build NEVER renews verifiedAt/freshUntil."
+}

@@ -1,0 +1,55 @@
+name: V1.4 Verify Gate (Reusable)
+
+on:
+  workflow_call:
+    inputs:
+      site_origin:
+        required: false
+        type: string
+        default: 'https://uspaycheckstudio.com'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript strict typecheck
+        run: npm run lint
+
+      - name: Run full calculation, matrix, editorial & V1.4 maintenance test suites
+        run: npm test
+
+      - name: Verify exported rule artifacts and dossier metadata
+        run: |
+          npm run meta:check
+          npm run rules:check
+
+      - name: Build manifest, Vite bundle & prerender all canonical routes
+        env:
+          SITE_ORIGIN: ${{ inputs.site_origin }}
+        run: npm run build
+
+      - name: Verify rule-manifest digests & buildStamp parity
+        run: npm run manifest:check
+
+      - name: Run Tax Schema, Privacy Redline, Anti-Template & Prerender SEO Gate
+        env:
+          SITE_ORIGIN: ${{ inputs.site_origin }}
+        run: npm run audit:gate
+
+      - name: Verify V1.4 source registry (dry run)
+        run: npm run patrol:sources -- --dry-run

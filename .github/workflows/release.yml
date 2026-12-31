@@ -1,0 +1,106 @@
+name: V1.4 Protected Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_origin:
+        description: 'Canonical production origin'
+        required: false
+        default: 'https://uspaycheckstudio.com'
+      expected_sha:
+        description: 'Optional expected HEAD commit SHA (headUnchanged guard)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-release-lock
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    uses: ./.github/workflows/verify.yml
+    with:
+      site_origin: ${{ inputs.site_origin }}
+
+  package-release:
+    needs: [verify]
+    runs-on: ubuntu-latest
+    env:
+      AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH || 'false' }}
+      SITE_ORIGIN: ${{ inputs.site_origin }}
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+      CF_PAGES_PROJECT_NAME: ${{ vars.CF_PAGES_PROJECT_NAME || 'us-paycheck-studio' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Verify headUnchanged concurrency guard
+        run: |
+          CURRENT_SHA="$(git rev-parse HEAD)"
+          echo "CURRENT_SHA=$CURRENT_SHA" >> "$GITHUB_ENV"
+          if [ -n "$EXPECTED_SHA" ] && [ "$CURRENT_SHA" != "$EXPECTED_SHA" ]; then
+            echo "::error::headUnchanged check failed: expected $EXPECTED_SHA, got $CURRENT_SHA."
+            exit 1
+          fi
+
+      - name: Record previous live build-info for rollback traceability
+        run: |
+          curl -fsSL --max-time 10 "$SITE_ORIGIN/build-info.json" > previous-build-info.json || echo '{"status":"unavailable-first-deploy"}' > previous-build-info.json
+          cat previous-build-info.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build single-version static bundle with rule-manifest.json and build-info.json
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+        run: npm run build
+
+      - name: Verify release gate status
+        run: |
+          npm run rules:check
+          npm run manifest:check
+          npm run audit:gate
+          if [ "$AUTO_PUBLISH" != "true" ]; then
+            echo "[release] AUTO_PUBLISH is not 'true'. Artifact verified; skipping automatic production push."
+          fi
+
+      - name: Deploy to Cloudflare Pages
+        if: env.AUTO_PUBLISH == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret while AUTO_PUBLISH=true."
+            exit 1
+          fi
+          npx --yes wrangler@4 pages deploy dist \
+            --project-name="$CF_PAGES_PROJECT_NAME" \
+            --branch=main \
+            --commit-dirty=true
+
+      - name: Post-deploy verification probes (1m / 5m / 15m cadence)
+        if: env.AUTO_PUBLISH == 'true'
+        run: |
+          check_live() {
+            echo "[verify] Checking $SITE_ORIGIN ($1)..."
+            curl -fsSL --max-time 10 "$SITE_ORIGIN/build-info.json" | grep -q "$CURRENT_SHA"
+            curl -fsSL --max-time 10 "$SITE_ORIGIN/rule-manifest.json" | grep -q '"schemaVersion"'
+            curl -fsSL --max-time 10 "$SITE_ORIGIN/" > /dev/null
+            curl -fsSL --max-time 10 "$SITE_ORIGIN/paycheck-calculator/texas/" > /dev/null
+            echo "[verify] OK ($1)"
+          }
+          sleep 60 && check_live "1m"
+          sleep 240 && check_live "5m"
+          sleep 600 && check_live "15m"
+          echo "If any probe fails in production, roll back via Cloudflare Pages Dashboard or: npx wrangler pages deployment list --project-name=$CF_PAGES_PROJECT_NAME"

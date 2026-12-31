@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "kind": "geo-offline",
+  "status": "PASS",
+  "checks": [
+    {
+      "id": "/:canonical",
+      "status": "PASS",
+      "detail": "Exact production canonical"
+    },
+    {
+      "id": "/:text:0",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/:text:1",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/:text:2",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/:text:3",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/:text:4",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/:proof:0",
+      "status": "PASS",
+      "detail": "Visible excerpt and linked/same-page proof; local file checked, external URL not fetched"
+    },
+    {
+      "id": "/paycheck-calculator/california/:canonical",
+      "status": "PASS",
+      "detail": "Exact production canonical"
+    },
+    {
+      "id": "/paycheck-calculator/california/:text:0",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/california/:text:1",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/california/:text:2",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/california/:text:3",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/california/:proof:0",
+      "status": "PASS",
+      "detail": "Visible excerpt and linked/same-page proof; local file checked, external URL not fetched"
+    },
+    {
+      "id": "/paycheck-calculator/new-york/:canonical",
+      "status": "PASS",
+      "detail": "Exact production canonical"
+    },
+    {
+      "id": "/paycheck-calculator/new-york/:text:0",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/new-york/:text:1",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/new-york/:text:2",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/new-york/:proof:0",
+      "status": "PASS",
+      "detail": "Visible excerpt and linked/same-page proof; local file checked, external URL not fetched"
+    },
+    {
+      "id": "/paycheck-calculator/texas/:canonical",
+      "status": "PASS",
+      "detail": "Exact production canonical"
+    },
+    {
+      "id": "/paycheck-calculator/texas/:text:0",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/texas/:text:1",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/texas/:text:2",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/paycheck-calculator/texas/:proof:0",
+      "status": "PASS",
+      "detail": "Visible excerpt and linked/same-page proof; local file checked, external URL not fetched"
+    },
+    {
+      "id": "/bonus-tax-calculator/:canonical",
+      "status": "PASS",
+      "detail": "Exact production canonical"
+    },
+    {
+      "id": "/bonus-tax-calculator/:text:0",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/bonus-tax-calculator/:text:1",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/bonus-tax-calculator/:text:2",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/bonus-tax-calculator/:text:3",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/bonus-tax-calculator/:proof:0",
+      "status": "PASS",
+      "detail": "Visible excerpt and linked/same-page proof; local file checked, external URL not fetched"
+    },
+    {
+      "id": "/overtime-tax-calculator/:canonical",
+      "status": "PASS",
+      "detail": "Exact production canonical"
+    },
+    {
+      "id": "/overtime-tax-calculator/:text:0",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/overtime-tax-calculator/:text:1",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/overtime-tax-calculator/:text:2",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/overtime-tax-calculator/:text:3",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/overtime-tax-calculator/:proof:0",
+      "status": "PASS",
+      "detail": "Visible excerpt and linked/same-page proof; local file checked, external URL not fetched"
+    },
+    {
+      "id": "/1099-vs-w2-calculator/:canonical",
+      "status": "PASS",
+      "detail": "Exact production canonical"
+    },
+    {
+      "id": "/1099-vs-w2-calculator/:text:0",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/1099-vs-w2-calculator/:text:1",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/1099-vs-w2-calculator/:text:2",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/1099-vs-w2-calculator/:text:3",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/1099-vs-w2-calculator/:proof:0",
+      "status": "PASS",
+      "detail": "Visible excerpt and linked/same-page proof; local file checked, external URL not fetched"
+    },
+    {
+      "id": "/methodology/:canonical",
+      "status": "PASS",
+      "detail": "Exact production canonical"
+    },
+    {
+      "id": "/methodology/:text:0",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/methodology/:text:1",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/methodology/:text:2",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/methodology/:text:3",
+      "status": "PASS",
+      "detail": "Configured text in initial non-hidden HTML"
+    },
+    {
+      "id": "/methodology/:proof:0",
+      "status": "PASS",
+      "detail": "Visible excerpt and linked/same-page proof; local file checked, external URL not fetched"
+    },
+    {
+      "id": "robots-configured-block",
+      "status": "PASS",
+      "detail": "Expected contiguous robots directives; not effective bot permission"
+    },
+    {
+      "id": "llms-file",
+      "status": "PASS",
+      "detail": "Optional configured documentation file"
+    },
+    {
+      "id": "llms-links",
+      "status": "PASS",
+      "detail": "Absolute Markdown links and local files; external availability untested"
+    }
+  ],
+  "scope": "Configured evidence presence only. Human review, rendered visibility, live HTTP/CDN, AI citations and referrals not verified."
+}

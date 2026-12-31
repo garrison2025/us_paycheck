@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "source_ref": "us_paycheck_state_tax_studio_v1.4.md#section-1-2",
+  "rows": [
+    {
+      "id": "kw-home",
+      "keyword": "us paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "national paycheck take-home calculator"
+    },
+    {
+      "id": "kw-hourly",
+      "keyword": "hourly paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "hourly wage and overtime take-home calculator"
+    },
+    {
+      "id": "kw-reverse",
+      "keyword": "net to gross calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "reverse gross-up salary calculator"
+    },
+    {
+      "id": "kw-paystub",
+      "keyword": "pay stub calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "pay stub withholding verifier"
+    },
+    {
+      "id": "kw-1099",
+      "keyword": "1099 vs w2 calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "self-employed contractor vs w2 tax comparison"
+    },
+    {
+      "id": "kw-overtime",
+      "keyword": "overtime tax calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "obbba no tax on overtime deduction calculator"
+    },
+    {
+      "id": "kw-tips",
+      "keyword": "no tax on tips calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "obbba qualified tips deduction calculator"
+    },
+    {
+      "id": "kw-bonus",
+      "keyword": "bonus tax calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "supplemental bonus 22 percent vs aggregate withholding"
+    },
+    {
+      "id": "kw-compare",
+      "keyword": "relocation salary comparison calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "multi-offer cross-state net pay comparison"
+    },
+    {
+      "id": "kw-methodology",
+      "keyword": "2026 2027 federal tax brackets irs pub 15-t",
+      "market": "US",
+      "language": "en-US",
+      "intent": "official tax table methodology reference"
+    },
+    {
+      "id": "kw-tx",
+      "keyword": "texas paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "texas state paycheck calculator"
+    },
+    {
+      "id": "kw-ca",
+      "keyword": "california paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "california state paycheck calculator"
+    },
+    {
+      "id": "kw-ny",
+      "keyword": "nyc paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "new york and nyc paycheck calculator"
+    },
+    {
+      "id": "kw-fl",
+      "keyword": "florida paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "florida state paycheck calculator"
+    },
+    {
+      "id": "kw-il",
+      "keyword": "illinois paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "illinois state paycheck calculator"
+    },
+    {
+      "id": "kw-ga",
+      "keyword": "georgia paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "georgia state paycheck calculator"
+    },
+    {
+      "id": "kw-nc",
+      "keyword": "north carolina paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "north carolina state paycheck calculator"
+    },
+    {
+      "id": "kw-nj",
+      "keyword": "new jersey paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "new jersey state paycheck calculator"
+    },
+    {
+      "id": "kw-pa",
+      "keyword": "pa paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "pennsylvania and philadelphia paycheck calculator"
+    },
+    {
+      "id": "kw-va",
+      "keyword": "virginia paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "virginia state paycheck calculator"
+    },
+    {
+      "id": "kw-wa",
+      "keyword": "washington paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "washington state paycheck calculator"
+    },
+    {
+      "id": "kw-in",
+      "keyword": "indiana paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "indiana state and county paycheck calculator"
+    },
+    {
+      "id": "kw-co",
+      "keyword": "colorado paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "colorado state paycheck calculator"
+    },
+    {
+      "id": "kw-md",
+      "keyword": "maryland paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "maryland state and county paycheck calculator"
+    },
+    {
+      "id": "kw-az",
+      "keyword": "arizona paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "arizona state paycheck calculator"
+    },
+    {
+      "id": "kw-ma",
+      "keyword": "massachusetts paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "massachusetts state paycheck calculator"
+    },
+    {
+      "id": "kw-mo",
+      "keyword": "missouri paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "missouri kc and st louis paycheck calculator"
+    },
+    {
+      "id": "kw-nv",
+      "keyword": "nevada paycheck calculator",
+      "market": "US",
+      "language": "en-US",
+      "intent": "nevada state paycheck calculator"
+    }
+  ]
+}

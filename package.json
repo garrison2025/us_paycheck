@@ -1,0 +1,41 @@
+{
+  "name": "us-paycheck-studio",
+  "private": true,
+  "version": "1.4.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "tsx scripts/generate-state-dossier-meta.ts && tsx scripts/generate-rule-artifacts.ts && tsx scripts/generate-rule-manifest.ts && vite build && tsx scripts/prerender.tsx",
+    "preview": "vite preview",
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit",
+    "test": "tsx --test src/lib/calc/golden.test.ts src/lib/calc/brackets.test.ts src/lib/calc/suite.test.ts src/lib/calc/matrix.test.ts src/lib/calc/schedule.test.ts src/lib/calc/compare.test.ts src/lib/calc/phase2.test.ts src/lib/calc/enhancements.test.ts src/lib/calc/editorial.test.ts src/lib/calc/completeness.test.ts src/lib/maintenance/maintenance.test.ts",
+    "test:maintenance": "tsx --test src/lib/maintenance/maintenance.test.ts",
+    "meta:build": "tsx scripts/generate-state-dossier-meta.ts",
+    "meta:check": "tsx scripts/generate-state-dossier-meta.ts --check",
+    "rules:export": "tsx scripts/generate-rule-artifacts.ts",
+    "rules:check": "tsx scripts/generate-rule-artifacts.ts --check",
+    "manifest:build": "tsx scripts/generate-rule-manifest.ts",
+    "manifest:check": "tsx scripts/generate-rule-manifest.ts --check",
+    "golden:export": "tsx scripts/export-observed-cases.ts",
+    "audit:gate": "tsx scripts/audit-gate.ts",
+    "patrol:sources": "tsx scripts/check-tax-sources.ts"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.1",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}

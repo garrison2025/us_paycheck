@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "1.4.0",
+  "ruleId": "US:federal:2027",
+  "jurisdiction": "US",
+  "taxYear": 2027,
+  "effectiveFrom": "2027-01-01",
+  "effectiveToExclusive": "2028-01-01",
+  "status": "verified",
+  "sourceUrl": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf",
+  "sourceIds": [
+    "fed-irs-p15t",
+    "fed-irs-p15",
+    "fed-irs-rp-2025-32",
+    "fed-irs-rp-2026-35",
+    "fed-irs-notice-2026-66",
+    "fed-irs-rp-2025-19-hsa",
+    "fed-irs-obbba-overtime",
+    "fed-irs-obbba-tips",
+    "fed-ssa-cbb"
+  ],
+  "standardDeductionCents": {
+    "single": 1660000,
+    "mfs": 1660000,
+    "mfj": 3320000,
+    "hoh": 2492500
+  },
+  "fica": {
+    "socialSecurityRateDecimal": "0.062",
+    "socialSecurityWageCapCents": 19230000,
+    "medicareRateDecimal": "0.0145",
+    "additionalMedicareRateDecimal": "0.009",
+    "additionalMedicareWithholdingThresholdCents": 20000000
+  },
+  "retirementLimitsCents": {
+    "limit401k403b": 2550000,
+    "catchup50Plus": 850000,
+    "superCatchup60To63": 1175000,
+    "dcCombinedLimit": 7500000,
+    "limit457bSeparate": 2550000
+  },
+  "hsaLimitsCents": {
+    "selfOnly": 455000,
+    "family": 905000,
+    "catchup55Plus": 100000
+  },
+  "brackets": {
+    "single": [
+      {
+        "minCents": 0,
+        "maxCents": 1280000,
+        "rateDecimal": "0.1"
+      },
+      {
+        "minCents": 1280000,
+        "maxCents": 5202500,
+        "rateDecimal": "0.12"
+      },
+      {
+        "minCents": 5202500,
+        "maxCents": 10912500,
+        "rateDecimal": "0.22"
+      },
+      {
+        "minCents": 10912500,
+        "maxCents": 20832500,
+        "rateDecimal": "0.24"
+      },
+      {
+        "minCents": 20832500,
+        "maxCents": 26455000,
+        "rateDecimal": "0.32"
+      },
+      {
+        "minCents": 26455000,
+        "maxCents": 66137500,
+        "rateDecimal": "0.35"
+      },
+      {
+        "minCents": 66137500,
+        "maxCents": null,
+        "rateDecimal": "0.37"
+      }
+    ],
+    "mfs": [
+      {
+        "minCents": 0,
+        "maxCents": 1280000,
+        "rateDecimal": "0.1"
+      },
+      {
+        "minCents": 1280000,
+        "maxCents": 5202500,
+        "rateDecimal": "0.12"
+      },
+      {
+        "minCents": 5202500,
+        "maxCents": 10912500,
+        "rateDecimal": "0.22"
+      },
+      {
+        "minCents": 10912500,
+        "maxCents": 20832500,
+        "rateDecimal": "0.24"
+      },
+      {
+        "minCents": 20832500,
+        "maxCents": 26455000,
+        "rateDecimal": "0.32"
+      },
+      {
+        "minCents": 26455000,
+        "maxCents": 39682500,
+        "rateDecimal": "0.35"
+      },
+      {
+        "minCents": 39682500,
+        "maxCents": null,
+        "rateDecimal": "0.37"
+      }
+    ],
+    "mfj": [
+      {
+        "minCents": 0,
+        "maxCents": 2560000,
+        "rateDecimal": "0.1"
+      },
+      {
+        "minCents": 2560000,
+        "maxCents": 10405000,
+        "rateDecimal": "0.12"
+      },
+      {
+        "minCents": 10405000,
+        "maxCents": 21825000,
+        "rateDecimal": "0.22"
+      },
+      {
+        "minCents": 21825000,
+        "maxCents": 41665000,
+        "rateDecimal": "0.24"
+      },
+      {
+        "minCents": 41665000,
+        "maxCents": 52910000,
+        "rateDecimal": "0.32"
+      },
+      {
+        "minCents": 52910000,
+        "maxCents": 79365000,
+        "rateDecimal": "0.35"
+      },
+      {
+        "minCents": 79365000,
+        "maxCents": null,
+        "rateDecimal": "0.37"
+      }
+    ],
+    "hoh": [
+      {
+        "minCents": 0,
+        "maxCents": 1825000,
+        "rateDecimal": "0.1"
+      },
+      {
+        "minCents": 1825000,
+        "maxCents": 6965000,
+        "rateDecimal": "0.12"
+      },
+      {
+        "minCents": 6965000,
+        "maxCents": 10910000,
+        "rateDecimal": "0.22"
+      },
+      {
+        "minCents": 10910000,
+        "maxCents": 20830000,
+        "rateDecimal": "0.24"
+      },
+      {
+        "minCents": 20830000,
+        "maxCents": 26455000,
+        "rateDecimal": "0.32"
+      },
+      {
+        "minCents": 26455000,
+        "maxCents": 66135000,
+        "rateDecimal": "0.35"
+      },
+      {
+        "minCents": 66135000,
+        "maxCents": null,
+        "rateDecimal": "0.37"
+      }
+    ]
+  }
+}
