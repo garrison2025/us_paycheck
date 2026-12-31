@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { OvertimeTaxIsland } from '../views/PageIslands';
+---
+
+<BaseLayout route={{ page: 'overtime' }}>
+  <OvertimeTaxIsland client:load />
+</BaseLayout>

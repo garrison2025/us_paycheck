@@ -1,0 +1,566 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatCurrencyWhole } from '../../lib/calc/helpers';
+import { getStateConformity } from '../../lib/tax/conformity';
+import { getReciprocityPartnersForState } from '../../lib/tax/reciprocity';
+import { getStateDossier } from '../../lib/tax/stateDossiers';
+import { getStateFaqItems } from '../../lib/tax/stateFaq';
+import { getAllStates, getStateRules } from '../../lib/tax/states';
+import type { StateCode } from '../../lib/tax/types';
+import { StateCalculatorIsland } from '../../views/StateCalculatorIsland';
+
+export function getStaticPaths() {
+  return getAllStates(2026).map((st) => ({
+    params: { slug: st.slug },
+    props: { stateCode: st.code },
+  }));
+}
+
+interface Props {
+  stateCode: StateCode;
+}
+
+const { stateCode } = Astro.props;
+const taxYear = 2026 as const;
+const state = getStateRules(stateCode, taxYear);
+const dossier = getStateDossier(stateCode, taxYear);
+const conformity = getStateConformity(stateCode);
+const reciprocityInfo = getReciprocityPartnersForState(stateCode);
+const stateFaqItems = getStateFaqItems(stateCode, taxYear);
+const neighborRules = state.neighborStates.map((code) => getStateRules(code, taxYear));
+
+const hasReciprocityInfo =
+  reciprocityInfo.exemptsResidentsOf === 'ALL' ||
+  reciprocityInfo.exemptsResidentsOf.length > 0 ||
+  reciprocityInfo.residentsExemptWhenWorkingIn.length > 0;
+
+const statutorySpecs: Array<{ label: string; value: string; mono?: boolean }> = [];
+if (state.taxType === 'none') {
+  statutorySpecs.push({
+    label: 'Personal Income Tax',
+    value: '0.00% (No State Wage Tax)',
+  });
+} else if (state.taxType === 'flat' && state.flatRate) {
+  statutorySpecs.push({
+    label: `${taxYear} Statutory Rate`,
+    value: `Flat ${(state.flatRate * 100).toFixed(2)}%${state.surtax ? ` + ${(state.surtax.rate * 100).toFixed(0)}% Surtax` : ''}`,
+  });
+} else if (state.brackets?.single) {
+  const tiers = state.brackets.single;
+  const low = (tiers[0].rate * 100).toFixed(2).replace(/\.00$/, '');
+  const high = (tiers[tiers.length - 1].rate * 100).toFixed(2).replace(/\.00$/, '');
+  statutorySpecs.push({
+    label: `${taxYear} Rate Range`,
+    value: `${low}% – ${high}% (${tiers.length} brackets)`,
+  });
+}
+statutorySpecs.push({
+  label: 'Withholding Certificate',
+  value: dossier.withholdingForm,
+});
+if (state.standardDeduction.single > 0 || state.standardDeduction.mfj > 0) {
+  statutorySpecs.push({
+    label: 'Standard Deduction (Single / MFJ)',
+    value: `${formatCurrencyWhole(state.standardDeduction.single)} / ${formatCurrencyWhole(state.standardDeduction.mfj)}`,
+    mono: true,
+  });
+} else if (state.personalExemption) {
+  statutorySpecs.push({
+    label: 'Personal Exemption (Single / MFJ)',
+    value: `${formatCurrencyWhole(state.personalExemption.single)} / ${formatCurrencyWhole(state.personalExemption.mfj)}`,
+    mono: true,
+  });
+} else if (state.personalExemptionCredit) {
+  statutorySpecs.push({
+    label: 'Taxpayer Exemption Credit',
+    value: `${formatCurrencyWhole(state.personalExemptionCredit.single)} Single / ${formatCurrencyWhole(state.personalExemptionCredit.mfj)} MFJ`,
+    mono: true,
+  });
+}
+if (state.taxType !== 'none') {
+  statutorySpecs.push({
+    label: 'OBBBA Overtime/Tips Conformity',
+    value: conformity.overtimeDeductionConforms
+      ? 'Conforms (Federal Taxable Income base)'
+      : 'Federal Only (State Decoupled)',
+  });
+} else {
+  statutorySpecs.push({
+    label: 'Constitutional / Statutory Authority',
+    value: conformity.statutoryNote,
+    mono: true,
+  });
+}
+
+const isDarkSpotlight =
+  dossier.layoutArchetype === 'zero_tax_focus' ||
+  dossier.layoutArchetype === 'mandatory_leave_focus';
+
+const spotlightEyebrow =
+  dossier.layoutArchetype === 'zero_tax_focus'
+    ? 'Zero-Tax Jurisdiction Note'
+    : dossier.layoutArchetype === 'mandatory_leave_focus'
+      ? 'Mandatory State Payroll Insurance'
+      : dossier.layoutArchetype === 'metro_local_focus'
+        ? 'Local & Municipal Situs Focus'
+        : dossier.layoutArchetype === 'reciprocity_corridor'
+          ? 'Commuter Corridor Analysis'
+          : dossier.layoutArchetype === 'rate_reform_focus'
+            ? 'Statutory Rate Trajectory'
+            : 'Bracket Structure Note';
+
+const leadWithEditorialFirst =
+  dossier.layoutArchetype === 'zero_tax_focus' ||
+  dossier.layoutArchetype === 'mandatory_leave_focus' ||
+  dossier.layoutArchetype === 'reciprocity_corridor';
+
+const adsenseClient = String(
+  import.meta.env.PUBLIC_ADSENSE_CLIENT || import.meta.env.VITE_ADSENSE_CLIENT || ''
+).trim();
+const adsenseSlotState = String(
+  import.meta.env.PUBLIC_ADSENSE_SLOT_STATE || import.meta.env.VITE_ADSENSE_SLOT_STATE || ''
+).trim();
+---
+
+<BaseLayout route={{ page: 'state', stateCode: state.code, slug: state.slug }}>
+  <div class="space-y-10">
+    <!-- Pure-Astro Breadcrumb & State Header (0 KB JS) -->
+    <div class="pb-6 border-b border-[#D4D4CC] space-y-3">
+      <nav aria-label="Breadcrumb" class="font-mono text-[11px] text-[#54585A] flex flex-wrap items-center gap-2">
+        <a href="/" class="hover:text-[#0B0D0E] hover:underline">HOME</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#0B0D0E] font-medium uppercase">{state.code} · {state.name}</span>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+        <div class="lg:col-span-8 space-y-2">
+          <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-[#54585A]">
+            {dossier.editorialKicker} · {taxYear}
+          </p>
+          <h1 class="font-blueprint text-3xl sm:text-[42px] font-bold tracking-[-0.03em] leading-[1.06] text-[#0B0D0E]">
+            {state.primaryKeyword}
+          </h1>
+        </div>
+        <div class="lg:col-span-4">
+          <p class="text-[14px] text-[#4D5154] leading-relaxed">{dossier.heroLead}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Workbench & Wage Benchmarks Island; Editorial Dossier passed via zero-JS slot -->
+    <StateCalculatorIsland
+      client:load
+      stateCode={state.code}
+      benchmarkHeading={dossier.benchmarkHeading}
+      benchmarkCaption={dossier.benchmarkCaption}
+      referenceSalaries={dossier.referenceSalaries}
+      referenceHourlyRates={dossier.referenceHourlyRates}
+      leadWithEditorialFirst={leadWithEditorialFirst}
+    >
+      <div slot="editorial">
+        <section
+          aria-labelledby="state-summary-heading"
+          data-testid="state-editorial-dossier"
+          data-archetype={dossier.layoutArchetype}
+          class="grid grid-cols-1 lg:grid-cols-12 gap-6"
+        >
+          <div
+            class={`${
+              dossier.layoutArchetype === 'zero_tax_focus' ? 'lg:col-span-8' : 'lg:col-span-7'
+            } bg-white border border-[#D4D4CC] rounded-[4px] overflow-hidden`}
+          >
+            <div class="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#54585A]">
+              <span>{dossier.editorialKicker}</span>
+              <span>TAX YEAR {taxYear}</span>
+            </div>
+            <div class="p-5 sm:p-7 space-y-6">
+              <div class="space-y-3">
+                <h2
+                  id="state-summary-heading"
+                  class="font-blueprint text-2xl sm:text-[26px] font-bold tracking-[-0.02em] leading-snug text-[#0B0D0E]"
+                >
+                  {dossier.editorialHeading}
+                </h2>
+                <p class="text-[15px] text-[#2B3033] leading-relaxed">{dossier.researchLead}</p>
+                <p class="text-sm text-[#4D5154] leading-relaxed">{dossier.researchBody}</p>
+              </div>
+
+              <div class="pt-5 border-t border-[#ECECE6] space-y-3">
+                <h3 class="font-mono text-[11px] font-medium uppercase tracking-wider text-[#54585A]">
+                  {state.name} Pay Stub Audit Checkpoints
+                </h3>
+                <ol class="divide-y divide-[#ECECE6]">
+                  {dossier.checkpoints.map((cp, idx) => (
+                    <li class="py-3 first:pt-1 last:pb-0 flex gap-3.5">
+                      <span class="font-mono text-xs font-semibold text-[#54585A] tabular-nums pt-0.5 shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <div class="space-y-1">
+                        <p class="font-semibold text-sm text-[#0B0D0E]">{cp.title}</p>
+                        <p class="text-xs text-[#4D5154] leading-relaxed">{cp.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-5 border-t border-[#ECECE6] text-sm">
+                {statutorySpecs.map((spec) => (
+                  <div>
+                    <dt class="font-mono text-[10px] uppercase tracking-wider text-[#6B7073]">
+                      {spec.label}
+                    </dt>
+                    <dd class={`${spec.mono ? 'font-mono tabular-nums' : 'font-medium'} text-[#0B0D0E] mt-0.5 text-sm`}>
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div class="pt-4 border-t border-[#ECECE6] space-y-2">
+                <p class="text-xs text-[#4D5154] leading-relaxed">
+                  <strong class="font-mono text-[11px] uppercase text-[#0B0D0E] mr-1.5">
+                    Bonus / Supplemental Rule:
+                  </strong>
+                  {dossier.supplementalBonusNote}
+                </p>
+                {state.taxType !== 'none' && (
+                  <p class="text-xs text-[#54585A] leading-relaxed">
+                    {conformity.conformitySummary} ({conformity.statutoryNote})
+                  </p>
+                )}
+                <a
+                  href={state.source_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#0B0D0E] hover:underline underline-offset-4 pt-1"
+                >
+                  Official Source: {state.source_label}
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class={`${
+              dossier.layoutArchetype === 'zero_tax_focus' ? 'lg:col-span-4' : 'lg:col-span-5'
+            } space-y-5`}
+          >
+            <div
+              class={`rounded-[4px] p-5 sm:p-6 space-y-2.5 border ${
+                isDarkSpotlight
+                  ? 'bg-[#0B0D0E] text-white border-[#0B0D0E]'
+                  : 'bg-[#F7F7F3] text-[#0B0D0E] border-[#D4D4CC]'
+              }`}
+            >
+              <p class={`font-mono text-[10px] uppercase tracking-[0.14em] ${isDarkSpotlight ? 'text-[#C4F82A]' : 'text-[#54585A]'}`}>
+                {spotlightEyebrow}
+              </p>
+              <h3 class="font-blueprint text-lg font-bold leading-snug">{dossier.spotlightTitle}</h3>
+              <p class={`text-sm leading-relaxed ${isDarkSpotlight ? 'text-[#D0D4D7]' : 'text-[#4D5154]'}`}>
+                {dossier.spotlightBody}
+              </p>
+
+              {state.mandatoryPrograms.length > 0 && (
+                <div class={`pt-3 mt-2 border-t space-y-2.5 ${isDarkSpotlight ? 'border-white/15' : 'border-[#D4D4CC]'}`}>
+                  {state.mandatoryPrograms.map((prog) => (
+                    <div class="text-xs space-y-0.5">
+                      <div class="flex items-baseline justify-between gap-2">
+                        <span class={`font-semibold ${isDarkSpotlight ? 'text-white' : 'text-[#0B0D0E]'}`}>
+                          {prog.name}
+                        </span>
+                        <span class={`font-mono tabular-nums shrink-0 ${
+                          isDarkSpotlight
+                            ? 'text-[#C4F82A]'
+                            : 'text-[#0B0D0E] bg-[#C4F82A]/50 px-1.5 py-0.5 rounded-[2px] font-semibold'
+                        }`}>
+                          {(prog.employeeRate * 100).toFixed(prog.employeeRate < 0.005 ? 3 : 2)}%
+                        </span>
+                      </div>
+                      <p class={`leading-snug ${isDarkSpotlight ? 'text-[#A8AEB2]' : 'text-[#4D5154]'}`}>
+                        {prog.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {hasReciprocityInfo && (
+              <div data-testid="state-reciprocity-card" class="bg-white border border-[#0B0D0E] rounded-[4px] overflow-hidden">
+                <div class="bg-[#0B0D0E] text-[#FCFCFA] px-5 py-2.5 flex items-center justify-between font-mono text-[11px]">
+                  <span>interstate reciprocity &amp; commuter desk</span>
+                  <span class="text-[#C4F82A]">{state.code}</span>
+                </div>
+                <div class="p-5 space-y-3.5 text-sm">
+                  {(reciprocityInfo.exemptsResidentsOf === 'ALL' ||
+                    reciprocityInfo.exemptsResidentsOf.length > 0) && (
+                    <div class="space-y-1.5">
+                      <p class="font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
+                        Working in {state.name} ({reciprocityInfo.workForm})
+                      </p>
+                      <p class="text-xs text-[#4D5154] leading-relaxed">{reciprocityInfo.workNote}</p>
+                      {reciprocityInfo.exemptsResidentsOf !== 'ALL' && (
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                          {reciprocityInfo.exemptsResidentsOf.map((code) => {
+                            const peer = getStateRules(code, taxYear);
+                            return (
+                              <a
+                                href={`/paycheck-calculator/${peer.slug}/`}
+                                class="px-2 py-0.5 rounded-[2px] bg-[#F7F7F3] border border-[#D4D4CC] font-mono text-[11px] text-[#0B0D0E] hover:border-[#0B0D0E]"
+                              >
+                                {peer.name} ({code})
+                              </a>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {reciprocityInfo.residentsExemptWhenWorkingIn.length > 0 && (
+                    <div class="pt-3 border-t border-[#ECECE6] space-y-1.5">
+                      <p class="font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
+                        {state.name} Residents Commuting Out
+                      </p>
+                      <div class="flex flex-wrap gap-1.5">
+                        {reciprocityInfo.residentsExemptWhenWorkingIn.map(({ workState, form }) => {
+                          const peer = getStateRules(workState, taxYear);
+                          return (
+                            <a
+                              href={`/paycheck-calculator/${peer.slug}/`}
+                              class="px-2 py-0.5 rounded-[2px] bg-[#FCFCFA] border border-[#D4D4CC] font-mono text-[11px] text-[#0B0D0E] hover:border-[#0B0D0E]"
+                            >
+                              {workState} · {form}
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <div class="pt-2 border-t border-[#ECECE6]">
+                    <a
+                      href={`/compare/?a=${state.code}`}
+                      class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#0B0D0E] hover:underline underline-offset-4"
+                    >
+                      Model {state.code} Cross-State Commuter Tax
+                      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {state.taxType === 'progressive' &&
+              state.brackets?.single &&
+              state.brackets.single.length <= 7 &&
+              !hasReciprocityInfo && (
+                <div class="bg-white border border-[#D4D4CC] rounded-[4px] overflow-hidden">
+                  <div class="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 font-mono text-[11px] text-[#54585A]">
+                    {taxYear} {state.code} single marginal brackets
+                  </div>
+                  <div class="p-4">
+                    <table class="w-full text-xs font-mono border-collapse">
+                      <thead>
+                        <tr class="border-b border-[#0B0D0E] text-[#54585A]">
+                          <th class="py-1.5 text-left font-medium">Taxable Income (Single)</th>
+                          <th class="py-1.5 text-right font-medium">Rate</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-[#ECECE6]">
+                        {state.brackets.single.map((b) => (
+                          <tr>
+                            <td class="py-1.5 text-[#2B3033] tabular-nums">
+                              {formatCurrencyWhole(b.min)} –{' '}
+                              {b.max === null ? 'and above' : formatCurrencyWhole(b.max)}
+                            </td>
+                            <td class="py-1.5 text-right font-semibold text-[#0B0D0E] tabular-nums">
+                              {(b.rate * 100).toFixed(2)}%
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+            <div class="bg-white border border-[#D4D4CC] rounded-[4px] overflow-hidden">
+              <div class="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 font-mono text-[11px] text-[#54585A]">
+                regional &amp; relocation comparisons
+              </div>
+              <div class="p-5 space-y-3.5">
+                <h3 class="font-blueprint text-lg font-bold text-[#0B0D0E]">
+                  Compare {state.name} With Nearby States
+                </h3>
+                <ul class="divide-y divide-[#ECECE6]">
+                  {neighborRules.map((nbr) => {
+                    const anchorLabel =
+                      nbr.code === 'NY'
+                        ? 'NYC & NY Pay Stub Calculator'
+                        : nbr.code === 'NJ'
+                          ? 'NJ Paycheck & Pay Stub Calculator'
+                          : nbr.code === 'GA'
+                            ? 'Georgia Paycheck Estimator (GA)'
+                            : nbr.code === 'IL'
+                              ? 'Illinois Paycheck Estimator'
+                              : nbr.code === 'PA'
+                                ? 'PA Paycheck Calculator (Philadelphia)'
+                                : nbr.code === 'NC'
+                                  ? 'NC Paycheck Calculator (3.99%)'
+                                  : `${nbr.name} Paycheck Calculator`;
+                    return (
+                      <li>
+                        <a
+                          href={`/paycheck-calculator/${nbr.slug}/`}
+                          class="flex items-center justify-between py-2.5 text-sm text-[#0B0D0E] hover:underline underline-offset-4"
+                        >
+                          <span class="font-medium">{anchorLabel}</span>
+                          <span class="font-mono text-xs text-[#54585A]">
+                            {nbr.taxType === 'none'
+                              ? '0%'
+                              : nbr.taxType === 'flat' && nbr.flatRate
+                                ? `${(nbr.flatRate * 100).toFixed(2)}%`
+                                : 'Progressive'}
+                          </span>
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div class="pt-2 border-t border-[#ECECE6] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                  <a
+                    href={`/compare/?a=${state.code}`}
+                    class="inline-flex items-center gap-1.5 font-medium text-[#0B0D0E] hover:underline underline-offset-4"
+                  >
+                    Compare {state.code} Offer Side-by-Side
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </a>
+                  <a
+                    href="/methodology/"
+                    class="text-[#54585A] hover:text-[#0B0D0E] hover:underline underline-offset-4"
+                  >
+                    {taxYear} IRS Tables →
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </StateCalculatorIsland>
+
+    <!-- Pure-Astro Statutory Q&A Section (Zero FAQPage JSON-LD, 0 KB JS) -->
+    <section
+      id="state-qa-section"
+      aria-labelledby="state-qa-heading"
+      data-testid="state-qa-section"
+      class="bg-white border border-[#D4D4CC] rounded-[4px] overflow-hidden"
+    >
+      <div class="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#54585A]">
+        <span>{state.name.toLowerCase()} statutory Q&amp;A</span>
+        <span>TAX YEAR {taxYear} · INDEPENDENTLY RESEARCHED</span>
+      </div>
+      <div class="p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="state-qa-heading" class="font-blueprint text-2xl font-bold text-[#0B0D0E]">
+            {dossier.faqHeading}
+          </h2>
+          <div class="flex flex-wrap gap-4 font-mono text-xs">
+            <a href="/overtime-tax-calculator/" class="text-[#4D5154] hover:text-[#0B0D0E] hover:underline underline-offset-4">
+              Overtime Tax →
+            </a>
+            <a href="/tip-tax-calculator/" class="text-[#4D5154] hover:text-[#0B0D0E] hover:underline underline-offset-4">
+              Tips Tax →
+            </a>
+            <a href="/bonus-tax-calculator/" class="text-[#4D5154] hover:text-[#0B0D0E] hover:underline underline-offset-4">
+              Bonus 22% vs. Aggregate →
+            </a>
+          </div>
+        </div>
+
+        {dossier.layoutArchetype === 'zero_tax_focus' ||
+        dossier.layoutArchetype === 'reciprocity_corridor' ? (
+          <div class="divide-y divide-[#ECECE6]">
+            {stateFaqItems.map((item, idx) => (
+              <article class="py-4 first:pt-1 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6">
+                <div class="md:col-span-5 flex gap-3">
+                  <span class="font-mono text-xs text-[#6B7073] pt-0.5 tabular-nums shrink-0">
+                    Q{idx + 1}
+                  </span>
+                  <h3 class="font-blueprint text-base font-bold text-[#0B0D0E] leading-snug">
+                    {item.question}
+                  </h3>
+                </div>
+                <p class="md:col-span-7 text-sm text-[#4D5154] leading-relaxed pl-7 md:pl-0">
+                  {item.answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        ) : dossier.layoutArchetype === 'rate_reform_focus' ||
+          dossier.layoutArchetype === 'progressive_bracket_focus' ? (
+          <div class="space-y-4">
+            <article class="bg-[#FCFCFA] border border-[#D4D4CC] rounded-[3px] p-5 space-y-2">
+              <p class="font-mono text-[10px] uppercase tracking-wider text-[#54585A]">
+                Key {state.code} Statutory Change
+              </p>
+              <h3 class="font-blueprint text-lg font-bold text-[#0B0D0E] leading-snug">
+                {stateFaqItems[0].question}
+              </h3>
+              <p class="text-sm text-[#2B3033] leading-relaxed">{stateFaqItems[0].answer}</p>
+            </article>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {stateFaqItems.slice(1).map((item) => (
+                <article class="border-t-2 border-[#0B0D0E] pt-3.5 space-y-2">
+                  <h3 class="font-blueprint text-[15px] font-bold text-[#0B0D0E] leading-snug">
+                    {item.question}
+                  </h3>
+                  <p class="text-sm text-[#4D5154] leading-relaxed">{item.answer}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {stateFaqItems.map((item) => (
+              <article class="bg-[#FCFCFA] border border-[#E5E5DF] rounded-[3px] p-4 sm:p-5 space-y-2">
+                <h3 class="font-blueprint text-base font-bold text-[#0B0D0E] leading-snug">
+                  {item.question}
+                </h3>
+                <p class="text-sm text-[#4D5154] leading-relaxed">{item.answer}</p>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+
+    {adsenseClient && adsenseSlotState && (
+      <aside
+        aria-label="Advertisement"
+        class="my-6 w-full flex flex-col items-center justify-center rounded-[4px] border border-[#E5E5DF] bg-[#FCFCFA] px-3 py-2 min-h-[90px] sm:min-h-[100px]"
+      >
+        <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B7073] mb-1">
+          Advertisement
+        </span>
+        <ins
+          class="adsbygoogle block w-full"
+          style="display:block"
+          data-ad-client={adsenseClient}
+          data-ad-slot={adsenseSlotState}
+          data-ad-format="auto"
+          data-full-width-responsive="true"
+        />
+      </aside>
+    )}
+  </div>
+</BaseLayout>

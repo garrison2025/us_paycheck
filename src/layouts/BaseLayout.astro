@@ -1,0 +1,568 @@
+---
+import '../index.css';
+import { ALL_CANONICAL_PATHS, buildJsonLdGraph, getSeoMetaForRoute, type AppRoute } from '../lib/router';
+import { CITY_LANDING_PAGES } from '../lib/tax/cityPages';
+import { getAllStates } from '../lib/tax/states';
+
+interface Props {
+  route: AppRoute;
+  siteOrigin?: string;
+}
+
+const { route, siteOrigin } = Astro.props;
+const origin = (
+  siteOrigin ||
+  (Astro.site ? Astro.site.toString() : '') ||
+  process.env.SITE_ORIGIN ||
+  'https://uspaycheckstudio.com'
+).replace(/\/+$/, '');
+
+const meta = getSeoMetaForRoute(route);
+const canonicalUrl = `${origin}${meta.canonicalPath}`;
+const ogImageUrl = `${origin}/og-card.png`;
+const jsonLd = route.page !== 'not-found' ? buildJsonLdGraph(route, origin) : null;
+const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
+
+const allStates = getAllStates(2026);
+const tierA = allStates.filter((s) => s.tier === 'A');
+const tierB = allStates.filter((s) => s.tier === 'B');
+const tierC = allStates.filter((s) => s.tier === 'C');
+
+const isCalculatorActive = route.page === 'home' && route.initialMode !== 'verify';
+const isStatesActive = route.page === 'state';
+const isOvertimeTipsActive = route.page === 'overtime' || route.page === 'tips';
+const isBonusActive = route.page === 'bonus';
+const isCompareActive = route.page === 'compare';
+const isMethodologyActive = route.page === 'methodology';
+const isPayStubActive =
+  route.page === 'paystub' || (route.page === 'home' && route.initialMode === 'verify');
+
+const navLinkClass = (active: boolean) =>
+  `text-sm font-medium transition-colors whitespace-nowrap shrink-0 py-1 ${
+    active
+      ? 'text-[#0B0D0E] underline decoration-[#C4F82A] decoration-2 underline-offset-8'
+      : 'text-[#4D5154] hover:text-[#0B0D0E]'
+  }`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0D0E" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    {route.page === 'not-found' ? (
+      <meta name="robots" content={meta.robots ?? 'noindex, nofollow'} />
+    ) : (
+      <link rel="canonical" href={canonicalUrl} />
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="US Paycheck Studio" />
+    <meta property="og:url" content={route.page === 'not-found' ? `${origin}/404/` : canonicalUrl} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={meta.title} />
+    <meta name="twitter:description" content={meta.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    {jsonLd && (
+      <script type="application/ld+json" id="studio-jsonld" set:html={serializedJsonLd} />
+    )}
+  </head>
+  <body class="bg-[#FCFCFA] text-[#0B0D0E] antialiased selection:bg-[#C4F82A] selection:text-[#0B0D0E]">
+    <div class="min-h-screen flex flex-col bg-[#FCFCFA] bg-warp-columns text-[#0B0D0E]">
+      <a
+        href="#main-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0B0D0E] focus:text-[#C4F82A] focus:font-mono focus:text-xs focus:rounded-[3px] focus:outline-none focus:ring-2 focus:ring-[#C4F82A]"
+      >
+        Skip to main content
+      </a>
+
+      <!-- Warp Precision Blueprint 3-Zone Header (Pure Astro + Vanilla JS) -->
+      <header
+        id="studio-header"
+        class="sticky top-0 z-30 border-b border-[#DCDCD5] bg-[#FCFCFA]/95 backdrop-blur-sm transition-[box-shadow,border-color] duration-200"
+      >
+        <div class="max-w-[1260px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-6 xl:gap-8">
+          <a
+            href="/"
+            class="font-blueprint text-lg font-bold tracking-tight text-[#0B0D0E] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0D0E] rounded-[2px]"
+          >
+            PAYCHECK STUDIO
+          </a>
+
+          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 xl:gap-7">
+            <a
+              href="/"
+              aria-current={isCalculatorActive ? 'page' : undefined}
+              class={navLinkClass(isCalculatorActive)}
+            >
+              Calculator
+            </a>
+
+            <div class="relative" id="states-dropdown-wrapper">
+              <button
+                type="button"
+                id="states-dropdown-toggle"
+                aria-expanded="false"
+                aria-controls="states-dropdown-panel"
+                class={`inline-flex items-center gap-1 cursor-pointer ${navLinkClass(isStatesActive)}`}
+              >
+                <span>States (50+DC)</span>
+                <svg
+                  id="states-dropdown-chevron"
+                  class="w-3.5 h-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+
+              <div
+                id="states-dropdown-panel"
+                class="hidden warp-dropdown-enter absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[680px] bg-white border border-[#0B0D0E] rounded-[4px] shadow-[0_20px_48px_-16px_rgba(11,13,14,0.22)] overflow-hidden z-40"
+              >
+                <div class="px-5 py-2.5 bg-[#0B0D0E] text-[#FCFCFA] flex items-center justify-between gap-3 font-mono text-[11px]">
+                  <span>[ all 50 states + dc · verified engines ]</span>
+                  <span class="text-[#C4F82A]">2026 &amp; 2027</span>
+                </div>
+                <div class="px-4 py-2.5 bg-[#F7F7F3] border-b border-[#E5E5DF] flex items-center gap-2">
+                  <svg class="w-3.5 h-3.5 text-[#6B7073] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    id="states-nav-filter"
+                    type="text"
+                    placeholder="Filter states, cities, programs, or forms (e.g. NYC, CASDI, DE 4, TX)..."
+                    aria-label="Filter state calculators in menu"
+                    class="w-full bg-transparent font-mono text-xs text-[#0B0D0E] placeholder:text-[#7A7F82] focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    id="states-nav-filter-clear"
+                    aria-label="Clear menu state filter"
+                    class="hidden text-[#6B7073] hover:text-[#0B0D0E] cursor-pointer"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="p-4 grid grid-cols-3 gap-4 max-h-[360px] overflow-y-auto">
+                  {[
+                    { prefix: '0% Tax', items: tierA },
+                    { prefix: 'Flat Tax', items: tierB },
+                    { prefix: 'Progressive & DC', items: tierC },
+                  ].map((group) => (
+                    <div class="space-y-1.5" data-nav-tier-group>
+                      <p
+                        class="font-mono text-[11px] font-semibold text-[#54585A] sticky top-0 bg-white pb-1 border-b border-[#ECECE6]"
+                        data-nav-tier-count
+                        data-label-prefix={group.prefix}
+                      >
+                        {group.prefix} ({group.items.length})
+                      </p>
+                      <p class="hidden font-mono text-[11px] text-[#8A8F93] px-2 py-1" data-nav-tier-empty>
+                        No matches
+                      </p>
+                      <ul class="space-y-0.5">
+                        {group.items.map((st) => (
+                          <li data-nav-state-code={st.code}>
+                            <a
+                              href={`/paycheck-calculator/${st.slug}/`}
+                              title={`${st.primaryKeyword} (2026 & 2027)`}
+                              class="group flex items-center justify-between px-2 py-1 rounded-[2px] text-xs text-[#25282A] hover:bg-[#F3F3EE] hover:text-[#0B0D0E] transition-colors"
+                            >
+                              <span class="font-medium truncate group-hover:translate-x-0.5 transition-transform duration-150">
+                                {st.name}
+                              </span>
+                              <span class="font-mono text-[11px] text-[#6B7073] group-hover:text-[#0B0D0E] ml-1 shrink-0 transition-colors">
+                                {st.code}
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="/overtime-tax-calculator/"
+              aria-current={isOvertimeTipsActive ? 'page' : undefined}
+              class={navLinkClass(isOvertimeTipsActive)}
+            >
+              Overtime &amp; Tips
+            </a>
+
+            <a
+              href="/bonus-tax-calculator/"
+              aria-current={isBonusActive ? 'page' : undefined}
+              class={navLinkClass(isBonusActive)}
+            >
+              Bonus Tax
+            </a>
+
+            <a
+              href="/compare/"
+              aria-current={isCompareActive ? 'page' : undefined}
+              class={navLinkClass(isCompareActive)}
+            >
+              Compare
+            </a>
+
+            <a
+              href="/methodology/"
+              aria-current={isMethodologyActive ? 'page' : undefined}
+              class={navLinkClass(isMethodologyActive)}
+            >
+              IRS Tables
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              id="quick-search-open"
+              aria-label="Open quick search (Command K)"
+              class="warp-btn-press inline-flex items-center gap-2 px-2.5 py-2 rounded-[3px] border border-[#D4D4CC] bg-white hover:border-[#0B0D0E] text-xs font-mono text-[#4D5154] hover:text-[#0B0D0E] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0D0E]"
+            >
+              <svg class="w-3.5 h-3.5 text-[#54585A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <span class="hidden xl:inline">Search</span>
+              <kbd class="hidden xl:inline-block px-1 py-0.5 text-[10px] bg-[#F2F2EC] border border-[#DCDCD5] rounded-[2px] text-[#54585A]">
+                ⌘K
+              </kbd>
+            </button>
+            <a
+              href="/pay-stub-calculator/"
+              aria-current={isPayStubActive ? 'page' : undefined}
+              class={`group warp-btn-press hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-medium rounded-[3px] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#0B0D0E] ${
+                isPayStubActive
+                  ? 'bg-[#0B0D0E] text-[#C4F82A] ring-1 ring-[#C4F82A]'
+                  : 'bg-[#0B0D0E] text-[#FCFCFA] hover:bg-[#1E2224]'
+              }`}
+            >
+              Verify Stub
+              <svg class="w-3.5 h-3.5 text-[#C4F82A] transition-transform duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu-drawer"
+              class="warp-btn-press lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[3px] text-[#0B0D0E] hover:bg-[#EFEFE9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0D0E] cursor-pointer"
+            >
+              <svg id="mobile-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="4" x2="20" y1="12" y2="12" />
+                <line x1="4" x2="20" y1="6" y2="6" />
+                <line x1="4" x2="20" y1="18" y2="18" />
+              </svg>
+              <svg id="mobile-icon-close" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <nav
+          id="mobile-menu-drawer"
+          aria-label="Mobile Navigation"
+          class="hidden warp-panel-enter lg:hidden bg-white border-b border-[#DCDCD5] px-4 py-4 space-y-1 shadow-md"
+        >
+          <a href="/" class="block px-3 py-2.5 rounded-[3px] text-sm font-medium text-[#0B0D0E] hover:bg-[#F3F3EE] transition-colors">
+            Paycheck Calculator
+          </a>
+          <div>
+            <button
+              type="button"
+              id="mobile-states-toggle"
+              aria-expanded="false"
+              aria-controls="mobile-states-panel"
+              class="w-full flex items-center justify-between px-3 py-2.5 rounded-[3px] text-sm font-medium text-[#0B0D0E] hover:bg-[#F3F3EE] transition-colors cursor-pointer"
+            >
+              <span>State Calculators (50 States + DC)</span>
+              <svg id="mobile-states-chevron" class="w-4 h-4 text-[#54585A] transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div id="mobile-states-panel" class="hidden mt-1 mb-2 p-2 bg-[#F7F7F3] border border-[#E5E5DF] rounded-[3px] space-y-2">
+              <div class="relative">
+                <svg class="w-3.5 h-3.5 text-[#6B7073] absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="mobile-states-filter"
+                  type="text"
+                  placeholder="Filter states, cities, or forms (e.g. NYC, CASDI, TX)..."
+                  aria-label="Filter mobile state calculators"
+                  class="w-full pl-7 pr-2 py-1.5 bg-white border border-[#D4D4CC] rounded-[2px] font-mono text-xs text-[#0B0D0E] focus:outline-none focus:border-[#0B0D0E]"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-1 max-h-60 overflow-y-auto">
+                {allStates.map((st) => (
+                  <a
+                    href={`/paycheck-calculator/${st.slug}/`}
+                    data-nav-state-code={st.code}
+                    class="flex items-center justify-between px-2 py-1.5 rounded-[2px] text-xs text-[#25282A] hover:bg-white hover:text-[#0B0D0E]"
+                  >
+                    <span class="truncate">{st.name}</span>
+                    <span class="font-mono text-[10px] text-[#6B7073] ml-1">{st.code}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+          {[
+            { label: 'Hourly Paycheck Calculator', path: '/hourly-paycheck-calculator/' },
+            { label: 'Net-to-Gross Salary Calculator', path: '/net-to-gross-calculator/' },
+            { label: '1099 vs. W-2 Tax Calculator', path: '/1099-vs-w2-calculator/' },
+            { label: 'OBBBA Overtime Tax', path: '/overtime-tax-calculator/' },
+            { label: 'No Tax on Tips', path: '/tip-tax-calculator/' },
+            { label: 'Bonus Tax (22% vs. Aggregate)', path: '/bonus-tax-calculator/' },
+            { label: 'Compare Job Offers', path: '/compare/' },
+            { label: 'IRS Methodology & Tables', path: '/methodology/' },
+          ].map((item) => (
+            <a
+              href={item.path}
+              class="block px-3 py-2.5 rounded-[3px] text-sm font-medium text-[#0B0D0E] hover:bg-[#F3F3EE] transition-colors"
+            >
+              {item.label}
+            </a>
+          ))}
+          <div class="pt-3 border-t border-[#ECECE6]">
+            <a
+              href="/pay-stub-calculator/"
+              class="warp-btn-press block w-full text-center px-4 py-2.5 text-xs font-mono font-semibold text-[#C4F82A] bg-[#0B0D0E] rounded-[3px]"
+            >
+              Verify Real Paycheck
+            </a>
+          </div>
+        </nav>
+
+        <!-- Minimal GPU-composited scroll progress hairline -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden">
+          <div
+            id="scroll-progress-bar"
+            style="transform: scaleX(0); transform-origin: left;"
+            class="h-full w-full bg-[#C4F82A] will-change-transform"
+          />
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main
+        id="main-content"
+        tabindex="-1"
+        class="flex-1 w-full max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-9 focus:outline-none"
+      >
+        <div class="warp-page-enter">
+          <slot />
+        </div>
+      </main>
+
+      <!-- Warp Blueprint Rule Matrix + Clean Footer -->
+      <footer class="bg-white border-t border-[#D4D4CC] mt-20">
+        <div class="border-b border-[#E5E5DF] bg-[#F7F7F3]">
+          <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
+            <div class="flex items-center justify-between lg:justify-start lg:gap-3 lg:border-r lg:border-[#DCDCD5] lg:pr-4">
+              <span class="text-[#54585A]">FEDERAL RULES</span>
+              <span class="font-semibold text-[#0B0D0E]">2026 / 2027</span>
+            </div>
+            <div class="flex items-center justify-between lg:justify-start lg:gap-3 lg:border-r lg:border-[#DCDCD5] lg:pr-4">
+              <span class="text-[#54585A]">SS WAGE CAP</span>
+              <span class="font-semibold text-[#0B0D0E]">$184.5K / $192.3K</span>
+            </div>
+            <div class="flex items-center justify-between lg:justify-start lg:gap-3 lg:border-r lg:border-[#DCDCD5] lg:pr-4">
+              <span class="text-[#54585A]">COVERAGE</span>
+              <span class="font-semibold text-[#0B0D0E]">50 STATES + DC</span>
+            </div>
+            <div class="flex items-center justify-between lg:justify-start lg:gap-3">
+              <span class="text-[#54585A]">EXECUTION</span>
+              <span class="font-semibold text-[#0B0D0E] underline decoration-[#C4F82A] decoration-2 underline-offset-4">
+                BROWSER LOCAL
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div class="md:col-span-4 space-y-3">
+              <p class="font-blueprint text-lg font-bold tracking-tight text-[#0B0D0E]">
+                PAYCHECK STUDIO
+              </p>
+              <p class="text-sm text-[#4D5154] leading-relaxed max-w-sm">
+                Independent 2026 &amp; 2027 federal, state, and local paycheck analysis workbench. All calculations execute deterministically in your browser with zero server storage.
+              </p>
+              <p class="text-xs font-mono text-[#6B7073]">
+                IRS Rev. Proc. 2025-32 · Rev. Proc. 2026-35 · Notice 2026-66
+              </p>
+            </div>
+
+            <div class="md:col-span-3 space-y-3">
+              <h2 class="font-mono text-xs font-semibold text-[#54585A]">
+                [ calculators &amp; modules ]
+              </h2>
+              <ul class="space-y-2 text-sm text-[#4D5154]">
+                <li><a href="/" class="hover:text-[#0B0D0E]">US Paycheck Calculator</a></li>
+                <li><a href="/hourly-paycheck-calculator/" class="hover:text-[#0B0D0E]">Hourly Paycheck Calculator</a></li>
+                <li><a href="/net-to-gross-calculator/" class="hover:text-[#0B0D0E]">Net-to-Gross Salary Calculator</a></li>
+                <li><a href="/pay-stub-calculator/" class="hover:text-[#0B0D0E]">Pay Stub Calculator &amp; Verifier</a></li>
+                <li><a href="/1099-vs-w2-calculator/" class="hover:text-[#0B0D0E]">1099 vs. W-2 Tax Calculator</a></li>
+                <li><a href="/overtime-tax-calculator/" class="hover:text-[#0B0D0E]">Overtime Tax Calculator (No Tax on Overtime)</a></li>
+                <li><a href="/tip-tax-calculator/" class="hover:text-[#0B0D0E]">No Tax on Tips Calculator</a></li>
+                <li><a href="/bonus-tax-calculator/" class="hover:text-[#0B0D0E]">Bonus Tax Calculator (22% vs. Aggregate)</a></li>
+                <li><a href="/compare/" class="hover:text-[#0B0D0E]">Job Offer &amp; Relocation Salary Calculator</a></li>
+              </ul>
+            </div>
+
+            <div class="md:col-span-5 space-y-3">
+              <h2 class="font-mono text-xs font-semibold text-[#54585A]">
+                [ all 50 states + dc calculators ]
+              </h2>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-1 text-xs text-[#4D5154]">
+                {allStates.map((st) => (
+                  <a
+                    href={`/paycheck-calculator/${st.slug}/`}
+                    title={`${st.primaryKeyword} (2026 & 2027)`}
+                    class="hover:text-[#0B0D0E] truncate transition-colors py-0.5"
+                  >
+                    {st.name} ({st.code})
+                  </a>
+                ))}
+              </div>
+              <div class="pt-4 border-t border-[#ECECE6] space-y-2">
+                <h3 class="font-mono text-[11px] font-semibold text-[#54585A]">
+                  [ major city local tax presets ]
+                </h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-1 text-xs text-[#4D5154]">
+                  {CITY_LANDING_PAGES.map((city) => {
+                    const parentState = allStates.find((st) => st.code === city.stateCode);
+                    const href = parentState
+                      ? `/paycheck-calculator/${parentState.slug}/?loc=${encodeURIComponent(city.localId)}`
+                      : `/paycheck-calculator/${city.stateCode.toLowerCase()}/?loc=${encodeURIComponent(city.localId)}`;
+                    return (
+                      <a
+                        href={href}
+                        title={`${city.primaryKeyword} (2026 & 2027)`}
+                        class="hover:text-[#0B0D0E] truncate transition-colors py-0.5"
+                      >
+                        {city.shortName}
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-6 border-t border-[#E5E5DF] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#6B7073]">
+            <p>
+              For educational estimation only — not legal or CPA tax advice. Verify final figures against your W-2 and IRS filings.
+            </p>
+            <div class="flex flex-wrap items-center gap-5 shrink-0 font-mono font-medium">
+              <a href="/methodology/" class="hover:text-[#0B0D0E]">Methodology</a>
+              <a href="/about/" class="hover:text-[#0B0D0E]">About</a>
+              <a href="/privacy/" class="hover:text-[#0B0D0E]">Privacy Policy</a>
+              <a href="/terms/" class="hover:text-[#0B0D0E]">Terms</a>
+              <a href="/contact/" class="hover:text-[#0B0D0E]">Contact</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <!-- Global Quick Search Modal (⌘K / /) -->
+      <div
+        id="quick-search-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Quick search calculators, states, and tax rules"
+        class="hidden fixed inset-0 z-50 items-start justify-center bg-[#0B0D0E]/55 backdrop-blur-[2px] px-4 pt-[10vh]"
+      >
+        <div class="w-full max-w-xl bg-white border border-[#0B0D0E] rounded-[4px] shadow-[0_24px_64px_-16px_rgba(11,13,14,0.45)] overflow-hidden">
+          <div class="px-4 py-3 bg-[#0B0D0E] text-white flex items-center justify-between font-mono text-[11px]">
+            <span>[ quick search · {ALL_CANONICAL_PATHS.length} pages, 50 states + dc, 12 city presets &amp; irs forms ]</span>
+            <button
+              type="button"
+              id="quick-search-close"
+              aria-label="Close quick search"
+              class="text-[#9FA4A8] hover:text-[#C4F82A] cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="px-4 py-3 border-b border-[#E5E5DF] flex items-center gap-2.5 bg-[#FCFCFA]">
+            <svg class="w-4 h-4 text-[#54585A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="quick-search-input"
+              type="text"
+              placeholder="Search 1099, hourly, net to gross, NYC, CASDI, DE 4, HSA, Texas..."
+              aria-label="Search all calculators and states"
+              class="w-full bg-transparent text-sm text-[#0B0D0E] placeholder:text-[#7A7F82] focus:outline-none"
+            />
+            <button
+              type="button"
+              id="quick-search-clear"
+              aria-label="Clear search text"
+              class="hidden text-[#6B7073] hover:text-[#0B0D0E] cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+          <ul id="quick-search-results" class="max-h-[360px] overflow-y-auto divide-y divide-[#ECECE6]"></ul>
+          <div class="px-4 py-2 bg-[#F7F7F3] border-t border-[#E5E5DF] flex items-center justify-between font-mono text-[10px] text-[#6B7073]">
+            <span>↑↓ Navigate · Enter Open · Esc Close</span>
+            <span>100% Local Search</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      import { initHeaderInteractions } from '../lib/headerInteractions';
+      initHeaderInteractions();
+    </script>
+  </body>
+</html>

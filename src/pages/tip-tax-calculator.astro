@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { TipTaxIsland } from '../views/PageIslands';
+---
+
+<BaseLayout route={{ page: 'tips' }}>
+  <TipTaxIsland client:load />
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+import TrustRelatedModules from '../components/TrustRelatedModules.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout route={{ page: 'terms' }}>
+  <div class="space-y-8 max-w-3xl">
+    <div class="pb-6 border-b border-[#D4D4CC] space-y-2">
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#54585A]">
+        [ spec. 04 — Educational Estimate Terms &amp; Disclaimer ]
+      </p>
+      <h1 class="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E]">
+        Terms of Use &amp; Tax Disclaimer
+      </h1>
+    </div>
+
+    <div class="bg-white border border-[#D4D4CC] rounded-[4px] p-6 space-y-5 text-sm text-[#2B3033] leading-relaxed">
+      <section class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          1. Educational Estimates Only — Not Tax or Legal Advice
+        </h2>
+        <p>
+          US Paycheck Studio provides deterministic payroll withholding and annual tax estimates strictly for educational planning, offer comparison, and pay-stub reconciliation. Nothing on this site constitutes legal, CPA, accounting, fiduciary, or tax-filing advice. Verify final liabilities with your employer payroll department, a qualified CPA, and official IRS, SSA, and state revenue filings.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          2. Verification Holds &amp; Rule Freshness Policy
+        </h2>
+        <p>
+          Each jurisdiction and tax year carries an explicit verification status. When an official tax notice is pending audit, a rule manifest expires past its 14-day freshness window, or a jurisdiction scope is placed on hold, the studio intentionally hides take-home pay figures and disables CSV/print exports for that scope rather than displaying unverified estimates.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          3. Browser-Local Execution &amp; No Warranty
+        </h2>
+        <p>
+          All calculations run locally in your browser without accounts or server storage. While we audit formulas against primary IRS, SSA, and state publications and maintain golden regression tests, the service is provided &ldquo;as is&rdquo; without express or implied warranties of completeness or fitness for a specific tax filing position.
+        </p>
+      </section>
+
+      <section class="space-y-2 pt-2 border-t border-[#ECECE6]">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          4. Permissible Use &amp; Source Attribution
+        </h2>
+        <p>
+          You may export CSV summaries and print pay-stub previews generated from your own scenarios for personal or internal HR review. Automated bulk scraping or redistribution of proprietary editorial state dossiers without attribution is prohibited.
+        </p>
+      </section>
+    </div>
+
+    <TrustRelatedModules />
+  </div>
+</BaseLayout>

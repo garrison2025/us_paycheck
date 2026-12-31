@@ -1,0 +1,86 @@
+---
+import TrustRelatedModules from '../components/TrustRelatedModules.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const popularLinks = [
+  { label: 'California Paycheck Calculator (CA)', href: '/paycheck-calculator/california/' },
+  { label: 'Texas Paycheck Calculator (TX)', href: '/paycheck-calculator/texas/' },
+  { label: 'New York & NYC Paycheck Calculator (NY)', href: '/paycheck-calculator/new-york/' },
+  { label: 'Pennsylvania & Philadelphia (PA)', href: '/paycheck-calculator/pennsylvania/' },
+  { label: 'Bonus Tax Calculator (22% vs Aggregate)', href: '/bonus-tax-calculator/' },
+  { label: 'Overtime Tax Calculator (OBBBA)', href: '/overtime-tax-calculator/' },
+];
+---
+
+<BaseLayout route={{ page: 'not-found', path: '/404/' }}>
+  <div class="space-y-8 max-w-3xl">
+    <div class="pb-6 border-b border-[#D4D4CC] space-y-2.5">
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#54585A]">
+        [ err. 404 — route not found ]
+      </p>
+      <h1 class="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E]">
+        Calculator Page Not Found
+      </h1>
+      <p class="text-sm text-[#4D5154] leading-relaxed">
+        No calculator or tax schedule exists at{' '}
+        <code
+          id="not-found-path"
+          class="font-mono text-xs px-1.5 py-0.5 bg-[#F2F2EC] border border-[#D4D4CC] rounded-[2px] text-[#0B0D0E]"
+        >
+          /404/
+        </code>
+        . Use the links below to open the main workbench or a verified 2026–2027 state calculator.
+      </p>
+    </div>
+
+    <div class="bg-white border border-[#D4D4CC] rounded-[4px] p-6 space-y-5">
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href="/"
+          class="warp-btn-press inline-flex items-center gap-2 px-4 py-2.5 rounded-[3px] bg-[#0B0D0E] text-[#C4F82A] hover:bg-[#1C2023] font-mono text-xs font-semibold"
+        >
+          <span>Open US Paycheck Calculator</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+          </svg>
+        </a>
+        <a
+          href="/compare/"
+          class="warp-btn-press inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[3px] border border-[#D4D4CC] bg-[#FCFCFA] hover:border-[#0B0D0E] font-mono text-xs font-medium text-[#0B0D0E]"
+        >
+          <span>Compare 50 States + DC</span>
+        </a>
+      </div>
+
+      <div class="pt-4 border-t border-[#ECECE6] space-y-2.5">
+        <p class="font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
+          Popular Verified Calculators
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+          {popularLinks.map((item) => (
+            <a
+              href={item.href}
+              class="flex items-center justify-between px-3 py-2 rounded-[3px] border border-[#E5E5DF] bg-[#FCFCFA] hover:border-[#0B0D0E] text-[#0B0D0E] transition-colors"
+            >
+              <span>{item.label}</span>
+              <svg class="w-3 h-3 shrink-0 text-[#54585A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <TrustRelatedModules />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var el = document.getElementById('not-found-path');
+      if (el && window.location && window.location.pathname) {
+        el.textContent = window.location.pathname;
+      }
+    })();
+  </script>
+</BaseLayout>

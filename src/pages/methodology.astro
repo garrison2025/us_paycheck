@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { MethodologyIsland } from '../views/PageIslands';
+---
+
+<BaseLayout route={{ page: 'methodology' }}>
+  <MethodologyIsland client:load />
+</BaseLayout>

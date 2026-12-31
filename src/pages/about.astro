@@ -1,0 +1,64 @@
+---
+import TrustRelatedModules from '../components/TrustRelatedModules.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout route={{ page: 'about' }}>
+  <div class="space-y-8 max-w-3xl">
+    <div class="pb-6 border-b border-[#D4D4CC] space-y-2">
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#54585A]">
+        [ spec. 02 — Independent Financial Engineering ]
+      </p>
+      <h1 class="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E]">
+        About Paycheck Studio
+      </h1>
+    </div>
+
+    <div class="bg-white border border-[#D4D4CC] rounded-[4px] p-6 space-y-5 text-sm text-[#2B3033] leading-relaxed">
+      <section class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          Dual-Engine Payroll &amp; Annual Tax Architecture
+        </h2>
+        <p>
+          US Paycheck Studio is a browser-local compensation analysis workbench engineered for employees, independent contractors, job seekers, and payroll reviewers across all 50 US states and Washington, D.C. Rather than collapsing payroll into a single rough average, the studio executes two independent pure-function engines: an IRS Pub 15-T Payroll Withholding Engine and an IRS Rev. Proc. Annual Tax Liability Engine, alongside a Schedule C 1099 self-employment tax engine and an interstate reciprocity &amp; resident tax credit engine.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          Strict Tax-Year Isolation &amp; Layer 4 Conformity
+        </h2>
+        <p>
+          Every tax year (2026 and 2027) is stored in strictly isolated, versioned rule schemas audited against primary IRS, SSA, and state Department of Revenue publications. Unverified tax years never silently fall back to prior-year tables, and federal tax breaks—such as OBBBA qualified overtime/tip deductions or pre-tax HSA deferrals—never leak into non-conforming states like California, New Jersey, Georgia, or New York.
+        </p>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          Independent Golden Reference Verification
+        </h2>
+        <p>
+          All calculations are verified against automated regression suites covering Social Security mid-year wage caps ($184,500 in 2026; $192,300 in 2027), Additional Medicare divergence, date-versioned Philadelphia Wage Tax transitions, California and New Jersey HSA state add-backs, independent 401(k) and 457(b) deferral pools, Section 125 FICA exemptions, Section 199A QBI deductions, and multi-state reciprocity &amp; resident tax credit rules.
+        </p>
+      </section>
+
+      <section class="space-y-2 pt-2 border-t border-[#ECECE6]">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          Contact &amp; Rule Corrections
+        </h2>
+        <p>
+          To report a state or local tax table update, statutory citation correction, or technical issue, email{' '}
+          <a
+            href="mailto:hello@uspaycheckstudio.com"
+            class="font-mono text-xs font-semibold text-[#0B0D0E] underline decoration-[#C4F82A] decoration-2 underline-offset-4"
+          >
+            hello@uspaycheckstudio.com
+          </a>
+          . For educational estimation only—this tool does not provide legal, CPA, or tax filing advice.
+        </p>
+      </section>
+    </div>
+
+    <TrustRelatedModules />
+  </div>
+</BaseLayout>

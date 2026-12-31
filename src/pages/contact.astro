@@ -1,0 +1,72 @@
+---
+import TrustRelatedModules from '../components/TrustRelatedModules.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const configuredEmail = String(
+  import.meta.env.PUBLIC_CONTACT_EMAIL || import.meta.env.VITE_CONTACT_EMAIL || ''
+).trim();
+---
+
+<BaseLayout route={{ page: 'contact' }}>
+  <div class="space-y-8 max-w-3xl">
+    <div class="pb-6 border-b border-[#D4D4CC] space-y-2">
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#54585A]">
+        [ spec. 05 — Rule Corrections &amp; Technical Feedback ]
+      </p>
+      <h1 class="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E]">
+        Contact &amp; Tax Rule Corrections
+      </h1>
+    </div>
+
+    <div class="bg-white border border-[#D4D4CC] rounded-[4px] p-6 space-y-5 text-sm text-[#2B3033] leading-relaxed">
+      <section class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          Report an Official Tax Table Update
+        </h2>
+        <p>
+          To keep federal, state, and municipal calculations accurate, we accept correction reports accompanied by a primary government source (IRS Rev. Proc., Notice, Pub 15-T, SSA announcement, or state Department of Revenue withholding bulletin) and the effective pay-date range.
+        </p>
+        <ul class="list-disc pl-5 space-y-1 text-[#4D5154]">
+          <li>Jurisdiction, locality (if applicable), and affected tax year (2026 or 2027)</li>
+          <li>Direct URL to the official government PDF or statutory notice</li>
+          <li>Reproducible anonymized inputs (never email real SSNs, W-2 PDFs, or personal bank statements)</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2 pt-2 border-t border-[#ECECE6]">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          Submission Channel
+        </h2>
+        {configuredEmail ? (
+          <p>
+            Email rule corrections and technical feedback to{' '}
+            <a
+              href={`mailto:${configuredEmail}`}
+              class="font-mono text-xs font-semibold text-[#0B0D0E] underline decoration-[#C4F82A] decoration-2 underline-offset-4"
+            >
+              {configuredEmail}
+            </a>
+            .
+          </p>
+        ) : (
+          <p>
+            A live domain mailbox is published here once the production custom domain is connected. For source citations, verification dates, and current 2026–2027 rule status while reviewing locally, inspect the{' '}
+            <a
+              href="/methodology/"
+              class="font-medium text-[#0B0D0E] underline underline-offset-4"
+            >
+              IRS Tax Tables &amp; Methodology
+            </a>{' '}
+            page or{' '}
+            <code class="font-mono text-xs px-1 py-0.5 bg-[#F2F2EC] rounded-[2px]">
+              /rule-manifest.json
+            </code>
+            .
+          </p>
+        )}
+      </section>
+    </div>
+
+    <TrustRelatedModules />
+  </div>
+</BaseLayout>

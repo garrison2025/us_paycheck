@@ -95,10 +95,10 @@ function runPrivacyRedlineGate(): void {
     { label: 'Third-party analytics SDK', regex: /\b(mixpanel|amplitude|posthog|segment)\b/i },
   ];
 
-  const srcFiles = walkFiles(path.resolve(process.cwd(), 'src'), ['.ts', '.tsx']).filter(
+  const srcFiles = walkFiles(path.resolve(process.cwd(), 'src'), ['.ts', '.tsx', '.astro']).filter(
     (f) => !f.endsWith('.test.ts')
   );
-  const filesToScan = [...srcFiles, path.resolve(process.cwd(), 'index.html')];
+  const filesToScan = [...srcFiles];
 
   for (const filePath of filesToScan) {
     const content = fs.readFileSync(filePath, 'utf8');
@@ -402,6 +402,19 @@ function runSitemapAndPrerenderGate(): void {
     check(/<h1[\s>][\s\S]*?<\/h1>/i.test(html), `${routePath}: missing prerendered <h1> in raw HTML`);
     check(!html.includes('<div id="root"></div>'), `${routePath}: #root is empty (prerendering failed)`);
 
+    // Astro architecture gate: trust pages must stay pure zero-React static HTML
+    if (
+      routePath === '/about/' ||
+      routePath === '/privacy/' ||
+      routePath === '/terms/' ||
+      routePath === '/contact/'
+    ) {
+      check(
+        !html.includes('<astro-island'),
+        `${routePath}: trust page must be pure zero-React static HTML (no <astro-island>)`
+      );
+    }
+
     if (route.page === 'state') {
       const normalizedHtml = html.replace(/<!--\s*-->/g, '');
       const dossier = getStateDossier(route.stateCode, 2026);
@@ -431,7 +444,7 @@ function runSitemapAndPrerenderGate(): void {
   if (fs.existsSync(notFoundFile)) {
     const html404 = fs.readFileSync(notFoundFile, 'utf8');
     check(
-      /<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*\/>/i.test(html404),
+      /<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*\/?>/i.test(html404),
       'dist/404.html: missing noindex, nofollow robots meta tag'
     );
     check(
@@ -441,6 +454,18 @@ function runSitemapAndPrerenderGate(): void {
     check(
       !html404.includes('"@type":"WebApplication"') && !html404.includes('"@type": "WebApplication"'),
       'dist/404.html: must NOT emit homepage WebApplication JSON-LD on 404 error page'
+    );
+  }
+
+  // Verify Astro eliminated stateDossiersA/B prose from client-side JS bundles
+  const assetFiles = walkFiles(path.join(distDir, 'assets'), ['.js']);
+  for (const assetFile of assetFiles) {
+    const content = fs.readFileSync(assetFile, 'utf8');
+    check(
+      !content.includes('Pay Stub Audit Checkpoints') &&
+        !content.includes('state-dossiers-a') &&
+        !content.includes('state-dossiers-b'),
+      `Client JS bundle ${path.basename(assetFile)} must not contain static state dossier prose`
     );
   }
 }

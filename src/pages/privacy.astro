@@ -1,0 +1,97 @@
+---
+import TrustRelatedModules from '../components/TrustRelatedModules.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ALL_CANONICAL_PATHS } from '../lib/router';
+---
+
+<BaseLayout route={{ page: 'privacy' }}>
+  <div class="space-y-8 max-w-3xl">
+    <div class="pb-6 border-b border-[#D4D4CC] space-y-2">
+      <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#54585A]">
+        [ spec. 03 — Zero Financial Telemetry · 100% Local Computation ]
+      </p>
+      <h1 class="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E]">
+        Privacy Policy
+      </h1>
+    </div>
+
+    <div class="bg-white border border-[#D4D4CC] rounded-[4px] p-6 space-y-5 text-sm text-[#2B3033] leading-relaxed">
+      <div class="flex items-start gap-3 p-4 rounded-[3px] bg-[#0B0D0E] text-white">
+        <svg class="w-5 h-5 text-[#C4F82A] shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+        <div class="space-y-1">
+          <p class="font-semibold text-white">Your Salary &amp; Tax Figures Never Leave Your Device</p>
+          <p class="text-xs text-[#C5C9CC]">
+            US Paycheck Studio runs zero backend databases and makes zero API calls with your financial inputs. Every calculation executes deterministically inside your browser.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">Strict Privacy Redline</h2>
+        <p>
+          We prohibit transmitting any personal financial parameters—including annual salary, hourly rate, overtime, tips, bonuses, W-4 withholding elections, YTD Social Security or Medicare wages, retirement contributions, or real pay stub amounts—to analytics platforms, logging pipelines, or third-party servers.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">Optional Local Browser Storage (Saved Scenarios)</h2>
+        <p>
+          If you choose to use the <strong>Saved Scenarios</strong> feature, up to 8 scenario snapshots are stored strictly inside your own browser&apos;s <code class="font-mono text-xs px-1 py-0.5 bg-[#F2F2EC] rounded-[2px]">localStorage</code> on your device. Saved scenarios are never transmitted to any server or third party and can be deleted individually at any time or cleared via your browser&apos;s site-data settings.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">No Accounts Required</h2>
+        <p>
+          All {ALL_CANONICAL_PATHS.length} pages and tools—including 50-state + DC paycheck calculators, 1099 vs. W-2 modeling, pay stub diagnostics, and multi-offer comparisons—operate anonymously without login, email capture, or cloud storage.
+        </p>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">
+          Display Advertising &amp; Cookies (Google AdSense)
+        </h2>
+        <p>
+          To keep US Paycheck Studio free without paywalls or accounts, we may display third-party advertisements (such as Google AdSense). Third-party vendors, including Google, use cookies or similar identifiers to serve ads based on a visitor&apos;s prior visits to this or other websites. Your salary, tax, and pay stub inputs are never shared with ad networks or embedded in ad requests. You may opt out of personalized advertising at any time via{' '}
+          <a
+            href="https://adssettings.google.com/"
+            target="_blank"
+            rel="noreferrer"
+            class="underline underline-offset-4 text-[#0B0D0E] font-medium"
+          >
+            Google Ads Settings
+          </a>{' '}
+          or{' '}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noreferrer"
+            class="underline underline-offset-4 text-[#0B0D0E] font-medium"
+          >
+            aboutads.info
+          </a>
+          .
+        </p>
+      </div>
+
+      <div class="space-y-2 pt-2 border-t border-[#ECECE6]">
+        <h2 class="font-blueprint text-xl font-bold text-[#0B0D0E]">Privacy Contact</h2>
+        <p>
+          Questions about this policy can be directed to{' '}
+          <a
+            href="mailto:hello@uspaycheckstudio.com"
+            class="font-mono text-xs font-semibold text-[#0B0D0E] underline decoration-[#C4F82A] decoration-2 underline-offset-4"
+          >
+            hello@uspaycheckstudio.com
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+
+    <TrustRelatedModules />
+  </div>
+</BaseLayout>

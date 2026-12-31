@@ -36,8 +36,8 @@ import { CITY_LANDING_PAGES, getCityPageBySlug } from '../tax/cityPages';
 import { getLocalOptionById, getLocalOptionsForState, getWorkLocalOptionsForState } from '../tax/locals';
 import { evaluateReciprocityRule, NO_INCOME_TAX_STATES } from '../tax/reciprocity';
 import { getAllStates, getStateRules } from '../tax/states';
-import { readInitialBonusParams } from '../../pages/BonusTaxPage';
-import { readInitialOvertimeParams, readInitialTipParams } from '../../pages/OvertimeTipsPages';
+import { readInitialBonusParams } from '../../views/BonusTaxPage';
+import { readInitialOvertimeParams, readInitialTipParams } from '../../views/OvertimeTipsPages';
 
 test('Cross-state work-city local tax: NJ resident working in Philadelphia Non-Resident pays $0 PA state tax via REV-419 + 3.425% Philly wage tax', () => {
   const input = createDefaultPaycheckInput({
@@ -606,15 +606,31 @@ test('Regression (Audit 2 #5): ComparePage cross-state summary exposes workLocal
   assert.ok(yonkers.workLocalLabelApplied && yonkers.workLocalLabelApplied.includes('Yonkers'));
 });
 
-test('Regression (Audit 2 #6 & Audit 4 #6): index.html includes canonical, og:url, og:image, twitter:image, summary_large_image, and real 1200x630 PNG asset', () => {
-  const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
-  assert.ok(html.includes('<link rel="canonical" href="https://uspaycheckstudio.com/" />'));
-  assert.ok(html.includes('<meta property="og:url" content="https://uspaycheckstudio.com/" />'));
-  assert.ok(html.includes('<meta property="og:image" content="https://uspaycheckstudio.com/og-card.png" />'));
-  assert.ok(html.includes('<meta property="og:image:width" content="1200" />'));
-  assert.ok(html.includes('<meta property="og:image:height" content="630" />'));
-  assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image" />'));
-  assert.ok(html.includes('<meta name="twitter:image" content="https://uspaycheckstudio.com/og-card.png" />'));
+test('Regression (Audit 2 #6 & Audit 4 #6): BaseLayout.astro and built dist/index.html include canonical, og:url, og:image, twitter:image, summary_large_image, and real 1200x630 PNG asset', () => {
+  const layoutSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/layouts/BaseLayout.astro'),
+    'utf8'
+  );
+  assert.ok(layoutSrc.includes('<link rel="canonical" href={canonicalUrl} />'));
+  assert.ok(layoutSrc.includes('property="og:url"'));
+  assert.ok(layoutSrc.includes('property="og:image" content={ogImageUrl}'));
+  assert.ok(layoutSrc.includes('<meta property="og:image:width" content="1200" />'));
+  assert.ok(layoutSrc.includes('<meta property="og:image:height" content="630" />'));
+  assert.ok(layoutSrc.includes('<meta name="twitter:card" content="summary_large_image" />'));
+  assert.ok(layoutSrc.includes('<meta name="twitter:image" content={ogImageUrl} />'));
+
+  const distIndexPath = path.resolve(process.cwd(), 'dist/index.html');
+  if (fs.existsSync(distIndexPath)) {
+    const html = fs.readFileSync(distIndexPath, 'utf8');
+    assert.ok(html.includes('<link rel="canonical" href="https://uspaycheckstudio.com/">') || html.includes('<link rel="canonical" href="https://uspaycheckstudio.com/" />'));
+    assert.ok(html.includes('property="og:url" content="https://uspaycheckstudio.com/"'));
+    assert.ok(html.includes('property="og:image" content="https://uspaycheckstudio.com/og-card.png"'));
+    assert.ok(html.includes('property="og:image:width" content="1200"'));
+    assert.ok(html.includes('property="og:image:height" content="630"'));
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
+    assert.ok(html.includes('name="twitter:image" content="https://uspaycheckstudio.com/og-card.png"'));
+  }
+
   const ogCardPath = path.resolve(process.cwd(), 'public/og-card.png');
   assert.ok(fs.existsSync(ogCardPath), 'public/og-card.png must exist');
   const buf = fs.readFileSync(ogCardPath);
@@ -856,7 +872,7 @@ test('Regression (Audit 3 #5): Cross-state UI labels reflect both work and resid
     'utf8'
   );
   const compareSrc = fs.readFileSync(
-    path.resolve(process.cwd(), 'src/pages/ComparePage.tsx'),
+    path.resolve(process.cwd(), 'src/views/ComparePage.tsx'),
     'utf8'
   );
   assert.ok(
@@ -934,7 +950,7 @@ test('Regression (Audit 4 #1): Pay Stub jurisdiction badge and CSV state tax lab
 
 test('Regression (Audit 4 #2): HomePage state-tier SlidingSwitch provides mobile-safe shortLabel to prevent 390px clipping', () => {
   const switchSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/SlidingSwitch.tsx'), 'utf8');
-  const homeSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf8');
+  const homeSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/views/StateDirectoryIsland.tsx'), 'utf8');
   assert.ok(switchSrc.includes('shortLabel?: string'));
   assert.ok(switchSrc.includes('sm:hidden'));
   assert.ok(homeSrc.includes('shortLabel: `Prog. (${tierC.length})`'));
@@ -952,15 +968,15 @@ test('Regression (Audit 4 #3): Shared matchesStateDirectoryQuery indexes cities,
   assert.ok(findCodes('WA Cares').includes('WA'), 'WA Cares should match WA');
   assert.ok(findCodes('TX').includes('TX'), 'TX should match TX');
 
-  // Verify both Layout.tsx and HomePage.tsx consume matchesStateDirectoryQuery (no dead searchIndex)
-  const layoutSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Layout.tsx'), 'utf8');
-  const homeSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/HomePage.tsx'), 'utf8');
+  // Verify both headerInteractions.ts and StateDirectoryIsland.tsx consume matchesStateDirectoryQuery (no dead searchIndex)
+  const layoutSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/lib/headerInteractions.ts'), 'utf8');
+  const homeSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/views/StateDirectoryIsland.tsx'), 'utf8');
   assert.ok(layoutSrc.includes('matchesStateDirectoryQuery'));
   assert.ok(homeSrc.includes('matchesStateDirectoryQuery'));
 });
 
 test('Regression (Audit 4 #4): BonusTaxPage IRS Pub 15 precondition checklist renders strictly in 1 -> 2 -> 3 order', () => {
-  const bonusSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/BonusTaxPage.tsx'), 'utf8');
+  const bonusSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/views/BonusTaxPage.tsx'), 'utf8');
   const idx1 = bonusSrc.indexOf('1. Separately Stated');
   const idx2 = bonusSrc.indexOf('2. Prior/Current Regular Wage Withholding');
   const idx3 = bonusSrc.indexOf('3. YTD Supplemental ($)');
@@ -1026,15 +1042,15 @@ test('Regression (Audit 5 #1): getLocalOptionById normalizes case and NYC contra
   assert.ok(nycComparison.w2.localTax > 3000, `Expected W-2 NYC local tax > $3,000, got ${nycComparison.w2.localTax}`);
   assert.ok(nycComparison.contractor.localTax > 3000, `Expected 1099 NYC local tax > $3,000, got ${nycComparison.contractor.localTax}`);
 
-  const contractorSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/ContractorPage.tsx'), 'utf8');
-  const intentSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/IntentLandingPages.tsx'), 'utf8');
+  const contractorSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/views/ContractorPage.tsx'), 'utf8');
+  const intentSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/views/IntentLandingPages.tsx'), 'utf8');
   assert.ok(!contractorSrc.includes("'ny_nyc'") && !contractorSrc.includes("'tx_none'"), 'ContractorPage must use uppercase localIds');
   assert.ok(!intentSrc.includes("'ny_nyc'") && !intentSrc.includes("'tx_none'"), 'IntentLandingPages must use uppercase localIds');
 });
 
 test('Regression (Audit 5 #2 & #3): HourlyPaycheckPage uses passive onActiveStateChange and IntentLandingPages guards reference tables', () => {
   const wbSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/PaycheckWorkbench.tsx'), 'utf8');
-  const intentSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/IntentLandingPages.tsx'), 'utf8');
+  const intentSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/views/IntentLandingPages.tsx'), 'utf8');
   assert.ok(wbSrc.includes('onActiveStateChange?: (stateCode: StateCode) => void;'));
   assert.ok(intentSrc.includes('onActiveStateChange={setActiveState}'));
   assert.ok(!intentSrc.includes('onStateChange={(code) => setActiveState(code)}'));
@@ -1044,8 +1060,8 @@ test('Regression (Audit 5 #2 & #3): HourlyPaycheckPage uses passive onActiveStat
 });
 
 test('Regression (Audit 5 #4 & #5): Layout Quick Search preserves ?loc= localId and ContractorPage keeps Billable Hours visible alongside Local Tax', () => {
-  const layoutSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/Layout.tsx'), 'utf8');
-  const contractorSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/ContractorPage.tsx'), 'utf8');
+  const layoutSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/lib/headerInteractions.ts'), 'utf8');
+  const contractorSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/views/ContractorPage.tsx'), 'utf8');
   assert.ok(layoutSrc.includes('resolveSearchEntryHref'));
   assert.ok(layoutSrc.includes('loc=${encodeURIComponent(entry.localId)}'));
   assert.ok(contractorSrc.includes('id="c1099-billable-hours"'));
