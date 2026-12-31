@@ -252,7 +252,7 @@ export function buildPhase2StatesForYear(
     LA: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://revenue.louisiana.gov/IndividualIncomeTax',
+      source_url: 'https://revenue.louisiana.gov/TaxManuals',
       source_label: 'Louisiana Department of Revenue (Act 11)',
       status: 'verified',
       code: 'LA',
@@ -444,7 +444,7 @@ export function buildPhase2StatesForYear(
     CT: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://portal.ct.gov/drs/individuals/individual-income-tax-portal',
+      source_url: 'https://portal.ct.gov/DRS/Withholding/Withholding-Forms',
       source_label: 'Connecticut DRS & CT Paid Leave Authority',
       status: 'verified',
       code: 'CT',
@@ -912,7 +912,7 @@ export function buildPhase2StatesForYear(
     MT: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://mtrevenue.gov/taxes/individual-income-tax/',
+      source_url: 'https://revenue.mt.gov/',
       source_label: 'Montana Department of Revenue',
       status: 'verified',
       code: 'MT',
@@ -1111,7 +1111,7 @@ export function buildPhase2StatesForYear(
     OH: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://tax.ohio.gov/individual/resources/annual-tax-rates',
+      source_url: 'https://tax.ohio.gov/business/ohio-business-taxes/employer-withholding',
       source_label: 'Ohio Department of Taxation (H.B. 96)',
       status: 'verified',
       code: 'OH',
@@ -1152,7 +1152,7 @@ export function buildPhase2StatesForYear(
     OK: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://oklahoma.gov/tax/individuals/income-tax.html',
+      source_url: 'https://oklahoma.gov/tax/individuals.html',
       source_label: 'Oklahoma Tax Commission (H.B. 2764)',
       status: 'verified',
       code: 'OK',
@@ -1373,7 +1373,7 @@ export function buildPhase2StatesForYear(
     VT: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://tax.vermont.gov/individuals/income-tax-rates',
+      source_url: 'https://tax.vermont.gov/business/withholding',
       source_label: 'Vermont Department of Taxes',
       status: 'verified',
       code: 'VT',
@@ -1475,7 +1475,7 @@ export function buildPhase2StatesForYear(
     WI: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx',
+      source_url: 'https://www.revenue.wi.gov/Pages/HTS/withhold.aspx',
       source_label: 'Wisconsin Department of Revenue',
       status: 'verified',
       code: 'WI',

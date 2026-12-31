@@ -468,7 +468,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
     NJ: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://www.nj.gov/treasury/taxation/njit.shtml',
+      source_url: 'https://www.nj.gov/treasury/taxation/individuals/git-rates.shtml',
       source_label: 'NJ Division of Taxation & Dept. of Labor',
       status: 'verified',
       code: 'NJ',
@@ -556,7 +556,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
     VA: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://www.tax.virginia.gov/individual-income-tax',
+      source_url: 'https://www.tax.virginia.gov/withholding-tax',
       source_label: 'Virginia Department of Taxation',
       status: 'verified',
       code: 'VA',

@@ -13,7 +13,7 @@
       "rateDecimal": "0",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.revenue.pa.gov/",
+      "sourceUrl": "https://www.pa.gov/agencies/revenue",
       "sourceIds": [
         "state-pa-primary",
         "state-pa-dor",
@@ -125,7 +125,7 @@
       "rateDecimal": null,
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.tax.ny.gov/pit/file/nyc_income_tax_rates.htm",
+      "sourceUrl": "https://www.tax.ny.gov/forms/withholding/pubs_and_bulletins.htm",
       "sourceIds": [
         "state-ny-primary",
         "state-ny-nyc-rates",
@@ -437,7 +437,7 @@
       "rateDecimal": "0",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://tax.ohio.gov/individual/resources/annual-tax-rates",
+      "sourceUrl": "https://tax.ohio.gov/business/ohio-business-taxes/employer-withholding",
       "sourceIds": [
         "state-oh-primary"
       ]

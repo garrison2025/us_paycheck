@@ -71,13 +71,20 @@ function isAllowedHost(urlString: string, allowedDomains: string[]): boolean {
 
 function normalizeRuleBody(rawHtml: string): string {
   return rawHtml
+    .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
+    .replace(/<form[\s\S]*?<\/form>/gi, ' ')
+    .replace(/<input[^>]*>/gi, ' ')
     .replace(/<header[\s\S]*?<\/header>/gi, ' ')
     .replace(/<nav[\s\S]*?<\/nav>/gi, ' ')
     .replace(/<footer[\s\S]*?<\/footer>/gi, ' ')
     .replace(/<aside[\s\S]*?<\/aside>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/\b(last\s+updated|today\s+is|generated\s+at)\b[^.|;\n]{0,48}/gi, ' ')
+    .replace(/\b\d{1,2}:\d{2}(:\d{2})?\s*(am|pm|utc|est|edt|cst|cdt|mst|mdt|pst|pdt)\b/gi, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -264,10 +271,12 @@ async function main(): Promise<void> {
       }
 
       const prevEntry = prev.hashes[source.sourceId];
+      let hasDrift = false;
       if (prevEntry) {
         const pdfChanged =
           JSON.stringify(prevEntry.linkedPdfs ?? []) !== JSON.stringify(linkedPdfs);
         if (prevEntry.sha256 !== sha256 || pdfChanged) {
+          hasDrift = true;
           changed.push({
             source,
             incidentKey,
@@ -278,12 +287,14 @@ async function main(): Promise<void> {
         }
       }
 
-      next.hashes[source.sourceId] = {
-        sha256,
-        linkedPdfs,
-        status: res.status,
-        checkedAt: new Date().toISOString(),
-      };
+      if (updateBaseline || !prevEntry || !hasDrift) {
+        next.hashes[source.sourceId] = {
+          sha256,
+          linkedPdfs,
+          status: res.status,
+          checkedAt: new Date().toISOString(),
+        };
+      }
       successCount += 1;
     } catch (err) {
       fetchErrors.push({
@@ -294,9 +305,8 @@ async function main(): Promise<void> {
     }
   }
 
-  if (updateBaseline || !fs.existsSync(SNAPSHOT_PATH) || Object.keys(prev.hashes).length === 0) {
-    fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8');
-  }
+  // Persist initial baseline or newly succeeded sources without overwriting unreviewed drift hashes
+  fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8');
 
   const canRefreshFreshness = changed.length === 0 && fetchErrors.length === 0 && successCount === registry.sources.length;
   const statusRecord = {

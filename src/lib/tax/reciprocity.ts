@@ -125,7 +125,7 @@ export const STATE_RECIPROCITY_AGREEMENTS: ReciprocityAgreement[] = [
     exemptResidenceStates: ['ND'],
     exemptionForm: 'Form MW-4',
     note: 'Montana exempts North Dakota residents from MT state withholding upon filing Form MW-4.',
-    source_url: 'https://mtrevenue.gov/taxes/individual-income-tax/',
+    source_url: 'https://revenue.mt.gov/',
   },
   {
     workState: 'WV',

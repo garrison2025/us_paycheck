@@ -324,8 +324,8 @@
       "jurisdiction": "CT",
       "group": "state-income-tax",
       "agency": "Connecticut DRS & CT Paid Leave Authority",
-      "indexUrl": "https://portal.ct.gov/drs/individuals/individual-income-tax-portal",
-      "documentUrl": "https://portal.ct.gov/drs/individuals/individual-income-tax-portal",
+      "indexUrl": "https://portal.ct.gov/DRS/Withholding/Withholding-Forms",
+      "documentUrl": "https://portal.ct.gov/DRS/Withholding/Withholding-Forms",
       "allowedDomains": [
         "portal.ct.gov"
       ],
@@ -546,8 +546,8 @@
       "jurisdiction": "LA",
       "group": "state-income-tax",
       "agency": "Louisiana Department of Revenue (Act 11)",
-      "indexUrl": "https://revenue.louisiana.gov/IndividualIncomeTax",
-      "documentUrl": "https://revenue.louisiana.gov/IndividualIncomeTax",
+      "indexUrl": "https://revenue.louisiana.gov/TaxManuals",
+      "documentUrl": "https://revenue.louisiana.gov/TaxManuals",
       "allowedDomains": [
         "revenue.louisiana.gov"
       ],
@@ -698,16 +698,18 @@
       "jurisdiction": "MT",
       "group": "state-income-tax",
       "agency": "Montana Department of Revenue",
-      "indexUrl": "https://mtrevenue.gov/taxes/individual-income-tax/",
-      "documentUrl": "https://mtrevenue.gov/taxes/individual-income-tax/",
+      "indexUrl": "https://revenue.mt.gov/",
+      "documentUrl": "https://revenue.mt.gov/",
       "allowedDomains": [
+        "revenue.mt.gov",
+        "mt.gov",
         "mtrevenue.gov"
       ],
       "format": "html+pdf",
       "parserVersion": "1.0.0",
       "locator": "MT personal income tax withholding rates, brackets & exemptions",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
-      "urlPrecision": "document",
+      "urlPrecision": "portal-needs-deep-link",
       "checkCadence": "monthly",
       "nextCheckAt": "2027-01-01T06:23:00Z"
     },
@@ -792,8 +794,8 @@
       "jurisdiction": "NJ",
       "group": "state-income-tax",
       "agency": "NJ Division of Taxation & Dept. of Labor",
-      "indexUrl": "https://www.nj.gov/treasury/taxation/njit.shtml",
-      "documentUrl": "https://www.nj.gov/treasury/taxation/njit.shtml",
+      "indexUrl": "https://www.nj.gov/treasury/taxation/individuals/git-rates.shtml",
+      "documentUrl": "https://www.nj.gov/treasury/taxation/individuals/git-rates.shtml",
       "allowedDomains": [
         "nj.gov",
         "www.nj.gov"
@@ -870,8 +872,8 @@
       "jurisdiction": "OH",
       "group": "state-income-tax",
       "agency": "Ohio Department of Taxation (H.B. 96)",
-      "indexUrl": "https://tax.ohio.gov/individual/resources/annual-tax-rates",
-      "documentUrl": "https://tax.ohio.gov/individual/resources/annual-tax-rates",
+      "indexUrl": "https://tax.ohio.gov/business/ohio-business-taxes/employer-withholding",
+      "documentUrl": "https://tax.ohio.gov/business/ohio-business-taxes/employer-withholding",
       "allowedDomains": [
         "tax.ohio.gov"
       ],
@@ -888,8 +890,8 @@
       "jurisdiction": "OK",
       "group": "state-income-tax",
       "agency": "Oklahoma Tax Commission (H.B. 2764)",
-      "indexUrl": "https://oklahoma.gov/tax/individuals/income-tax.html",
-      "documentUrl": "https://oklahoma.gov/tax/individuals/income-tax.html",
+      "indexUrl": "https://oklahoma.gov/tax/individuals.html",
+      "documentUrl": "https://oklahoma.gov/tax/individuals.html",
       "allowedDomains": [
         "oklahoma.gov"
       ],
@@ -1055,8 +1057,8 @@
       "jurisdiction": "VA",
       "group": "state-income-tax",
       "agency": "Virginia Department of Taxation",
-      "indexUrl": "https://www.tax.virginia.gov/individual-income-tax",
-      "documentUrl": "https://www.tax.virginia.gov/individual-income-tax",
+      "indexUrl": "https://www.tax.virginia.gov/withholding-tax",
+      "documentUrl": "https://www.tax.virginia.gov/withholding-tax",
       "allowedDomains": [
         "tax.virginia.gov",
         "www.tax.virginia.gov"
@@ -1075,8 +1077,8 @@
       "jurisdiction": "VT",
       "group": "state-income-tax",
       "agency": "Vermont Department of Taxes",
-      "indexUrl": "https://tax.vermont.gov/individuals/income-tax-rates",
-      "documentUrl": "https://tax.vermont.gov/individuals/income-tax-rates",
+      "indexUrl": "https://tax.vermont.gov/business/withholding",
+      "documentUrl": "https://tax.vermont.gov/business/withholding",
       "allowedDomains": [
         "tax.vermont.gov"
       ],
@@ -1112,11 +1114,11 @@
       "jurisdiction": "WI",
       "group": "state-income-tax",
       "agency": "Wisconsin Department of Revenue",
-      "indexUrl": "https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx",
-      "documentUrl": "https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx",
+      "indexUrl": "https://www.revenue.wi.gov/Pages/HTS/withhold.aspx",
+      "documentUrl": "https://www.revenue.wi.gov/Pages/HTS/withhold.aspx",
       "allowedDomains": [
-        "revenue.wi.gov",
-        "www.revenue.wi.gov"
+        "www.revenue.wi.gov",
+        "revenue.wi.gov"
       ],
       "format": "html+pdf",
       "parserVersion": "1.0.0",
@@ -1167,9 +1169,11 @@
       "jurisdiction": "PA",
       "group": "state-withholding",
       "agency": "Pennsylvania Department of Revenue",
-      "indexUrl": "https://www.revenue.pa.gov/",
-      "documentUrl": "https://www.revenue.pa.gov/",
+      "indexUrl": "https://www.pa.gov/agencies/revenue",
+      "documentUrl": "https://www.pa.gov/agencies/revenue",
       "allowedDomains": [
+        "www.pa.gov",
+        "pa.gov",
         "www.revenue.pa.gov",
         "revenue.pa.gov"
       ],
@@ -1177,7 +1181,7 @@
       "parserVersion": "1.0.0",
       "locator": "PA 3.07% flat PIT withholding & non-conforming 401(k) gross base",
       "keyFootnotes": "Supplement to primary state source; verify deep PDF tables during live patrol.",
-      "urlPrecision": "portal-needs-deep-link",
+      "urlPrecision": "document",
       "checkCadence": "weekly",
       "nextCheckAt": "2027-01-05T05:37:00Z"
     },
@@ -1280,8 +1284,8 @@
       "jurisdiction": "NY",
       "group": "local-nyc",
       "agency": "NY Dept. of Taxation \u2014 NYC Tax Rates",
-      "indexUrl": "https://www.tax.ny.gov/pit/file/nyc_income_tax_rates.htm",
-      "documentUrl": "https://www.tax.ny.gov/pit/file/nyc_income_tax_rates.htm",
+      "indexUrl": "https://www.tax.ny.gov/forms/withholding/pubs_and_bulletins.htm",
+      "documentUrl": "https://www.tax.ny.gov/forms/withholding/pubs_and_bulletins.htm",
       "allowedDomains": [
         "www.tax.ny.gov",
         "tax.ny.gov"
@@ -1376,8 +1380,8 @@
       "jurisdiction": "MO",
       "group": "local-stl",
       "agency": "City of St. Louis Collector of Revenue",
-      "indexUrl": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax.cfm",
-      "documentUrl": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax.cfm",
+      "indexUrl": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax-information.cfm",
+      "documentUrl": "https://www.stlouis-mo.gov/government/departments/collector/earnings-tax/individual-earnings-tax-information.cfm",
       "allowedDomains": [
         "www.stlouis-mo.gov",
         "stlouis-mo.gov"

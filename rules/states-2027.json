@@ -158,7 +158,7 @@
       "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://portal.ct.gov/drs/individuals/individual-income-tax-portal",
+      "sourceUrl": "https://portal.ct.gov/DRS/Withholding/Withholding-Forms",
       "sourceIds": [
         "state-ct-primary"
       ],
@@ -438,7 +438,7 @@
       "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://revenue.louisiana.gov/IndividualIncomeTax",
+      "sourceUrl": "https://revenue.louisiana.gov/TaxManuals",
       "sourceIds": [
         "state-la-primary"
       ],
@@ -636,7 +636,7 @@
       "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://mtrevenue.gov/taxes/individual-income-tax/",
+      "sourceUrl": "https://revenue.mt.gov/",
       "sourceIds": [
         "state-mt-primary"
       ],
@@ -720,7 +720,7 @@
       "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://www.nj.gov/treasury/taxation/njit.shtml",
+      "sourceUrl": "https://www.nj.gov/treasury/taxation/individuals/git-rates.shtml",
       "sourceIds": [
         "state-nj-primary",
         "state-nj-labor"
@@ -854,7 +854,7 @@
       "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://tax.ohio.gov/individual/resources/annual-tax-rates",
+      "sourceUrl": "https://tax.ohio.gov/business/ohio-business-taxes/employer-withholding",
       "sourceIds": [
         "state-oh-primary"
       ],
@@ -875,7 +875,7 @@
       "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://oklahoma.gov/tax/individuals/income-tax.html",
+      "sourceUrl": "https://oklahoma.gov/tax/individuals.html",
       "sourceIds": [
         "state-ok-primary"
       ],
@@ -1092,7 +1092,7 @@
       "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://tax.vermont.gov/individuals/income-tax-rates",
+      "sourceUrl": "https://tax.vermont.gov/business/withholding",
       "sourceIds": [
         "state-vt-primary"
       ],
@@ -1113,7 +1113,7 @@
       "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://www.tax.virginia.gov/individual-income-tax",
+      "sourceUrl": "https://www.tax.virginia.gov/withholding-tax",
       "sourceIds": [
         "state-va-primary"
       ],
@@ -1194,7 +1194,7 @@
       "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx",
+      "sourceUrl": "https://www.revenue.wi.gov/Pages/HTS/withhold.aspx",
       "sourceIds": [
         "state-wi-primary"
       ],
