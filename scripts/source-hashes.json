@@ -1,58 +1,58 @@
 {
   "schemaVersion": "1.4.0",
-  "updatedAt": "2027-01-01T09:57:55.350Z",
+  "updatedAt": "2027-01-01T23:29:28.582Z",
   "hashes": {
     "fed-irs-p15t": {
-      "approvedFor": "a08187b165a6333fd1294140e0ff781186ade8dc0424deab8c50df027d24809b",
+      "approvedFor": "a0027c44976b0e28b7154ba9cdd70da27b832428e86689382a6c95b6a80dd0cb",
       "sha256": "ee1c3ee2103f2bf0d31c9ff070783464d1311572ccd8ede19dbc8b87659d822b",
       "linkedPdfs": [
         "https://www.irs.gov/pub/irs-irbs/irb99-04.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:55.615Z"
+      "checkedAt": "2027-01-01T23:29:28.876Z"
     },
     "fed-irs-p15": {
-      "approvedFor": "16175b6aec3dffc18b616eb9305f032e9f65fcfb4ca60288499300afbae0f7fb",
+      "approvedFor": "75980ff313a8c54d43ca367a09c8f3017507dd0364ca805d3539287b234767f2",
       "sha256": "21145ea51c8a149cbdef7085f34dc6ed5fe176aa23af0f2119b257cd72570095",
       "linkedPdfs": [
         "https://www.irs.gov/pub/irs-irbs/irb00-06.pdf",
         "https://www.irs.gov/pub/irs-irbs/irb01-50.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:55.683Z"
+      "checkedAt": "2027-01-01T23:29:29.018Z"
     },
     "fed-irs-rp-2025-32": {
-      "approvedFor": "1411a5b7c30bafd3b4849b8dd3355c5467c14cc38ac1f45dbb637dce08307048",
+      "approvedFor": "353766c08904093f55fefb15ffdb2055338d6cb8c217a2e6404666fd650d7655",
       "sha256": "e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:55.709Z"
+      "checkedAt": "2027-01-01T23:29:29.071Z"
     },
     "fed-irs-rp-2026-35": {
-      "approvedFor": "2de50a4cdd0f197755f031d1e476a75083ee5ccb98721a2ba99d405b2ae6c261",
+      "approvedFor": "1cf0216862e9e39537b9c553c4715ee93f233070cc6f35090d4f5a4457079ead",
       "sha256": "87b383c6ce6e616fd006a61f5eed46fe67099b9c23fb1e1c42ff5359474513b8",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:55.764Z"
+      "checkedAt": "2027-01-01T23:29:29.199Z"
     },
     "fed-irs-notice-2026-66": {
-      "approvedFor": "d17dbed191f99c66b2b9c7315b39ea9f9f0258060de4185616410b1efb0e34b7",
+      "approvedFor": "837a2c487b819fed38f1cfcff4d85a3a5ad25420e055ec1c37ec74bae2d085d2",
       "sha256": "0101f271615b067a27beb573c98ef8643582e0d3ccb67ae1b93f90fac1d0246c",
       "linkedPdfs": [
         "https://www.irs.gov/pub/irs-drop/n-26-66.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:55.794Z"
+      "checkedAt": "2027-01-01T23:29:29.338Z"
     },
     "fed-irs-rp-2025-19-hsa": {
-      "approvedFor": "1bb88379fca97d5657a2f2388dc31a12bd33dc1df59be4b4d0f9f64ac5c913c1",
+      "approvedFor": "36ecd441e2b6fc7574b00fbbbddccadd58f569d021d81dc8d05c029ea20ac0e7",
       "sha256": "ff2ba4bac62ef6940c57578d70f8be88ff3898ac806e921ad52787c11da35bf4",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:55.823Z"
+      "checkedAt": "2027-01-01T23:29:29.463Z"
     },
     "fed-irs-obbba-overtime": {
-      "approvedFor": "cd0df4c9889a8f64ebecbf8855d4a192414e262aa7a39a66ba70466b374831c3",
+      "approvedFor": "9ef2cfa1fdc587f79e68cbb59f5e6f1f27609b375dc8dfcbc120bb684da6d3f9",
       "sha256": "8a8d4d491c6bd93696a60707563f2eae8d9a3666c2d2af9185863f05beb08507",
       "linkedPdfs": [
         "https://www.irs.gov/pub/irs-drop/n-25-62.pdf",
@@ -61,24 +61,24 @@
         "https://www.irs.gov/pub/taxpros/fs-2026-13.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:55.922Z"
+      "checkedAt": "2027-01-01T23:29:29.539Z"
     },
     "fed-irs-obbba-tips": {
-      "approvedFor": "ce5668886f687678ce3a20d0840f9184c45fe935f278c9cde309fe048bca7897",
+      "approvedFor": "f5a93fa7cc546ade5119e7b65bc113d486e17caf0f22f92fb7c3f37eb0787f8d",
       "sha256": "aed871cc9262bd7b7accecdf87766ab8dd4b0cbbde03c0ccd7630f6ad532a397",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:55.978Z"
+      "checkedAt": "2027-01-01T23:29:29.634Z"
     },
     "fed-ssa-cbb": {
-      "approvedFor": "b9d82f8bb0b6350d71689ee9cb41a84cba8c2f77dd512dc7ce402a4024c9d37a",
+      "approvedFor": "181edd48cad2fb7da366ffc0d29e17fa9541507416c714deae2b2ebd5998dbfc",
       "sha256": "265b76a4e97ce65e5059460209da454d4f84276b85a94078a76981ed00dd8c87",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:56.325Z"
+      "checkedAt": "2027-01-01T23:29:30.142Z"
     },
     "state-al-primary": {
-      "approvedFor": "c88f4e19875d44768c56f5dfe14a57f240424c60298f7241daa80a69e5154526",
+      "approvedFor": "c0e0df6389c49c6fdd2d0212b3cf5bd4610590c84902d9333de10cc94a5ccc8b",
       "sha256": "3418c6ceed14adfa59bba8972877b0525df39fcb6fb0285c12062cdf17e25e4d",
       "linkedPdfs": [
         "https://www.revenue.alabama.gov/wp-content/uploads/2022/03/Business-How_to_Close_a_Business_for_Business_Privilege_Tax_Purposes.pdf",
@@ -93,10 +93,10 @@
         "https://www.revenue.alabama.gov/wp-content/uploads/2026/10/BPT-NFR-Affidavit-of-Minimum-Tax-Exemption-10-26.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:57.491Z"
+      "checkedAt": "2027-01-01T23:29:31.475Z"
     },
     "state-ar-primary": {
-      "approvedFor": "622490285b594df512fcb6e382514d92273c257e8e2c83ee704bb21b346ec058",
+      "approvedFor": "cb6b7da012956346322886f04847d35866bd22936d2f6a8e2d1cab11c23b68ad",
       "sha256": "ed44de187bab1ffd251efc847687b6ee77adb674d796866d19f2230974f67d80",
       "linkedPdfs": [
         "https://www.dfa.arkansas.gov/wp-content/uploads/Authorization_For_Release_of_AccountRegistrationNumbers-1.pdf",
@@ -104,10 +104,10 @@
         "https://www.dfa.arkansas.gov/wp-content/uploads/Whatsnew2025_1.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:57.819Z"
+      "checkedAt": "2027-01-01T23:29:32.024Z"
     },
     "state-az-primary": {
-      "approvedFor": "7f3ba39c42600af1287ec531356d9540cae74e0f2c356d0d1db9d213617fe7a1",
+      "approvedFor": "052b77c063ae3fdd642f395ff0d2f1d252afa4fb3c5d1cf3642baa432de9eed6",
       "sha256": "2d21ea1a802600fb51ab56197c7efdf0a8a7f7516ad58c46d3de751bacf22a47",
       "linkedPdfs": [
         "https://azdor.gov/sites/default/files/2023-03/IND_Updates-2201.pdf",
@@ -131,7 +131,7 @@
         "https://azdor.gov/sites/default/files/document/ind_updates-2604.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:58.142Z"
+      "checkedAt": "2027-01-01T23:29:32.301Z"
     },
     "state-ca-primary": {
       "sha256": "52c773cedb574334c39c636e0438ef760fa7e74859bd46a312486b1eeb1f5602",
@@ -152,58 +152,58 @@
       "checkedAt": "2026-12-31T03:39:21.277Z"
     },
     "state-ct-primary": {
-      "approvedFor": "670c1895321c34d0fd29b698be9792b8b443f4dd6275057b4bee299047494da2",
+      "approvedFor": "94e1c718eda7622cdd5f2e8d7d29434d9b642edd6757a23d8a73aa9c9de2139f",
       "sha256": "f52f060ee6b29ea17ff09d35fd0d82cf2a7011c656be2da9f7a2cda49aaac0fb",
       "linkedPdfs": [
         "https://portal.ct.gov/-/media/sitecore-center/accessibility/it-accessibility-policy-final-for-release-07142025.pdf?rev=bd9ac94fd0bd4b5ea7ed11227682895a&amp;hash=14740C9BD9B5E081B47BBF0D0A5E9CF1"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:58.945Z"
+      "checkedAt": "2027-01-01T23:29:33.229Z"
     },
     "state-dc-primary": {
-      "approvedFor": "8377612476645acd359625c22388f5f0943bc84a7c6e352ddd9a5b3d9b557dea",
+      "approvedFor": "5f41dbcefcfe6af23cd4c2627427039b0e491986f12fcf466a31de9c572b3637",
       "sha256": "ac038a41744f4eba36572f0d914b3592eab09b7fab62db630500302c89b55ef7",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:59.076Z"
+      "checkedAt": "2027-01-01T23:29:33.367Z"
     },
     "state-de-primary": {
-      "approvedFor": "9f2523d96fd3a6d99abe381bd12641a0924d73730feab37fec99422073757116",
+      "approvedFor": "056c1bd0e00bb353c61a7d83d92c43e9e6201531e27b956cd0a8665b1ece6b46",
       "sha256": "34a442fe1375feea1fc8ec950a3560aa71044bc9efc614eac93ee87e5641139d",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:59.891Z"
+      "checkedAt": "2027-01-01T23:29:34.110Z"
     },
     "state-fl-primary": {
-      "approvedFor": "2892a7138acedf6f47b8f1084f5d90661bcc00b3646c1880c2dc67b64301c2e9",
+      "approvedFor": "5c73560d6b9b9091d2b69a172dcf51c1260e6ff9e90716f931a9ceae713f4dd7",
       "sha256": "b4b8a0d65e2bc23365400b881ba906fc3a8366557c83d71d262f76e5c9ba2911",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:00.931Z"
+      "checkedAt": "2027-01-01T23:29:35.012Z"
     },
     "state-ga-primary": {
-      "approvedFor": "984d070ae99ddca0fc15e458b1cd79fe025432152e5015ed98d6816a20258b1a",
+      "approvedFor": "5018aedddc92835b123ab91bf64c883ad2f9e63ba0e6ee8ef555dc13a10c32c1",
       "sha256": "1771aec4635667d7368712b8ed22ef66d310259af8d335732ca53b36eb7c9028",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:01.177Z"
+      "checkedAt": "2027-01-01T23:29:35.126Z"
     },
     "state-hi-primary": {
-      "approvedFor": "21524581ee5485edace68964077c8287fcdf9fff197649ed893a5debc8ba2154",
+      "approvedFor": "bb541d1eefe7982cdf2763f3dda1f90b809034f32cd258aa2a0cdf30406b23bd",
       "sha256": "bfdb684e812c91eebca413b45a22bf41d4fecc4ef6a08d32736cda17ef0e854d",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:01.283Z"
+      "checkedAt": "2027-01-01T23:29:35.272Z"
     },
     "state-id-primary": {
-      "approvedFor": "020e0349ac17d3bcd6ddd13d012e07cae6815061b4d16660965f6370a5447b17",
+      "approvedFor": "a52c679acd4afb8fc3ccf50ae8dbdda746aa897d281861ccb659ec306a10160e",
       "sha256": "a953ed15aed3ee52e0460809afd34d7b3323d0aed2a5b6467e8dc4e904744312",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:03.447Z"
+      "checkedAt": "2027-01-01T23:29:37.663Z"
     },
     "state-il-primary": {
-      "approvedFor": "9eebbb445efa3460ae9719ebbcde288a90afc677fa48253041246dd2b03b6d40",
+      "approvedFor": "4de8a8e77ceab39df94c54a08ba96c39c6b3be23c770d997b79a273f87e3938b",
       "sha256": "14b57a3a653acf0a56a08bb6189716a4249a36a09102df918136339f78b9de69",
       "linkedPdfs": [
         "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/sales/documents/sales/crt-61.pdf",
@@ -211,19 +211,19 @@
         "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/sales/documents/vehicleusetax/rut-50-instr.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:03.811Z"
+      "checkedAt": "2027-01-01T23:29:37.805Z"
     },
     "state-in-primary": {
-      "approvedFor": "4a2e5e3ff34d42bab8da191158b81000ab15c304684b2b76468d71b36440e723",
+      "approvedFor": "ea347ed1da6715cf45427ef6c2d5c7f2393594c4a8818fed8c558b0607f1e81d",
       "sha256": "00f8e319459ff8ccb14a6756bfe479aad7a40f8c2fbc7ca63091e5b79270fdc8",
       "linkedPdfs": [
         "https://www.in.gov/dA/92797e5a5f/dn01.pdf?language_id=1"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:03.899Z"
+      "checkedAt": "2027-01-01T23:29:38.003Z"
     },
     "state-ks-primary": {
-      "approvedFor": "6fe7fc833fc7f82d102de1e9e69388392d368ed47929b3662b8ad1ee5271d21d",
+      "approvedFor": "bbedbf828d0d509493a16fa39fc5d5073ab496caf9d524e59d0f36e16263beef",
       "sha256": "df95bfe5aa82692bf3d340bec6333a929cc4a927b1aeb1d5ac0446bc2e19a87b",
       "linkedPdfs": [
         "https://ksrevenue.gov/pdf/audit.pdf",
@@ -232,72 +232,72 @@
         "https://ksrevenue.gov/pdf/k-4.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:04.311Z"
+      "checkedAt": "2027-01-01T23:29:38.388Z"
     },
     "state-ky-primary": {
-      "approvedFor": "d168f2747ae76637587ae9c6f7f1633c413047d39a7126d0fabde9936a5dc41f",
+      "approvedFor": "7f46c9d2c9edccb03518e7e53150188f0089f9d848a59a1ce55df0aaa1dd6350",
       "sha256": "9b01a48189d299c4eb160ebcdb6064e2bd248dc6d6fdd959e4ea36ef95100950",
       "linkedPdfs": [
         "https://revenue.ky.gov/Documents/TP%20Bill%20of%20Rights.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:06.025Z"
+      "checkedAt": "2027-01-01T23:29:39.019Z"
     },
     "state-ma-primary": {
-      "approvedFor": "a520f5cad660311ee0077f063e6d14e48834cfabfb82cddba95c92d9b939388a",
+      "approvedFor": "6f734fc5dfd3bfe6f9fe2af3bbdf0347bbad4b7bec5c76068e6c53b32d7fc60b",
       "sha256": "c30e9ee3c7435609859527e6bcddcf35564445f6bd98d86b39bf827b6fce1a97",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:06.273Z"
+      "checkedAt": "2027-01-01T23:29:39.686Z"
     },
     "state-md-primary": {
-      "approvedFor": "eeac2048ee1e369896fe8b933b92044b1a41c54d92ff53161614d5396d1c5ef3",
+      "approvedFor": "5b0e4794b87d283003fc85a45b177eae5beb9ee0ce2f793a4806e2bf1e59037e",
       "sha256": "c678a92266057f9cfe98c209f10e0eb597825a1d94d2f4b486f252c39caf00bd",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:06.446Z"
+      "checkedAt": "2027-01-01T23:29:39.832Z"
     },
     "state-mi-primary": {
-      "approvedFor": "c4b65ff1973b55c6f5796f989fb4e9c47cdc2e052c46806330754418f008cd9e",
+      "approvedFor": "9280262a475484624a980fb5607f84de73f7d26312def7d3c1398944b2f06bfe",
       "sha256": "1e6e32b6b035471c4d6c3e4bf196a50c9cf58d968801bfd380c0b76e65b55f32",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:06.793Z"
+      "checkedAt": "2027-01-01T23:29:40.762Z"
     },
     "state-mn-primary": {
-      "approvedFor": "8b696d3adeb02ce8e5e01c8694f301791244fd20430fd9a004e0b24412fa4c27",
+      "approvedFor": "5067253e987e85d07fd414a719214a7a622c9e11df700f664ae5b13af012d3de",
       "sha256": "5bbe3cab9dc513a78390406199347498bc5a2ed984e89cdd59a076608f8cf6ca",
       "linkedPdfs": [
         "https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:07.121Z"
+      "checkedAt": "2027-01-01T23:29:41.256Z"
     },
     "state-mo-primary": {
-      "approvedFor": "68814b502d748d0147fefe4c8acb59b1104e90f986bc98f13c11a48380aa79e1",
+      "approvedFor": "86861717d257ac336d4edfe01a10e9c5b4eb0aaf846c5b2db8cc716daaef76a2",
       "sha256": "8db09cee7b91e3655da39f58beb0d30b0d193e1e1a0da2e7307c324e2421a21d",
       "linkedPdfs": [
         "https://dor.mo.gov/taxation/individual/tax-types/income/documents/Standard-and-Additional-Standard-Deduction.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:07.203Z"
+      "checkedAt": "2027-01-01T23:29:41.457Z"
     },
     "state-nc-primary": {
-      "approvedFor": "947ac2732a0df9f6126b7e4e149f5823ac67f99872c739a739a9c1285add24e8",
+      "approvedFor": "4d8615967f68ea25d0f1a90837790dbec8248e59935fe95b1e745e022b531317",
       "sha256": "c8af63b58bd3b046aa5abe5b1bcc235814a99df7af144306439465fccf5d2a0b",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:08.132Z"
+      "checkedAt": "2027-01-01T23:29:42.281Z"
     },
     "state-nd-primary": {
-      "approvedFor": "c54e65839ffe7afe5abc602f8101ede9c576c125d2fd4b5410c4a26dff8684db",
+      "approvedFor": "f936dc860095dc3f3d4f2ce240ebbaaa2a788725c6bb042b9c5590f26dbdede9",
       "sha256": "4db92945f8da2c1b738967c9fb35b5f3babadb4ede6944e9f9e5516003978da2",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:08.514Z"
+      "checkedAt": "2027-01-01T23:29:42.857Z"
     },
     "state-ne-primary": {
-      "approvedFor": "43efb72317fb3b2079525b3b91f4a1a912cccb3ae1effe452e5e9644ff590b91",
+      "approvedFor": "31cd4a2171ffba88f73e871463c8e818dbfcd735fcdad8e288b9e4ab81ccf70b",
       "sha256": "8cca04147e29970b7616feaee71722cb8e0e67ae661a0baa2eddf562f7a17b86",
       "linkedPdfs": [
         "https://revenue.nebraska.gov/gaming/annual_reports/2018GamingAnnualReport.pdf",
@@ -305,17 +305,17 @@
         "https://revenue.nebraska.gov/sites/default/files/doc/news-release/fuels/Motor_Fuels_Tax_Rate_1-2019.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:08.649Z"
+      "checkedAt": "2027-01-01T23:29:43.274Z"
     },
     "state-nh-primary": {
-      "approvedFor": "7a531ffd1f2e21e56278c449e38f38acb785cc2780dfc6b58a2dcd2e45e59c0d",
+      "approvedFor": "a6296e43acbdab3267017c5c1c5fdb9cc02c6543db162a69c92c0c4f82ad0159",
       "sha256": "7d49ff43f14aef90be20186fbfd157072c6765a869306d62f492e8829b5e20de",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:08.818Z"
+      "checkedAt": "2027-01-01T23:29:43.455Z"
     },
     "state-nm-primary": {
-      "approvedFor": "08fa991d7f4c7f5ed6aac0228438384b30ef23f012ca8917d7ad7034d5fe5e7b",
+      "approvedFor": "55d75cff59577be4eaf42d083fc6114b9eefa319a70712069f45a11a56f68244",
       "sha256": "d8222f6b199f03fcf015d3e6164c8eb4f1dd2f8092c6fb93f0fd38700dad948a",
       "linkedPdfs": [
         "https://realfile.tax.newmexico.gov/FYI-104.pdf",
@@ -329,24 +329,24 @@
         "https://www.tax.newmexico.gov/wp-content/uploads/2022/11/acd-31015.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:09.169Z"
+      "checkedAt": "2027-01-01T23:29:43.814Z"
     },
     "state-nv-primary": {
-      "approvedFor": "f0211a481012d95bf937685ea79dbf1cc0172c30e3343134876b634840488317",
+      "approvedFor": "c2fe6a4d9f3789f156e7fe6fa77e63102db7c52e420ba7a10be576fcb6d8e838",
       "sha256": "f04e554109d7bc6aaead3ff43d9ad7a40866416a2c0cd5bf3b5179469246af48",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:09.658Z"
+      "checkedAt": "2027-01-01T23:29:44.311Z"
     },
     "state-ny-primary": {
-      "approvedFor": "9a02e621e7c2b45e0b0252b90e5de46c662c786ffb2df49f6cafe781ddb5c649",
+      "approvedFor": "f511d7cac2fcdd2210570123592bb4a210f69899130b8859f67b0f6395ae7f2f",
       "sha256": "2c83da8175632d30d9cf7f9e027aa24b033c1bde8a95c8ba39bd2bb63276699a",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:09.819Z"
+      "checkedAt": "2027-01-01T23:29:44.423Z"
     },
     "state-or-primary": {
-      "approvedFor": "137c0a5f6976612ce6b78508ecbdacac14552d82fc8c7eef6d91a440e0bed09d",
+      "approvedFor": "1210c6b90b571bcaa0751c998597e2494d143a9bae3b3e056a84bddac3d36512",
       "sha256": "99ae5d7320adc1b9aba3a45e13eb6004bf7432e6579ac009b676cf454de999b0",
       "linkedPdfs": [
         "https://www.oregon.gov/dor/Documents/110-033%20CL2.pdf",
@@ -354,17 +354,17 @@
         "https://www.oregon.gov/dor/forms/FormsPubs/form-or-40_101-040_2025.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:10.764Z"
+      "checkedAt": "2027-01-01T23:29:45.296Z"
     },
     "state-pa-primary": {
-      "approvedFor": "718738bd7ab36594605a7eac7a7c3234748377bf1bd5fa15df2e63768059894a",
+      "approvedFor": "118ea22e03d8c1509d79f7bb892e64469679299020116e6ab61bcceb4567bea0",
       "sha256": "5a05e0cac06da3c8f7fd8bcc64baa3d527fd9a1e538f1e96769e8b6e627fefff",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:10.945Z"
+      "checkedAt": "2027-01-01T23:29:45.480Z"
     },
     "state-sc-primary": {
-      "approvedFor": "2492dd11c8c7f408b96c8df8dbe11dca2a6586255f3ff92b4ccb4eaa63910050",
+      "approvedFor": "dfd3c458d87dbd7c8c3d3a20a0f6726e97ccb429d5dce4b199bcf23f811f44c1",
       "sha256": "89e86227e0124453041d8e0019f607bfdae6bc2110a1605771ad97d2520e4eb8",
       "linkedPdfs": [
         "https://dor.sc.gov/sites/dor/files/Documents/Flyers%20%2B%20Brochures/IIT_Flyer.pdf",
@@ -372,14 +372,14 @@
         "https://dor.sc.gov/sites/dor/files/policies/IL26-23.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:11.108Z"
+      "checkedAt": "2027-01-01T23:29:45.720Z"
     },
     "state-sd-primary": {
-      "approvedFor": "6ae9cb7d42e85c09d2fd5bf2d40ddd48dfd799043b9a6f21845e8dc718fdae0f",
+      "approvedFor": "b451cb67ee63ec301ea8c84630ae4ef947acb643a99e447adc499c638d1e27e7",
       "sha256": "7307b11dcace170b5ab8d37c689539817e4ed6684bcd2bba545fad9aba67699e",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:11.244Z"
+      "checkedAt": "2027-01-01T23:29:45.816Z"
     },
     "state-tn-primary": {
       "sha256": "c92b17a2d822e6fdf6ec851c8cdc7cf221c9c4b6b67a6812eb2cd10abb07372f",
@@ -388,33 +388,30 @@
       "checkedAt": "2026-12-31T03:37:58.954Z"
     },
     "state-tx-primary": {
-      "approvedFor": "f1f74d9190867f0d012816407018efb72f497459eca8084a09dfeb1d02b86f32",
-      "sha256": "5079764070b8d71aa121a6010e168623b839c7756381f760e3658635c87a2edb",
-      "linkedPdfs": [
-        "https://comptroller.texas.gov/transparency/budget/docs/cash-and-acfr.pdf",
-        "https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf"
-      ],
+      "approvedFor": "1b60e53465bd696cbc096c33ead4bb1c12e3d8679549de8c75bd7960e39851a4",
+      "sha256": "0e39115889ef365e9c37f4ebcb43c2545a09ccde9d1121104cc0d7df7baaab56",
+      "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:11.365Z"
+      "checkedAt": "2027-01-01T23:29:46.261Z"
     },
     "state-ut-primary": {
-      "approvedFor": "6a1d5e06dfc9a5f7fefde8edabc89d96f1bcd64ebb05ec9d4c553dfdbb890bd7",
+      "approvedFor": "4c86708780f1d0a6ae2f1034a7d9f73dc9023b35bf2605f5a93fecbef02fab13",
       "sha256": "803bc0f4b1939909bc7044992302227ba1ec58e7b7c9a98bbddbf53e068641a2",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:11.425Z"
+      "checkedAt": "2027-01-01T23:29:46.432Z"
     },
     "state-wa-primary": {
-      "approvedFor": "5204da5a97ad4a57b660d27b9d599af4746f38c977890659882e31d03d393c54",
+      "approvedFor": "df2cc0f7b24604b57442e3215de7a796c8389dcef7f2c6a6af49fbe6add909c9",
       "sha256": "cbcf781c3afa460c5784649bafbdfc45f9e354651a2f4324edef870c480972e8",
       "linkedPdfs": [
         "https://paidleave.wa.gov/app/uploads/2021/12/Employer-Wage-Reporting-and-Premiums-Toolkit-v26.1-2026.12.04.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:13.097Z"
+      "checkedAt": "2027-01-01T23:29:47.278Z"
     },
     "state-wi-primary": {
-      "approvedFor": "2e96ac14dc6bc70dbc8fc3354c150b765c37885cb8ee4128b1ea5db5b28f4b1d",
+      "approvedFor": "e61368c1fe51890887a20ec4838ff11aa53ce3d6a2d940771e41c554a3759cc4",
       "sha256": "f9508f01b2a1c694d4553ac98eff30eb861b1d28cae201a31730dbc6854b29d5",
       "linkedPdfs": [
         "https://www.revenue.wi.gov/Pages/News/2026/2026-Equalized-Vaues.pdf",
@@ -425,10 +422,10 @@
         "https://www.revenue.wi.gov/Pages/News/2026/Q1-FY27-Collections.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:13.659Z"
+      "checkedAt": "2027-01-01T23:29:48.320Z"
     },
     "state-wv-primary": {
-      "approvedFor": "4b63efc6d55f573451e8efdebf59d3921349481663be6af6900912378ef5e058",
+      "approvedFor": "31bd07eb8b82c2275ccbf0ecd4d1f4daac94135dc8a6c88a6960efc7db8f2d2d",
       "sha256": "f421087545d31d6be57371ea45bb093e0481028346d4b922575d91a7bef36818",
       "linkedPdfs": [
         "https://tax.wv.gov/Documents/CIT/2024/fiia-tcs.2024.pdf",
@@ -502,54 +499,54 @@
         "https://tax.wv.gov/Documents/TaxForms/wv8379.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:13.885Z"
+      "checkedAt": "2027-01-01T23:29:48.579Z"
     },
     "state-wy-primary": {
-      "approvedFor": "2727a987f9f3704b73f69799158540d909730028848e631a69fea93b6c609322",
+      "approvedFor": "043bfdf488d449f5434494a6d44f9d6743675aca0651942fbedde71311794d7f",
       "sha256": "c6dac84abeae01087f0c82c7adbd917870577fabe04135be6ebd6cc5ea8a456c",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:14.008Z"
+      "checkedAt": "2027-01-01T23:29:48.757Z"
     },
     "state-pa-dced": {
-      "approvedFor": "ed2db43b26afb0dcec77645b536196f6cd41e17674ba992f01d09c67f0edef46",
+      "approvedFor": "a7bd88e2f36ea49b7f536cb12072dd0bde8b4a086a829561acd8c413b14cc54f",
       "sha256": "1b7b743e8ebec47dd82e5ff986e6ae4459668bff8758a9d51075ad2ec5ddd2b8",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:14.242Z"
+      "checkedAt": "2027-01-01T23:29:49.079Z"
     },
     "state-wa-cares": {
-      "approvedFor": "f421b8320bd25fbe661db29180f5e4a4f8469a269d67f6b73c4f069e335e744f",
+      "approvedFor": "6b1d6f32f0a8988acb5b6f407f7da545118a6e2232b10a90f7cedec608d9205e",
       "sha256": "cb5b660ed4e435029f93f878109f8af4b455bf1b7d8b3089f2c6cc2f58085a12",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:14.680Z"
+      "checkedAt": "2027-01-01T23:29:49.685Z"
     },
     "state-in-county": {
-      "approvedFor": "57c045d33964aacea3de70e0fda28963e801010f4b7678b4a7c972cfb8d93257",
+      "approvedFor": "de5e2b8318f57e7065c6995ff4144578504662f64c5515525370bfa596ffa347",
       "sha256": "1788da1c72f40275d123653dc101dd6d3aea92f97d00519b6574ac15ece5f028",
       "linkedPdfs": [
         "https://www.in.gov/dor/files/dn01.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:14.777Z"
+      "checkedAt": "2027-01-01T23:29:49.949Z"
     },
     "state-ca-ftb": {
-      "approvedFor": "6ffa70ba6af20818a65d3f16ac0ed8f58bddbe473d269af402225401dbf4a72b",
+      "approvedFor": "a0731a46f0251178c4ad4f08bf2284ad18a381098c11342e91c185e74e77b344",
       "sha256": "e0bee03385f00f6fc75adf60540cc704c909ddf77dfa856328bda8166dfd3a0f",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:14.952Z"
+      "checkedAt": "2027-01-01T23:29:50.153Z"
     },
     "state-ny-pfl": {
-      "approvedFor": "1bea46eca41c4342de576ba5ab61167a0459605f2d5e4c41effb344160b25d23",
+      "approvedFor": "fcae571de4fd1ca6d9692c250f59b93070b3047f6136e5049eeb77e2cecab39b",
       "sha256": "01f4211049cc6b5b1aa0b4521a55aab321f69a95256e1fb7a7900f9fa3ffaa0d",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:15.097Z"
+      "checkedAt": "2027-01-01T23:29:50.261Z"
     },
     "state-nj-labor": {
-      "approvedFor": "d772bed451b38404b493de6406bab9d79d464e9b153c0ef37d2bf1b59a5917f0",
+      "approvedFor": "db71c849ab1f0c9cb92b5ab4815e4e02146b37d5cb2401cfa9a00609e3cc9df2",
       "sha256": "9e5528942002b0b9208f85bb026717c60366354dab32eb8233d3fe69d2b88ce1",
       "linkedPdfs": [
         "https://www.nj.gov/labor/ea/assets/PDFs/FY20262027%20TABLE%20C.pdf",
@@ -557,33 +554,33 @@
         "https://www.nj.gov/labor/forms_pdfs/ea/Explanation%20of%20Unemployment%20Rate.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:15.264Z"
+      "checkedAt": "2027-01-01T23:29:50.365Z"
     },
     "state-md-comptroller": {
-      "approvedFor": "5dfef7532bd3ce62102a3cb162b8c5d396d8e52a2f92f79d2e11a58199d7991a",
+      "approvedFor": "8c2c6f054f11543e3f4f6561c979dc560c7c041ea14dddf208183060d08e1aed",
       "sha256": "9f905f77c4f9868b844b0de828d3900c8cf63478d956553a5c53ef9ebfca7187",
       "linkedPdfs": [
         "https://www.marylandcomptroller.gov/content/dam/mdcomp/md/state-accounting/forms/GSCRequest.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:15.481Z"
+      "checkedAt": "2027-01-01T23:29:50.441Z"
     },
     "state-mo-kcmo": {
-      "approvedFor": "9f69317858ca5fb24c7db6f7bec469dc6a39c3a4da29f3d0c44a4fa905155eae",
+      "approvedFor": "9786da56f8f961f884cb3a60c521ffdc5bebc3757060c7c32767746898c59555",
       "sha256": "977512fdfae5e2275aa58d7c4150b8573bbaf1e34e1b65f70da1d8ea971ff5ab",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:15.579Z"
+      "checkedAt": "2027-01-01T23:29:50.597Z"
     },
     "state-mt-primary": {
-      "approvedFor": "7897c9c43363b140a66d23691919eb4e5807952ef181b654630c861d198fea2a",
+      "approvedFor": "52e4c1cf18873f829f7e900506749c3e89e513fed2cc2565f37a517db98c40da",
       "sha256": "77da0caf98701d763137646d1cde31448b8cd3a40f3d38aba89bf07d5dfb28e9",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:07.788Z"
+      "checkedAt": "2027-01-01T23:29:42.157Z"
     },
     "state-ok-primary": {
-      "approvedFor": "953d43d2587007d7d2b4c56404f8ad1f743c828f4687fc8ad481e2c8361e5c1e",
+      "approvedFor": "3cb5fad899ca65f7951d675cb0036b9123c81fa2dcd947d4dfbef554f2549d39",
       "sha256": "4ecf74b3f6b8029fe98b9950e3155d354910c08f96ea8e64ba2411709ea66506",
       "linkedPdfs": [
         "https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/504-I.pdf",
@@ -595,10 +592,10 @@
         "https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/publications/infographics/IdentityTheft.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:10.044Z"
+      "checkedAt": "2027-01-01T23:29:44.675Z"
     },
     "state-va-primary": {
-      "approvedFor": "6c08cc664ba9f5f96839d8651ea2557f3df8de636f8b2104c5411d821bc15803",
+      "approvedFor": "c9701080f7b068d3b557de4ab9f39ebdf04e6b844bfd6475211bb4756801ca39",
       "sha256": "a10a6d839bca213bd4c13ef9b40da4f386c4a6c13e16679e0a7e4ca2800b2428",
       "linkedPdfs": [
         "https://tax.virginia.gov/sites/default/files/inline-files/virginia-tax-electronic-payment-guide.pdf",
@@ -608,10 +605,10 @@
         "https://www.tax.virginia.gov/sites/default/files/inline-files/web-upload-w2-1099-guide.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:11.785Z"
+      "checkedAt": "2027-01-01T23:29:46.828Z"
     },
     "state-vt-primary": {
-      "approvedFor": "ee763c6d2fe7a9bcb68b1154866611000dd29ad2e1ee9cfc0d6aac2e0cf28cc5",
+      "approvedFor": "839a25ac34fd1fb63a6f566d3a8b76763793529d61547d539be2aae901d3b0ab",
       "sha256": "937de97b41ed27141ad2777ee1fe57b871f1e9715da864db1013f8900d5c1d7f",
       "linkedPdfs": [
         "http://tax.vermont.gov/sites/tax/files/documents/WHT-430.pdf",
@@ -640,27 +637,27 @@
         "https://tax.vermont.gov/sites/tax/files/documents/WithholdingInstructions2016.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:12.456Z"
+      "checkedAt": "2027-01-01T23:29:46.983Z"
     },
     "state-pa-dor": {
-      "approvedFor": "508c0bb29b2580c7166ddeec9108420788b2cf9f5934f3c7825e291505daae93",
+      "approvedFor": "264da55833e73c90476e897060aa83aa2e5674787d706f8ec7ca2715e293e640",
       "sha256": "5bf1111f41d5c1d073f047cc79349194f838bab6ecccd4cd8a7eb315af8839ca",
       "linkedPdfs": [
         "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/contactus/documents/address_directory.pdf",
         "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/otherforms/documents/dpo-05.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:14.070Z"
+      "checkedAt": "2027-01-01T23:29:48.848Z"
     },
     "state-la-primary": {
-      "approvedFor": "732242a61441eb1bb4abc500a0e4fd6c35f5aaadb47575844c029eaaaaa11acf",
+      "approvedFor": "d8f4913282d72e21a09ab3c50ed86f356830a5ef404bf74a3374a0e1b9bc6aa8",
       "sha256": "c190838359398fef8977f896e2168b6e6dfbed1966721ab328edf72561069381",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:06.197Z"
+      "checkedAt": "2027-01-01T23:29:39.174Z"
     },
     "state-nj-primary": {
-      "approvedFor": "dcf5d96ffad4c913f6141402e34eacc301576a7e24470c35fac763ddd40bea04",
+      "approvedFor": "6b172345e5d0f0f86adee880bda0d2cea6210178bb9c8b8b0e4cd688cef8830b",
       "sha256": "8e0a9acfc3cdf77bd92a7276eebf864574d6d6011efaf46951fcd25c0ff8aca7",
       "linkedPdfs": [
         "https://www.nj.gov/treasury/taxation/pdf/auction/26-auction-GozamBarLLC.pdf",
@@ -679,54 +676,54 @@
         "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb21r.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:09.035Z"
+      "checkedAt": "2027-01-01T23:29:43.652Z"
     },
     "state-ny-nyc-rates": {
-      "approvedFor": "5e951e0d5fe5e6e346b3b8416ecceed3bde9c36a7c6490d2d848279f467cbc9e",
+      "approvedFor": "f3b864c284158903074cb8b20c4c79fe1da15f000e01605279e3d16e38a1514a",
       "sha256": "2c83da8175632d30d9cf7f9e027aa24b033c1bde8a95c8ba39bd2bb63276699a",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:14.989Z"
+      "checkedAt": "2027-01-01T23:29:50.180Z"
     },
     "state-mo-stl": {
-      "approvedFor": "4381a9d82458bad9122752931e83aa92d6854558bbe544ac862b5b55ee78fba1",
+      "approvedFor": "86ce02d4177441896f0ed5b7f921df7a051c319ae5824aacd104a5aa4091daf9",
       "sha256": "08778d996ce26aa4b1b9248a648354acda72cd59c56f3468e8ddfc6e08a444fc",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:24.723Z"
+      "checkedAt": "2027-01-01T23:29:51.813Z"
     },
     "state-ak-primary": {
-      "approvedFor": "023f4c5e9ecfa2d32cad8a5bed911a276f6250432fc800199a1612a7b2adbd0f",
+      "approvedFor": "372d97323b4d7cb1444d6a414242638374a0beb88ccd81d96a0a579c23488132",
       "sha256": "e04d5faf8f9cecb1e7da81fd4c315fa0d1c10bfd40c4492a35287b403371dd0a",
       "linkedPdfs": [
         "https://labor.alaska.gov/estax/documents/AK_RATE_2027_Experience_Rate_Table.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:57:56.638Z"
+      "checkedAt": "2027-01-01T23:29:30.707Z"
     },
     "state-me-primary": {
-      "approvedFor": "906dbc3ce8bd74dd31f4c7ac68199701938c34ed313d57242746c97f58c97386",
+      "approvedFor": "2ce5ab4a8ef2bfa055007f97af90c71c1ebc66dd0147cdf25f7a9ca49b942595",
       "sha256": "34519db75d30fe542014e14770df76510cdce47d3d4b8d5c77bc88d0f9a7df4f",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:06.724Z"
+      "checkedAt": "2027-01-01T23:29:40.162Z"
     },
     "state-ri-primary": {
-      "approvedFor": "b0bb2b93f31e08162394eac1e9ae254f4a8324bcff873a716faa74d2efcde7e6",
+      "approvedFor": "fbf97796c4f921333208a7124063d0e30f462d07c602292fb3de16c749a5aedc",
       "sha256": "c8a8985f9aaccd81d2117e98c0eb04ce56ee47bec78fda8904af609ae0230574",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:11.061Z"
+      "checkedAt": "2027-01-01T23:29:45.599Z"
     },
     "fed-irs-rp-2026-24-hsa": {
-      "approvedFor": "866aec6c035cd27628ca1f7082d5faf7d52d48a766f34c951e41487d06669500",
+      "approvedFor": "b4bf37a8615cdc3bd0f03422eb491760a8f70a05a3f01355aaa77efe38b62f2d",
       "sha256": "bcb6b41a835b84d4315f738a7250801831021829e39d70225424e2f45afcb715",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:24.796Z"
+      "checkedAt": "2027-01-01T23:29:51.964Z"
     },
     "state-pa-uc": {
-      "approvedFor": "23182f62d6e2501300253ecff6ad6fa3af46a153f64ba8a0cd31a2f90de51b84",
+      "approvedFor": "b937e4839bee4331f29ad311b6f9dabbc3cd2b8eb904e7bdf80e4d99f964b9ff",
       "sha256": "d2e593b6fd03f4175d3dac2132a7c3c8e2c17bf4579f526e38f9c2219a898b5d",
       "linkedPdfs": [
         "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc-tax-rates/uc-748%20rev%2008-20.pdf",
@@ -755,39 +752,39 @@
         "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc-tax-rates/uc-820-rev-11-22.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:24.939Z"
+      "checkedAt": "2027-01-01T23:29:52.022Z"
     },
     "state-wa-split": {
-      "approvedFor": "6ce50bcafd3281fa3a8adc0c7d25f7105ee44c96b3a1f1a3e85b140877cfd857",
+      "approvedFor": "ca9373b4290d8c041f12d4ba4170e0825e6d5b9ef65c38c924c1318d87826555",
       "sha256": "4e0428eb36fe329c0b7853bcc9080c9120a7a2518cff96af447cc8d2f236665d",
       "linkedPdfs": [
         "https://paidleave.wa.gov/app/uploads/2025/12/Employer-Webinar-Final-2027-Changes-12.16.26.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:24.956Z"
+      "checkedAt": "2027-01-01T23:29:52.070Z"
     },
     "state-il-exemption": {
-      "approvedFor": "ea41e82ac2835637bf335c6d76c6f48debfbe613bc31d0db34a2c725c706a0bd",
+      "approvedFor": "40ed6de4fe4c37ed2b5b6cdddddbae00caafec92a48cf03b3cf75b467e5b32e7",
       "sha256": "329d2f783072b9b6e876641964bcb7655e0aa5ef7c59293280f5665518eb86e4",
       "linkedPdfs": [
         "https://tax.illinois.gov/content/dam/soi/en/web/tax/forms/withholding/documents/2027/il-700-t.pdf"
       ],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:25.075Z"
+      "checkedAt": "2027-01-01T23:29:52.112Z"
     },
     "va-2027-withholding": {
-      "approvedFor": "f0bf8bc26924f6186717b9adc0454ebe110b9044b70e4d9ded10a7ae0016235e",
+      "approvedFor": "9b07fdbaeabdbf4cd9dfbf5ca57370d349af438288c510e49afa7d10d4bbd8b0",
       "sha256": "c025dd03fcbeab6cc4b4dffb677d896f25dd6ce35d5a55b925a38dcf3277b985",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:25.357Z"
+      "checkedAt": "2027-01-01T23:29:52.316Z"
     },
     "nc-2027-withholding": {
-      "approvedFor": "97efdf514233fd30a1cd84077c8eb01c0c3f9b47a63770e6c55576a17117e0cf",
+      "approvedFor": "4a1d381be1ac74a9fb46d4c6e616cbd2014cd06feeb573c47465a535da3e4839",
       "sha256": "314c3ce83053357920f9f23dc659739be48bace84c0cff571b91f1b57b935e42",
       "linkedPdfs": [],
       "status": 200,
-      "checkedAt": "2027-01-01T09:58:25.381Z"
+      "checkedAt": "2027-01-01T23:29:52.371Z"
     }
   }
 }
