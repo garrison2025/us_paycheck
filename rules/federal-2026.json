@@ -16,7 +16,8 @@
     "fed-irs-rp-2025-19-hsa",
     "fed-irs-obbba-overtime",
     "fed-irs-obbba-tips",
-    "fed-ssa-cbb"
+    "fed-ssa-cbb",
+    "fed-irs-rp-2026-24-hsa"
   ],
   "standardDeductionCents": {
     "single": 1610000,

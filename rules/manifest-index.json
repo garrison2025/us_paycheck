@@ -2,10 +2,10 @@
   "schemaVersion": "1.4.0",
   "dataContract": "cents+decimal-string+half-open-interval",
   "artifacts": {
-    "federal-2026.json": "f257ea9800c31f71c9e9b17291f3bd626619c68815a5630e0a3bf5ad0249db6d",
-    "federal-2027.json": "aef63ed592e16883c7669819347d28087f2e4face7e2131a3f7d503c31bb4f82",
-    "states-2026.json": "943954c1ebc3956b095e5af17fabe7ac15a356cd70c9eda1fd613b1bad78298e",
-    "states-2027.json": "2e7935269c54ed947e8777abf8564fb13a9ca9a6a524707061168ecce2d05f3a",
-    "locals-2026.json": "b122b5d7c155be087f52ec60ad7c6b04595878830ee63cc4221a91e9fdc3deba"
+    "federal-2026.json": "ac0767f56630eaab634acd34345f5849e70c575cc3a075f951b6c56912c3aca7",
+    "federal-2027.json": "37e17ae8d16443513ee46e521cfc39e65886331bf50742a7e8b629c371395b31",
+    "states-2026.json": "0f0aed1905cf0888e80a4ff8a011797658a16646bd1c1de008c2fe474afefea8",
+    "states-2027.json": "1e48850517e528a5e600be011c692e406e79f0816a36814dfe758aafd4c79e77",
+    "locals-2026.json": "86cd532c688995102c5813c5db2090979814401398a2b148cea80ad390fe8807"
   }
 }

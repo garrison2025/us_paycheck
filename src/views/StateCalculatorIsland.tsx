@@ -1,3 +1,4 @@
+import { scenarioFragment } from '../lib/privateLink';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   IslandManifestShell,
@@ -45,7 +46,7 @@ function StateCalculatorInner({
   clientSearch,
   syncNonce,
 }: InnerProps) {
-  const [taxYear, setTaxYear] = useState<SupportedTaxYear>(2026);
+  const [taxYear, setTaxYear] = useState<SupportedTaxYear>(2027);
   const [tableStatus, setTableStatus] = useState<FilingStatus>('single');
   const [workbenchPreset, setWorkbenchPreset] = useState<WorkbenchExternalPreset | undefined>(
     undefined
@@ -59,7 +60,7 @@ function StateCalculatorInner({
     if (syncNonce === prevSyncNonceRef.current) return;
     prevSyncNonceRef.current = syncNonce;
     const decoded = decodeWorkbenchQuery(clientSearch, stateCode);
-    const nextYear: SupportedTaxYear = decoded.patch.taxYear === 2027 ? 2027 : 2026;
+    const nextYear: SupportedTaxYear = decoded.patch.taxYear === 2026 ? 2026 : 2027;
     const st = getStateRules(stateCode, nextYear);
     setTaxYear(nextYear);
     setSelectedLocalId(decoded.patch.localId ?? st.defaultLocalId);
@@ -215,10 +216,13 @@ function StateCalculatorInner({
         </div>
 
         {benchmarkScopeAccess.blocked ? (
+          <>
+          <p className="text-sm">Gross pay examples: {referenceSalaries.map(n => formatCurrencyWhole(n)).join(' · ')} per year or {referenceHourlyRates.map(n => `$${n}/hr`).join(' · ')}.</p>
           <RuleUnavailablePanel
             access={benchmarkScopeAccess}
             scopeLabel={`${state.code} ${taxYear} Wage Benchmarks`}
           />
+          </>
         ) : (
           <>
             <div className="space-y-2.5">
@@ -422,7 +426,7 @@ function StateCalculatorInner({
               ? nextSearch
               : `?${nextSearch}`
             : '';
-          navigateMpa(`/paycheck-calculator/${nextState.slug}/${query}`);
+          navigateMpa(`/paycheck-calculator/${nextState.slug}/${scenarioFragment(query)}`);
         }}
         onTaxYearChange={(yr) => setTaxYear(yr)}
       />

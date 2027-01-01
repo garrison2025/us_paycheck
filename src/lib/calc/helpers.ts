@@ -162,7 +162,7 @@ export function evaluateIndependentRetirementPools(
 
 /**
  * Evaluates pre-tax payroll HSA contributions against IRS annual self-only / family limits
- * (Rev. Proc. 2025-19 for 2026: $4,400 / $8,750; 2027: $4,550 / $9,050; +$1,000 age 55+ catch-up).
+ * (Rev. Proc. 2025-19 for 2026: $4,400 / $8,750; 2027: $4,500 / $9,000; +$1,000 age 55+ catch-up).
  */
 export function evaluateHsaContribution(
   requestedHsaAnnual: number,

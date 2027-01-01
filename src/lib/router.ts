@@ -18,7 +18,7 @@ export const ALL_CANONICAL_PATHS: readonly string[] = [
   '/privacy/',
   '/terms/',
   '/contact/',
-  ...getAllStates(2026).map((st) => `/paycheck-calculator/${st.slug}/`),
+  ...getAllStates(2027).map((st) => `/paycheck-calculator/${st.slug}/`),
 ];
 
 export type AppRoute =
@@ -99,7 +99,7 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
     }
     const foundCity = getCityPageBySlug(stateMatch[1]);
     if (foundCity) {
-      const parentState = getAllStates(2026).find((st) => st.code === foundCity.stateCode)!;
+      const parentState = getAllStates(2027).find((st) => st.code === foundCity.stateCode)!;
       const mergedParams = new URLSearchParams(search);
       if (!mergedParams.has('loc')) {
         mergedParams.set('loc', foundCity.localId);
@@ -130,18 +130,33 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
   switch (route.page) {
     case 'home':
       return {
-        title: 'US Paycheck Calculator (2026–2027) – Salary & Hourly Net Pay',
+        title: 'US Paycheck Calculator (2027) – Salary & Hourly Net Pay',
         description:
-          'Calculate 2026 & 2027 US take-home pay for salary and hourly wages with IRS Pub 15-T withholding, annual tax, pay stub checks, and all 50 states + DC tax rules.',
+          'Calculate 2027 US take-home pay for salary and hourly wages with IRS Pub 15-T withholding, annual tax, pay stub checks, and state rules where available.',
         canonicalPath: '/',
         breadcrumbs: [{ name: 'Home', path: '/' }],
       };
     case 'state': {
-      const state = getStateBySlug(route.slug, 2026)!;
+      const state = getStateBySlug(route.slug, 2027)!;
       const dossier = getStateDossierMeta(state.code);
+      const context: Partial<Record<StateCode, string>> = {
+        GA: 'Paycheck Estimator GA', NJ: 'New Jersey Pay Stub Calculator',
+        NY: 'New York Paycheck Calculator', NC: 'North Carolina withholding',
+        VA: 'Virginia 2%–5.75% brackets', CA: 'California CA SDI', CO: 'Colorado FAMLI',
+        AZ: 'Arizona Form A-4', MD: 'Maryland county rates', MA: 'Massachusetts MA PFML',
+        IL: 'Paycheck Estimator Illinois', MO: 'Missouri and Kansas City', IN: 'Indiana county tax',
+        TX: 'Texas (0% TX wage tax)', FL: 'Florida (0% FL wage tax)', NV: 'Nevada (0% NV wage tax)',
+        WA: 'Washington WA PFML', PA: 'Philadelphia wage tax',
+      };
+      const focus = context[state.code] ?? `${state.name} payroll`;
+      const title = dossier.seoTitle.replace(/2026(?:–2027| and 2027| & 2027)?/g, '2027');
       return {
-        title: dossier.seoTitle,
-        description: dossier.seoDescription,
+        title: state.status === 'verified' || ['NY','NC','NJ'].includes(state.code)
+          ? title
+          : `${state.code === 'DC' ? 'Washington DC' : state.name} Paycheck Calculator 2027 – Rules Under Review`,
+        description: state.status === 'verified'
+          ? `${focus}: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and ${state.code} deductions by pay period.`
+          : `${focus}: 2027 salary and hourly take-home pay is under review. Check ${state.code} forms and gross pay while net estimates are paused.`,
         canonicalPath: `/paycheck-calculator/${state.slug}/`,
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -151,9 +166,9 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
     }
     case 'hourly':
       return {
-        title: 'Hourly Paycheck Calculator (2026–2027) – Wage & Overtime',
+        title: 'Hourly Paycheck Calculator (2027) – Wage & Overtime',
         description:
-          'Calculate 2026 & 2027 US hourly take-home pay with 1.5x and 2.0x overtime, weekly or biweekly paychecks, FICA, and all 50 states + DC tax rules.',
+          'Calculate 2027 US hourly take-home pay with 1.5x and 2.0x overtime, weekly or biweekly paychecks, FICA, and state rules where available.',
         canonicalPath: '/hourly-paycheck-calculator/',
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -162,9 +177,9 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       };
     case 'reverse':
       return {
-        title: 'Net-to-Gross Paycheck Calculator (2026–2027) – Reverse Tax',
+        title: 'Net-to-Gross Paycheck Calculator (2027) – Reverse Tax',
         description:
-          'Reverse-calculate the exact 2026 & 2027 gross salary needed for your target annual or biweekly net take-home pay across all 50 US states and DC.',
+          'Reverse-calculate the exact 2027 gross salary needed for your target annual or biweekly net take-home pay for supported US jurisdictions.',
         canonicalPath: '/net-to-gross-calculator/',
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -173,9 +188,9 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       };
     case 'paystub':
       return {
-        title: 'Pay Stub Calculator & Verifier (2026–2027) – Check Net Pay',
+        title: 'Pay Stub Calculator & Verifier (2027) – Check Net Pay',
         description:
-          'Verify your actual 2026 & 2027 pay stub line by line, diagnose W-4, FICA, HSA, and state withholding variances, and print an itemized stub preview.',
+          'Verify your actual 2027 pay stub line by line, diagnose W-4, FICA, HSA, and state withholding variances, and print an itemized stub preview.',
         canonicalPath: '/pay-stub-calculator/',
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -184,9 +199,9 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       };
     case 'contractor':
       return {
-        title: '1099 vs. W-2 Tax Calculator (2026–2027) – SE Tax & QBI',
+        title: '1099 vs. W-2 Tax Calculator (2027) – SE Tax & QBI',
         description:
-          'Compare 1099 independent contractor vs. W-2 employee take-home pay for 2026–2027 with 15.3% SE tax, 20% QBI, Solo 401(k), and break-even rate solver.',
+          'Compare 1099 independent contractor vs. W-2 employee take-home pay for 2027 with 15.3% SE tax, 20% QBI, Solo 401(k), and break-even rate solver.',
         canonicalPath: '/1099-vs-w2-calculator/',
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -195,7 +210,7 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       };
     case 'overtime':
       return {
-        title: 'Overtime Tax Calculator (2026–2027) – No Tax on Overtime',
+        title: 'Overtime Tax Calculator (2027) – No Tax on Overtime',
         description:
           'Calculate federal No Tax on Overtime savings under OBBBA & IRS Notice 2025-69 (W-2 Box 12 Code TT or 1.5x/2.0x pay), Schedule 1-A phase-out, and state rules.',
         canonicalPath: '/overtime-tax-calculator/',
@@ -206,7 +221,7 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       };
     case 'tips':
       return {
-        title: 'No Tax on Tips Calculator (2026–2027) – Tip Tax Deduction',
+        title: 'No Tax on Tips Calculator (2027) – Tip Tax Deduction',
         description:
           'Estimate federal tax savings under the OBBBA No Tax on Tips deduction ($25K cap) with qualified occupation checks, voluntary tips rules, MAGI cap, and FICA.',
         canonicalPath: '/tip-tax-calculator/',
@@ -217,7 +232,7 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       };
     case 'bonus':
       return {
-        title: 'Bonus Tax Calculator (2026–2027) – 22% Flat vs. Aggregate',
+        title: 'Bonus Tax Calculator (2027) – 22% Flat vs. Aggregate',
         description:
           'Compare IRS Pub 15 supplemental bonus withholding (22% flat, 37% over $1M, and Aggregate method) with precondition checks, YTD FICA caps, and refund impact.',
         canonicalPath: '/bonus-tax-calculator/',
@@ -239,9 +254,9 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       };
     case 'methodology':
       return {
-        title: '2026 & 2027 Federal Tax Brackets & IRS Pub 15-T Methodology',
+        title: '2027 Federal Tax Brackets & IRS Pub 15-T Methodology',
         description:
-          'Inspect 2026 & 2027 IRS Rev. Proc. 2025-32 & 2026-35 tax brackets, 401(k) limits, SSA wage bases, Pub 15-T rules, and our 50-state + DC reciprocity registry.',
+          'Inspect 2027 IRS Rev. Proc. 2026-35 tax brackets, 401(k) limits, SSA wage bases, Pub 15-T rules, and our 50-state + DC reciprocity registry.',
         canonicalPath: '/methodology/',
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -252,7 +267,7 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       return {
         title: 'About US Paycheck Studio – Local-First Tax Engineering',
         description:
-          'Learn how US Paycheck Studio builds browser-local 2026 & 2027 payroll and annual tax models verified against official IRS, SSA, and state revenue tables.',
+          'Learn how US Paycheck Studio builds browser-local 2027 payroll and annual tax models verified against official IRS, SSA, and state revenue tables.',
         canonicalPath: '/about/',
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -296,7 +311,7 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       return {
         title: 'Page Not Found (404) – US Paycheck Studio',
         description:
-          'The requested paycheck calculator URL could not be found. Browse our 2026–2027 US Paycheck Calculator, all 50 state + DC calculators, and specialized tools.',
+          'The requested paycheck calculator URL could not be found. Browse our 2027 US Paycheck Calculator, all 50 state + DC calculators, and specialized tools.',
         canonicalPath: '/',
         robots: 'noindex, nofollow',
         breadcrumbs: [{ name: 'Home', path: '/' }],
@@ -321,7 +336,7 @@ function getRouteStructuredMetadata(route: AppRoute): {
         ],
         featureList: [
           'Dual IRS Pub 15-T payroll withholding and annual tax liability engines',
-          '2026 and 2027 federal tax brackets and all 50 states + DC verified tax schedules',
+          '2027 federal tax brackets and state coverage by jurisdiction',
           'Salary, hourly overtime, reverse net-to-gross, and pay stub verification modes',
           'Multi-state reciprocity agreements, dual-state resident tax credits, and 26-period schedule',
         ],
@@ -333,7 +348,7 @@ function getRouteStructuredMetadata(route: AppRoute): {
         featureList: [
           'Hourly to weekly, biweekly, semi-monthly, and annual net pay conversion',
           '1.5x FLSA time-and-a-half and 2.0x double-time overtime payroll math',
-          '2026 and 2027 Federal, FICA, HSA, 401(k), and 50-state + DC tax tables',
+          '2027 Federal, FICA, HSA, 401(k), and 50-state + DC tax tables',
         ],
       };
     case 'reverse':
@@ -367,7 +382,7 @@ function getRouteStructuredMetadata(route: AppRoute): {
         ],
       };
     case 'state': {
-      const state = getStateBySlug(route.slug, 2026)!;
+      const state = getStateBySlug(route.slug, 2027)!;
       const dossier = getStateDossierMeta(state.code);
       return {
         appName: `${state.primaryKeyword} — US Paycheck Studio`,
@@ -375,7 +390,8 @@ function getRouteStructuredMetadata(route: AppRoute): {
           `${state.name} Paycheck Calculator`,
           ...dossier.alternateNames,
         ],
-        featureList: dossier.featureList,
+        featureList: state.status === 'verified' ? dossier.featureList :
+          [`${state.name} gross pay examples`, '2027 take-home pay under review', 'Payroll forms and links'],
       };
     }
     case 'overtime':
@@ -420,8 +436,8 @@ function getRouteStructuredMetadata(route: AppRoute): {
       };
     case 'methodology':
       return {
-        appName: '2026 & 2027 IRS Tax Tables & Methodology — US Paycheck Studio',
-        alternateNames: ['2026 Federal Tax Brackets', '2027 Federal Tax Brackets', 'IRS Pub 15-T Reference'],
+        appName: '2027 IRS Tax Tables & Methodology — US Paycheck Studio',
+        alternateNames: ['Federal Income Tax Brackets', '2027 Federal Tax Brackets', 'IRS Pub 15-T Reference'],
         featureList: [
           'Official IRS Rev. Proc. 2025-32 (2026) and Rev. Proc. 2026-35 (2027) tax brackets',
           'SSA wage base, 401(k)/457(b) limits, 50-state + DC registry, and US Reciprocity Matrix',
@@ -455,7 +471,7 @@ function getRouteStructuredMetadata(route: AppRoute): {
       return {
         appName: 'US Paycheck Studio',
         alternateNames: ['US Paycheck Calculator'],
-        featureList: ['2026 and 2027 US paycheck and state tax calculators'],
+        featureList: ['2027 US paycheck and state tax calculators'],
       };
   }
 }

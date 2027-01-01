@@ -46,7 +46,7 @@ const VALID_AGE_BRACKET: ReadonlySet<string> = new Set<RetirementAgeBracket>([
   'age60to63',
   'age64plus',
 ]);
-const VALID_STATES: ReadonlySet<string> = new Set(getAllStates(2026).map((s) => s.code));
+const VALID_STATES: ReadonlySet<string> = new Set(getAllStates(2027).map((s) => s.code));
 
 function parseBoundedNumber(raw: string | null, min: number, max: number): number | undefined {
   if (raw === null || raw.trim() === '') return undefined;
@@ -238,7 +238,7 @@ export function decodeWorkbenchQuery(
   const dtRaw = params.get('dt');
   const hasValidDate = Boolean(dtRaw && /^202[67]-\d{2}-\d{2}$/.test(dtRaw));
 
-  let taxYear: SupportedTaxYear = yRaw === '2027' ? 2027 : 2026;
+  let taxYear: SupportedTaxYear = yRaw === '2026' ? 2026 : 2027;
   if (hasExplicitYear) {
     patch.taxYear = taxYear;
   } else if (hasValidDate && dtRaw) {

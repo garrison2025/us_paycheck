@@ -5,6 +5,7 @@ import React, {
   useEffect,
   useMemo,
   useState,
+  useRef,
 } from 'react';
 import {
   BUILD_ENGINE_VERSION,
@@ -24,7 +25,7 @@ export interface ManifestGuardState {
   reasons: string[];
   message: string | null;
   lastCheckedAt: string | null;
-  revalidate: () => Promise<void>;
+  revalidate: (targets?: RuntimeScopeQuery[]) => Promise<boolean>;
 }
 
 export interface RuntimeScopeQuery {
@@ -39,7 +40,7 @@ export interface RuntimeScopeAccess {
   blocked: boolean;
   message: string | null;
   reasons: string[];
-  revalidate: () => Promise<void>;
+  revalidate: (targets?: RuntimeScopeQuery[]) => Promise<boolean>;
 }
 
 const MANIFEST_URL = '/rule-manifest.json';
@@ -52,7 +53,7 @@ const DEFAULT_GUARD_STATE: ManifestGuardState = {
   reasons: [],
   message: null,
   lastCheckedAt: null,
-  revalidate: async () => {},
+  revalidate: async () => false,
 };
 
 const RuleManifestContext = createContext<ManifestGuardState>(DEFAULT_GUARD_STATE);
@@ -79,9 +80,11 @@ export function useRuleManifestGuard(jurisdiction?: string): ManifestGuardState 
   const [message, setMessage] = useState<string | null>(null);
   const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null);
 
-  const revalidate = useCallback(async () => {
+  const requestId = useRef(0);
+  const revalidate = useCallback(async (targets: RuntimeScopeQuery[] = []) => {
+    const id = ++requestId.current;
     if (typeof window === 'undefined' || typeof fetch === 'undefined') {
-      return;
+      return false;
     }
 
     const controller = new AbortController();
@@ -108,16 +111,24 @@ export function useRuleManifestGuard(jurisdiction?: string): ManifestGuardState 
         expectedRuleDigests: BUILD_RULE_DIGESTS,
       });
 
+      if (id !== requestId.current) return false;
       setManifest(data);
       setReasons(evaluation.reasons);
       setMessage(evaluation.message);
       setStatus(evaluation.serve === 'SERVE' ? 'verified' : 'blocked');
       setLastCheckedAt(new Date().toISOString());
+      return evaluation.serve === 'SERVE' && targets.every(target =>
+        evaluateRuntimeRuleAccess({ ...target, manifest: data,
+          expectedEngineVersion: BUILD_ENGINE_VERSION, expectedReleaseId: BUILD_RELEASE_ID,
+          expectedRuleDigests: BUILD_RULE_DIGESTS }).serve === 'SERVE');
     } catch {
+      if (id !== requestId.current) return false;
+      setManifest(null);
       setStatus('blocked');
       setReasons(['manifest_fetch_failed']);
       setMessage(UNAVAILABLE_TAKE_HOME_MESSAGE);
       setLastCheckedAt(new Date().toISOString());
+      return false;
     } finally {
       window.clearTimeout(timer);
     }
@@ -143,6 +154,16 @@ export function useRuleManifestGuard(jurisdiction?: string): ManifestGuardState 
     };
   }, [revalidate]);
 
+  useEffect(() => {
+    if (!manifest || status !== 'verified') return;
+    const expiry = Date.parse(manifest.freshUntil) - Date.now();
+    const timer = window.setTimeout(() => {
+      if (Date.now() >= Date.parse(manifest.freshUntil)) setStatus('blocked');
+      void revalidate();
+    }, Math.max(0, Math.min(expiry, 300_000)));
+    return () => window.clearTimeout(timer);
+  }, [manifest, status, revalidate]);
+
   return {
     status,
     manifest,
@@ -166,19 +187,19 @@ export function useRuleManifestScope(scope: RuntimeScopeQuery): RuntimeScopeAcce
   return useMemo(() => {
     if (typeof window === 'undefined' || guard.status === 'loading') {
       return {
-        blocked: false,
+        blocked: true,
         message: null,
         reasons: [],
-        revalidate: guard.revalidate,
+        revalidate: () => guard.revalidate([scope]),
       };
     }
 
-    if (!guard.manifest) {
+    if (!guard.manifest || guard.status === 'blocked') {
       return {
         blocked: guard.status === 'blocked',
         message: guard.message ?? UNAVAILABLE_TAKE_HOME_MESSAGE,
         reasons: guard.reasons,
-        revalidate: guard.revalidate,
+        revalidate: () => guard.revalidate([scope]),
       };
     }
 
@@ -198,7 +219,7 @@ export function useRuleManifestScope(scope: RuntimeScopeQuery): RuntimeScopeAcce
       blocked: evaluation.serve !== 'SERVE',
       message: evaluation.message,
       reasons: evaluation.reasons,
-      revalidate: guard.revalidate,
+      revalidate: () => guard.revalidate([scope]),
     };
   }, [
     guard.initialReleaseId,
@@ -226,19 +247,19 @@ export function useRuleManifestScopes(scopes: RuntimeScopeQuery[]): RuntimeScope
   return useMemo(() => {
     if (typeof window === 'undefined' || guard.status === 'loading') {
       return {
-        blocked: false,
+        blocked: true,
         message: null,
         reasons: [],
-        revalidate: guard.revalidate,
+        revalidate: () => guard.revalidate(scopes),
       };
     }
 
-    if (!guard.manifest) {
+    if (!guard.manifest || guard.status === 'blocked') {
       return {
         blocked: guard.status === 'blocked',
         message: guard.message ?? UNAVAILABLE_TAKE_HOME_MESSAGE,
         reasons: guard.reasons,
-        revalidate: guard.revalidate,
+        revalidate: () => guard.revalidate(scopes),
       };
     }
 
@@ -274,7 +295,7 @@ export function useRuleManifestScopes(scopes: RuntimeScopeQuery[]): RuntimeScope
       blocked: anyBlocked,
       message: anyBlocked ? (firstMessage ?? UNAVAILABLE_TAKE_HOME_MESSAGE) : null,
       reasons: Array.from(combinedReasons),
-      revalidate: guard.revalidate,
+      revalidate: () => guard.revalidate(scopes),
     };
   }, [
     guard.initialReleaseId,

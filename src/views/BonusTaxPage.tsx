@@ -1,3 +1,4 @@
+import { shareScenario, readScenario } from '../lib/privateLink';
 import { AlertTriangle, ArrowRight, Check, CheckCircle2, Download, Link2 } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedNumber } from '../components/AnimatedNumber';
@@ -23,12 +24,12 @@ const INPUT_CLASS =
 
 const VALID_FILING = new Set<string>(['single', 'mfj', 'mfs', 'hoh']);
 const VALID_FREQ = new Set<string>(['weekly', 'biweekly', 'semimonthly', 'monthly']);
-const VALID_STATES = new Set<string>(getAllStates(2026).map((s) => s.code));
+const VALID_STATES = new Set<string>(getAllStates(2027).map((s) => s.code));
 
 export function readInitialBonusParams(search = '') {
   const defaults = {
-    taxYear: 2026 as SupportedTaxYear,
-    payDate: '2026-07-15',
+    taxYear: 2027 as SupportedTaxYear,
+    payDate: '2027-01-01',
     payFrequency: 'biweekly' as PayFrequency,
     stateCode: 'TX' as StateCode,
     localId: 'TX_NONE',
@@ -43,7 +44,7 @@ export function readInitialBonusParams(search = '') {
   };
   if (!search) return defaults;
   const p = new URLSearchParams(search);
-  const taxYear: SupportedTaxYear = p.get('y') === '2027' ? 2027 : 2026;
+  const taxYear: SupportedTaxYear = p.get('y') === '2026' ? 2026 : 2027;
   const stRaw = p.get('st')?.toUpperCase();
   const stateCode: StateCode =
     stRaw && VALID_STATES.has(stRaw) ? (stRaw as StateCode) : defaults.stateCode;
@@ -95,7 +96,7 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
     searchQuery !== undefined
       ? searchQuery
       : typeof window !== 'undefined'
-        ? window.location.search
+        ? readScenario()
         : '';
 
   const initial = useMemo(() => readInitialBonusParams(effectiveSearch), []);
@@ -216,8 +217,8 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
     if (!hasRegularWithholding) p.set('regwh', '0');
     p.set('dt', payDate);
     const query = `?${p.toString()}`;
-    window.history.replaceState({}, '', `${window.location.pathname}${query}`);
-    const fullUrl = `${window.location.origin}${window.location.pathname}${query}`;
+    const fullUrl = shareScenario(query);
+    if (!fullUrl) return;
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(fullUrl).catch(() => {});
     }
@@ -241,8 +242,7 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
   });
 
   const handleExportBonusCsv = async () => {
-    await scopeAccess.revalidate();
-    if (scopeAccess.blocked) return;
+    if (scopeAccess.blocked || !(await scopeAccess.revalidate())) return;
     const rows: Array<[string, string, string]> = [
       ['Bonus Tax Component', 'Flat Method ($)', 'Aggregate Method ($)'],
       ['Gross Bonus Payment', bonusAmount.toFixed(2), bonusAmount.toFixed(2)],
@@ -438,7 +438,7 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
                   value={taxYear}
                   onChange={handleTaxYearChange}
                   options={[
-                    { value: 2026, label: '2026' },
+                    { value: 2026, label: '2026 archive' },
                     { value: 2027, label: '2027' },
                   ]}
                 />
@@ -854,15 +854,15 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
         </div>
       </div>
 
-      {/* 2026–2027 State Supplemental Bonus Withholding Reference Table */}
+      {/* 2027 State Supplemental Bonus Withholding Reference Table */}
       <section className="bg-white border border-[#D4D4CC] rounded-[4px] overflow-hidden">
         <div className="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 font-mono text-[11px] text-[#54585A]">
-          [ fig. 02 — 2026–2027 state supplemental bonus &amp; rsu withholding rates ]
+          [ fig. 02 — 2027 state supplemental bonus &amp; rsu withholding rates ]
         </div>
         <div className="p-6 space-y-5">
           <div className="space-y-1">
             <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-              2026–2027 State Supplemental Withholding Rates &amp; RSU Rules
+              2027 State Supplemental Withholding Rates &amp; RSU Rules
             </h2>
             <p className="text-sm text-[#4D5154]">
               In addition to the 22% federal supplemental flat rate (37% above $1,000,000 YTD supplemental wages), many states mandate their own statutory supplemental flat withholding rate on bonuses, commissions, and vesting RSUs.
@@ -966,7 +966,7 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
             { label: 'NYC & NY Pay Stub Calculator', href: '/paycheck-calculator/new-york/' },
             { label: 'California Paycheck Calculator', href: '/paycheck-calculator/california/' },
             { label: 'Overtime Tax Calculator', href: '/overtime-tax-calculator/' },
-            { label: '2026 & 2027 IRS Tax Tables', href: '/methodology/' },
+            { label: '2027 IRS Tax Tables', href: '/methodology/' },
           ].map((link) => (
             <a
               key={link.href}

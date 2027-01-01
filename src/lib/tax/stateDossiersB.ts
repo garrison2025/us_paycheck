@@ -1553,16 +1553,16 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
   WA: (taxYear) => ({
     code: 'WA',
     layoutArchetype: 'mandatory_leave_focus',
-    heroLead: `Washington has 0% state income tax—but Seattle and statewide W-2 stubs deduct uncapped 0.58% WA Cares AND employee WA PFML (${taxYear === 2027 ? '1.20%' : '1.13%'} total rate × 71.43% employee share).`,
+    heroLead: `Washington has 0% state income tax—but Seattle and statewide W-2 stubs deduct uncapped 0.58% WA Cares AND employee WA PFML (${taxYear === 2027 ? '1.20%' : '1.13%'} total rate × ${taxYear === 2027 ? '70.70%' : '71.43%'} employee share).`,
     editorialKicker: 'washington payroll brief · 0% income tax, wa cares & wa pfml',
     editorialHeading: 'Washington’s Hidden Payroll Lines: 0% Income Tax vs. WA Cares & WA PFML',
     researchLead: `Washington levies 0% personal income tax on W-2 wages and zero city wage taxes in Seattle, Bellevue, Tacoma, or Spokane—giving Pacific Northwest tech, aerospace, and healthcare workers a huge advantage over California and Oregon. However, two mandatory state payroll insurance lines appear on nearly every Washington pay stub: WA Cares Long-Term Care (0.58% employee-only with NO wage cap) and WA Paid Family & Medical Leave (WA PFML).`,
-    researchBody: `Under Washington ESD’s statutory formula, employees pay 71.43% of the total WA PFML rate—meaning ${taxYear === 2027 ? '0.857% employee share (71.43% of 1.20%)' : '0.807% employee share (71.43% of 1.13%)'} capped at the Social Security wage ceiling ($${taxYear === 2027 ? '192,300' : '184,500'}). For Bellevue and Seattle tech employees receiving heavy RSU vests, notice the sharp contrast: WA PFML stops alongside Social Security at $${taxYear === 2027 ? '192,300' : '184,500'}, whereas 0.58% WA Cares continues on 100% of wages and RSU vests with zero ceiling (unless you hold an approved ESD exemption letter).`,
+    researchBody: `Under Washington ESD’s statutory formula, employees pay a share of the total WA PFML rate—meaning ${taxYear === 2027 ? '0.8484% employee share (70.70% of 1.20%)' : '0.807% employee share (71.43% of 1.13%)'} capped at the Social Security wage ceiling ($${taxYear === 2027 ? '192,300' : '184,500'}). For Bellevue and Seattle tech employees receiving heavy RSU vests, notice the sharp contrast: WA PFML stops alongside Social Security at $${taxYear === 2027 ? '192,300' : '184,500'}, whereas 0.58% WA Cares continues on 100% of wages and RSU vests with zero ceiling (unless you hold an approved ESD exemption letter).`,
     withholdingForm: 'None for Income Tax — Federal Form W-4 Only (Submit ESD Letter If Exempt From WA Cares)',
     supplementalBonusNote:
       'Washington withholds 0% state income tax on bonuses and RSU vests, BUT deducts 0.58% uncapped WA Cares (unless exempt) and WA PFML (until YTD wages pass the SSA cap) on all supplemental pay.',
     spotlightTitle: `WA PFML (${taxYear === 2027 ? '1.20%' : '1.13%'} Total, SSA-Capped) vs. Uncapped 0.58% WA Cares`,
-    spotlightBody: `At $250,000 in Seattle, WA PFML caps at ~$${taxYear === 2027 ? '1,648' : '1,489'}/yr, while uncapped WA Cares deducts $1,450/yr—totaling ~$${taxYear === 2027 ? '3,098' : '2,939'} in mandatory WA payroll assessments (still ~$19,000–$23,000 less than Oregon or California!).`,
+    spotlightBody: `At $250,000 in Seattle, WA PFML caps at ~$${taxYear === 2027 ? '1,631' : '1,489'}/yr, while uncapped WA Cares deducts $1,450/yr—totaling ~$${taxYear === 2027 ? '3,081' : '2,939'} in mandatory WA payroll assessments (still ~$19,000–$23,000 less than Oregon or California!).`,
     checkpoints: [
       {
         title: 'WA Cares (0.58%) Has NO Wage Ceiling on RSUs & Bonuses',
@@ -1572,7 +1572,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         title: 'Small Employer (<50 Staff) WA PFML Rule',
         detail:
-          'Washington businesses with fewer than 50 employees are exempt from paying the employer 28.57% share of WA PFML, but employees still pay their full 71.43% share.',
+          'Washington businesses with fewer than 50 employees are exempt from paying the employer share of WA PFML, but employees still pay their statutory share.',
       },
       {
         title: 'WA Capital Gains Tax Does NOT Touch W-2 Paychecks',
@@ -1589,7 +1589,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     faqs: [
       {
         question: 'How much do WA PFML and WA Cares deduct from a 2026–2027 Washington paycheck?',
-        answer: `WA Cares deducts 0.58% on 100% of uncapped WA wages (unless exempt). WA PFML deducts 71.43% of the ${taxYear} total rate (${taxYear === 2027 ? '1.20% total → 0.857% employee share' : '1.13% total → 0.807% employee share'}) capped at the $${taxYear === 2027 ? '192,300' : '184,500'} Social Security ceiling.`,
+        answer: `WA Cares deducts 0.58% on 100% of uncapped WA wages (unless exempt). WA PFML deducts ${taxYear === 2027 ? '70.70%' : '71.43%'} of the ${taxYear} total rate (${taxYear === 2027 ? '1.20% total → 0.8484% employee share' : '1.13% total → 0.807% employee share'}) capped at the $${taxYear === 2027 ? '192,300' : '184,500'} Social Security ceiling.`,
       },
       {
         question: 'Does WA Cares (0.58%) stop when Social Security stops?',

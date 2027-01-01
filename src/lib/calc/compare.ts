@@ -129,7 +129,7 @@ export function evaluateTotalCompOffer(
   };
 }
 
-const VALID_STATE_CODES = new Set<string>(getAllStates(2026).map((s) => s.code));
+const VALID_STATE_CODES = new Set<string>(getAllStates(2027).map((s) => s.code));
 
 const VALID_FILING_STATUSES: ReadonlySet<string> = new Set<FilingStatus>([
   'single',
@@ -200,7 +200,7 @@ export function decodeCompareQuery(search: string): DecodedCompareQuery {
   }
 
   const yRaw = params.get('y');
-  const taxYear: SupportedTaxYear = yRaw === '2027' ? 2027 : 2026;
+  const taxYear: SupportedTaxYear = yRaw === '2026' ? 2026 : 2027;
   const fsRaw = params.get('fs');
   const filingStatus: FilingStatus =
     fsRaw && VALID_FILING_STATUSES.has(fsRaw) ? (fsRaw as FilingStatus) : 'single';
@@ -284,7 +284,7 @@ export function decodeCompareQuery(search: string): DecodedCompareQuery {
  */
 export function resolveInitialCompareOffers(
   search: string,
-  taxYear: SupportedTaxYear = 2026
+  taxYear: SupportedTaxYear = 2027
 ): TotalCompOfferInput[] {
   const params = new URLSearchParams(search);
   const rawA = params.get('a')?.toUpperCase();
@@ -347,14 +347,14 @@ export function resolveInitialCompareOffers(
     },
     {
       id: 'offer-b',
-      label: 'Offer B — New York City',
+      label: taxYear === 2027 ? 'Offer B — Washington' : 'Offer B — New York City',
       annualSalary: 155000,
       annualBonus: 15000,
       employerMatchPct: 5,
-      workState: 'NY',
-      residenceState: 'NY',
+      workState: taxYear === 2027 ? 'WA' : 'NY',
+      residenceState: taxYear === 2027 ? 'WA' : 'NY',
       isRelocating: true,
-      localId: 'NY_NYC',
+      localId: taxYear === 2027 ? 'WA_NONE' : 'NY_NYC',
       section125Annual: 2800,
       contrib401k: 10000,
       contrib457b: 0,

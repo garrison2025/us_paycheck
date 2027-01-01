@@ -115,7 +115,7 @@ const parsePositive = (raw: string): number => {
 
 export function ContractorPage({ onNavigate }: ContractorPageProps) {
   const [input, setInput] = useState<ContractorComparisonInput>({
-    taxYear: 2026,
+    taxYear: 2027,
     stateCode: 'TX',
     localId: 'TX_NONE',
     filingStatus: 'single',
@@ -158,8 +158,8 @@ export function ContractorPage({ onNavigate }: ContractorPageProps) {
     payDate: input.taxYear === 2027 ? '2027-02-15' : '2026-07-15',
   });
 
-  const handleExportCsv = () => {
-    if (scopeAccess.blocked) return;
+  const handleExportCsv = async () => {
+    if (scopeAccess.blocked || !(await scopeAccess.revalidate())) return;
     const rows: string[][] = [
       ['Metric', 'W-2 Employee ($)', '1099 Independent Contractor ($)', 'Difference (1099 - W-2)'],
       [
@@ -257,10 +257,10 @@ export function ContractorPage({ onNavigate }: ContractorPageProps) {
           [ spec. 1099 — Schedule SE 15.3% · 50% SE Deduction · § 199A QBI · Solo 401(k) ]
         </p>
         <h1 className="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E] leading-tight">
-          1099 vs. W-2 Tax &amp; Take-Home Calculator (2026–2027)
+          1099 vs. W-2 Tax &amp; Take-Home Calculator (2027)
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
-          Compare a W-2 employee offer against a 1099 independent contractor rate with real 2026–2027 IRS math: Schedule SE self-employment tax (15.3% on 92.35% of net profit up to the Social Security cap), the 50% SE tax adjustment, Section 199A 20% QBI deduction, Solo 401(k) limits, quarterly Form 1040-ES payments, and the exact 1099 rate needed to match W-2 take-home.
+          Compare a W-2 employee offer against a 1099 independent contractor rate with real 2027 IRS math: Schedule SE self-employment tax (15.3% on 92.35% of net profit up to the Social Security cap), the 50% SE tax adjustment, Section 199A 20% QBI deduction, Solo 401(k) limits, quarterly Form 1040-ES payments, and the exact 1099 rate needed to match W-2 take-home.
         </p>
       </div>
 
@@ -291,7 +291,7 @@ export function ContractorPage({ onNavigate }: ContractorPageProps) {
             value={input.taxYear}
             onChange={(yr) => setInput((prev) => ({ ...prev, taxYear: yr }))}
             options={[
-              { value: 2026, label: '2026' },
+              { value: 2026, label: '2026 archive' },
               { value: 2027, label: '2027' },
             ]}
           />
@@ -857,7 +857,7 @@ export function ContractorPage({ onNavigate }: ContractorPageProps) {
       <section className="bg-white border border-[#D4D4CC] rounded-[4px] p-6 space-y-5">
         <div className="space-y-1">
           <p className="font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
-            [ guide — independent contractor tax mechanics (2026–2027) ]
+            [ guide — independent contractor tax mechanics (2027) ]
           </p>
           <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
             How Much More Does a 1099 Contractor Need to Charge Than a W-2 Salary?

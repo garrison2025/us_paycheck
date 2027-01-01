@@ -88,6 +88,7 @@ export interface RuleManifest {
   autoPublishEnabled: boolean;
   supportedTaxYears: number[];
   core18States: string[];
+  localFreshUntil?: Record<string,string>;
   verifiedStatesByYear?: Record<string, string[]>;
   disabledScopes: DisabledScope[];
   ruleDigests: Record<string, string>;
@@ -244,11 +245,20 @@ export function evaluateRuntimeRuleAccess(
       jurisdiction !== '*'
     ) {
       const yearList = manifest.verifiedStatesByYear[String(taxYear)];
-      if (Array.isArray(yearList) && !yearList.includes(jurisdiction)) {
+      if (!Array.isArray(yearList) || !yearList.includes(jurisdiction)) {
         reasons.push(`unverified_scope:${jurisdiction}:${taxYear}`);
       }
     }
 
+    if (taxYear === 2027 && jurisdiction && jurisdiction !== 'US' && jurisdiction !== '*' && manifest.localFreshUntil) {
+      const deadline = Date.parse(manifest.localFreshUntil[jurisdiction]);
+      if (!Number.isFinite(deadline) || nowMs >= deadline) reasons.push('local_expired');
+    }
+    if (taxYear === 2027 && jurisdiction === 'PA' &&
+        (!localId || !['PA_PHILA_RES', 'PA_PHILA_NONRES'].includes(localId) ||
+        !payDate || payDate >= '2027-07-01')) reasons.push('pa_local_review');
+    if (taxYear === 2027 && jurisdiction === 'IN' && (!localId || localId === 'IN_NONE'))
+      reasons.push('county_required');
     if (manifest.disabledScopes && manifest.disabledScopes.length > 0) {
       for (const scope of manifest.disabledScopes) {
         const matchesJurisdiction =
@@ -282,7 +292,7 @@ export function evaluateRuntimeRuleAccess(
       !reasons.includes('manifest_expired') &&
       !reasons.includes('invalid_manifest_timestamps') &&
       !reasons.includes('device_clock_skew'),
-    complete: !dependencyMissing && manifest !== null,
+    complete: !dependencyMissing && manifest !== null && reasons.length === 0,
     consistent:
       !reasons.includes('release_version_conflict') &&
       !reasons.some((r) => r.startsWith('rule_digest_conflict:')),

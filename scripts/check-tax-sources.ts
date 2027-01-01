@@ -37,6 +37,7 @@ interface HashSnapshot {
   hashes: Record<
     string,
     {
+      approvedFor?: string;
       sha256: string;
       linkedPdfs: string[];
       status: number;
@@ -226,6 +227,8 @@ async function main(): Promise<void> {
   const changed: Array<{ source: RegistrySource; incidentKey: string; reason: string }> = [];
   const fetchErrors: Array<{ source: RegistrySource; incidentKey: string; reason: string }> = [];
   let successCount = 0;
+  const matched = new Set<string>();
+  const ruleKey = crypto.createHash('sha256').update(fs.readFileSync('rules/manifest-index.json')).digest('hex');
 
   for (const source of registry.sources) {
     const incidentKey = buildIncidentKey(
@@ -265,6 +268,7 @@ async function main(): Promise<void> {
         linkedPdfs = extractLinkedPdfs(html, res.finalUrl, source.allowedDomains);
       }
 
+      const approvedFor = crypto.createHash('sha256').update(JSON.stringify([ruleKey, source])).digest('hex');
       const prevEntry = prev.hashes[source.sourceId];
       let hasDrift = false;
       if (prevEntry) {
@@ -282,8 +286,10 @@ async function main(): Promise<void> {
         }
       }
 
+      if (!updateBaseline && !hasDrift && prevEntry?.approvedFor === approvedFor) matched.add(source.sourceId);
       if (updateBaseline || !prevEntry || !hasDrift) {
         next.hashes[source.sourceId] = {
+          approvedFor: updateBaseline ? approvedFor : prevEntry?.approvedFor,
           sha256,
           linkedPdfs,
           status: res.status,
@@ -303,8 +309,11 @@ async function main(): Promise<void> {
   // Persist initial baseline or newly succeeded sources without overwriting unreviewed drift hashes
   fs.writeFileSync(SNAPSHOT_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8');
 
-  const canRefreshFreshness = changed.length === 0 && fetchErrors.length === 0 && successCount === registry.sources.length;
+  const eligible = [...new Set(registry.sources.map(s => s.jurisdiction))].filter(code =>
+    registry.sources.filter(s => s.jurisdiction === code).every(s => matched.has(s.sourceId)));
+  const canRefreshFreshness = matched.size === registry.sources.length && changed.length === 0 && fetchErrors.length === 0 && successCount === registry.sources.length;
   const statusRecord = {
+    eligible, ruleKey, runId: process.env.GITHUB_RUN_ID, commit: process.env.GITHUB_SHA,
     lastCompletedAt: new Date().toISOString(),
     totalSources: registry.sources.length,
     successCount,
@@ -352,7 +361,10 @@ async function main(): Promise<void> {
   fs.writeFileSync(path.resolve(process.cwd(), 'patrol-report.md'), reportLines.join('\n'), 'utf8');
   console.log(reportLines.join('\n'));
 
-  if (changed.length > 0) {
+  if (!updateBaseline && matched.size !== registry.sources.length) {
+    fs.appendFileSync('patrol-report.md', '\nApproved, unchanged sources: ' + matched.size + '/' + registry.sources.length + '. Review unmatched baselines before renewal.\n');
+  }
+  if (changed.length > 0 || (!updateBaseline && !fetchErrors.length && !canRefreshFreshness)) {
     process.exit(2);
   }
   if (fetchErrors.length > 0) {

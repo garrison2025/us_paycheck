@@ -9,13 +9,13 @@ type StateTierFilter = 'all' | 'A' | 'B' | 'C';
 export function StateDirectoryIsland() {
   const [tierFilter, setTierFilter] = useState<StateTierFilter>('all');
   const [stateQuery, setStateQuery] = useState<string>('');
-  const states = getAllStates(2026);
+  const states = getAllStates(2027);
   const tierA = states.filter((s) => s.tier === 'A');
   const tierB = states.filter((s) => s.tier === 'B');
   const tierC = states.filter((s) => s.tier === 'C');
   const normalizedQuery = stateQuery.trim().toLowerCase();
   const matchesStateQuery = (st: (typeof states)[number]) =>
-    matchesStateDirectoryQuery(st, stateQuery, 2026);
+    matchesStateDirectoryQuery(st, stateQuery, 2027);
   const totalQueryMatches =
     normalizedQuery.length === 0 ? states.length : states.filter(matchesStateQuery).length;
 
@@ -24,7 +24,7 @@ export function StateDirectoryIsland() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end pb-4 border-b border-[#D4D4CC]">
         <div className="lg:col-span-5 space-y-1.5">
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#54585A]">
-            [ fig. 05 — all 50 states + dc verified tax engines ]
+            [ fig. 05 — 2027 state coverage directory ]
           </p>
           <h2
             id="states-directory-heading"
@@ -91,7 +91,7 @@ export function StateDirectoryIsland() {
           className="flex flex-wrap items-center justify-between gap-2 bg-[#F7F7F3] border border-[#D4D4CC] rounded-[4px] px-4 py-2.5 font-mono text-xs text-[#4D5154]"
         >
           <span>
-            No matching state in the 50-state + DC verified matrix for &ldquo;{stateQuery.trim()}&rdquo;. All {states.length} verified calculators remain listed below.
+            No matching state in the 50-state + DC directory for &ldquo;{stateQuery.trim()}&rdquo;. All {states.length} state guides remain listed below.
           </span>
           <button
             type="button"
@@ -185,7 +185,7 @@ export function StateDirectoryIsland() {
                         <li key={st.code}>
                           <a
                             href={`/paycheck-calculator/${st.slug}/`}
-                            title={`${st.primaryKeyword} (2026 & 2027)`}
+                            title={`${st.primaryKeyword} (2027)`}
                             className={`group flex items-center justify-between py-2.5 px-2 -mx-2 rounded-[2px] text-sm transition-all ${
                               isDirectSearchHit
                                 ? 'bg-[#C4F82A]/25 text-[#0B0D0E] hover:bg-[#C4F82A]/40'
@@ -194,11 +194,11 @@ export function StateDirectoryIsland() {
                           >
                             <span className="font-medium text-[#0B0D0E] group-hover:translate-x-0.5 transition-transform duration-150">
                               {st.name}{' '}
-                              <span className="font-mono text-xs text-[#6B7073]">({st.code})</span>
+                              <span className="font-mono text-xs text-[#6B7073]">({st.code})</span> {st.status !== 'verified' && <small>Under review</small>}
                             </span>
                             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#4D5154] group-hover:text-[#0B0D0E] tabular-nums transition-colors">
                               <span>
-                                {st.taxType === 'none'
+                                {st.status !== 'verified' ? 'Guide' : st.taxType === 'none'
                                   ? st.code === 'WA'
                                     ? '0% + PFML'
                                     : '0.00%'

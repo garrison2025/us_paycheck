@@ -17,7 +17,8 @@
       "sourceIds": [
         "state-pa-primary",
         "state-pa-dor",
-        "state-pa-dced"
+        "state-pa-dced",
+        "state-pa-uc"
       ]
     },
     {
@@ -46,7 +47,8 @@
       "sourceIds": [
         "state-pa-primary",
         "state-pa-dor",
-        "state-pa-dced"
+        "state-pa-dced",
+        "state-pa-uc"
       ]
     },
     {
@@ -75,7 +77,8 @@
       "sourceIds": [
         "state-pa-primary",
         "state-pa-dor",
-        "state-pa-dced"
+        "state-pa-dced",
+        "state-pa-uc"
       ]
     },
     {
@@ -93,7 +96,8 @@
       "sourceIds": [
         "state-pa-primary",
         "state-pa-dor",
-        "state-pa-dced"
+        "state-pa-dced",
+        "state-pa-uc"
       ]
     },
     {

@@ -1393,6 +1393,85 @@
       "urlPrecision": "portal-needs-deep-link",
       "checkCadence": "weekly",
       "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "fed-irs-rp-2026-24-hsa",
+      "jurisdiction": "US",
+      "group": "federal-hsa-2026",
+      "agency": "Internal Revenue Service",
+      "indexUrl": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+      "documentUrl": "https://www.irs.gov/pub/irs-drop/rp-26-24.pdf",
+      "correctionsUrl": "https://www.irs.gov/publications/p969",
+      "allowedDomains": [
+        "www.irs.gov",
+        "irs.gov"
+      ],
+      "format": "pdf",
+      "parserVersion": "1.0.0",
+      "locator": "2027 HSA limits $4500 / $9000",
+      "keyFootnotes": "2027 HSA limits $4500 / $9000",
+      "urlPrecision": "document",
+      "checkCadence": "monthly",
+      "nextCheckAt": "2027-01-01T06:23:00Z"
+    },
+    {
+      "sourceId": "state-pa-uc",
+      "jurisdiction": "PA",
+      "group": "state-withholding",
+      "agency": "PA Department of Labor and Industry",
+      "indexUrl": "https://www.pa.gov/agencies/revenue",
+      "documentUrl": "https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/how-to-file/uc-tax/yearly-tax-highlights",
+      "allowedDomains": [
+        "www.pa.gov",
+        "pa.gov",
+        "www.revenue.pa.gov",
+        "revenue.pa.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "PA employee UC 0.07%",
+      "keyFootnotes": "PA employee UC 0.07%",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-wa-split",
+      "jurisdiction": "WA",
+      "group": "state-income-tax",
+      "agency": "Washington ESD Paid Leave & WA Cares Fund",
+      "indexUrl": "https://paidleave.wa.gov/estimate-your-paid-leave-payments/",
+      "documentUrl": "https://paidleave.wa.gov/updates/",
+      "allowedDomains": [
+        "paidleave.wa.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "2027 WA PFML employee share 70.70%",
+      "keyFootnotes": "2027 WA PFML employee share 70.70%",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "state-il-exemption",
+      "jurisdiction": "IL",
+      "group": "state-income-tax",
+      "agency": "Illinois Department of Revenue",
+      "indexUrl": "https://tax.illinois.gov/",
+      "documentUrl": "https://tax.illinois.gov/forms/withholding/currentyear/il-700-t-withholding-guide-tables.html",
+      "allowedDomains": [
+        "tax.illinois.gov"
+      ],
+      "format": "html+pdf",
+      "parserVersion": "1.0.0",
+      "locator": "2027 IL-700-T exemption $3025",
+      "keyFootnotes": "2027 IL-700-T exemption $3025",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
     }
   ]
 }

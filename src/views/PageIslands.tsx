@@ -21,7 +21,7 @@ export function HomeWorkbenchIsland() {
     <IslandManifestShell>
       {({ clientSearch, syncNonce }) => (
         <PaycheckWorkbench
-          initialStateCode="CA"
+          initialStateCode="TX"
           initialMode="stub"
           urlSearch={clientSearch}
           modeSyncNonce={syncNonce}

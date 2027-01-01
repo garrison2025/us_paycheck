@@ -420,7 +420,7 @@ test('parseRoute preserves search queries and query decoders reset cleanly on em
   assert.equal(readInitialOvertimeParams(otRoute.search).amountEntered, 24000);
   assert.equal(readInitialOvertimeParams(otRoute.search).stateCode, 'CO');
   assert.equal(readInitialOvertimeParams('').amountEntered, 15000);
-  assert.equal(readInitialOvertimeParams('').stateCode, 'GA');
+  assert.equal(readInitialOvertimeParams('').stateCode, 'TX');
 
   const tipRoute = parseRoute('/tip-tax-calculator/', '?tips=18500&st=FL&se=1');
   assert.equal(tipRoute.page, 'tips');
@@ -866,7 +866,7 @@ test('Regression (Audit 3 #4): High bonus 401(k)% caps cleanly at post-FICA/tax 
   assert.equal(irsCapRes.bonus401kCapReason, 'irs_limit');
 });
 
-test('Regression (Audit 3 #5): Cross-state UI labels reflect both work and residence states in Law Delta and Compare Conformity cards', () => {
+test('Regression (Audit 3 #5): Cross-state UI labels reflect both work and residence states in Paycheck and Compare Conformity cards', () => {
   const workbenchSrc = fs.readFileSync(
     path.resolve(process.cwd(), 'src/components/PaycheckWorkbench.tsx'),
     'utf8'
@@ -877,7 +877,7 @@ test('Regression (Audit 3 #5): Cross-state UI labels reflect both work and resid
   );
   assert.ok(
     workbenchSrc.includes(
-      '${displayedResult.crossStateSummary.workStateCode}→${displayedResult.crossStateSummary.residenceStateCode} State / Local'
+      '${displayedResult.crossStateSummary.workStateCode}→${displayedResult.crossStateSummary.residenceStateCode}'
     )
   );
   assert.ok(

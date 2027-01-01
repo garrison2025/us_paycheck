@@ -1,3 +1,4 @@
+import { shareScenario, readScenario } from '../lib/privateLink';
 import { AlertTriangle, ArrowRight, Check, CheckCircle2, Link2 } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedNumber } from '../components/AnimatedNumber';
@@ -25,14 +26,14 @@ const INPUT_CLASS =
   'w-full px-3 py-2 bg-white border border-[#D4D4CC] rounded-[3px] text-sm text-[#0B0D0E] focus:outline-none focus:ring-1 focus:ring-[#0B0D0E] focus:border-[#0B0D0E]';
 
 const VALID_FILING = new Set<string>(['single', 'mfj', 'mfs', 'hoh']);
-const VALID_STATES = new Set<string>(getAllStates(2026).map((s) => s.code));
+const VALID_STATES = new Set<string>(getAllStates(2027).map((s) => s.code));
 const VALID_OT_MODES = new Set<string>(['box12_tt', 'total_1_5x', 'total_2_0x']);
 
 export function readInitialOvertimeParams(search = '') {
   const defaults = {
-    taxYear: 2026 as SupportedTaxYear,
+    taxYear: 2027 as SupportedTaxYear,
     filingStatus: 'single' as FilingStatus,
-    stateCode: 'GA' as StateCode,
+    stateCode: 'TX' as StateCode,
     magi: 90000,
     isFlsaEligible: true,
     inputMode: 'total_1_5x' as 'box12_tt' | 'total_1_5x' | 'total_2_0x',
@@ -50,7 +51,7 @@ export function readInitialOvertimeParams(search = '') {
   const fsRaw = p.get('fs');
   const modeRaw = p.get('om');
   return {
-    taxYear: (p.get('y') === '2027' ? 2027 : 2026) as SupportedTaxYear,
+    taxYear: (p.get('y') === '2026' ? 2026 : 2027) as SupportedTaxYear,
     filingStatus: (fsRaw && VALID_FILING.has(fsRaw) ? fsRaw : defaults.filingStatus) as FilingStatus,
     stateCode: (stRaw && VALID_STATES.has(stRaw) ? stRaw : defaults.stateCode) as StateCode,
     magi: num('magi', defaults.magi, 50_000_000),
@@ -68,7 +69,7 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
     searchQuery !== undefined
       ? searchQuery
       : typeof window !== 'undefined'
-        ? window.location.search
+        ? readScenario()
         : '';
 
   const initial = useMemo(() => readInitialOvertimeParams(effectiveSearch), []);
@@ -125,8 +126,8 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
     p.set('amt', String(Math.round(amountEntered)));
     if (!isFlsaEligible) p.set('flsa', '0');
     const query = `?${p.toString()}`;
-    window.history.replaceState({}, '', `${window.location.pathname}${query}`);
-    const fullUrl = `${window.location.origin}${window.location.pathname}${query}`;
+    const fullUrl = shareScenario(query);
+    if (!fullUrl) return;
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(fullUrl).catch(() => {});
     }
@@ -253,7 +254,7 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
                   value={taxYear}
                   onChange={setTaxYear}
                   options={[
-                    { value: 2026, label: '2026' },
+                    { value: 2026, label: '2026 archive' },
                     { value: 2027, label: '2027' },
                   ]}
                 />
@@ -526,7 +527,7 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
             [ guide — irc § 225 qualified overtime deduction &amp; state conformity ]
           </p>
           <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-            How the 2026–2027 &ldquo;No Tax on Overtime&rdquo; Deduction Actually Works
+            How the 2027 &ldquo;No Tax on Overtime&rdquo; Deduction Actually Works
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#2B3033] leading-relaxed">
@@ -575,7 +576,7 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
             { label: 'No Tax on Tips Calculator', href: '/tip-tax-calculator/' },
             { label: 'Bonus Tax Calculator', href: '/bonus-tax-calculator/' },
             { label: 'US Paycheck Calculator', href: '/' },
-            { label: '2026 & 2027 IRS Tax Tables', href: '/methodology/' },
+            { label: '2027 IRS Tax Tables', href: '/methodology/' },
           ].map((link) => (
             <a
               key={link.href}
@@ -598,7 +599,7 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
 
 export function readInitialTipParams(search = '') {
   const defaults = {
-    taxYear: 2026 as SupportedTaxYear,
+    taxYear: 2027 as SupportedTaxYear,
     filingStatus: 'mfj' as FilingStatus,
     stateCode: 'NV' as StateCode,
     magi: 120000,
@@ -619,7 +620,7 @@ export function readInitialTipParams(search = '') {
   const stRaw = p.get('st')?.toUpperCase();
   const fsRaw = p.get('fs');
   return {
-    taxYear: (p.get('y') === '2027' ? 2027 : 2026) as SupportedTaxYear,
+    taxYear: (p.get('y') === '2026' ? 2026 : 2027) as SupportedTaxYear,
     filingStatus: (fsRaw && VALID_FILING.has(fsRaw) ? fsRaw : defaults.filingStatus) as FilingStatus,
     stateCode: (stRaw && VALID_STATES.has(stRaw) ? stRaw : defaults.stateCode) as StateCode,
     magi: num('magi', defaults.magi, 50_000_000),
@@ -636,7 +637,7 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
     searchQuery !== undefined
       ? searchQuery
       : typeof window !== 'undefined'
-        ? window.location.search
+        ? readScenario()
         : '';
 
   const initial = useMemo(() => readInitialTipParams(effectiveSearch), []);
@@ -715,8 +716,8 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
       p.set('senet', String(Math.round(selfEmployedNetIncome)));
     }
     const query = `?${p.toString()}`;
-    window.history.replaceState({}, '', `${window.location.pathname}${query}`);
-    const fullUrl = `${window.location.origin}${window.location.pathname}${query}`;
+    const fullUrl = shareScenario(query);
+    if (!fullUrl) return;
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(fullUrl).catch(() => {});
     }
@@ -847,7 +848,7 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
                   value={taxYear}
                   onChange={setTaxYear}
                   options={[
-                    { value: 2026, label: '2026' },
+                    { value: 2026, label: '2026 archive' },
                     { value: 2027, label: '2027' },
                   ]}
                 />
@@ -1173,7 +1174,7 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
             [ guide — irs final tip regulations, auto-gratuities &amp; schedule c limits ]
           </p>
           <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-            Qualified Tipped Occupations, Service Charges &amp; FICA Rules (2026–2027)
+            Qualified Tipped Occupations, Service Charges &amp; FICA Rules (2027)
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#2B3033] leading-relaxed">
@@ -1233,7 +1234,7 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
             { label: 'Georgia Paycheck Estimator (Non-Conforming)', href: '/paycheck-calculator/georgia/' },
             { label: 'Overtime Tax Calculator', href: '/overtime-tax-calculator/' },
             { label: 'US Paycheck Calculator', href: '/' },
-            { label: '2026 & 2027 IRS Tax Tables', href: '/methodology/' },
+            { label: '2027 IRS Tax Tables', href: '/methodology/' },
           ].map((link) => (
             <a
               key={link.href}

@@ -1,3 +1,4 @@
+import { scenarioFragment, readScenario } from '../lib/privateLink';
 import React, { useEffect, useState } from 'react';
 import {
   RuleManifestBanner,
@@ -17,7 +18,7 @@ interface IslandManifestShellProps {
 
 /**
  * Wraps each hydrated Astro React island in V1.4's same-origin RuleManifestProvider
- * and safely synchronizes `window.location.search` only after hydration so query-string
+ * and safely synchronizes `readScenario()` only after hydration so query-string
  * URLs (e.g., `?loc=NY_NYC`, `?mode=verify`, `?a=CA`) never cause React #418 mismatches.
  */
 export function IslandManifestShell({
@@ -30,16 +31,20 @@ export function IslandManifestShell({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (window.location.search) {
-      setClientSearch(window.location.search);
+    if (readScenario()) {
+      setClientSearch(readScenario());
       setSyncNonce((n) => n + 1);
     }
     const onPopState = () => {
-      setClientSearch(window.location.search);
+      setClientSearch(readScenario());
       setSyncNonce((n) => n + 1);
     };
     window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('hashchange', onPopState);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('hashchange', onPopState);
+    };
   }, []);
 
   return (
@@ -64,7 +69,7 @@ export function syncModeQueryInPlace(
   if (nextSearch !== undefined) {
     resolvedSearch = nextSearch;
   } else {
-    const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(readScenario());
     if (mode === 'stub') {
       params.delete('mode');
     } else {
@@ -73,8 +78,8 @@ export function syncModeQueryInPlace(
     const qs = params.toString();
     resolvedSearch = qs ? `?${qs}` : '';
   }
-  const nextUrl = `${window.location.pathname}${resolvedSearch}`;
-  if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+  const nextUrl = `${window.location.pathname}${scenarioFragment(resolvedSearch)}`;
+  if (`${window.location.pathname}${readScenario()}` !== nextUrl) {
     window.history.replaceState({}, '', nextUrl);
   }
 }

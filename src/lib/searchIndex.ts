@@ -23,7 +23,7 @@ export interface StudioSearchEntry {
 export function matchesStateDirectoryQuery(
   state: StateTaxRules,
   rawQuery: string,
-  year: SupportedTaxYear = 2026
+  year: SupportedTaxYear = 2027
 ): boolean {
   const normalized = rawQuery.trim().toLowerCase();
   if (!normalized) return true;
@@ -59,7 +59,7 @@ export function matchesStateDirectoryQuery(
 }
 
 export function buildStudioSearchCatalog(): StudioSearchEntry[] {
-  const states = getAllStates(2026);
+  const states = getAllStates(2027);
 
   const toolEntries: StudioSearchEntry[] = [
     {
@@ -73,7 +73,7 @@ export function buildStudioSearchCatalog(): StudioSearchEntry[] {
     },
     {
       id: 'tool-hourly',
-      title: 'Hourly Paycheck Calculator (2026–2027)',
+      title: 'Hourly Paycheck Calculator (2027)',
       subtitle: 'Hourly wage to biweekly net pay + 1.5× / 2.0× overtime',
       category: 'Policy Tool',
       path: '/hourly-paycheck-calculator/',
@@ -130,7 +130,7 @@ export function buildStudioSearchCatalog(): StudioSearchEntry[] {
     },
     {
       id: 'ref-methodology',
-      title: '2026 & 2027 IRS Tax Tables & Methodology',
+      title: '2027 IRS Tax Tables & Methodology',
       subtitle: 'Rev. Proc. 2025-32, 2026-35, HSA limits & reciprocity matrix',
       category: 'Reference',
       path: '/methodology/',

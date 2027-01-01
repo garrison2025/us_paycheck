@@ -21,11 +21,11 @@ interface StateDossierMeta {
 }
 
 function buildMetaSource(): string {
-  const states = getAllStates(2026);
+  const states = getAllStates(2027);
   const record = {} as Record<StateCode, StateDossierMeta>;
 
   for (const st of states) {
-    const d = getStateDossier(st.code, 2026);
+    const d = getStateDossier(st.code, 2027);
     record[st.code] = {
       seoTitle: d.seoTitle,
       seoDescription: d.seoDescription,

@@ -23,7 +23,7 @@ const ogImageUrl = `${origin}/og-card.png`;
 const jsonLd = route.page !== 'not-found' ? buildJsonLdGraph(route, origin) : null;
 const serializedJsonLd = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 
-const allStates = getAllStates(2026);
+const allStates = getAllStates(2027);
 const tierA = allStates.filter((s) => s.tier === 'A');
 const tierB = allStates.filter((s) => s.tier === 'B');
 const tierC = allStates.filter((s) => s.tier === 'C');
@@ -142,8 +142,8 @@ const navLinkClass = (active: boolean) =>
                 class="hidden warp-dropdown-enter absolute left-1/2 -translate-x-1/2 top-full mt-3 w-[680px] bg-white border border-[#0B0D0E] rounded-[4px] shadow-[0_20px_48px_-16px_rgba(11,13,14,0.22)] overflow-hidden z-40"
               >
                 <div class="px-5 py-2.5 bg-[#0B0D0E] text-[#FCFCFA] flex items-center justify-between gap-3 font-mono text-[11px]">
-                  <span>[ all 50 states + dc · verified engines ]</span>
-                  <span class="text-[#C4F82A]">2026 &amp; 2027</span>
+                  <span>[ 50 states + dc · coverage varies ]</span>
+                  <span class="text-[#C4F82A]">2027</span>
                 </div>
                 <div class="px-4 py-2.5 bg-[#F7F7F3] border-b border-[#E5E5DF] flex items-center gap-2">
                   <svg class="w-3.5 h-3.5 text-[#6B7073] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -191,7 +191,7 @@ const navLinkClass = (active: boolean) =>
                           <li data-nav-state-code={st.code}>
                             <a
                               href={`/paycheck-calculator/${st.slug}/`}
-                              title={`${st.primaryKeyword} (2026 & 2027)`}
+                              title={`${st.primaryKeyword} (2027)`}
                               class="group flex items-center justify-between px-2 py-1 rounded-[2px] text-xs text-[#25282A] hover:bg-[#F3F3EE] hover:text-[#0B0D0E] transition-colors"
                             >
                               <span class="font-medium truncate group-hover:translate-x-0.5 transition-transform duration-150">
@@ -399,7 +399,7 @@ const navLinkClass = (active: boolean) =>
           <div class="max-w-[1260px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
             <div class="flex items-center justify-between lg:justify-start lg:gap-3 lg:border-r lg:border-[#DCDCD5] lg:pr-4">
               <span class="text-[#54585A]">FEDERAL RULES</span>
-              <span class="font-semibold text-[#0B0D0E]">2026 / 2027</span>
+              <span class="font-semibold text-[#0B0D0E]">2027</span>
             </div>
             <div class="flex items-center justify-between lg:justify-start lg:gap-3 lg:border-r lg:border-[#DCDCD5] lg:pr-4">
               <span class="text-[#54585A]">SS WAGE CAP</span>
@@ -425,10 +425,10 @@ const navLinkClass = (active: boolean) =>
                 PAYCHECK STUDIO
               </p>
               <p class="text-sm text-[#4D5154] leading-relaxed max-w-sm">
-                Independent 2026 &amp; 2027 federal, state, and local paycheck analysis workbench. All calculations execute deterministically in your browser with zero server storage.
+                Independent 2027 federal, state, and local paycheck analysis workbench. All calculations execute deterministically in your browser with zero server storage.
               </p>
               <p class="text-xs font-mono text-[#6B7073]">
-                IRS Rev. Proc. 2025-32 · Rev. Proc. 2026-35 · Notice 2026-66
+                IRS Rev. Proc. 2026-35 · Notice 2026-66
               </p>
             </div>
 
@@ -457,7 +457,7 @@ const navLinkClass = (active: boolean) =>
                 {allStates.map((st) => (
                   <a
                     href={`/paycheck-calculator/${st.slug}/`}
-                    title={`${st.primaryKeyword} (2026 & 2027)`}
+                    title={`${st.primaryKeyword} (2027)`}
                     class="hover:text-[#0B0D0E] truncate transition-colors py-0.5"
                   >
                     {st.name} ({st.code})
@@ -477,7 +477,7 @@ const navLinkClass = (active: boolean) =>
                     return (
                       <a
                         href={href}
-                        title={`${city.primaryKeyword} (2026 & 2027)`}
+                        title={`${city.primaryKeyword} (2027)`}
                         class="hover:text-[#0B0D0E] truncate transition-colors py-0.5"
                       >
                         {city.shortName}

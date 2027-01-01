@@ -10,7 +10,7 @@ import type { StateCode } from '../../lib/tax/types';
 import { StateCalculatorIsland } from '../../views/StateCalculatorIsland';
 
 export function getStaticPaths() {
-  return getAllStates(2026).map((st) => ({
+  return getAllStates(2027).map((st) => ({
     params: { slug: st.slug },
     props: { stateCode: st.code },
   }));
@@ -21,7 +21,7 @@ interface Props {
 }
 
 const { stateCode } = Astro.props;
-const taxYear = 2026 as const;
+const taxYear = 2027 as const;
 const state = getStateRules(stateCode, taxYear);
 const dossier = getStateDossier(stateCode, taxYear);
 const conformity = getStateConformity(stateCode);
@@ -138,11 +138,11 @@ const adsenseSlotState = String(
             {dossier.editorialKicker} · {taxYear}
           </p>
           <h1 class="font-blueprint text-3xl sm:text-[42px] font-bold tracking-[-0.03em] leading-[1.06] text-[#0B0D0E]">
-            {state.primaryKeyword}
+            {state.primaryKeyword} · {taxYear}
           </h1>
         </div>
         <div class="lg:col-span-4">
-          <p class="text-[14px] text-[#4D5154] leading-relaxed">{dossier.heroLead}</p>
+          <p class="text-[14px] text-[#4D5154] leading-relaxed">{state.status === 'verified' ? dossier.heroLead : `We are checking ${state.name} payroll rules for 2027. Use the gross wage examples below while net pay is paused. Prior-year references are for background only.`}</p>
         </div>
       </div>
     </div>

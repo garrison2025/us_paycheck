@@ -1,51 +1,13 @@
 {
   "schemaVersion": "1.4.0",
   "provenanceScope": "Maps structured rule artifacts to sources/registry.json sourceIds, urlPrecision, and regression test IDs. Portal entries require deep PDF link confirmation during live patrol.",
-  "totalSourcesRegistered": 72,
-  "documentPrecisionSources": 45,
+  "totalSourcesRegistered": 76,
+  "documentPrecisionSources": 49,
   "portalNeedsDeepLinkSources": 27,
   "artifactEvidence": [
     {
       "artifact": "rules/federal-2026.json",
-      "sha256": "f257ea9800c31f71c9e9b17291f3bd626619c68815a5630e0a3bf5ad0249db6d",
-      "goldenTests": [
-        "T01–T18",
-        "tests/golden-cases.json"
-      ],
-      "sourceIds": [
-        "fed-irs-p15t",
-        "fed-irs-p15",
-        "fed-irs-rp-2025-32",
-        "fed-irs-rp-2026-35",
-        "fed-irs-notice-2026-66",
-        "fed-irs-rp-2025-19-hsa",
-        "fed-irs-obbba-overtime",
-        "fed-irs-obbba-tips",
-        "fed-ssa-cbb"
-      ]
-    },
-    {
-      "artifact": "rules/federal-2027.json",
-      "sha256": "aef63ed592e16883c7669819347d28087f2e4face7e2131a3f7d503c31bb4f82",
-      "goldenTests": [
-        "T01–T18",
-        "tests/golden-cases.json"
-      ],
-      "sourceIds": [
-        "fed-irs-p15t",
-        "fed-irs-p15",
-        "fed-irs-rp-2025-32",
-        "fed-irs-rp-2026-35",
-        "fed-irs-notice-2026-66",
-        "fed-irs-rp-2025-19-hsa",
-        "fed-irs-obbba-overtime",
-        "fed-irs-obbba-tips",
-        "fed-ssa-cbb"
-      ]
-    },
-    {
-      "artifact": "rules/states-2026.json",
-      "sha256": "943954c1ebc3956b095e5af17fabe7ac15a356cd70c9eda1fd613b1bad78298e",
+      "sha256": "ac0767f56630eaab634acd34345f5849e70c575cc3a075f951b6c56912c3aca7",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -60,6 +22,47 @@
         "fed-irs-obbba-overtime",
         "fed-irs-obbba-tips",
         "fed-ssa-cbb",
+        "fed-irs-rp-2026-24-hsa"
+      ]
+    },
+    {
+      "artifact": "rules/federal-2027.json",
+      "sha256": "37e17ae8d16443513ee46e521cfc39e65886331bf50742a7e8b629c371395b31",
+      "goldenTests": [
+        "T01–T18",
+        "tests/golden-cases.json"
+      ],
+      "sourceIds": [
+        "fed-irs-p15t",
+        "fed-irs-p15",
+        "fed-irs-rp-2025-32",
+        "fed-irs-rp-2026-35",
+        "fed-irs-notice-2026-66",
+        "fed-irs-rp-2025-19-hsa",
+        "fed-irs-obbba-overtime",
+        "fed-irs-obbba-tips",
+        "fed-ssa-cbb",
+        "fed-irs-rp-2026-24-hsa"
+      ]
+    },
+    {
+      "artifact": "rules/states-2026.json",
+      "sha256": "0f0aed1905cf0888e80a4ff8a011797658a16646bd1c1de008c2fe474afefea8",
+      "goldenTests": [
+        "T01–T18",
+        "tests/golden-cases.json"
+      ],
+      "sourceIds": [
+        "fed-irs-p15t",
+        "fed-irs-p15",
+        "fed-irs-rp-2025-32",
+        "fed-irs-rp-2026-35",
+        "fed-irs-notice-2026-66",
+        "fed-irs-rp-2025-19-hsa",
+        "fed-irs-obbba-overtime",
+        "fed-irs-obbba-tips",
+        "fed-ssa-cbb",
+        "fed-irs-rp-2026-24-hsa",
         "state-ak-primary",
         "state-al-primary",
         "state-ar-primary",
@@ -77,6 +80,7 @@
         "state-ia-primary",
         "state-id-primary",
         "state-il-primary",
+        "state-il-exemption",
         "state-in-primary",
         "state-in-county",
         "state-ks-primary",
@@ -110,6 +114,7 @@
         "state-pa-primary",
         "state-pa-dor",
         "state-pa-dced",
+        "state-pa-uc",
         "state-ri-primary",
         "state-sc-primary",
         "state-sd-primary",
@@ -120,6 +125,7 @@
         "state-vt-primary",
         "state-wa-primary",
         "state-wa-cares",
+        "state-wa-split",
         "state-wi-primary",
         "state-wv-primary",
         "state-wy-primary"
@@ -127,7 +133,7 @@
     },
     {
       "artifact": "rules/states-2027.json",
-      "sha256": "2e7935269c54ed947e8777abf8564fb13a9ca9a6a524707061168ecce2d05f3a",
+      "sha256": "1e48850517e528a5e600be011c692e406e79f0816a36814dfe758aafd4c79e77",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -142,6 +148,7 @@
         "fed-irs-obbba-overtime",
         "fed-irs-obbba-tips",
         "fed-ssa-cbb",
+        "fed-irs-rp-2026-24-hsa",
         "state-ak-primary",
         "state-al-primary",
         "state-ar-primary",
@@ -159,6 +166,7 @@
         "state-ia-primary",
         "state-id-primary",
         "state-il-primary",
+        "state-il-exemption",
         "state-in-primary",
         "state-in-county",
         "state-ks-primary",
@@ -192,6 +200,7 @@
         "state-pa-primary",
         "state-pa-dor",
         "state-pa-dced",
+        "state-pa-uc",
         "state-ri-primary",
         "state-sc-primary",
         "state-sd-primary",
@@ -202,6 +211,7 @@
         "state-vt-primary",
         "state-wa-primary",
         "state-wa-cares",
+        "state-wa-split",
         "state-wi-primary",
         "state-wv-primary",
         "state-wy-primary"
@@ -209,7 +219,7 @@
     },
     {
       "artifact": "rules/locals-2026.json",
-      "sha256": "b122b5d7c155be087f52ec60ad7c6b04595878830ee63cc4221a91e9fdc3deba",
+      "sha256": "86cd532c688995102c5813c5db2090979814401398a2b148cea80ad390fe8807",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -224,6 +234,7 @@
         "fed-irs-obbba-overtime",
         "fed-irs-obbba-tips",
         "fed-ssa-cbb",
+        "fed-irs-rp-2026-24-hsa",
         "state-ak-primary",
         "state-al-primary",
         "state-ar-primary",
@@ -241,6 +252,7 @@
         "state-ia-primary",
         "state-id-primary",
         "state-il-primary",
+        "state-il-exemption",
         "state-in-primary",
         "state-in-county",
         "state-ks-primary",
@@ -274,6 +286,7 @@
         "state-pa-primary",
         "state-pa-dor",
         "state-pa-dced",
+        "state-pa-uc",
         "state-ri-primary",
         "state-sc-primary",
         "state-sd-primary",
@@ -284,6 +297,7 @@
         "state-vt-primary",
         "state-wa-primary",
         "state-wa-cares",
+        "state-wa-split",
         "state-wi-primary",
         "state-wv-primary",
         "state-wy-primary"

@@ -439,7 +439,7 @@ function runSitemapAndPrerenderGate(): void {
 
     if (route.page === 'state') {
       const normalizedHtml = html.replace(/<!--\s*-->/g, '');
-      const dossier = getStateDossier(route.stateCode, 2026);
+      const dossier = getStateDossier(route.stateCode, 2027);
       const minSal = formatCurrencyWhole(dossier.referenceSalaries[0]);
       const maxSal = formatCurrencyWhole(dossier.referenceSalaries[dossier.referenceSalaries.length - 1]);
       const minHr = `$${dossier.referenceHourlyRates[0]}/hr`;

@@ -978,7 +978,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     editorialKicker: 'illinois payroll brief · 4.95% flat rate, form il-w-4 & midwest reciprocity',
     editorialHeading: 'Why Chicago Has Zero City Wage Tax — And How IL-W-4 Exemptions Drive Net Pay',
     researchLead:
-      'Among America’s largest metro hubs, Chicago stands out for one major paycheck advantage: Illinois levies a flat 4.95% state income tax with ZERO municipal city wage tax (unlike NYC, Philadelphia, Detroit, or Columbus). There is also no Illinois standard deduction; instead, every taxpayer claims an inflation-indexed personal exemption allowance ($2,925 in 2026; $3,000 in 2027) on Form IL-W-4, worth roughly $145–$149/year per exemption.',
+      'Among America’s largest metro hubs, Chicago stands out for one major paycheck advantage: Illinois levies a flat 4.95% state income tax with ZERO municipal city wage tax (unlike NYC, Philadelphia, Detroit, or Columbus). There is also no Illinois standard deduction; instead, every taxpayer claims an inflation-indexed personal exemption allowance ($2,925 in 2026; $3,025 in 2027) on Form IL-W-4, worth roughly $145–$149/year per exemption.',
     researchBody:
       'Illinois anchors to Federal AGI (35 ILCS 5/203), so traditional 401(k), 403(b), HSA, and Section 125 healthcare contributions immediately lower your 4.95% Illinois tax bill—while below-the-line federal Schedule 1-A overtime and tip deductions do not. For Chicagoland commuters crossing the state line from Wisconsin, Iowa, Michigan, or Kentucky, Form IL-W-5-NR eliminates Illinois withholding completely.',
     withholdingForm: 'Form IL-W-4 (Illinois Withholding Allowance) / Form IL-W-5-NR (Reciprocity)',
@@ -996,7 +996,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
       {
         title: 'No Illinois Standard Deduction — Only Exemptions',
         detail:
-          `Every dollar above your $${taxYear === 2027 ? '3,000' : '2,925'} personal exemption (and pre-tax benefits) is taxed at 4.95%. If you leave Line 1 of Form IL-W-4 at 0, you over-withhold ~$${taxYear === 2027 ? '149' : '145'}/yr.`,
+          `Every dollar above your $${taxYear === 2027 ? '3,025' : '2,925'} personal exemption (and pre-tax benefits) is taxed at 4.95%. If you leave Line 1 of Form IL-W-4 at 0, you over-withhold ~$${taxYear === 2027 ? '149' : '145'}/yr.`,
       },
       {
         title: 'Exempt Retirement & Pre-Tax 401(k) Advantage',
@@ -1023,7 +1023,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
       },
       {
         question: 'How much is the Illinois personal exemption allowance on Form IL-W-4?',
-        answer: `For ${taxYear}, the Illinois basic personal exemption is $${taxYear === 2027 ? '3,000' : '2,925'} per taxpayer and dependent (subject to AGI phase-out above $250K Single / $500K MFJ), reducing annual IL tax by ~$${taxYear === 2027 ? '148.50' : '144.79'} per allowance.`,
+        answer: `For ${taxYear}, the Illinois basic personal exemption is $${taxYear === 2027 ? '3,025' : '2,925'} per taxpayer and dependent (subject to AGI phase-out above $250K Single / $500K MFJ), reducing annual IL tax by ~$${taxYear === 2027 ? '148.50' : '144.79'} per allowance.`,
       },
       {
         question: 'Do federal OBBBA overtime or tip deductions lower Illinois’s 4.95% tax?',
@@ -1553,7 +1553,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     editorialKicker: 'massachusetts payroll brief · 5% flat rate, fair share surtax & ma pfml',
     editorialHeading: 'Boston & Massachusetts Pay Stubs: 5% Flat Tax, 0.46% PFML & the 4% Millionaire Surtax',
     researchLead:
-      'Massachusetts combines a straightforward 5.00% flat wage tax (with zero Boston or Cambridge city income taxes) with two high-impact payroll features: the 4.00% Fair Share Surtax on annual taxable income above the inflation-indexed millionaire threshold ($1,083,150 in 2026; $1,100,000 in 2027), and mandatory Massachusetts Paid Family and Medical Leave (MA PFML).',
+      'Massachusetts combines a straightforward 5.00% flat wage tax (with zero Boston or Cambridge city income taxes) with two high-impact payroll features: the 4.00% Fair Share Surtax on annual taxable income above the inflation-indexed millionaire threshold ($1,107,750 in 2026; $1,143,700 in the draft 2027 tables), and mandatory Massachusetts Paid Family and Medical Leave (MA PFML).',
     researchBody:
       'For employees at firms with 25+ Massachusetts workers, MA PFML deducts 0.46% of wages (0.18% Family Leave + 0.28% Medical Leave) up to the Social Security cap. Also note a unique Massachusetts tax break: Massachusetts allows a deduction on Form 1 for employee FICA/Social Security/Medicare taxes paid (up to $2,000 per taxpayer), which lowers actual year-end MA tax slightly below raw 5.00% withholding.',
     withholdingForm: 'Form M-4 (Massachusetts Employee’s Withholding Exemption Certificate)',
@@ -1570,7 +1570,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
       {
         title: 'Fair Share 4% Surtax Applies to High Equity/Bonus Years',
         detail:
-          `If a large IPO, RSU vest, or executive bonus pushes annual MA taxable income over $${taxYear === 2027 ? '1,100,000' : '1,083,150'}, standard 5.00% supplemental withholding will NOT cover the extra 4.00% surtax.`,
+          `If a large IPO, RSU vest, or executive bonus pushes annual MA taxable income over $${taxYear === 2027 ? '1,143,700' : '1,107,750'}, standard 5.00% supplemental withholding will NOT cover the extra 4.00% surtax.`,
       },
       {
         title: '$2,000 Annual FICA Deduction on Form 1',
@@ -1591,7 +1591,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
       },
       {
         question: 'When does the Massachusetts 4.00% Fair Share Millionaire Surtax kick in?',
-        answer: `The 4.00% surtax applies solely to annual Massachusetts taxable income exceeding $${taxYear === 2027 ? '1,100,000' : '1,083,150'} in ${taxYear} (bringing the marginal rate above that threshold to 9.00%). Ordinary wages below that threshold stay at 5.00%.`,
+        answer: `The 4.00% surtax applies solely to annual Massachusetts taxable income exceeding $${taxYear === 2027 ? '1,143,700' : '1,107,750'} in ${taxYear} (bringing the marginal rate above that threshold to 9.00%). Ordinary wages below that threshold stay at 5.00%.`,
       },
       {
         question: 'If I live in New Hampshire and work hybrid for a Boston company, do I pay MA tax on WFH days?',

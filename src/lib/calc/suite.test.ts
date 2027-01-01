@@ -178,7 +178,7 @@ test('2027 statutory updates: IN drops 2.95% -> 2.90%, MO drops 4.70% -> 4.60%, 
   assert.equal(high27.socialSecurityAnnual, round2(192300 * 0.062));
 });
 
-test('MA 4% Millionaires Surtax applies strictly above threshold ($1,083,150 in 2026)', () => {
+test('MA 4% Millionaires Surtax applies strictly above threshold ($1,107,750 in 2026)', () => {
   const below = calculateAnnualTaxLiability(
     createDefaultPaycheckInput({
       taxYear: 2026,
@@ -199,8 +199,8 @@ test('MA 4% Millionaires Surtax applies strictly above threshold ($1,083,150 in 
   );
   const marginalStateTax = above.stateIncomeTaxAnnual - below.stateIncomeTaxAnnual;
   assert.ok(
-    marginalStateTax > 14000,
-    `Expected >$14k marginal MA tax with 4% surtax, got ${marginalStateTax}`
+    marginalStateTax === 13514,
+    `Expected $13,514 marginal MA tax with 4% surtax, got ${marginalStateTax}`
   );
 });
 
@@ -804,7 +804,7 @@ test('SEO Metadata covers V1.3 Semrush priority keywords across Home, all 50 sta
 
   const nc = getSeoMetaForRoute(parseRoute('/paycheck-calculator/north-carolina/'));
   assert.ok(nc.title.toLowerCase().includes('nc paycheck calculator'));
-  assert.ok(nc.description.toLowerCase().includes('3.99%'));
+  assert.match(nc.description, /under review/i);
 
   const nj = getSeoMetaForRoute(parseRoute('/paycheck-calculator/new-jersey/'));
   assert.ok(nj.title.toLowerCase().includes('nj paycheck calculator'));
@@ -846,7 +846,7 @@ test('SEO Metadata covers V1.3 Semrush priority keywords across Home, all 50 sta
     IN: 'county',
     CO: 'famli',
     MD: 'county',
-    AZ: '2.50%',
+    AZ: 'A-4'.toLowerCase(),
     MA: 'ma pfml',
     MO: 'kansas city',
     NV: '0% nv',

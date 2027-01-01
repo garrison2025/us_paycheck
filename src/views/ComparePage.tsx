@@ -1,3 +1,4 @@
+import { shareScenario, readScenario } from '../lib/privateLink';
 import { AlertTriangle, ArrowRight, Check, Download, Info, Link2, Plus, Trash2 } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedNumber } from '../components/AnimatedNumber';
@@ -33,12 +34,12 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
     searchQuery !== undefined
       ? searchQuery
       : typeof window !== 'undefined'
-        ? window.location.search
+        ? readScenario()
         : '';
 
   const initialDecoded = useMemo(() => decodeCompareQuery(effectiveSearch), []);
 
-  const [taxYear, setTaxYear] = useState<SupportedTaxYear>(initialDecoded.taxYear ?? 2026);
+  const [taxYear, setTaxYear] = useState<SupportedTaxYear>(initialDecoded.taxYear ?? 2027);
   const [filingStatus, setFilingStatus] = useState<FilingStatus>(
     initialDecoded.filingStatus ?? 'single'
   );
@@ -48,7 +49,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
   const [offers, setOffers] = useState<TotalCompOfferInput[]>(() =>
     initialDecoded.hasParams && initialDecoded.offers
       ? initialDecoded.offers
-      : resolveInitialCompareOffers(effectiveSearch, initialDecoded.taxYear ?? 2026)
+      : resolveInitialCompareOffers(effectiveSearch, initialDecoded.taxYear ?? 2027)
   );
   const [copiedCompareLink, setCopiedCompareLink] = useState(false);
 
@@ -59,15 +60,15 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
     prevNavRef.current = { search: effectiveSearch, nonce: navSyncNonce };
     const decoded = decodeCompareQuery(effectiveSearch);
     if (decoded.hasParams && decoded.offers) {
-      setTaxYear(decoded.taxYear ?? 2026);
+      setTaxYear(decoded.taxYear ?? 2027);
       setFilingStatus(decoded.filingStatus ?? 'single');
       setRankMetric(decoded.rankMetric ?? 'netCash');
       setOffers(decoded.offers);
     } else {
-      setTaxYear(2026);
+      setTaxYear(2027);
       setFilingStatus('single');
       setRankMetric('netCash');
-      setOffers(resolveInitialCompareOffers(effectiveSearch, 2026));
+      setOffers(resolveInitialCompareOffers(effectiveSearch, 2027));
     }
   }, [effectiveSearch, navSyncNonce]);
 
@@ -142,8 +143,8 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
   const handleShareCompareLink = () => {
     if (typeof window === 'undefined') return;
     const query = encodeCompareQuery(offers, taxYear, filingStatus, rankMetric);
-    const fullUrl = `${window.location.origin}${window.location.pathname}${query}`;
-    window.history.replaceState({}, '', `${window.location.pathname}${query}`);
+    const fullUrl = shareScenario(query);
+    if (!fullUrl) return;
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(fullUrl).catch(() => {});
     }
@@ -175,8 +176,8 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
   }, [offers, taxYear, comparePayDate]);
   const scopeAccess = useRuleManifestScopes(offerScopes);
 
-  const handleExportCompareCsv = () => {
-    if (scopeAccess.blocked) return;
+  const handleExportCompareCsv = async () => {
+    if (scopeAccess.blocked || !(await scopeAccess.revalidate())) return;
     const rows: string[][] = [
       [
         'Offer',
@@ -269,7 +270,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
             value={taxYear}
             onChange={setTaxYear}
             options={[
-              { value: 2026, label: '2026 Rules' },
+              { value: 2026, label: '2026 archive' },
               { value: 2027, label: '2027 Rules' },
             ]}
           />
@@ -1242,7 +1243,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
             { label: 'NYC Paycheck Calculator', href: '/paycheck-calculator/new-york/' },
             { label: 'Bonus Tax Calculator', href: '/bonus-tax-calculator/' },
             { label: 'Overtime Tax Calculator', href: '/overtime-tax-calculator/' },
-            { label: '2026 & 2027 IRS Tax Tables', href: '/methodology/' },
+            { label: '2027 IRS Tax Tables', href: '/methodology/' },
           ].map((link) => (
             <a
               key={link.href}

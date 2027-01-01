@@ -16,7 +16,8 @@
     "fed-irs-rp-2025-19-hsa",
     "fed-irs-obbba-overtime",
     "fed-irs-obbba-tips",
-    "fed-ssa-cbb"
+    "fed-ssa-cbb",
+    "fed-irs-rp-2026-24-hsa"
   ],
   "standardDeductionCents": {
     "single": 1660000,
@@ -39,8 +40,8 @@
     "limit457bSeparate": 2550000
   },
   "hsaLimitsCents": {
-    "selfOnly": 455000,
-    "family": 905000,
+    "selfOnly": 450000,
+    "family": 900000,
     "catchup55Plus": 100000
   },
   "brackets": {
@@ -67,11 +68,11 @@
       },
       {
         "minCents": 20832500,
-        "maxCents": 26455000,
+        "maxCents": 26450000,
         "rateDecimal": "0.32"
       },
       {
-        "minCents": 26455000,
+        "minCents": 26450000,
         "maxCents": 66137500,
         "rateDecimal": "0.35"
       },
@@ -104,11 +105,11 @@
       },
       {
         "minCents": 20832500,
-        "maxCents": 26455000,
+        "maxCents": 26450000,
         "rateDecimal": "0.32"
       },
       {
-        "minCents": 26455000,
+        "minCents": 26450000,
         "maxCents": 39682500,
         "rateDecimal": "0.35"
       },
@@ -178,11 +179,11 @@
       },
       {
         "minCents": 20830000,
-        "maxCents": 26455000,
+        "maxCents": 26450000,
         "rateDecimal": "0.32"
       },
       {
-        "minCents": 26455000,
+        "minCents": 26450000,
         "maxCents": 66135000,
         "rateDecimal": "0.35"
       },

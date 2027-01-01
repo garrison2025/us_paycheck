@@ -20,6 +20,7 @@ const RULE_FILES: Record<string, string> = {
 };
 
 interface VerifiedState {
+  localFreshUntil?: Record<string,string>;
   schemaVersion: string;
   verifiedAt: string;
   freshUntil: string;
@@ -48,28 +49,27 @@ function buildRuleDigests(): Record<string, string> {
 }
 
 function loadVerifiedState(refreshVerified: boolean): VerifiedState {
-  if (refreshVerified || !fs.existsSync(VERIFIED_STATE_PATH)) {
-    if (!refreshVerified && !fs.existsSync(VERIFIED_STATE_PATH)) {
-      throw new Error(
-        `Missing ${path.relative(process.cwd(), VERIFIED_STATE_PATH)}. Create an audited baseline or run with --refresh-verified after a passing patrol.`
-      );
-    }
-    const now = new Date();
-    const freshUntil = new Date(now.getTime() + MAX_FRESHNESS_DAYS * 24 * 60 * 60 * 1000);
-    const updated: VerifiedState = {
-      schemaVersion: '1.4.0',
-      verifiedAt: now.toISOString(),
-      freshUntil: freshUntil.toISOString(),
-      maxFreshnessDays: MAX_FRESHNESS_DAYS,
-      verifiedBy: 'patrol-refresh-verified',
-      notes:
-        'Updated ONLY after successful full source patrol (--refresh-verified) or audited rule release. Routine npm run build NEVER renews verifiedAt/freshUntil.',
-    };
-    fs.mkdirSync(path.dirname(VERIFIED_STATE_PATH), { recursive: true });
-    fs.writeFileSync(VERIFIED_STATE_PATH, JSON.stringify(updated, null, 2) + '\n', 'utf8');
-    return updated;
+  const previous: VerifiedState = JSON.parse(fs.readFileSync(VERIFIED_STATE_PATH, 'utf8'));
+  if (!refreshVerified) return previous;
+  const report = JSON.parse(fs.readFileSync('maintenance-status.json', 'utf8'));
+  const age = Date.now() - Date.parse(report.lastCompletedAt);
+  if (!process.env.GITHUB_RUN_ID || report.runId !== process.env.GITHUB_RUN_ID ||
+      !process.env.GITHUB_SHA || report.commit !== process.env.GITHUB_SHA ||
+      report.ruleKey !== sha256File('rules/manifest-index.json') ||
+      !Number.isFinite(age) || age < 0 || age > 3600000 || !report.eligible.includes('US')) {
+    throw new Error('A current patrol matched to approved federal sources and this revision is required.');
   }
-  return JSON.parse(fs.readFileSync(VERIFIED_STATE_PATH, 'utf8')) as VerifiedState;
+  const now = Date.parse(report.lastCompletedAt);
+  const freshUntil = new Date(now + MAX_FRESHNESS_DAYS * 86400000).toISOString();
+  const local: Record<string,string> = {};
+  for (const code of getVerifiedStatesForYear(2027)) {
+    local[code] = report.eligible.includes(code) ? freshUntil :
+      previous.localFreshUntil?.[code] ?? previous.freshUntil;
+  }
+  const updated = { ...previous, localFreshUntil: local, freshUntil,
+    verifiedAt: report.lastCompletedAt, verifiedBy: 'actions/' + report.runId };
+  fs.writeFileSync(VERIFIED_STATE_PATH, JSON.stringify(updated,null,2) + '\n');
+  return updated;
 }
 
 function renderBuildStampSource(releaseId: string, digests: Record<string, string>): string {
@@ -142,6 +142,7 @@ function main(): void {
     releaseId: `${dateStamp}-v${ENGINE_VERSION}-${digestSeed}`,
     engineVersion: ENGINE_VERSION,
     generatedAt: now.toISOString(),
+    localFreshUntil: verifiedState.localFreshUntil,
     verifiedAt: verifiedState.verifiedAt,
     freshUntil: verifiedState.freshUntil,
     maxFreshnessDays: Math.min(MAX_FRESHNESS_DAYS, verifiedState.maxFreshnessDays || MAX_FRESHNESS_DAYS),
@@ -162,7 +163,7 @@ function main(): void {
         federal: 'verified',
         verifiedJurisdictionsCount: verified2027.length,
         pendingJurisdictionsCount: 51 - verified2027.length,
-        note: 'Only 2027 zero-tax states (incl. WA PFML 1.20%) and states with enacted 2027 statutory updates (IL, IN, MA, MI, MO, MS, NE) are marked verified; remaining 2027 state carryover tables are status=pending and blocked from serving unverified net pay until audited.',
+        note: 'State eligibility is listed in verifiedStatesByYear. Local and pay-date restrictions also apply.',
       },
     },
     disabledScopes: [],

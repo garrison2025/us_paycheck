@@ -111,8 +111,8 @@
       "mandatoryPrograms": [
         {
           "id": "CA_SDI",
-          "totalRateDecimal": "0.013",
-          "employeeRateDecimal": "0.013",
+          "totalRateDecimal": "0.014",
+          "employeeRateDecimal": "0.014",
           "wageCapCents": null,
           "effectiveFrom": "2027-01-01",
           "effectiveToExclusive": "2028-01-01"
@@ -334,7 +334,8 @@
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://tax.illinois.gov/",
       "sourceIds": [
-        "state-il-primary"
+        "state-il-primary",
+        "state-il-exemption"
       ],
       "flatRateDecimal": "0.0495",
       "standardDeductionCents": {
@@ -508,7 +509,7 @@
       "jurisdiction": "MA",
       "name": "Massachusetts",
       "taxType": "flat",
-      "status": "verified",
+      "status": "pending",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://www.mass.gov/orgs/massachusetts-department-of-revenue",
@@ -931,14 +932,15 @@
       "jurisdiction": "PA",
       "name": "Pennsylvania",
       "taxType": "flat",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/",
       "sourceIds": [
         "state-pa-primary",
         "state-pa-dor",
-        "state-pa-dced"
+        "state-pa-dced",
+        "state-pa-uc"
       ],
       "flatRateDecimal": "0.0307",
       "standardDeductionCents": {
@@ -947,7 +949,16 @@
         "mfj": 0,
         "hoh": 0
       },
-      "mandatoryPrograms": []
+      "mandatoryPrograms": [
+        {
+          "id": "PA_UC",
+          "totalRateDecimal": "0.0007",
+          "employeeRateDecimal": "0.0007",
+          "wageCapCents": null,
+          "effectiveFrom": "2027-01-01",
+          "effectiveToExclusive": "2028-01-01"
+        }
+      ]
     },
     {
       "ruleId": "RI:state:2027",
@@ -1119,10 +1130,10 @@
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 850000,
-        "mfs": 850000,
-        "mfj": 1700000,
-        "hoh": 850000
+        "single": 875000,
+        "mfs": 875000,
+        "mfj": 1750000,
+        "hoh": 875000
       },
       "mandatoryPrograms": []
     },
@@ -1137,7 +1148,8 @@
       "sourceUrl": "https://paidleave.wa.gov/estimate-your-paid-leave-payments/",
       "sourceIds": [
         "state-wa-primary",
-        "state-wa-cares"
+        "state-wa-cares",
+        "state-wa-split"
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
@@ -1158,7 +1170,7 @@
         {
           "id": "WA_PFML",
           "totalRateDecimal": "0.012",
-          "employeeRateDecimal": "0.008572",
+          "employeeRateDecimal": "0.008484",
           "wageCapCents": 19230000,
           "effectiveFrom": "2027-01-01",
           "effectiveToExclusive": "2028-01-01"

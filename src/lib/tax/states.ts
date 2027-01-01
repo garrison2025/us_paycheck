@@ -4,11 +4,11 @@ import type { StateCode, StateTaxRules, SupportedTaxYear } from './types';
 function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateTaxRules> {
   const ssCap = taxYear === 2027 ? 192300 : 184500;
   const waPfmlTotal = taxYear === 2027 ? 0.012 : 0.0113;
-  // WA ESD employee share ratio (71.43% of total premium in 2026/2027)
-  const waPfmlEmployee = Number((waPfmlTotal * 0.7143).toFixed(6));
+  // WA ESD employee share ratio (WA ESD annual employee split)
+  const waPfmlEmployee = Number((waPfmlTotal * (taxYear === 2027 ? 0.707 : 0.7143)).toFixed(6));
   const inRate = taxYear === 2027 ? 0.029 : 0.0295;
   const moTopRate = taxYear === 2027 ? 0.046 : 0.047;
-  const maSurtaxThreshold = taxYear === 2027 ? 1100000 : 1083150;
+  const maSurtaxThreshold = taxYear === 2027 ? 1143700 : 1107750;
   const fedStdSingle = taxYear === 2027 ? 16600 : 16100;
   const fedStdMfj = taxYear === 2027 ? 33200 : 32200;
   const fedStdHoh = taxYear === 2027 ? 24925 : 24150;
@@ -135,10 +135,10 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
       flatRate: 0.0495,
       standardDeduction: { single: 0, mfs: 0, mfj: 0, hoh: 0 },
       personalExemption: {
-        single: taxYear === 2027 ? 3000 : 2925,
-        mfs: taxYear === 2027 ? 3000 : 2925,
-        mfj: taxYear === 2027 ? 6000 : 5850,
-        hoh: taxYear === 2027 ? 3000 : 2925,
+        single: taxYear === 2027 ? 3025 : 2925,
+        mfs: taxYear === 2027 ? 3025 : 2925,
+        mfj: taxYear === 2027 ? 6050 : 5850,
+        hoh: taxYear === 2027 ? 3025 : 2925,
       },
       mandatoryPrograms: [],
       neighborStates: ['IN', 'MO', 'PA', 'GA'],
@@ -162,7 +162,13 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
       taxType: 'flat',
       flatRate: 0.0307,
       standardDeduction: { single: 0, mfs: 0, mfj: 0, hoh: 0 },
-      mandatoryPrograms: [],
+      mandatoryPrograms: [{
+        id: 'PA_UC', name: 'Pennsylvania employee unemployment compensation',
+        shortLabel: 'PA UC', totalRate: 0.0007, employeeRate: 0.0007, wageCap: null,
+        description: 'Employee share on covered gross wages, without the employer wage cap.',
+        effective_date: `${taxYear}-01-01`,
+        source_url: 'https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/how-to-file/uc-tax/yearly-tax-highlights',
+      }],
       neighborStates: ['NJ', 'NY', 'MD', 'VA'],
       primaryKeyword: 'PA Paycheck Calculator (Pennsylvania & Philadelphia)',
       seoTitle: 'PA Paycheck Calculator – Pennsylvania & Philadelphia (2026–2027)',
@@ -372,10 +378,10 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
           id: 'CA_SDI',
           name: 'California State Disability Insurance (SDI)',
           shortLabel: 'CA SDI',
-          totalRate: 0.013,
-          employeeRate: 0.013,
+          totalRate: taxYear === 2027 ? 0.014 : 0.013,
+          employeeRate: taxYear === 2027 ? 0.014 : 0.013,
           wageCap: null,
-          description: '1.30% mandatory employee withholding applied to all California wages with NO wage cap.',
+          description: `${taxYear === 2027 ? '1.40' : '1.30'}% mandatory employee withholding applied to all California wages with NO wage cap.`,
           effective_date: `${taxYear}-01-01`,
           source_url: 'https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/',
         },
@@ -385,7 +391,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
       seoTitle: 'California Paycheck Calculator (2026–2027) – Salary & Hourly',
       seoDescription:
         'Calculate 2026 & 2027 California salary and hourly take-home pay with CA tax brackets, uncapped 1.30% CA SDI payroll tax, IRS Pub 15-T, and pay stub checks.',
-      summaryNote: 'California combines progressive state brackets (1% to 13.3%) with a mandatory 1.30% CA SDI payroll withholding that has no annual wage ceiling.',
+      summaryNote: 'California combines progressive state brackets (1% to 13.3%) with a mandatory CA SDI payroll withholding that has no annual wage ceiling.',
       defaultLocalId: 'CA_NONE',
     },
     NY: {
@@ -564,7 +570,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
       name: 'Virginia',
       tier: 'C',
       taxType: 'progressive',
-      standardDeduction: { single: 8500, mfs: 8500, mfj: 17000, hoh: 8500 },
+      standardDeduction: { single: 8750, mfs: 8750, mfj: 17500, hoh: 8750 },
       personalExemption: { single: 930, mfs: 930, mfj: 1860, hoh: 930 },
       brackets: {
         single: [
@@ -789,7 +795,7 @@ export const VERIFIED_2027_STATES: readonly StateCode[] = [
   'WY',
   'IL',
   'IN',
-  'MA',
+  'PA',
   'MI',
   'MO',
   'MS',

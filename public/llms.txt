@@ -1,8 +1,8 @@
 # US Paycheck Studio
-> Browser-local 2026–2027 US paycheck, salary, hourly, reverse net-to-gross, bonus, overtime, tip, and 1099 vs. W-2 tax calculators covering Federal IRS Pub 15-T, Annual Tax Liability, and all 50 states + DC.
+> Browser-local 2027 US paycheck, salary, hourly, reverse net-to-gross, bonus, overtime, tip, and 1099 vs. W-2 tax calculators covering Federal IRS Pub 15-T, Annual Tax Liability, and state guides. Net pay depends on the current rule manifest.
 
 ## Core Calculators
-- [US Paycheck Calculator](https://uspaycheckstudio.com/): Dual-engine W-2 take-home pay calculator (IRS Pub 15-T withholding & Annual Tax Liability) for 2026 and 2027.
+- [US Paycheck Calculator](https://uspaycheckstudio.com/): Dual-engine W-2 take-home pay calculator (IRS Pub 15-T withholding & Annual Tax Liability) for 2027.
 - [Hourly Paycheck Calculator](https://uspaycheckstudio.com/hourly-paycheck-calculator/): Hourly wage to biweekly net pay with 1.5x and 2.0x overtime calculations.
 - [Net-to-Gross Salary Calculator](https://uspaycheckstudio.com/net-to-gross-calculator/): Monotonic binary-search reverse solver (< $0.05 round-trip error).
 - [Pay Stub Calculator & Verifier](https://uspaycheckstudio.com/pay-stub-calculator/): Line-by-line withholding diagnostics (W-4, FICA caps, HSA add-backs, cross-state reciprocity).
@@ -10,7 +10,7 @@
 - [Overtime Tax Calculator (OBBBA)](https://uspaycheckstudio.com/overtime-tax-calculator/): Notice 2025-69 qualified 0.5x FLSA overtime premium and Schedule 1-A phase-out.
 - [No Tax on Tips Calculator](https://uspaycheckstudio.com/tip-tax-calculator/): $25,000 cap, qualified voluntary tips rules, MAGI phase-out, and FICA continuation.
 - [Bonus Tax Calculator](https://uspaycheckstudio.com/bonus-tax-calculator/): IRS Pub 15 22% Flat vs. Aggregate method comparison and 37% over-$1M tier.
-- [Job Offer & Relocation Comparison](https://uspaycheckstudio.com/compare/): Side-by-side comparison of up to 3 offers across all 50 states + DC.
+- [Job Offer & Relocation Comparison](https://uspaycheckstudio.com/compare/): Side-by-side comparison of up to 3 offers for supported jurisdictions.
 
 ## Key State Guides
 - [California Paycheck Calculator](https://uspaycheckstudio.com/paycheck-calculator/california/)
@@ -21,9 +21,9 @@
 - [Washington Paycheck Calculator](https://uspaycheckstudio.com/paycheck-calculator/washington/)
 
 ## Methodology, Verification & Trust
-- [IRS Tax Tables & Methodology](https://uspaycheckstudio.com/methodology/): 2026 & 2027 IRS Rev. Proc. 2025-32 / 2026-35 brackets, SSA wage base, retirement/HSA limits, and reciprocity registry.
+- [IRS Tax Tables & Methodology](https://uspaycheckstudio.com/methodology/): 2027 IRS Rev. Proc. 2026-35 brackets, SSA wage base, retirement/HSA limits, and reciprocity registry.
 - [About](https://uspaycheckstudio.com/about/)
 - [Privacy Policy](https://uspaycheckstudio.com/privacy/)
 - [Terms of Use](https://uspaycheckstudio.com/terms/)
 - [Contact & Corrections](https://uspaycheckstudio.com/contact/)
-- [Rule Manifest JSON](https://uspaycheckstudio.com/rule-manifest.json): Machine-readable release freshness, rule digests, and verified 2026/2027 state matrix.
+- [Rule Manifest JSON](https://uspaycheckstudio.com/rule-manifest.json): Machine-readable release freshness, rule digests, and verified 2027 state matrix.

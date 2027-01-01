@@ -58,7 +58,7 @@ function writePostbuildArtifacts(): void {
   fs.writeFileSync(path.join(DIST_DIR, 'robots.txt'), robotsTxt, 'utf8');
 
   // 3. _redirects (301 legacy city slugs -> parent state with ?loc=localId)
-  const allStates = getAllStates(2026);
+  const allStates = getAllStates(2027);
   const redirectLines: string[] = [
     '# Legacy city slug 301 redirects -> canonical parent state route with ?loc= preset',
   ];
@@ -76,10 +76,10 @@ function writePostbuildArtifacts(): void {
   // 4. llms.txt generated with SITE_ORIGIN so custom domains never emit mismatched URLs
   const llmsTxt = [
     '# US Paycheck Studio',
-    '> Browser-local 2026–2027 US paycheck, salary, hourly, reverse net-to-gross, bonus, overtime, tip, and 1099 vs. W-2 tax calculators covering Federal IRS Pub 15-T, Annual Tax Liability, and all 50 states + DC.',
+    '> Browser-local 2027 US paycheck, salary, hourly, reverse net-to-gross, bonus, overtime, tip, and 1099 vs. W-2 tax calculators covering Federal IRS Pub 15-T, Annual Tax Liability, and state guides. Net pay depends on the current rule manifest.',
     '',
     '## Core Calculators',
-    `- [US Paycheck Calculator](${SITE_ORIGIN}/): Dual-engine W-2 take-home pay calculator (IRS Pub 15-T withholding & Annual Tax Liability) for 2026 and 2027.`,
+    `- [US Paycheck Calculator](${SITE_ORIGIN}/): Dual-engine W-2 take-home pay calculator (IRS Pub 15-T withholding & Annual Tax Liability) for 2027.`,
     `- [Hourly Paycheck Calculator](${SITE_ORIGIN}/hourly-paycheck-calculator/): Hourly wage to biweekly net pay with 1.5x and 2.0x overtime calculations.`,
     `- [Net-to-Gross Salary Calculator](${SITE_ORIGIN}/net-to-gross-calculator/): Monotonic binary-search reverse solver (< $0.05 round-trip error).`,
     `- [Pay Stub Calculator & Verifier](${SITE_ORIGIN}/pay-stub-calculator/): Line-by-line withholding diagnostics (W-4, FICA caps, HSA add-backs, cross-state reciprocity).`,
@@ -87,7 +87,7 @@ function writePostbuildArtifacts(): void {
     `- [Overtime Tax Calculator (OBBBA)](${SITE_ORIGIN}/overtime-tax-calculator/): Notice 2025-69 qualified 0.5x FLSA overtime premium and Schedule 1-A phase-out.`,
     `- [No Tax on Tips Calculator](${SITE_ORIGIN}/tip-tax-calculator/): $25,000 cap, qualified voluntary tips rules, MAGI phase-out, and FICA continuation.`,
     `- [Bonus Tax Calculator](${SITE_ORIGIN}/bonus-tax-calculator/): IRS Pub 15 22% Flat vs. Aggregate method comparison and 37% over-$1M tier.`,
-    `- [Job Offer & Relocation Comparison](${SITE_ORIGIN}/compare/): Side-by-side comparison of up to 3 offers across all 50 states + DC.`,
+    `- [Job Offer & Relocation Comparison](${SITE_ORIGIN}/compare/): Side-by-side comparison of up to 3 offers for supported jurisdictions.`,
     '',
     '## Key State Guides',
     `- [California Paycheck Calculator](${SITE_ORIGIN}/paycheck-calculator/california/)`,
@@ -98,12 +98,12 @@ function writePostbuildArtifacts(): void {
     `- [Washington Paycheck Calculator](${SITE_ORIGIN}/paycheck-calculator/washington/)`,
     '',
     '## Methodology, Verification & Trust',
-    `- [IRS Tax Tables & Methodology](${SITE_ORIGIN}/methodology/): 2026 & 2027 IRS Rev. Proc. 2025-32 / 2026-35 brackets, SSA wage base, retirement/HSA limits, and reciprocity registry.`,
+    `- [IRS Tax Tables & Methodology](${SITE_ORIGIN}/methodology/): 2027 IRS Rev. Proc. 2026-35 brackets, SSA wage base, retirement/HSA limits, and reciprocity registry.`,
     `- [About](${SITE_ORIGIN}/about/)`,
     `- [Privacy Policy](${SITE_ORIGIN}/privacy/)`,
     `- [Terms of Use](${SITE_ORIGIN}/terms/)`,
     `- [Contact & Corrections](${SITE_ORIGIN}/contact/)`,
-    `- [Rule Manifest JSON](${SITE_ORIGIN}/rule-manifest.json): Machine-readable release freshness, rule digests, and verified 2026/2027 state matrix.`,
+    `- [Rule Manifest JSON](${SITE_ORIGIN}/rule-manifest.json): Machine-readable release freshness, rule digests, and verified 2027 state matrix.`,
     '',
   ].join('\n');
   fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), llmsTxt, 'utf8');

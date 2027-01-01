@@ -80,19 +80,19 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
   },
   "CA": {
     "seoTitle": "California Paycheck Calculator 2026–2027 · CA SDI & FTB Tax",
-    "seoDescription": "Audit 2026–2027 California salary and hourly take-home pay: 1%–13.3% FTB brackets, uncapped 1.30% CA SDI, HSA add-backs, 10.23% bonus rules, and Pub 15-T.",
+    "seoDescription": "Audit 2026–2027 California salary and hourly take-home pay: 1%–13.3% FTB brackets, uncapped 1.40% CA SDI, HSA add-backs, 10.23% bonus rules, and Pub 15-T.",
     "alternateNames": [
       "CA Take-Home Pay Calculator",
       "California CASDI & Pay Stub Estimator"
     ],
     "featureList": [
       "California 10-bracket FTB schedule + $153 exemption credit",
-      "Uncapped 1.30% CA SDI payroll deduction modeling",
+      "Uncapped 1.40% CA SDI payroll deduction modeling",
       "CA non-conforming HSA add-back & 10.23% bonus math"
     ],
     "withholdingForm": "Form DE 4 (California Employee’s Withholding Allowance Certificate)",
     "editorialKicker": "california payroll brief · ftb brackets, uncapped casdi & form de 4",
-    "heroLead": "Account for California’s 10 progressive FTB brackets (1%–13.3%), uncapped 1.30% CA SDI payroll tax, non-conforming HSA add-backs, and 10.23% bonus withholding."
+    "heroLead": "Account for California’s 10 progressive FTB brackets (1%–13.3%), uncapped 1.40% CA SDI payroll tax, non-conforming HSA add-backs, and 10.23% bonus withholding."
   },
   "CO": {
     "seoTitle": "Colorado Paycheck Calculator 2026–2027 · 4.4% CO & FAMLI",
@@ -252,7 +252,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "withholdingForm": "Form WH-4 (Indiana Withholding & County of Residence) / Form WH-47 (Reciprocity)",
     "editorialKicker": "indiana payroll brief · scheduled rate cuts & dual-cycle county taxes",
-    "heroLead": "Indiana combines a declining flat state rate (2.95%) with mandatory county income taxes (1.10%–2.02%+) that can adjust every January 1 and October 1."
+    "heroLead": "Indiana combines a declining flat state rate (2.90%) with mandatory county income taxes (1.10%–2.02%+) that can adjust every January 1 and October 1."
   },
   "IA": {
     "seoTitle": "Iowa Paycheck Calculator 2026–2027 · 3.80% Flat IA Tax",
@@ -364,7 +364,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "withholdingForm": "Form M-4 (Massachusetts Employee’s Withholding Exemption Certificate)",
     "editorialKicker": "massachusetts payroll brief · 5% flat rate, fair share surtax & ma pfml",
-    "heroLead": "Massachusetts taxes wages at a flat 5.00% plus a 4.00% Fair Share Surtax above $1.083M—alongside mandatory 0.46% MA PFML employee deductions."
+    "heroLead": "Massachusetts taxes wages at a flat 5.00% plus a 4.00% Fair Share Surtax above $1.10M—alongside mandatory 0.46% MA PFML employee deductions."
   },
   "MI": {
     "seoTitle": "Michigan Paycheck Calculator 2026–2027 · 4.25% MI & Detroit",
@@ -380,7 +380,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "withholdingForm": "Form MI-W4 (Michigan Employee’s Withholding & Reciprocity Certificate)",
     "editorialKicker": "michigan payroll brief · 4.25% flat rate & 24 municipal city taxes",
-    "heroLead": "Michigan combines a flat 4.25% state tax and $5,800 personal exemption with 24 taxing cities—led by Detroit (2.40% Res / 1.20% Non-Res) and Grand Rapids (1.50% / 0.75%)."
+    "heroLead": "Michigan combines a flat 4.25% state tax and $6,000 personal exemption with 24 taxing cities—led by Detroit (2.40% Res / 1.20% Non-Res) and Grand Rapids (1.50% / 0.75%)."
   },
   "MN": {
     "seoTitle": "Minnesota Paycheck Calculator 2026–2027 · MN Tax & PFML",
@@ -412,7 +412,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "withholdingForm": "Form 89-350 (Mississippi Employee’s Withholding Exemption Certificate)",
     "editorialKicker": "mississippi payroll brief · $10,000 zero bracket & multi-year rate phase-down",
-    "heroLead": "Mississippi exempts your first $10,000 of taxable income (on top of exemptions and deductions) and taxes the rest at 4.00% in 2026, stepping down to 3.75% in 2027."
+    "heroLead": "Mississippi exempts your first $10,000 of taxable income (on top of exemptions and deductions) and taxes the rest at 3.75% in 2027."
   },
   "MO": {
     "seoTitle": "Missouri Paycheck Calculator 2026–2027 · MO, KC & STL Tax",
@@ -428,7 +428,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "withholdingForm": "Form MO W-4 (Missouri Employee’s Withholding Certificate)",
     "editorialKicker": "missouri payroll brief · progressive cut & kc / st. louis 1% earnings tax",
-    "heroLead": "Missouri’s top bracket steps down to 4.70% in 2026 (4.60% in 2027), while Kansas City and St. Louis City levy a 1.00% earnings tax on gross wages."
+    "heroLead": "Missouri’s top bracket steps down to 4.60% in 2027, while Kansas City and St. Louis City levy a 1.00% earnings tax on gross wages."
   },
   "MT": {
     "seoTitle": "Montana Paycheck Calculator 2026–2027 · 4.7%/5.9% MT & MW-4",
@@ -460,7 +460,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "withholdingForm": "Form W-4N (Nebraska Employee’s Withholding Allowance Certificate)",
     "editorialKicker": "nebraska payroll brief · lb 754 rate cut & convenience sourcing rule",
-    "heroLead": "Under LB 754, Nebraska’s top bracket drops from 4.55% in 2026 to 3.99% in 2027 (4.55% active)—paired with zero Omaha or Lincoln city wage taxes."
+    "heroLead": "Under LB 754, Nebraska’s top bracket drops from 4.55% in 2026 to 3.99% in 2027 (3.99% active)—paired with zero Omaha or Lincoln city wage taxes."
   },
   "NV": {
     "seoTitle": "Nevada Paycheck Calculator 2026–2027 · 0% NV Tax & Las Vegas",
@@ -652,7 +652,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "withholdingForm": "Form RI W-4 (Rhode Island Employee’s Withholding Allowance Certificate)",
     "editorialKicker": "rhode island payroll brief · 1.30% ri tdi/tci cap & form ri w-4",
-    "heroLead": "Rhode Island combines three progressive brackets (3.75%–5.99%) with mandatory 1.30% RI TDI/TCI capped at $89,200—creating a crisp mid-year paycheck bump."
+    "heroLead": "Rhode Island combines three progressive brackets (3.75%–5.99%) with mandatory 1.30% RI TDI/TCI capped at $92,000—creating a crisp mid-year paycheck bump."
   },
   "SC": {
     "seoTitle": "South Carolina Paycheck Calculator 2026–2027 · 0%–6% SC Tax",
@@ -780,7 +780,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "withholdingForm": "None for Income Tax — Federal Form W-4 Only (Submit ESD Letter If Exempt From WA Cares)",
     "editorialKicker": "washington payroll brief · 0% income tax, wa cares & wa pfml",
-    "heroLead": "Washington has 0% state income tax—but Seattle and statewide W-2 stubs deduct uncapped 0.58% WA Cares AND employee WA PFML (1.13% total rate × 71.43% employee share)."
+    "heroLead": "Washington has 0% state income tax—but Seattle and statewide W-2 stubs deduct uncapped 0.58% WA Cares AND employee WA PFML (1.20% total rate × 70.70% employee share)."
   },
   "WV": {
     "seoTitle": "West Virginia Paycheck Calculator 2026–2027 · 2.22%–4.82% WV",

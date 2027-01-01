@@ -334,7 +334,8 @@
       "effectiveToExclusive": "2027-01-01",
       "sourceUrl": "https://tax.illinois.gov/",
       "sourceIds": [
-        "state-il-primary"
+        "state-il-primary",
+        "state-il-exemption"
       ],
       "flatRateDecimal": "0.0495",
       "standardDeductionCents": {
@@ -938,7 +939,8 @@
       "sourceIds": [
         "state-pa-primary",
         "state-pa-dor",
-        "state-pa-dced"
+        "state-pa-dced",
+        "state-pa-uc"
       ],
       "flatRateDecimal": "0.0307",
       "standardDeductionCents": {
@@ -947,7 +949,16 @@
         "mfj": 0,
         "hoh": 0
       },
-      "mandatoryPrograms": []
+      "mandatoryPrograms": [
+        {
+          "id": "PA_UC",
+          "totalRateDecimal": "0.0007",
+          "employeeRateDecimal": "0.0007",
+          "wageCapCents": null,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        }
+      ]
     },
     {
       "ruleId": "RI:state:2026",
@@ -1119,10 +1130,10 @@
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 850000,
-        "mfs": 850000,
-        "mfj": 1700000,
-        "hoh": 850000
+        "single": 875000,
+        "mfs": 875000,
+        "mfj": 1750000,
+        "hoh": 875000
       },
       "mandatoryPrograms": []
     },
@@ -1137,7 +1148,8 @@
       "sourceUrl": "https://paidleave.wa.gov/estimate-your-paid-leave-payments/",
       "sourceIds": [
         "state-wa-primary",
-        "state-wa-cares"
+        "state-wa-cares",
+        "state-wa-split"
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {

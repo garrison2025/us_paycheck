@@ -12,14 +12,14 @@ import { decodeWorkbenchQuery, encodeWorkbenchQuery } from './permalink';
 // ---------------------------------------------------------------------------
 // 1. HSA Pre-Tax Deduction, 2026/2027 IRS Statutory Caps & CA/NJ Add-Back
 // ---------------------------------------------------------------------------
-test('HSA statutory caps enforce 2026 ($4,400/$8,750) and 2027 ($4,550/$9,050) + $1,000 age 55+ catch-up', () => {
+test('HSA statutory caps enforce 2026 ($4,400/$8,750) and 2027 ($4,500/$9,000) + $1,000 age 55+ catch-up', () => {
   const fed2026 = getFederalRules(2026);
   const fed2027 = getFederalRules(2027);
   assert.equal(fed2026.hsaLimits.selfOnly, 4400);
   assert.equal(fed2026.hsaLimits.family, 8750);
   assert.equal(fed2026.hsaLimits.catchup55Plus, 1000);
-  assert.equal(fed2027.hsaLimits.selfOnly, 4550);
-  assert.equal(fed2027.hsaLimits.family, 9050);
+  assert.equal(fed2027.hsaLimits.selfOnly, 4500);
+  assert.equal(fed2027.hsaLimits.family, 9000);
   assert.equal(fed2027.hsaLimits.catchup55Plus, 1000);
 
   // Over-contributing $10,000 on Self-Only under-50 in 2026 must clamp to $4,400 and warn
@@ -35,17 +35,17 @@ test('HSA statutory caps enforce 2026 ($4,400/$8,750) and 2027 ($4,550/$9,050) +
   assert.equal(overRes.preTaxHsaAnnual, 4400);
   assert.ok(overRes.hsaLimitWarning, 'Expected HSA statutory cap warning when contribution exceeds $4,400');
 
-  // Family + age 55+ (represented by age60to63) in 2027 allows up to $9,050 + $1,000 = $10,050
+  // Family + age 55+ (represented by age60to63) in 2027 allows up to $9,000 + $1,000 = $10,000
   const familyCatchup = createDefaultPaycheckInput({
     taxYear: 2027,
     stateCode: 'TX',
     annualSalary: 120000,
-    hsaAnnual: 10050,
+    hsaAnnual: 10000,
     hsaCoverage: 'family',
     retirement401k403b: { annualContribution: 0, ytdAmount: 0, ageBracket: 'age60to63' },
   });
   const familyRes = calculateAnnualTaxLiability(familyCatchup);
-  assert.equal(familyRes.preTaxHsaAnnual, 10050);
+  assert.equal(familyRes.preTaxHsaAnnual, 10000);
   assert.equal(familyRes.hsaLimitWarning, undefined);
 });
 
@@ -311,7 +311,7 @@ test('1099 vs. W-2 break-even solver finds exact 1099 gross revenue matching W-2
 // ---------------------------------------------------------------------------
 // 3. 65-Route SEO Completeness & Global Quick Search Catalog
 // ---------------------------------------------------------------------------
-test('All 65 canonical routes have unique 45–60 char titles, unique 120–160 char descriptions, and 2026/2027 coverage across all 51 states + DC', () => {
+test('All 65 canonical routes have unique 45–60 char titles, unique 120–160 char descriptions, and 2027 coverage across all 51 states + DC', () => {
   assert.equal(ALL_CANONICAL_PATHS.length, 65);
   const titles = new Set<string>();
   const descriptions = new Set<string>();
@@ -333,8 +333,8 @@ test('All 65 canonical routes have unique 45–60 char titles, unique 120–160 
   for (const st of getAllStates(2026)) {
     const meta = getSeoMetaForRoute(parseRoute(`/paycheck-calculator/${st.slug}/`));
     assert.ok(
-      meta.title.includes('2026') && meta.title.includes('2027'),
-      `State ${st.code} title must include 2026–2027 freshness signal: "${meta.title}"`
+      !meta.title.includes('2026') && meta.title.includes('2027'),
+      `State ${st.code} title must include 2027 freshness signal: "${meta.title}"`
     );
   }
 });

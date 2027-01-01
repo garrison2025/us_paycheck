@@ -59,7 +59,7 @@ const OFFICIAL_SOURCES = [
     url: 'https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/',
   },
   {
-    label: 'Washington Paid Leave & WA Cares 2026/2027 Premiums',
+    label: 'Washington Paid Leave & WA Cares 2027 Premiums',
     url: 'https://paidleave.wa.gov/estimate-your-paid-leave-payments/',
   },
 ];
@@ -140,13 +140,13 @@ const STATUTORY_MATRIX_ROWS = [
   {
     item: 'HSA Contribution Limit (Self-Only / Family / Age 55+)',
     y2026: '$4,400 / $8,750 (+$1,000)',
-    y2027: '$4,550 / $9,050 (+$1,000)',
+    y2027: '$4,500 / $9,000 (+$1,000)',
     authority: 'IRS Rev. Proc. 2025-19 / 2026-24 (CA & NJ add-back)',
   },
 ];
 
 export function MethodologyView({ onNavigate }: MethodologyPageProps) {
-  const [year, setYear] = useState<SupportedTaxYear>(2026);
+  const [year, setYear] = useState<SupportedTaxYear>(2027);
   const [registryQuery, setRegistryQuery] = useState<string>('');
   const rules = year === 2027 ? FEDERAL_RULES_2027 : FEDERAL_RULES_2026;
   const states = getAllStates(year);
@@ -179,7 +179,7 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
           [ spec. 01 — 4-Layer Tax Rule Architecture · Dual Pure-Function Engines ]
         </p>
         <h1 className="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E] leading-tight">
-          Tax Methodology &amp; 2026–2027 IRS Tables
+          Tax Methodology &amp; 2027 IRS Tables
         </h1>
         <p className="text-[15px] text-[#4D5154] leading-relaxed">
           US Paycheck Studio separates Federal, State, Date-Versioned Local, and State-vs-Federal Conformity rules into independent layers so federal law changes are never silently misapplied to state taxes.
@@ -234,13 +234,13 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
       {/* Complete 2026 vs 2027 Statutory Parameters Matrix */}
       <section className="bg-white border border-[#D4D4CC] rounded-[4px] overflow-hidden">
         <div className="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#54585A]">
-          <span>[ fig. 02 — 2026 vs. 2027 official federal statutory parameters ]</span>
+          <span>[ fig. 02 — 2027 official federal statutory parameters ]</span>
           <span>STRICT YEAR ISOLATION · NO SILENT FALLBACK</span>
         </div>
         <div className="p-6 space-y-4">
           <div>
             <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-              2026 vs. 2027 Official Federal Parameters Matrix
+              2027 Official Federal Parameters Matrix
             </h2>
             <p className="text-sm text-[#4D5154] mt-1">
               Side-by-side audit of every federal deduction, credit, FICA wage base, and retirement deferral limit locked in our versioned rule tables.
@@ -251,8 +251,8 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
               <thead>
                 <tr className="border-b-2 border-[#0B0D0E] font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
                   <th className="py-2.5 text-left font-medium">Statutory Parameter</th>
-                  <th className="py-2.5 text-left font-medium">2026 Verified</th>
-                  <th className="py-2.5 text-left font-medium">2027 Verified</th>
+                  <th className="py-2.5 text-left font-medium">2026 archive</th>
+                  <th className="py-2.5 text-left font-medium">2027</th>
                   <th className="py-2.5 text-left font-medium">Official Citation</th>
                 </tr>
               </thead>
@@ -273,7 +273,7 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
         </div>
       </section>
 
-      {/* Interactive 2026 / 2027 Federal Tables */}
+      {/* Interactive 2027 Federal Tables */}
       <section className="bg-white border border-[#D4D4CC] rounded-[4px] overflow-hidden">
         <div className="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 flex items-center justify-between font-mono text-[11px] text-[#54585A]">
           <span>[ fig. 03 — verified federal bracket schedules ]</span>
@@ -295,7 +295,7 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
               value={year}
               onChange={setYear}
               options={[
-                { value: 2026, label: '2026 Official Table' },
+                { value: 2026, label: '2026 archive' },
                 { value: 2027, label: '2027 Official Table' },
               ]}
             />

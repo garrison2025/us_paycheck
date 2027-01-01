@@ -134,8 +134,8 @@ export const FEDERAL_RULES_2027: FederalTaxRules = {
     threshold1M: 1000000,
   },
   hsaLimits: {
-    selfOnly: 4550,
-    family: 9050,
+    selfOnly: 4500,
+    family: 9000,
     catchup55Plus: 1000,
   },
   brackets: {
@@ -144,8 +144,8 @@ export const FEDERAL_RULES_2027: FederalTaxRules = {
       { min: 12800, max: 52025, rate: 0.12 },
       { min: 52025, max: 109125, rate: 0.22 },
       { min: 109125, max: 208325, rate: 0.24 },
-      { min: 208325, max: 264550, rate: 0.32 },
-      { min: 264550, max: 661375, rate: 0.35 },
+      { min: 208325, max: 264500, rate: 0.32 },
+      { min: 264500, max: 661375, rate: 0.35 },
       { min: 661375, max: null, rate: 0.37 },
     ],
     mfs: [
@@ -153,8 +153,8 @@ export const FEDERAL_RULES_2027: FederalTaxRules = {
       { min: 12800, max: 52025, rate: 0.12 },
       { min: 52025, max: 109125, rate: 0.22 },
       { min: 109125, max: 208325, rate: 0.24 },
-      { min: 208325, max: 264550, rate: 0.32 },
-      { min: 264550, max: 396825, rate: 0.35 },
+      { min: 208325, max: 264500, rate: 0.32 },
+      { min: 264500, max: 396825, rate: 0.35 },
       { min: 396825, max: null, rate: 0.37 },
     ],
     mfj: [
@@ -171,8 +171,8 @@ export const FEDERAL_RULES_2027: FederalTaxRules = {
       { min: 18250, max: 69650, rate: 0.12 },
       { min: 69650, max: 109100, rate: 0.22 },
       { min: 109100, max: 208300, rate: 0.24 },
-      { min: 208300, max: 264550, rate: 0.32 },
-      { min: 264550, max: 661350, rate: 0.35 },
+      { min: 208300, max: 264500, rate: 0.32 },
+      { min: 264500, max: 661350, rate: 0.35 },
       { min: 661350, max: null, rate: 0.37 },
     ],
   },

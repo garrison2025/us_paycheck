@@ -499,3 +499,14 @@ test('Cross-State Offer Engine: resolves MD/VA non-relocating commuter with Phas
   assert.equal(relocating.inScope, true);
   assert.equal(relocating.mode, 'single_state');
 });
+
+test('2027 agency examples: WA PFML, PA UC, IL exemption, CA SDI', () => {
+  const pay = (stateCode: 'WA'|'PA'|'IL'|'CA') => calculatePayrollWithholding(
+    createDefaultPaycheckInput({stateCode, annualSalary: 100000, taxYear: 2027,
+      payDate: '2027-01-02', payFrequency: 'annual', filingStatus: 'single',
+      section125Annual: 0, retirement401k403b: {annualContribution:0, ytdAmount:0}}));
+  assert.equal(pay('WA').mandatoryPrograms.find(x=>x.id==='WA_PFML')?.annualAmount,848.40);
+  assert.equal(pay('PA').mandatoryProgramsAnnual,70);
+  assert.equal(pay('IL').stateIncomeTaxAnnual,4800.26);
+  assert.equal(pay('CA').mandatoryProgramsAnnual,1400);
+});

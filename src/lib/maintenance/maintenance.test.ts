@@ -305,9 +305,21 @@ test('V1.4 Section 16 M07-M16: runtime scope isolation, freshness expiry, cache 
         manifest: verifiedManifest,
         nowMs: nowValid,
         jurisdiction: yr27Code,
+        localId: yr27Code === 'IN' ? 'IN_MARION' : undefined,
         taxYear: 2027,
       }).serve,
       'SERVE'
     );
   }
+});
+
+test('2027 locality restrictions apply even when state has a rule table', () => {
+  const manifest = createValidManifest({ verifiedStatesByYear: { '2027': ['IN','PA'] } });
+  const canServe = (jurisdiction: string, localId: string, payDate: string) =>
+    evaluateRuntimeRuleAccess({ manifest, jurisdiction, localId, taxYear: 2027,
+      payDate, nowMs: Date.parse(manifest.verifiedAt) + 1000 }).serve;
+  assert.equal(canServe('PA', 'PA_NONE', '2027-01-01'), 'BLOCK');
+  assert.equal(canServe('PA', 'PA_PHILA_RES', '2027-06-30'), 'SERVE');
+  assert.equal(canServe('PA', 'PA_PHILA_RES', '2027-07-01'), 'BLOCK');
+  assert.equal(canServe('IN', 'IN_NONE', '2027-01-01'), 'BLOCK');
 });

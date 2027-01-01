@@ -1,3 +1,4 @@
+import { scenarioFragment, shareScenario, readScenario } from '../lib/privateLink';
 import {
   AlertTriangle,
   ArrowLeftRight,
@@ -136,14 +137,14 @@ export function PaycheckWorkbench({
   onModeChange,
 }: PaycheckWorkbenchProps) {
   const effectiveUrlSearch =
-    urlSearch !== undefined ? urlSearch : typeof window !== 'undefined' ? window.location.search : '';
+    urlSearch !== undefined ? urlSearch : typeof window !== 'undefined' ? readScenario() : '';
 
   const buildInputFromUrlState = (decoded: ReturnType<typeof decodeWorkbenchQuery>): PaycheckInput => {
     const resolvedState: StateCode =
       !lockStateSelection && !onStateChange && decoded.patch.stateCode
         ? decoded.patch.stateCode
         : initialStateCode;
-    const resolvedYear: SupportedTaxYear = decoded.patch.taxYear === 2027 ? 2027 : 2026;
+    const resolvedYear: SupportedTaxYear = decoded.patch.taxYear === 2026 ? 2026 : 2027;
     const st = getStateRules(resolvedState, resolvedYear);
     const urlLocalValidForState =
       !decoded.patch.stateCode || decoded.patch.stateCode === resolvedState
@@ -561,11 +562,6 @@ export function PaycheckWorkbench({
     [auditWithholdingResult, auditAnnualResult, auditInput]
   );
 
-  const taxYearDelta = useMemo(
-    () => computeTaxYearDelta(auditInput, workbenchMode === 'verify' ? 'withholding' : engineMode),
-    [auditInput, workbenchMode, engineMode]
-  );
-
   const bracketSummary = useMemo(() => {
     const useStep2HalfBrackets =
       displayedResult.engine === 'withholding' && input.w4.step2MultipleJobs;
@@ -630,7 +626,7 @@ export function PaycheckWorkbench({
       }
       return;
     }
-    // Clamp out-of-range typed dates strictly to supported 2026–2027 rule bounds
+    // Clamp out-of-range typed dates strictly to supported 2027 rule bounds
     const clampedYear: SupportedTaxYear = yearPrefix < 2026 ? 2026 : 2027;
     const clampedDate = clampedYear === 2026 ? '2026-01-01' : '2027-12-31';
     setInput((prev) => ({ ...prev, taxYear: clampedYear, payDate: clampedDate }));
@@ -687,10 +683,12 @@ export function PaycheckWorkbench({
   const clampedSliderSalary = Math.min(350000, Math.max(25000, input.annualSalary));
   const salarySliderPct = ((clampedSliderSalary - 25000) / (350000 - 25000)) * 100;
 
+  const canExport = async () => !isScopeBlocked && await primaryScopeAccess.revalidate()
+    && (!input.workStateCode || input.workStateCode === input.stateCode || await workScopeAccess.revalidate());
+
   const handleCopySummary = async () => {
     if (isScopeBlocked) return;
-    await activeBlockedAccess.revalidate();
-    if (isScopeBlocked) return;
+    if (!(await canExport())) return;
     const lines = formatPaycheckSummaryText({
       result: displayedResult,
       taxYear,
@@ -707,8 +705,7 @@ export function PaycheckWorkbench({
 
   const handlePrint = async () => {
     if (isScopeBlocked || typeof window === 'undefined') return;
-    await activeBlockedAccess.revalidate();
-    if (isScopeBlocked) return;
+    if (!(await canExport())) return;
     window.print();
   };
 
@@ -719,8 +716,8 @@ export function PaycheckWorkbench({
       targetBasis: workbenchMode === 'reverse' ? targetBasis : undefined,
       k401Percent: k401Mode === 'percent' ? k401Percent : undefined,
     });
-    const fullUrl = `${window.location.origin}${window.location.pathname}${query}`;
-    window.history.replaceState({}, '', `${window.location.pathname}${query}`);
+    const fullUrl = shareScenario(query);
+    if (!fullUrl) return;
     if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(fullUrl).catch(() => {});
     }
@@ -820,8 +817,8 @@ export function PaycheckWorkbench({
     setShowAdvanced(true);
   };
 
-  const handleExportCsv = () => {
-    if (isScopeBlocked) return;
+  const handleExportCsv = async () => {
+    if (!(await canExport())) return;
     if (ledgerView === 'schedule' && annualSchedule) {
       const schedRows: string[][] = [
         [
@@ -1043,9 +1040,9 @@ export function PaycheckWorkbench({
       })
     );
     onLocalChange?.(st.defaultLocalId);
-    if (typeof window !== 'undefined' && window.location.search) {
+    if (typeof window !== 'undefined' && readScenario()) {
       const cleanSearch = workbenchMode === 'stub' ? '' : `?mode=${workbenchMode}`;
-      window.history.replaceState({}, '', `${window.location.pathname}${cleanSearch}`);
+      window.history.replaceState({}, '', `${window.location.pathname}${scenarioFragment(cleanSearch)}`);
     }
   };
 
@@ -1109,7 +1106,7 @@ export function PaycheckWorkbench({
             setWorkbenchMode(nextMode);
             if (typeof window !== 'undefined') {
               const nextSearch = resolveModeSwitchSearch(
-                window.location.search,
+                readScenario(),
                 nextMode,
                 auditInput,
                 engineMode,
@@ -1122,8 +1119,8 @@ export function PaycheckWorkbench({
               );
               if (onModeChange) {
                 onModeChange(nextMode, nextSearch);
-              } else if (decodeWorkbenchQuery(window.location.search, initialStateCode).hasParams) {
-                window.history.replaceState({}, '', `${window.location.pathname}${nextSearch}`);
+              } else if (decodeWorkbenchQuery(readScenario(), initialStateCode).hasParams) {
+                window.history.replaceState({}, '', `${window.location.pathname}${scenarioFragment(nextSearch)}`);
               }
             } else {
               onModeChange?.(nextMode);
@@ -1146,7 +1143,7 @@ export function PaycheckWorkbench({
             value={taxYear}
             onChange={handleTaxYearSwitch}
             options={[
-              { value: 2026, label: 'Tax Year 2026' },
+              { value: 2026, label: '2026 archive' },
               { value: 2027, label: 'Tax Year 2027' },
             ]}
           />
@@ -1177,8 +1174,8 @@ export function PaycheckWorkbench({
           className="bg-[#FEFCE8] border border-[#CA8A04]/40 rounded-[4px] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#713F12]"
         >
           <span>
-            <strong className="font-mono text-[11px] uppercase mr-1.5">2027 Projected:</strong>
-            Federal brackets &amp; FICA ($192,300 SS cap) are 2027 verified. {currentState.name} ({currentState.code}) state schedules currently carry over 2026 statutory tables pending final 2027 DOR guidance.
+            <strong className="font-mono text-[11px] uppercase mr-1.5">2027 review in progress:</strong>
+            Full take-home estimates for {currentState.name} are paused until the applicable rules are confirmed. You can still check your gross pay.
           </span>
         </div>
       )}
@@ -1559,7 +1556,7 @@ export function PaycheckWorkbench({
                 </select>
                 {input.stateCode === 'PA' && (
                   <p className="mt-1.5 text-[11px] text-[#54585A] leading-relaxed">
-                    Philadelphia Wage Tax shifts on 2026-07-01 (3.74% → 3.735% Res; 3.43% → 3.425% Non-Res). Adjust Pay Date to compare.
+                    Confirm your local payroll taxes before relying on a Pennsylvania estimate.
                   </p>
                 )}
               </div>
@@ -3273,63 +3270,6 @@ export function PaycheckWorkbench({
                   Apply +${w4Reconciliation.recommendedExtraStep4cPerPeriod.toLocaleString()}/check to W-4 Step 4(c)
                 </button>
               )}
-            </div>
-          </div>
-
-          {/* 2026 -> 2027 Tax Year Law Delta Card */}
-          <div className="bg-white border border-[#D4D4CC] rounded-[4px] p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2">
-              <p className="font-mono text-[11px] text-[#54585A] flex items-center gap-1.5">
-                <ArrowLeftRight className="w-3.5 h-3.5 text-[#0B0D0E]" />
-                <span>[ 2026 → 2027 law delta ]</span>
-              </p>
-              <button
-                type="button"
-                onClick={() => handleTaxYearSwitch(taxYear === 2026 ? 2027 : 2026)}
-                className="font-mono text-[10px] font-semibold text-[#0B0D0E] underline decoration-[#C4F82A] decoration-2 underline-offset-4 hover:text-[#3F5900] cursor-pointer"
-              >
-                Switch to {taxYear === 2026 ? '2027' : '2026'}
-              </button>
-            </div>
-            <div className="space-y-1.5 text-xs font-mono tabular-nums">
-              <div className="flex justify-between py-1 border-b border-[#ECECE6]">
-                <span className="text-[#54585A]">Annual Net Change</span>
-                <span
-                  className={`font-semibold ${
-                    taxYearDelta.netAnnualDelta >= 0 ? 'text-[#3F5900]' : 'text-[#991B1B]'
-                  }`}
-                >
-                  {formatCurrency(taxYearDelta.netAnnualDelta, true)}/yr
-                </span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-[#ECECE6]">
-                <span className="text-[#54585A]">Avg. Per-Check</span>
-                <span className="font-semibold text-[#0B0D0E]">
-                  {formatCurrency(taxYearDelta.netPeriodDelta, true)}
-                </span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-[#ECECE6]">
-                <span className="text-[#54585A]">Federal Brackets</span>
-                <span className="text-[#25282A]">
-                  {formatCurrency(taxYearDelta.federalTaxDelta, true)}
-                </span>
-              </div>
-              <div className="flex justify-between py-1 border-b border-[#ECECE6]">
-                <span className="text-[#54585A]">FICA ($184.5K→$192.3K)</span>
-                <span className="text-[#25282A]">
-                  {formatCurrency(taxYearDelta.ficaTaxDelta, true)}
-                </span>
-              </div>
-              <div className="flex justify-between pt-1">
-                <span className="text-[#54585A]">
-                  {displayedResult.crossStateSummary
-                    ? `${displayedResult.crossStateSummary.workStateCode}→${displayedResult.crossStateSummary.residenceStateCode} State / Local`
-                    : `${currentState.code} State / Local`}
-                </span>
-                <span className="text-[#25282A]">
-                  {formatCurrency(taxYearDelta.stateLocalTaxDelta, true)}
-                </span>
-              </div>
             </div>
           </div>
 

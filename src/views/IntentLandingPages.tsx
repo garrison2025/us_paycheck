@@ -28,7 +28,7 @@ interface IntentPageProps {
 const HOURLY_LADDER_RATES = [18, 22, 25, 30, 35, 45, 60, 85];
 
 export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: IntentPageProps) {
-  const [taxYear, setTaxYear] = useState<SupportedTaxYear>(2026);
+  const [taxYear, setTaxYear] = useState<SupportedTaxYear>(2027);
   const [activeState, setActiveState] = useState<StateCode>('TX');
   const [preset, setPreset] = useState<WorkbenchExternalPreset | undefined>(undefined);
   const ladderPayDate = taxYear === 2027 ? '2027-02-15' : '2026-07-15';
@@ -101,10 +101,10 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
     <div className="space-y-8">
       <div className="pb-6 border-b border-[#D4D4CC] space-y-2.5">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#54585A]">
-          [ module — hourly wage, overtime 1.5×/2.0× &amp; biweekly net pay (2026–2027) ]
+          [ module — hourly wage, overtime 1.5×/2.0× &amp; biweekly net pay (2027) ]
         </p>
         <h1 className="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E] leading-tight">
-          Hourly Paycheck Calculator (2026–2027)
+          Hourly Paycheck Calculator (2027)
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
           Convert any US hourly wage into exact weekly, biweekly, or semi-monthly take-home pay after Federal Pub 15-T withholding, 7.65% FICA, state income tax, local city/county taxes, and mandatory SDI/PFML insurance—with built-in 1.5× and 2.0× overtime support.
@@ -199,7 +199,7 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
             [ guide — hourly paychecks, flsa overtime &amp; shift differentials ]
           </p>
           <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-            How Hourly Paychecks &amp; Overtime Withholding Work in 2026–2027
+            How Hourly Paychecks &amp; Overtime Withholding Work in 2027
           </h2>
         </div>
 
@@ -258,12 +258,12 @@ const NET_TARGETS = [50000, 65000, 80000, 100000, 125000, 150000];
 const BENCHMARK_STATES: Array<{ code: StateCode; localId?: string; label: string }> = [
   { code: 'TX', localId: 'TX_NONE', label: 'Texas (0%)' },
   { code: 'IL', localId: 'IL_NONE', label: 'Illinois (4.95%)' },
-  { code: 'NY', localId: 'NY_NYC', label: 'NY + NYC' },
-  { code: 'CA', localId: 'CA_NONE', label: 'California + SDI' },
+  { code: 'WA', localId: 'WA_NONE', label: 'Washington' },
+  { code: 'FL', localId: 'FL_NONE', label: 'Florida' },
 ];
 
 export function NetToGrossPage({ onNavigate, urlSearch, modeSyncNonce }: IntentPageProps) {
-  const [taxYear, setTaxYear] = useState<SupportedTaxYear>(2026);
+  const [taxYear, setTaxYear] = useState<SupportedTaxYear>(2027);
   const matrixPayDate = taxYear === 2027 ? '2027-02-15' : '2026-07-15';
   const matrixScopes = useMemo(
     () =>
@@ -316,7 +316,7 @@ export function NetToGrossPage({ onNavigate, urlSearch, modeSyncNonce }: IntentP
           [ module — reverse gross-up solver · monotonic binary search &lt; $0.05 round-trip error ]
         </p>
         <h1 className="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E] leading-tight">
-          Net-to-Gross Paycheck &amp; Salary Calculator (2026–2027)
+          Net-to-Gross Paycheck &amp; Salary Calculator (2027)
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
           Enter the exact annual or per-paycheck take-home pay you need to live on—our reverse solver calculates the exact pre-tax gross salary required in any US state or city after Federal brackets, FICA caps, state/local income taxes, HSA, and 401(k) contributions.
@@ -408,7 +408,7 @@ export function NetToGrossPage({ onNavigate, urlSearch, modeSyncNonce }: IntentP
               Nonlinear Marginal Thresholds &amp; the Social Security Wage Cap
             </h3>
             <p>
-              Dividing your desired take-home pay by <code className="font-mono text-xs px-1 py-0.5 bg-[#F2F2EC] rounded-[2px]">(1 − taxRate)</code> breaks down as soon as the gross-up pushes your wages across a progressive Federal or state bracket—or past the Social Security wage cap ($184,500 in 2026; $192,300 in 2027), where the 6.2% OASDI tax abruptly drops to 0% while Additional Medicare (+0.9%) turns on at $200,000. Our solver runs monotonic binary search over the full forward tax engine to keep round-trip error below $0.05.
+              Dividing your desired take-home pay by <code className="font-mono text-xs px-1 py-0.5 bg-[#F2F2EC] rounded-[2px]">(1 − taxRate)</code> breaks down as soon as the gross-up pushes your wages across a progressive Federal or state bracket—or past the Social Security wage cap ($192,300 in 2027), where the 6.2% OASDI tax abruptly drops to 0% while Additional Medicare (+0.9%) turns on at $200,000. Our solver runs monotonic binary search over the full forward tax engine to keep round-trip error below $0.05.
             </p>
           </div>
           <div className="space-y-3">
@@ -450,7 +450,7 @@ const PAY_STUB_CODES = [
   {
     code: 'OASDI / SS',
     meaning: 'Social Security Tax (6.2%)',
-    cause: 'Calculated on Gross minus Section 125 & HSA (NOT minus 401(k)). Stops mid-year once YTD employer FICA wages reach $184,500 (2026) / $192,300 (2027).',
+    cause: 'Calculated on Gross minus Section 125 & HSA (NOT minus 401(k)). Stops mid-year once YTD employer FICA wages reach $192,300 (2027).',
   },
   {
     code: 'MED / HI',
@@ -460,7 +460,7 @@ const PAY_STUB_CODES = [
   {
     code: 'CASDI / NJ-FLI / WA-PFML',
     meaning: 'Mandatory State Payroll Insurance',
-    cause: 'Separate from state income tax. CA SDI (1.30% verified for 2026; 2027 pending CA EDD rate notice) has NO wage cap; WA PFML & WA Cares withhold even with 0% state income tax.',
+    cause: 'Separate from state income tax. CA SDI (1.40% in 2027) has NO wage cap; WA PFML & WA Cares withhold even with 0% state income tax.',
   },
   {
     code: 'HSA (Box 12 Code W)',
@@ -488,7 +488,7 @@ export function PayStubCalculatorPage({ onNavigate, urlSearch, modeSyncNonce }: 
           [ module — real pay stub verifier, printable stub preview &amp; variance diagnostics ]
         </p>
         <h1 className="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E] leading-tight">
-          Pay Stub Calculator &amp; Withholding Verifier (2026–2027)
+          Pay Stub Calculator &amp; Withholding Verifier (2027)
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
           Audit your actual ADP, Workday, Gusto, or Paychex paycheck line by line. Enter your real net deposit below to diagnose whether a variance comes from W-4 Step 2, Section 125 vs. 401(k) FICA rules, California/NJ HSA add-backs, YTD Social Security caps, or supplemental bonus withholding—and switch to the <strong>Pay Stub</strong> tab to print or inspect an itemized stub.
@@ -575,7 +575,7 @@ export function PayStubCalculatorPage({ onNavigate, urlSearch, modeSyncNonce }: 
                 onClick={(e) => handleLink(e, '/methodology/')}
                 className="font-medium text-[#0B0D0E] underline underline-offset-4"
               >
-                2026–2027 IRS Tables
+                2027 IRS Tables
               </a>
               .
             </p>
