@@ -810,14 +810,15 @@
       "jurisdiction": "NC",
       "name": "North Carolina",
       "taxType": "flat",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://www.ncdor.gov/taxes-forms/individual-income-tax",
+      "sourceUrl": "https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open",
       "sourceIds": [
-        "state-nc-primary"
+        "state-nc-primary",
+        "nc-2027-withholding"
       ],
-      "flatRateDecimal": "0.0399",
+      "flatRateDecimal": "0.0349",
       "standardDeductionCents": {
         "single": 1275000,
         "mfs": 1275000,
@@ -1121,19 +1122,20 @@
       "jurisdiction": "VA",
       "name": "Virginia",
       "taxType": "progressive",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://www.tax.virginia.gov/withholding-tax",
+      "sourceUrl": "https://www.tax.virginia.gov/sites/default/files/taxforms/withholding/any/employer-withholding-tables-january-2027-and-later-any.pdf",
       "sourceIds": [
-        "state-va-primary"
+        "state-va-primary",
+        "va-2027-withholding"
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 875000,
-        "mfs": 875000,
-        "mfj": 1750000,
-        "hoh": 875000
+        "single": 920000,
+        "mfs": 920000,
+        "mfj": 1840000,
+        "hoh": 920000
       },
       "mandatoryPrograms": []
     },

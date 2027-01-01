@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.4.0",
   "provenanceScope": "Maps structured rule artifacts to sources/registry.json sourceIds, urlPrecision, and regression test IDs. Portal entries require deep PDF link confirmation during live patrol.",
-  "totalSourcesRegistered": 76,
-  "documentPrecisionSources": 49,
+  "totalSourcesRegistered": 78,
+  "documentPrecisionSources": 51,
   "portalNeedsDeepLinkSources": 27,
   "artifactEvidence": [
     {
@@ -47,7 +47,7 @@
     },
     {
       "artifact": "rules/states-2026.json",
-      "sha256": "0f0aed1905cf0888e80a4ff8a011797658a16646bd1c1de008c2fe474afefea8",
+      "sha256": "e8ab41220da5ce785b80a062b8c3620f2551af16867e14574dbc0ba4ede9d310",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -98,6 +98,7 @@
         "state-ms-primary",
         "state-mt-primary",
         "state-nc-primary",
+        "nc-2027-withholding",
         "state-nd-primary",
         "state-ne-primary",
         "state-nh-primary",
@@ -122,6 +123,7 @@
         "state-tx-primary",
         "state-ut-primary",
         "state-va-primary",
+        "va-2027-withholding",
         "state-vt-primary",
         "state-wa-primary",
         "state-wa-cares",
@@ -133,7 +135,7 @@
     },
     {
       "artifact": "rules/states-2027.json",
-      "sha256": "1e48850517e528a5e600be011c692e406e79f0816a36814dfe758aafd4c79e77",
+      "sha256": "f40f4bd0c0d4d48960c457cd373a74582a7c831d7ede612634f485772f82417c",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -184,6 +186,7 @@
         "state-ms-primary",
         "state-mt-primary",
         "state-nc-primary",
+        "nc-2027-withholding",
         "state-nd-primary",
         "state-ne-primary",
         "state-nh-primary",
@@ -208,6 +211,7 @@
         "state-tx-primary",
         "state-ut-primary",
         "state-va-primary",
+        "va-2027-withholding",
         "state-vt-primary",
         "state-wa-primary",
         "state-wa-cares",
@@ -270,6 +274,7 @@
         "state-ms-primary",
         "state-mt-primary",
         "state-nc-primary",
+        "nc-2027-withholding",
         "state-nd-primary",
         "state-ne-primary",
         "state-nh-primary",
@@ -294,6 +299,7 @@
         "state-tx-primary",
         "state-ut-primary",
         "state-va-primary",
+        "va-2027-withholding",
         "state-vt-primary",
         "state-wa-primary",
         "state-wa-cares",

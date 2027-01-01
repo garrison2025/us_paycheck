@@ -538,28 +538,31 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     ],
   }),
 
-  NC: (taxYear) => ({
+  NC: (taxYear) => {
+    const [annual, payroll, prior, saving] = taxYear === 2027
+      ? ['3.49%', '3.59%', '3.99%', '$436.25'] : ['3.99%', '4.09%', '4.25%', '$226.85'];
+    return ({
     code: 'NC',
     layoutArchetype: 'rate_reform_focus',
     heroLead:
-      'North Carolina cut its flat personal income tax from 4.25% to 3.99% on January 1, 2026—paired with a $12,750/$25,500 standard deduction and zero city wage taxes.',
-    editorialKicker: 'north carolina payroll brief · 3.99% flat rate cut & form nc-4',
-    editorialHeading: 'North Carolina’s Drop to 3.99%: How Charlotte & Research Triangle Paychecks Gain',
+      `North Carolina cut its flat personal income tax from ${prior} to ${annual} on January 1, ${taxYear}—paired with a $12,750/$25,500 standard deduction and zero city wage taxes.`,
+    editorialKicker: `north carolina payroll brief · ${annual} flat rate cut & form nc-4`,
+    editorialHeading: `North Carolina’s Drop to ${annual}: How Charlotte & Research Triangle Paychecks Gain`,
     researchLead:
-      'Effective January 1, 2026, North Carolina’s statutory rate-reduction schedule lowered the flat personal income tax from 4.25% to 3.99% (the lowest rate in modern North Carolina history). Combined with a $12,750 Single / $25,500 MFJ / $19,125 Head of Household standard deduction and zero municipal wage taxes in Charlotte, Raleigh, Durham, or Greensboro, NC’s effective state rate sits near 3.2%–3.5% for most $70K–$120K earners.',
+      `Effective January 1, ${taxYear}, North Carolina’s statutory rate-reduction schedule lowered the flat personal income tax from ${prior} to ${annual} (the lowest rate in modern North Carolina history). Combined with a $12,750 Single / $25,500 MFJ / $19,125 Head of Household standard deduction and zero municipal wage taxes in Charlotte, Raleigh, Durham, or Greensboro, NC’s effective state rate sits near 3.2%–3.5% for most $70K–$120K earners.`,
     researchBody:
-      'Two local details matter when checking a North Carolina pay stub: first, NC withholding tables intentionally add a tiny 0.10% buffer (4.09% withholding rate on NC-4 formulas vs. the 3.99% statutory tax rate) so taxpayers rarely owe a balance due in April; second, Charlotte commuters living just south of the border in Fort Mill or Rock Hill, SC have NO NC–SC reciprocity—meaning South Carolina residents working in Charlotte pay NC 3.99% non-resident tax and claim a credit on SC Form 1040.',
+      `Two local details matter when checking a North Carolina pay stub: first, NC withholding tables intentionally add a tiny 0.10% buffer (${payroll} withholding rate on NC-4 formulas vs. the ${annual} statutory tax rate) so taxpayers rarely owe a balance due in April; second, Charlotte commuters living just south of the border in Fort Mill or Rock Hill, SC have NO NC–SC reciprocity—meaning South Carolina residents working in Charlotte pay NC ${annual} non-resident tax and claim a credit on SC Form 1040.`,
     withholdingForm: 'Form NC-4 / NC-4 EZ (North Carolina Employee’s Withholding Allowance Certificate)',
     supplementalBonusNote:
-      'North Carolina instructs employers to withhold separate supplemental bonuses at 4.09% (statutory 3.99% flat rate + 0.10% NCDOR withholding cushion).',
-    spotlightTitle: 'Why NCDOR Withholds at 4.09% vs. 3.99% — Plus the Charlotte–Fort Mill Border',
+      `North Carolina instructs employers to withhold separate supplemental bonuses at ${payroll} (statutory ${annual} flat rate + 0.10% NCDOR withholding cushion).`,
+    spotlightTitle: `Why NCDOR Withholds at ${payroll} vs. ${annual} — Plus the Charlotte–Fort Mill Border`,
     spotlightBody:
-      'NCDOR embeds a statutory 0.10% withholding cushion (4.09%) into Form NC-4 payroll tables so salaried workers typically receive a modest ~$80–$150 state refund. Meanwhile, Fort Mill, SC commuters working in Uptown Charlotte pay NC 3.99% first and pay SC only the spread up to SC’s 6.00% bracket.',
+      `NCDOR embeds a statutory 0.10% withholding cushion (${payroll}) into Form NC-4 payroll tables so salaried workers typically receive a modest ~$80–$150 state refund. Meanwhile, Fort Mill, SC commuters working in Uptown Charlotte pay NC ${annual} first and pay SC only the spread up to SC’s 6.00% bracket.`,
     checkpoints: [
       {
-        title: `Confirm ${taxYear} Payroll Uses 3.99% Statutory Rate (4.09% NC-4 Table)`,
+        title: `Confirm ${taxYear} Payroll Uses ${annual} Statutory Rate (${payroll} NC-4 Table)`,
         detail:
-          'Dropping from the pre-2026 4.25% rate to 3.99% saves ~$227/yr on a $100,000 Single salary—audit your pay stub to verify NCDOR’s updated 4.09% withholding formula is active.',
+          `Dropping from the previous ${prior} rate to ${annual} saves ${saving}/yr on a $100,000 Single salary—audit your pay stub to verify NCDOR’s updated ${payroll} withholding formula is active.`,
       },
       {
         title: 'NC-4 EZ vs. Long Form NC-4 (Child Deduction)',
@@ -569,47 +572,48 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         title: 'OBBBA Overtime & Tips Apply Federally Only in NC',
         detail:
-          'Because North Carolina starts from Federal AGI (N.C.G.S. § 105-153.5), federal Schedule 1-A overtime and voluntary tip deductions do not reduce NC 3.99% state tax unless enacted by the General Assembly.',
+          `Because North Carolina starts from Federal AGI (N.C.G.S. § 105-153.5), federal Schedule 1-A overtime and voluntary tip deductions do not reduce NC ${annual} state tax unless enacted by the General Assembly.`,
       },
     ],
-    benchmarkHeading: `North Carolina Net Pay Table (${taxYear} 3.99% Flat Rate)`,
+    benchmarkHeading: `North Carolina Net Pay Table (${taxYear} ${annual} Flat Rate)`,
     benchmarkCaption:
       'Reflects Charlotte banking/fintech, Raleigh–Durham Research Triangle biotech/tech, and Triad manufacturing pay.',
     referenceSalaries: [45000, 70000, 98000, 140000, 200000],
     referenceHourlyRates: [16, 22, 30, 44, 62],
-    faqHeading: `North Carolina 3.99% Rate, NC-4 & Charlotte Border Q&A (${taxYear})`,
+    faqHeading: `North Carolina ${annual} Rate, NC-4 & Charlotte Border Q&A (${taxYear})`,
     faqs: [
       {
-        question: 'What is North Carolina’s paycheck income tax rate in 2026 and 2027?',
+        question: `What is North Carolina’s paycheck income tax rate in ${taxYear}?`,
         answer:
-          'North Carolina lowered its flat personal income tax from 4.25% to 3.99% effective January 1, 2026, paired with standard deductions of $12,750 Single/MFS, $25,500 MFJ, and $19,125 Head of Household—with zero local city wage taxes.',
+          `North Carolina lowered its flat personal income tax from ${prior} to ${annual} effective January 1, ${taxYear}, paired with standard deductions of $12,750 Single/MFS, $25,500 MFJ, and $19,125 Head of Household—with zero local city wage taxes.`,
       },
       {
-        question: 'Why does North Carolina payroll withholding sometimes look like 4.09% instead of 3.99%?',
+        question: `Why does North Carolina payroll withholding sometimes look like ${payroll} instead of ${annual}?`,
         answer:
-          'NCDOR sets its statutory payroll withholding rate 0.10 percentage points above the actual tax rate (4.09% vs. 3.99%) to minimize year-end underpayment balances. The tiny 0.10% cushion comes back as a refund on Form D-400.',
+          `NCDOR sets its statutory payroll withholding rate 0.10 percentage points above the actual tax rate (${payroll} vs. ${annual}) to minimize year-end underpayment balances. Your total income, credits and other payments determine the balance on Form D-400.`,
       },
       {
         question: 'If I live in Fort Mill, SC and commute to Charlotte, NC, is there reciprocity?',
         answer:
-          'No. North Carolina and South Carolina have no reciprocity agreement. You pay NC 3.99% non-resident tax on Charlotte wages first, then claim a credit on your South Carolina resident return so the same income is not taxed twice.',
+          `No. North Carolina and South Carolina have no reciprocity agreement. You pay NC ${annual} non-resident tax on Charlotte wages first, then claim a credit on your South Carolina resident return so the same income is not taxed twice.`,
       },
       {
         question: 'Does North Carolina conform to federal OBBBA overtime or tip deductions?',
         answer:
-          'No. North Carolina begins with Federal AGI (N.C.G.S. § 105-153.5), so federal Schedule 1-A overtime and tip deductions trim your IRS bill only while NC continues taxing wages at 3.99%.',
+          `No. North Carolina begins with Federal AGI (N.C.G.S. § 105-153.5), so federal Schedule 1-A overtime and tip deductions trim your IRS bill only while NC continues taxing wages at ${annual}.`,
       },
     ],
-    seoTitle: 'NC Paycheck Calculator 2026–2027 · 3.99% North Carolina',
+    seoTitle: `NC Paycheck Calculator ${taxYear} · ${annual} North Carolina`,
     seoDescription:
-      'Audit 2026–2027 North Carolina salary and hourly take-home pay: NC 3.99% flat tax cut, $12.75K/$25.5K deductions, Form NC-4, and IRS Pub 15-T math.',
+      `Audit ${taxYear} North Carolina salary and hourly take-home pay: NC ${annual} flat tax cut, $12.75K/$25.5K deductions, Form NC-4, and IRS Pub 15-T math.`,
     alternateNames: ['North Carolina Take-Home Pay Estimator', 'Charlotte & Raleigh Paycheck Calculator'],
     featureList: [
-      'North Carolina 3.99% reduced flat rate (down from 4.25%)',
-      '$12,750 Single / $25,500 MFJ standard deduction & 4.09% NC-4 note',
+      `North Carolina ${annual} reduced flat rate (down from ${prior})`,
+      `$12,750 Single / $25,500 MFJ standard deduction & ${payroll} NC-4 note`,
       'Charlotte–SC border dual-state & OBBBA non-conformity alerts',
     ],
-  }),
+  });
+  },
 
   ND: (taxYear) => ({
     code: 'ND',
@@ -1070,7 +1074,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         title: 'Fort Mill / York County Commuters Into Charlotte, NC',
         detail:
-          'South Carolina residents working in Charlotte pay NC’s 3.99% flat tax first and pay South Carolina the incremental spread up to SC’s 6.00% rate (via the SC resident credit).',
+          'South Carolina residents working in Charlotte pay NC income tax first and pay South Carolina the incremental spread up to SC’s 6.00% rate (via the SC resident credit).',
       },
       {
         title: 'Zero City Wage Taxes & Zero State Disability Deductions',
@@ -1098,7 +1102,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         question: 'How does commuting from Fort Mill, SC to Charlotte, NC work on taxes?',
         answer:
-          'There is no SC–NC reciprocity. Your Charlotte employer withholds NC 3.99% non-resident tax, and you file Form SC1040 claiming a resident credit for tax paid to NC—owing SC only the remaining difference.',
+          'There is no SC–NC reciprocity. Your Charlotte employer withholds NC non-resident tax, and you file Form SC1040 claiming a resident credit for tax paid to NC—owing SC only the remaining difference.',
       },
       {
         question: 'How are year-end bonuses withheld in South Carolina?',
@@ -1485,7 +1489,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     editorialKicker: 'virginia payroll brief · 2%–5.75% brackets & 5-state dmv reciprocity',
     editorialHeading: 'Virginia Paychecks: Why NoVA Beats Maryland & DC on Local Tax + Form VA-4 Reciprocity',
     researchLead:
-      'Virginia’s four-tier schedule (2%, 3%, 5%, and 5.75% above $17,000 taxable income) has not changed its bracket dollar thresholds since 1990—meaning virtually every full-time worker in Northern Virginia, Richmond, and Hampton Roads hits the 5.75% top marginal tier quickly, softened by an $8,500 Single / $17,000 MFJ standard deduction and $930 per-person exemption.',
+      'Virginia’s four-tier schedule (2%, 3%, 5%, and 5.75% above $17,000 taxable income) has not changed its bracket dollar thresholds since 1990—meaning virtually every full-time worker in Northern Virginia, Richmond, and Hampton Roads hits the 5.75% top marginal tier quickly, softened by the filing-status standard deduction and $930 per-person exemption.',
     researchBody:
       'What makes Virginia a standout take-home winner in the DMV region is what is MISSING from a Virginia pay stub: ZERO county or city income taxes (saving ~3.20% compared to Montgomery County, MD) and ZERO mandatory employee paid-leave or SDI deductions. Better yet, Virginia’s five-state reciprocity pact with DC, Maryland, Pennsylvania, West Virginia, and Kentucky means Arlington or Alexandria residents commuting into DC (Form D-4A) or Bethesda, MD (Form MW507) pay Virginia 5.75% tax ONLY—never DC’s 8.50%–10.75% or Maryland’s 8.95% combined state+county rate.',
     withholdingForm: 'Form VA-4 (Virginia Personal Exemption & Reciprocity Worksheet)',
@@ -1521,7 +1525,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         question: 'How do Virginia’s 2%–5.75% brackets affect a full-time paycheck?',
         answer:
-          'After Virginia’s $8,500 Single ($17,000 MFJ) standard deduction and $930 personal exemption, Virginia taxes taxable income at 2% ($0–$3K), 3% ($3K–$5K), 5% ($5K–$17K), and 5.75% above $17,000—putting most full-time effective VA rates between 4.5% and 5.4%.',
+          'After Virginia’s standard deduction ($9,200 single or $18,400 joint for 2027) and $930 personal exemption, Virginia taxes taxable income at 2% ($0–$3K), 3% ($3K–$5K), 5% ($5K–$17K), and 5.75% above $17,000—putting most full-time effective VA rates between 4.5% and 5.4%.',
       },
       {
         question: 'Do Arlington, Fairfax, Richmond, or Virginia Beach charge a local city wage tax?',
@@ -1541,10 +1545,10 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     ],
     seoTitle: 'Virginia Paycheck Calculator 2026–2027 · 2%–5.75% VA & NoVA',
     seoDescription:
-      'Estimate 2026–2027 Virginia salary and hourly take-home pay: VA 2%–5.75% brackets, $8.5K/$17K deductions, DC/MD reciprocity (VA-4), and IRS Pub 15-T.',
+      'Estimate 2026–2027 Virginia salary and hourly take-home pay: VA 2%–5.75% brackets, filing-status deductions, DC/MD reciprocity (VA-4), and IRS Pub 15-T.',
     alternateNames: ['Northern Virginia Paycheck Calculator', 'Richmond VA Net Pay Estimator'],
     featureList: [
-      'Virginia 4-tier brackets (2%–5.75%) + $8.5K/$17K deductions',
+      'Virginia 4-tier brackets (2%–5.75%) + filing-status deductions',
       '5-state DMV reciprocity (DC, MD, PA, WV, KY via Form VA-4)',
       'Zero county/city wage tax & 5.75% flat bonus alignment',
     ],

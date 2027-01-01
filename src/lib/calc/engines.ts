@@ -119,14 +119,20 @@ function computeSingleStateTaxAnnual(params: {
     }
   }
 
-  const stdDed = state.standardDeduction[filingStatus] ?? 0;
+  const payroll27 = engine === 'withholding' && taxYear === 2027;
+  const ncPayroll = payroll27 && stateCode === 'NC';
+  const vaPayroll = payroll27 && stateCode === 'VA';
+  const stdDed = ncPayroll ? (filingStatus === 'hoh' ? 19125 : 12750)
+    : vaPayroll ? 9200 : state.standardDeduction[filingStatus] ?? 0;
+  if (ncPayroll) pushConformityNote('NC-4 estimate assumes zero allowances and rounds each check to whole dollars.');
+  if (vaPayroll) pushConformityNote('VA-4 estimate assumes one personal exemption per adult, no additional exemptions and no extra withholding.');
   const persEx = state.personalExemption?.[filingStatus] ?? 0;
   const stateTaxableIncome = Math.max(0, stateAgi - stdDed - persEx);
   const credit = state.personalExemptionCredit?.[filingStatus] ?? 0;
 
   let stateIncomeTaxAnnual = 0;
   if (state.taxType === 'flat' && state.flatRate) {
-    stateIncomeTaxAnnual = stateTaxableIncome * state.flatRate;
+    stateIncomeTaxAnnual = stateTaxableIncome * (ncPayroll ? 0.0359 : state.flatRate);
     if (state.surtax && stateTaxableIncome > state.surtax.threshold) {
       stateIncomeTaxAnnual += (stateTaxableIncome - state.surtax.threshold) * state.surtax.rate;
     }
@@ -294,7 +300,11 @@ function computeStateLocalAndPrograms(params: {
     }
   }
 
-  const stateIncomeTaxPeriod = round2(stateIncomeTaxAnnual / periods);
+  const ncCheck = !isCrossState && residenceStateCode === 'NC' && taxYear === 2027 && engine === 'withholding';
+  const stateIncomeTaxPeriod = ncCheck
+    ? Math.round(resCalc.stateTaxableIncome * 359 / (10000 * periods))
+    : round2(stateIncomeTaxAnnual / periods);
+  if (ncCheck) stateIncomeTaxAnnual = stateIncomeTaxPeriod * periods;
 
   const computeLocalTaxForOption = (
     opt: LocalTaxOption,

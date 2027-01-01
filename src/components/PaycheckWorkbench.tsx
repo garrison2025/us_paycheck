@@ -1180,24 +1180,6 @@ export function PaycheckWorkbench({
         </div>
       )}
 
-      {/* Raise / Promotion Impact & Browser-Local Saved Scenarios Strip */}
-      {!isScopeBlocked && workbenchMode !== 'reverse' && (
-        <RaiseAndScenariosPanel
-          input={auditInput}
-          engineMode={workbenchMode === 'verify' ? 'withholding' : engineMode}
-          k401Percent={k401Mode === 'percent' ? k401Percent : undefined}
-          currentNetAnnual={displayedResult.netPayAnnual}
-          frequencyShortLabel={FREQUENCY_LABELS[input.payFrequency].split(' ')[0]}
-          savedScenarios={savedScenarios}
-          onApplyRaise={(raisedInput) => {
-            setInput(raisedInput);
-          }}
-          onSaveScenario={handleSaveScenario}
-          onLoadScenario={handleLoadScenario}
-          onDeleteScenario={handleDeleteScenario}
-        />
-      )}
-
       {/* Top Grid: Fig. 01 Input Parameters (5 cols) | Obsidian Readout + Fig. 02 Bracket Chart (7 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT 5 COLS: Fig. 01 — Input Parameters */}
@@ -2730,6 +2712,24 @@ export function PaycheckWorkbench({
           )}
         </div>
       </div>
+
+      {/* Raise / Promotion Impact & Browser-Local Saved Scenarios Strip */}
+      {!isScopeBlocked && workbenchMode !== 'reverse' && (
+        <RaiseAndScenariosPanel
+          input={auditInput}
+          engineMode={workbenchMode === 'verify' ? 'withholding' : engineMode}
+          k401Percent={k401Mode === 'percent' ? k401Percent : undefined}
+          currentNetAnnual={displayedResult.netPayAnnual}
+          frequencyShortLabel={FREQUENCY_LABELS[input.payFrequency].split(' ')[0]}
+          savedScenarios={savedScenarios}
+          onApplyRaise={(raisedInput) => {
+            setInput(raisedInput);
+          }}
+          onSaveScenario={handleSaveScenario}
+          onLoadScenario={handleLoadScenario}
+          onDeleteScenario={handleDeleteScenario}
+        />
+      )}
 
       {/* Bottom Grid: Fig. 03 Period Pay Stub Audit Ledger / Full-Year Schedule (8 cols) | Dual-Engine Audit & Notes (4 cols) */}
       {!isScopeBlocked && (

@@ -180,7 +180,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
     NC: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://www.ncdor.gov/taxes-forms/individual-income-tax',
+      source_url: taxYear === 2027 ? 'https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open' : 'https://www.ncdor.gov/taxes-forms/individual-income-tax',
       source_label: 'North Carolina Department of Revenue',
       status: 'verified',
       code: 'NC',
@@ -188,7 +188,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
       name: 'North Carolina',
       tier: 'B',
       taxType: 'flat',
-      flatRate: 0.0399,
+      flatRate: taxYear === 2027 ? 0.0349 : 0.0399,
       standardDeduction: { single: 12750, mfs: 12750, mfj: 25500, hoh: 19125 },
       mandatoryPrograms: [],
       neighborStates: ['VA', 'GA', 'FL', 'MD'],
@@ -196,7 +196,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
       seoTitle: 'NC Paycheck Calculator – North Carolina Salary & Hourly 2026',
       seoDescription:
         'Calculate 2026 & 2027 North Carolina salary and hourly take-home pay with NC’s 3.99% flat tax rate, standard deduction, IRS Pub 15-T, and pay stub checks.',
-      summaryNote: 'North Carolina reduced its flat individual income tax rate from 4.25% to 3.99% effective January 1, 2026, paired with a $12,750 Single / $25,500 MFJ standard deduction.',
+      summaryNote: taxYear === 2027 ? '2027 NC payroll uses the 3.59% NC-4 annualized method with zero allowances. Annual income tax uses 3.49%.' : 'North Carolina reduced its flat individual income tax rate from 4.25% to 3.99% effective January 1, 2026, paired with a $12,750 Single / $25,500 MFJ standard deduction.',
       defaultLocalId: 'NC_NONE',
     },
     GA: {
@@ -562,7 +562,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
     VA: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url: 'https://www.tax.virginia.gov/withholding-tax',
+      source_url: taxYear === 2027 ? 'https://www.tax.virginia.gov/sites/default/files/taxforms/withholding/any/employer-withholding-tables-january-2027-and-later-any.pdf' : 'https://www.tax.virginia.gov/withholding-tax',
       source_label: 'Virginia Department of Taxation',
       status: 'verified',
       code: 'VA',
@@ -570,7 +570,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
       name: 'Virginia',
       tier: 'C',
       taxType: 'progressive',
-      standardDeduction: { single: 8750, mfs: 8750, mfj: 17500, hoh: 8750 },
+      standardDeduction: taxYear === 2027 ? { single: 9200, mfs: 9200, mfj: 18400, hoh: 9200 } : { single: 8750, mfs: 8750, mfj: 17500, hoh: 8750 },
       personalExemption: { single: 930, mfs: 930, mfj: 1860, hoh: 930 },
       brackets: {
         single: [
@@ -604,7 +604,7 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
       seoTitle: 'Virginia Paycheck Calculator (2026–2027) – Salary & Hourly VA',
       seoDescription:
         'Calculate 2026 & 2027 Virginia salary and hourly take-home pay with VA’s 4 tax brackets (2%–5.75%), $8.5K/$17K deductions, IRS Pub 15-T, and pay stub checks.',
-      summaryNote: 'Virginia uses a 4-tier progressive schedule (2% to 5.75% above $17,000 taxable income) with an $8,500 Single / $17,000 MFJ standard deduction and no municipal wage taxes.',
+      summaryNote: taxYear === 2027 ? 'Virginia payroll uses $9,200 and one $930 exemption per adult. Joint returns use $18,400 for annual income tax.' : 'Virginia uses a 4-tier progressive schedule (2% to 5.75% above $17,000 taxable income) with an $8,750 Single / $17,500 MFJ standard deduction and no municipal wage taxes.',
       defaultLocalId: 'VA_NONE',
     },
     MD: {
@@ -794,6 +794,8 @@ export const VERIFIED_2027_STATES: readonly StateCode[] = [
   'WA',
   'WY',
   'IL',
+  'NC',
+  'VA',
   'IN',
   'PA',
   'MI',

@@ -74,6 +74,16 @@ jobs:
             echo "[release] AUTO_PUBLISH is not 'true'. Artifact verified; skipping automatic production push."
           fi
 
+      - name: Capture production deployment before publishing
+        if: env.AUTO_PUBLISH == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$CURRENT_SHA"
+          node scripts/recovery.mjs record
+
       - name: Deploy to Cloudflare Pages
         if: env.AUTO_PUBLISH == 'true'
         env:
@@ -86,21 +96,28 @@ jobs:
           fi
           npx --yes wrangler@4 pages deploy dist \
             --project-name="$CF_PAGES_PROJECT_NAME" \
-            --branch=main \
+            --branch=main --commit-hash="$CURRENT_SHA" \
             --commit-dirty=true
 
       - name: Post-deploy verification probes (1m / 5m / 15m cadence)
+        id: probes
         if: env.AUTO_PUBLISH == 'true'
         run: |
-          check_live() {
-            echo "[verify] Checking $SITE_ORIGIN ($1)..."
-            curl -fsSL --max-time 10 "$SITE_ORIGIN/build-info.json" | grep -q "$CURRENT_SHA"
-            curl -fsSL --max-time 10 "$SITE_ORIGIN/rule-manifest.json" | grep -q '"schemaVersion"'
-            curl -fsSL --max-time 10 "$SITE_ORIGIN/" > /dev/null
-            curl -fsSL --max-time 10 "$SITE_ORIGIN/paycheck-calculator/texas/" > /dev/null
-            echo "[verify] OK ($1)"
-          }
-          sleep 60 && check_live "1m"
-          sleep 240 && check_live "5m"
-          sleep 600 && check_live "15m"
-          echo "If any probe fails in production, roll back via Cloudflare Pages Dashboard or: npx wrangler pages deployment list --project-name=$CF_PAGES_PROJECT_NAME"
+          set -euo pipefail
+          for delay in 60 240 600; do
+            sleep "$delay"
+            curl -fsS --max-time 15 --retry 2 "$SITE_ORIGIN/build-info.json" | jq -e --arg sha "$CURRENT_SHA" '.commit == $sha'
+            curl -fsS --max-time 15 --retry 2 "$SITE_ORIGIN/rule-manifest.json" | jq -e --slurpfile built dist/rule-manifest.json '. == $built[0] and (.freshUntil | sub("[.][0-9]+Z$";"Z") | fromdateiso8601) > now'
+            for path in / /paycheck-calculator/texas/; do
+              curl -fsS --max-time 15 --retry 2 "$SITE_ORIGIN$path" -o page.html
+              grep -q '<astro-island' page.html
+            done
+          done
+
+      - name: Restore approved fresh deployment or suspend net results
+        if: failure() && steps.probes.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          APPROVED_ROLLBACK_ID: ${{ vars.APPROVED_ROLLBACK_ID }}
+        run: node scripts/recovery.mjs recover

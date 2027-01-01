@@ -1,0 +1,53 @@
+name: Check official source coverage and live revision
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sources/registry.json'
+      - 'scripts/check-tax-sources.ts'
+      - '.github/workflows/coverage.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Inspect deployment endpoints
+        env:
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://uspaycheckstudio.com' }}
+          CF_PROJECT: ${{ vars.CF_PAGES_PROJECT_NAME || 'us-paycheck-studio' }}
+        run: |
+          for site in "$SITE_ORIGIN" "https://$CF_PROJECT.pages.dev"; do
+            echo "$site"
+            if curl --max-time 12 -fsS "$site/build-info.json" -o /tmp/live.json && jq -e '.commit, .releaseId' /tmp/live.json; then
+              jq -e --arg sha "$GITHUB_SHA" '.commit == $sha' /tmp/live.json || echo "::warning::Live revision differs"
+            else
+              echo "::warning::Deployment not confirmed at $site"
+            fi
+          done
+      - run: npm ci
+      - name: Observe only, never approve candidate hashes
+        run: |
+          set +e
+          npm run patrol:sources
+          result=$?
+          set -e
+          test -s maintenance-status.json
+          cat patrol-report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$result" -gt 1 ]; then echo "::warning::Review required before renewal"; fi
+          jq -e '.failedCount == 0' maintenance-status.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: candidate-only
+          path: |
+            scripts/source-hashes.json
+            maintenance-status.json
+            patrol-report.md

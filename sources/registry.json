@@ -1472,6 +1472,46 @@
       "checkCadence": "weekly",
       "windowRule": "year-end-30d",
       "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "va-2027-withholding",
+      "jurisdiction": "VA",
+      "group": "state-income-tax",
+      "agency": "Virginia Department of Taxation",
+      "indexUrl": "https://www.tax.virginia.gov/withholding-tax",
+      "documentUrl": "https://www.tax.virginia.gov/sites/default/files/taxforms/withholding/any/employer-withholding-tables-january-2027-and-later-any.pdf",
+      "allowedDomains": [
+        "tax.virginia.gov",
+        "www.tax.virginia.gov"
+      ],
+      "format": "pdf",
+      "parserVersion": "1.0.0",
+      "locator": "2027 Virginia payroll formula, page 1",
+      "keyFootnotes": "2027 Virginia payroll formula, page 1",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
+    },
+    {
+      "sourceId": "nc-2027-withholding",
+      "jurisdiction": "NC",
+      "group": "state-income-tax",
+      "agency": "North Carolina Department of Revenue",
+      "indexUrl": "https://www.ncdor.gov/taxes-forms/individual-income-tax",
+      "documentUrl": "https://www.ncdor.gov/income-tax-withholding-tables-and-instructions-employers/open",
+      "allowedDomains": [
+        "ncdor.gov",
+        "www.ncdor.gov"
+      ],
+      "format": "pdf",
+      "parserVersion": "1.0.0",
+      "locator": "NC-30 annualized method, 3.59% withholding",
+      "keyFootnotes": "NC-30 annualized method, 3.59% withholding",
+      "urlPrecision": "document",
+      "checkCadence": "weekly",
+      "windowRule": "year-end-30d",
+      "nextCheckAt": "2027-01-05T05:37:00Z"
     }
   ]
 }

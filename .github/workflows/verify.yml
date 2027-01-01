@@ -53,3 +53,29 @@ jobs:
 
       - name: Verify V1.4 source registry (dry run)
         run: npm run patrol:sources -- --dry-run
+
+      - name: Test recovery and expiry decisions
+        run: node --test scripts/recovery.test.mjs
+
+  performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_ORIGIN: ${{ inputs.site_origin }}
+      - name: Lighthouse mobile on local build
+        run: |
+          npm install --prefix "$RUNNER_TEMP/performance" --no-audit --no-fund lighthouse@12.4.0
+          PATH="$RUNNER_TEMP/performance/node_modules/.bin:$PATH" bash scripts/performance.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: mobile-lighthouse
+          path: /tmp/studio-lh/

@@ -113,7 +113,7 @@ export const STATE_CONFORMITY_RULES: Record<StateCode, StateConformityRule> = {
     traditional401kPreTaxConforms: true,
     section125PreTaxConforms: true,
     hsaPreTaxConforms: true,
-    conformitySummary: 'NC uses Federal AGI as starting point; federal Schedule 1-A OBBBA deductions do not reduce NC 3.99% taxable income unless legislatively adopted.',
+    conformitySummary: 'NC uses Federal AGI as starting point; federal Schedule 1-A OBBBA deductions do not reduce NC taxable income unless legislatively adopted.',
     statutoryNote: 'N.C.G.S. § 105-153.5.',
   },
   IN: {

@@ -510,3 +510,21 @@ test('2027 agency examples: WA PFML, PA UC, IL exemption, CA SDI', () => {
   assert.equal(pay('IL').stateIncomeTaxAnnual,4800.26);
   assert.equal(pay('CA').mandatoryProgramsAnnual,1400);
 });
+
+test('NC-30 annualized method vs NC annual income tax, no NC-4 allowances', () => {
+  const wages = createDefaultPaycheckInput({stateCode:'NC',annualSalary:60000,taxYear:2027,
+    payDate:'2027-01-15',payFrequency:'monthly',filingStatus:'mfj',section125Annual:0,
+    retirement401k403b:{annualContribution:0,ytdAmount:0}});
+  // $47,250 x .0359 / 12 rounded to the nearest dollar vs $34,500 x .0349
+  assert.equal(calculatePayrollWithholding(wages).stateIncomeTaxPeriod,141);
+  assert.equal(calculateAnnualTaxLiability(wages).stateIncomeTaxAnnual,1204.05);
+});
+
+test('Virginia January 2027 formula uses one $9200 payroll deduction, even for a joint return', () => {
+  const wages = createDefaultPaycheckInput({stateCode:'VA',annualSalary:60000,taxYear:2027,
+    payDate:'2027-01-15',payFrequency:'monthly',filingStatus:'mfj',section125Annual:0,
+    retirement401k403b:{annualContribution:0,ytdAmount:0}});
+  // $720 + .0575 x ($60,000 - $9,200 - $1,860 - $17,000)
+  assert.equal(calculatePayrollWithholding(wages).stateIncomeTaxPeriod,213.05);
+  assert.equal(calculateAnnualTaxLiability(wages).stateIncomeTaxAnnual,2027.55);
+});

@@ -804,7 +804,7 @@ test('SEO Metadata covers V1.3 Semrush priority keywords across Home, all 50 sta
 
   const nc = getSeoMetaForRoute(parseRoute('/paycheck-calculator/north-carolina/'));
   assert.ok(nc.title.toLowerCase().includes('nc paycheck calculator'));
-  assert.match(nc.description, /under review/i);
+  assert.match(nc.title, /3\.49%/);
 
   const nj = getSeoMetaForRoute(parseRoute('/paycheck-calculator/new-jersey/'));
   assert.ok(nj.title.toLowerCase().includes('nj paycheck calculator'));

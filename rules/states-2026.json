@@ -815,7 +815,8 @@
       "effectiveToExclusive": "2027-01-01",
       "sourceUrl": "https://www.ncdor.gov/taxes-forms/individual-income-tax",
       "sourceIds": [
-        "state-nc-primary"
+        "state-nc-primary",
+        "nc-2027-withholding"
       ],
       "flatRateDecimal": "0.0399",
       "standardDeductionCents": {
@@ -1126,7 +1127,8 @@
       "effectiveToExclusive": "2027-01-01",
       "sourceUrl": "https://www.tax.virginia.gov/withholding-tax",
       "sourceIds": [
-        "state-va-primary"
+        "state-va-primary",
+        "va-2027-withholding"
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {

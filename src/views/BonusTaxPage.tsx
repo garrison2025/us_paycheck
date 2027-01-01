@@ -907,8 +907,8 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
                   },
                   {
                     state: 'Georgia (GA) & North Carolina (NC)',
-                    rate: '4.99% GA · 3.99% NC',
-                    note: 'Flat state income tax rates apply cleanly to supplemental checks (NC dropped to 3.99% in 2026; GA holds 4.99% under H.B. 463).',
+                    rate: taxYear === 2027 ? 'NC 3.59%' : 'NC 4.09%',
+                    note: 'North Carolina permits a separate supplemental rate. Georgia estimates depend on availability of the selected year.',
                   },
                   {
                     state: 'Virginia (VA) & Ohio (OH)',

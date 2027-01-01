@@ -543,20 +543,20 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     "heroLead": "New York stacks 9 state brackets (4.00%–10.90%), NYC progressive resident tax (3.078%–3.876%) or Yonkers surcharges, capped NY PFL (0.388%), and 11.70% bonus withholding."
   },
   "NC": {
-    "seoTitle": "NC Paycheck Calculator 2026–2027 · 3.99% North Carolina",
-    "seoDescription": "Audit 2026–2027 North Carolina salary and hourly take-home pay: NC 3.99% flat tax cut, $12.75K/$25.5K deductions, Form NC-4, and IRS Pub 15-T math.",
+    "seoTitle": "NC Paycheck Calculator 2027 · 3.49% North Carolina",
+    "seoDescription": "Audit 2027 North Carolina salary and hourly take-home pay: NC 3.49% flat tax cut, $12.75K/$25.5K deductions, Form NC-4, and IRS Pub 15-T math.",
     "alternateNames": [
       "North Carolina Take-Home Pay Estimator",
       "Charlotte & Raleigh Paycheck Calculator"
     ],
     "featureList": [
-      "North Carolina 3.99% reduced flat rate (down from 4.25%)",
-      "$12,750 Single / $25,500 MFJ standard deduction & 4.09% NC-4 note",
+      "North Carolina 3.49% reduced flat rate (down from 3.99%)",
+      "$12,750 Single / $25,500 MFJ standard deduction & 3.59% NC-4 note",
       "Charlotte–SC border dual-state & OBBBA non-conformity alerts"
     ],
     "withholdingForm": "Form NC-4 / NC-4 EZ (North Carolina Employee’s Withholding Allowance Certificate)",
-    "editorialKicker": "north carolina payroll brief · 3.99% flat rate cut & form nc-4",
-    "heroLead": "North Carolina cut its flat personal income tax from 4.25% to 3.99% on January 1, 2026—paired with a $12,750/$25,500 standard deduction and zero city wage taxes."
+    "editorialKicker": "north carolina payroll brief · 3.49% flat rate cut & form nc-4",
+    "heroLead": "North Carolina cut its flat personal income tax from 3.99% to 3.49% on January 1, 2027—paired with a $12,750/$25,500 standard deduction and zero city wage taxes."
   },
   "ND": {
     "seoTitle": "North Dakota Paycheck Calculator 2026–2027 · 0%–2.5% ND Tax",
@@ -752,13 +752,13 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
   },
   "VA": {
     "seoTitle": "Virginia Paycheck Calculator 2026–2027 · 2%–5.75% VA & NoVA",
-    "seoDescription": "Estimate 2026–2027 Virginia salary and hourly take-home pay: VA 2%–5.75% brackets, $8.5K/$17K deductions, DC/MD reciprocity (VA-4), and IRS Pub 15-T.",
+    "seoDescription": "Estimate 2026–2027 Virginia salary and hourly take-home pay: VA 2%–5.75% brackets, filing-status deductions, DC/MD reciprocity (VA-4), and IRS Pub 15-T.",
     "alternateNames": [
       "Northern Virginia Paycheck Calculator",
       "Richmond VA Net Pay Estimator"
     ],
     "featureList": [
-      "Virginia 4-tier brackets (2%–5.75%) + $8.5K/$17K deductions",
+      "Virginia 4-tier brackets (2%–5.75%) + filing-status deductions",
       "5-state DMV reciprocity (DC, MD, PA, WV, KY via Form VA-4)",
       "Zero county/city wage tax & 5.75% flat bonus alignment"
     ],
