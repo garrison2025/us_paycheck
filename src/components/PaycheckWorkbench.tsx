@@ -1179,7 +1179,7 @@ export function PaycheckWorkbench({
         >
           <span>
             <strong className="font-mono text-[11px] uppercase mr-1.5">2027 review in progress:</strong>
-            Full take-home estimates for {currentState.name} are paused until the applicable rules are confirmed. You can still check your gross pay.
+            Full take-home estimates for {currentState.name} are pending official withholding tables. Switch to 2026 for verified take-home pay, or review gross pay below.
           </span>
         </div>
       )}
@@ -3023,7 +3023,14 @@ export function PaycheckWorkbench({
                     <td className="py-2.5 text-right">{fmtOutflow(prog.periodAmount)}</td>
                     <td className="py-2.5 text-right">{fmtOutflow(prog.annualAmount)}</td>
                     <td className="py-2.5 text-right text-[#54585A]">
-                      {renderLedgerPct(prog.annualAmount, 'muted')}
+                      {renderLedgerPct(
+                        prog.annualAmount,
+                        'muted',
+                        hasGross &&
+                          Math.abs(Math.round((prog.annualAmount / gross) * 100000) % 10) !== 0
+                          ? 3
+                          : 2
+                      )}
                     </td>
                   </tr>
                 ))}

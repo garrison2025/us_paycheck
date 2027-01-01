@@ -2,8 +2,8 @@
   "schemaVersion": "1.4.0",
   "provenanceScope": "Maps structured rule artifacts to sources/registry.json sourceIds, urlPrecision, and regression test IDs. Portal entries require deep PDF link confirmation during live patrol.",
   "totalSourcesRegistered": 78,
-  "documentPrecisionSources": 53,
-  "portalNeedsDeepLinkSources": 25,
+  "documentPrecisionSources": 54,
+  "portalNeedsDeepLinkSources": 24,
   "artifactEvidence": [
     {
       "artifact": "rules/federal-2026.json",

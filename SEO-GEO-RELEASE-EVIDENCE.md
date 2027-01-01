@@ -20,4 +20,4 @@ Brief: [SEO-GEO-PROJECT-BRIEF.md](SEO-GEO-PROJECT-BRIEF.md)
 - Google Search Console property verification (`PUBLIC_GSC_VERIFICATION`) & `sitemap.xml` submission: **NOT RUN**.
 - Bing Webmaster Tools / IndexNow submission: **NOT RUN**.
 - Zero-PII Cloudflare Web Analytics beacon verification (`PUBLIC_CF_ANALYTICS_TOKEN`, confirming zero salary/tax parameters leave browser): **NOT RUN**.
-- Live HTTP check of the **25** `portal-needs-deep-link` entries in `sources/registry.json` to upgrade them to deep PDF/table URLs during initial GitHub patrol: **NOT RUN**.
+- Live HTTP check of the **24** `portal-needs-deep-link` entries in `sources/registry.json` to upgrade them to deep PDF/table URLs during initial GitHub patrol: **NOT RUN**.

@@ -24,6 +24,8 @@ export interface StateCalculatorIslandProps {
   stateCode: StateCode;
   benchmarkHeading: string;
   benchmarkCaption: string;
+  benchmarkHeading2026?: string;
+  benchmarkCaption2026?: string;
   referenceSalaries: number[];
   referenceHourlyRates: number[];
   leadWithEditorialFirst: boolean;
@@ -39,6 +41,8 @@ function StateCalculatorInner({
   stateCode,
   benchmarkHeading,
   benchmarkCaption,
+  benchmarkHeading2026,
+  benchmarkCaption2026,
   referenceSalaries,
   referenceHourlyRates,
   leadWithEditorialFirst,
@@ -179,6 +183,10 @@ function StateCalculatorInner({
   const maxSalaryK = Math.round(referenceSalaries[referenceSalaries.length - 1] / 1000);
   const minHourly = referenceHourlyRates[0];
   const maxHourly = referenceHourlyRates[referenceHourlyRates.length - 1];
+  const activeBenchmarkHeading =
+    taxYear === 2026 && benchmarkHeading2026 ? benchmarkHeading2026 : benchmarkHeading;
+  const activeBenchmarkCaption =
+    taxYear === 2026 && benchmarkCaption2026 ? benchmarkCaption2026 : benchmarkCaption;
 
   const wageBenchmarksSection = (
     <section
@@ -195,10 +203,10 @@ function StateCalculatorInner({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#ECECE6]">
           <div>
             <h2 id="salary-ref-heading" className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-              {benchmarkHeading}
+              {activeBenchmarkHeading}
             </h2>
             <p className="text-sm text-[#4D5154] mt-1">
-              {benchmarkCaption}
+              {activeBenchmarkCaption}
               {localOptions.length > 1 ? ` Active jurisdiction: ${activeLocal.label}.` : ''}
             </p>
           </div>

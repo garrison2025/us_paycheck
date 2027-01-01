@@ -31,8 +31,8 @@ interface VerifiedState {
 
 function sha256File(relPath: string): string {
   const fullPath = path.resolve(process.cwd(), relPath);
-  const buf = fs.readFileSync(fullPath);
-  return crypto.createHash('sha256').update(buf).digest('hex');
+  const normalized = fs.readFileSync(fullPath, 'utf8').replace(/\r\n/g, '\n');
+  return crypto.createHash('sha256').update(normalized, 'utf8').digest('hex');
 }
 
 function buildRuleDigests(): Record<string, string> {

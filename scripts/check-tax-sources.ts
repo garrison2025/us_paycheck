@@ -19,6 +19,7 @@ interface RegistrySource {
   locator: string;
   keyFootnotes?: string;
   urlPrecision: 'document' | 'portal-needs-deep-link';
+  manualVerificationFallback?: boolean;
   checkCadence: string;
   windowRule?: string;
   nextCheckAt: string;
@@ -102,9 +103,12 @@ function extractLinkedPdfs(rawHtml: string, baseUrl: string, allowedDomains: str
   return Array.from(found).sort();
 }
 
-function detectInvalidScrape(status: number, bodyText: string): string | null {
+function detectInvalidScrape(status: number, bodyText: string, rawHtml = ''): string | null {
   if (status === 403 || status === 401) {
     return `HTTP ${status} access denied`;
+  }
+  if (status === 404 && /<title[^>]*>\s*403\s+error\s+page\s*<\/title>/i.test(rawHtml)) {
+    return 'HTTP 403/404 WAF access denied (403 Error Page)';
   }
   if (status < 200 || status >= 300) {
     return `Unexpected HTTP ${status}`;
@@ -229,10 +233,20 @@ async function main(): Promise<void> {
   };
 
   const changed: Array<{ source: RegistrySource; incidentKey: string; reason: string }> = [];
-  const fetchErrors: Array<{ source: RegistrySource; incidentKey: string; reason: string }> = [];
+  const fetchErrors: Array<{
+    source: RegistrySource;
+    incidentKey: string;
+    reason: string;
+    wafBlocked: boolean;
+  }> = [];
+  const isWafReason = (reason: string): boolean =>
+    /^HTTP 403\b|HTTP 403\/404 WAF|Invalid PDF response \(HTTP 403\b/.test(reason);
   let successCount = 0;
   const matched = new Set<string>();
-  const ruleKey = crypto.createHash('sha256').update(fs.readFileSync('rules/manifest-index.json')).digest('hex');
+  const ruleKey = crypto
+    .createHash('sha256')
+    .update(fs.readFileSync('rules/manifest-index.json', 'utf8').replace(/\r\n/g, '\n'), 'utf8')
+    .digest('hex');
 
   for (const source of registry.sources) {
     const incidentKey = buildIncidentKey(
@@ -252,10 +266,12 @@ async function main(): Promise<void> {
       if (isPdf) {
         const header = res.buffer.subarray(0, 5).toString('ascii');
         if (res.status < 200 || res.status >= 300 || res.buffer.length < 100 || header !== '%PDF-') {
+          const reason = `Invalid PDF response (HTTP ${res.status}, bytes=${res.buffer.length}, magic=${JSON.stringify(header)})`;
           fetchErrors.push({
             source,
             incidentKey,
-            reason: `Invalid PDF response (HTTP ${res.status}, bytes=${res.buffer.length}, magic=${JSON.stringify(header)})`,
+            reason,
+            wafBlocked: Boolean(source.manualVerificationFallback && isWafReason(reason)),
           });
           continue;
         }
@@ -263,9 +279,14 @@ async function main(): Promise<void> {
       } else {
         const html = res.buffer.toString('utf8');
         const normalized = normalizeRuleBody(html);
-        const invalidReason = detectInvalidScrape(res.status, normalized);
+        const invalidReason = detectInvalidScrape(res.status, normalized, html);
         if (invalidReason) {
-          fetchErrors.push({ source, incidentKey, reason: invalidReason });
+          fetchErrors.push({
+            source,
+            incidentKey,
+            reason: invalidReason,
+            wafBlocked: Boolean(source.manualVerificationFallback && isWafReason(invalidReason)),
+          });
           continue;
         }
         sha256 = crypto.createHash('sha256').update(normalized, 'utf8').digest('hex');
@@ -306,6 +327,7 @@ async function main(): Promise<void> {
         source,
         incidentKey,
         reason: err instanceof Error ? err.message : String(err),
+        wafBlocked: false,
       });
     }
   }
@@ -316,6 +338,8 @@ async function main(): Promise<void> {
   const eligible = [...new Set(registry.sources.map(s => s.jurisdiction))].filter(code =>
     registry.sources.filter(s => s.jurisdiction === code).every(s => matched.has(s.sourceId)));
   const canRefreshFreshness = matched.size === registry.sources.length && changed.length === 0 && fetchErrors.length === 0 && successCount === registry.sources.length;
+  const wafBlockedCount = fetchErrors.filter((e) => e.wafBlocked).length;
+  const unexpectedFailedCount = fetchErrors.length - wafBlockedCount;
   const statusRecord = {
     eligible, ruleKey, runId: process.env.GITHUB_RUN_ID, commit: process.env.GITHUB_SHA,
     lastCompletedAt: new Date().toISOString(),
@@ -323,11 +347,14 @@ async function main(): Promise<void> {
     successCount,
     changedCount: changed.length,
     failedCount: fetchErrors.length,
+    wafBlockedCount,
+    unexpectedFailedCount,
     canRefreshFreshness,
     failedSources: fetchErrors.map((e) => ({
       sourceId: e.source.sourceId,
       incidentKey: e.incidentKey,
       reason: e.reason,
+      wafBlocked: e.wafBlocked,
     })),
     nextDueAt: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
   };
@@ -337,7 +364,7 @@ async function main(): Promise<void> {
     `## V1.4 Official Tax Source Patrol Report`,
     `- Checked sources: **${registry.sources.length}** (Succeeded: **${successCount}**)`,
     `- Changed sources: **${changed.length}**`,
-    `- Failed/rejected sources: **${fetchErrors.length}**`,
+    `- Failed/rejected sources: **${fetchErrors.length}** (WAF-403 manual review: **${wafBlockedCount}**, unexpected: **${unexpectedFailedCount}**)`,
     `- Eligible to refresh 14-day freshness: **${canRefreshFreshness ? 'YES' : 'NO'}**`,
     '',
   ];
@@ -355,8 +382,11 @@ async function main(): Promise<void> {
   if (fetchErrors.length > 0) {
     reportLines.push('### Fetch / Validation Rejections (Freshness NOT Extended)');
     for (const e of fetchErrors) {
+      const tag = e.wafBlocked
+        ? ' [WAF-403 · manual verification required; freshness NOT extended]'
+        : '';
       reportLines.push(
-        `- \`${e.incidentKey}\` **${e.source.agency}** (${e.source.documentUrl}) — ${e.reason}`
+        `- \`${e.incidentKey}\` **${e.source.agency}** (${e.source.documentUrl}) — ${e.reason}${tag}`
       );
     }
     reportLines.push('');

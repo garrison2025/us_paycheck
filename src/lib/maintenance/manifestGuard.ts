@@ -82,12 +82,16 @@ export function useRuleManifestGuard(jurisdiction?: string): ManifestGuardState 
   const [lastCheckedAt, setLastCheckedAt] = useState<string | null>(null);
 
   const requestId = useRef(0);
+  const inFlightRef = useRef(false);
+  const lastTriggerMsRef = useRef(0);
   const revalidate = useCallback(async (targets: RuntimeScopeQuery[] = []) => {
     const id = ++requestId.current;
     if (typeof window === 'undefined' || typeof fetch === 'undefined') {
       return false;
     }
 
+    inFlightRef.current = true;
+    lastTriggerMsRef.current = Date.now();
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
@@ -132,19 +136,28 @@ export function useRuleManifestGuard(jurisdiction?: string): ManifestGuardState 
       return false;
     } finally {
       window.clearTimeout(timer);
+      if (id === requestId.current) {
+        inFlightRef.current = false;
+      }
     }
   }, [jurisdiction]);
 
   useEffect(() => {
     void revalidate();
 
+    const maybeAutoRevalidate = () => {
+      if (inFlightRef.current || Date.now() - lastTriggerMsRef.current < 500) {
+        return;
+      }
+      void revalidate();
+    };
     const onVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
-        void revalidate();
+        maybeAutoRevalidate();
       }
     };
     const onFocus = () => {
-      void revalidate();
+      maybeAutoRevalidate();
     };
 
     document.addEventListener('visibilitychange', onVisibilityChange);

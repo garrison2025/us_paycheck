@@ -288,15 +288,16 @@
       "group": "state-income-tax",
       "agency": "California FTB & EDD Payroll Taxes",
       "indexUrl": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
-      "documentUrl": "https://edd.ca.gov/siteassets/files/pdf_pub_ctr/27methb.pdf",
+      "documentUrl": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
       "allowedDomains": [
         "edd.ca.gov"
       ],
-      "format": "pdf",
+      "format": "html+pdf",
       "parserVersion": "1.0.0",
       "locator": "2027 California Method B withholding schedules",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
       "urlPrecision": "document",
+      "manualVerificationFallback": true,
       "checkCadence": "weekly",
       "windowRule": "year-end-30d",
       "nextCheckAt": "2027-01-05T05:37:00Z"
@@ -316,6 +317,7 @@
       "locator": "DR 1098 Colorado 2027 withholding worksheet",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
       "urlPrecision": "document",
+      "manualVerificationFallback": true,
       "checkCadence": "weekly",
       "windowRule": "year-end-30d",
       "nextCheckAt": "2027-01-05T05:37:00Z"
@@ -399,11 +401,11 @@
       "group": "state-income-tax",
       "agency": "Georgia Department of Revenue (2027 Employer's Tax Guide)",
       "indexUrl": "https://dor.georgia.gov/taxes/important-tax-updates",
-      "documentUrl": "https://dor.georgia.gov/document/document/2027-employers-tax-guide/download",
+      "documentUrl": "https://dor.georgia.gov/employers-tax-guide",
       "allowedDomains": [
         "dor.georgia.gov"
       ],
-      "format": "pdf",
+      "format": "html+pdf",
       "parserVersion": "1.0.0",
       "locator": "2027 Georgia Employer's Tax Guide (4.99% flat rate, $15,000/$30,000 standard deduction)",
       "keyFootnotes": "HB 463 prospective 4.865% reduction is contingent on revenue triggers; official 2027 guide withholds at 4.99%.",
@@ -445,6 +447,7 @@
       "locator": "Iowa withholding formulas and tables",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
       "urlPrecision": "document",
+      "manualVerificationFallback": true,
       "checkCadence": "monthly",
       "nextCheckAt": "2027-01-01T06:23:00Z"
     },
@@ -682,7 +685,7 @@
       "group": "state-income-tax",
       "agency": "Mississippi Department of Revenue",
       "indexUrl": "https://www.dor.ms.gov/individual",
-      "documentUrl": "https://www.dor.ms.gov/business/withholding-tax",
+      "documentUrl": "https://www.dor.ms.gov/business/withholding-tax/withholding-tax-information",
       "allowedDomains": [
         "dor.ms.gov",
         "www.dor.ms.gov"
@@ -691,7 +694,7 @@
       "parserVersion": "1.0.0",
       "locator": "Mississippi employer withholding forms and notices",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
-      "urlPrecision": "portal-needs-deep-link",
+      "urlPrecision": "document",
       "checkCadence": "monthly",
       "nextCheckAt": "2027-01-01T06:23:00Z"
     },
@@ -875,7 +878,7 @@
       "group": "state-income-tax",
       "agency": "Ohio Department of Taxation (H.B. 96)",
       "indexUrl": "https://tax.ohio.gov/",
-      "documentUrl": "https://tax.ohio.gov/business/employer-withholding",
+      "documentUrl": "https://tax.ohio.gov/wps/portal/gov/tax/business/ohio-business-taxes/employer-withholding/",
       "allowedDomains": [
         "tax.ohio.gov"
       ],
@@ -884,6 +887,7 @@
       "locator": "Ohio employer withholding guidance",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
       "urlPrecision": "portal-needs-deep-link",
+      "manualVerificationFallback": true,
       "checkCadence": "monthly",
       "nextCheckAt": "2027-01-01T06:23:00Z"
     },
@@ -1259,6 +1263,7 @@
       "locator": "2027 CO FAMLI 0.86% total / 0.43% employee share on $192,300 SSA cap & Amendment 87 (3.70%–8.40%)",
       "keyFootnotes": "2026: 0.88% total / 0.44% employee on $184,500 cap; flat 4.40% income tax.",
       "urlPrecision": "portal-needs-deep-link",
+      "manualVerificationFallback": true,
       "checkCadence": "weekly",
       "nextCheckAt": "2027-01-05T05:37:00Z"
     },
