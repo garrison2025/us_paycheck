@@ -29,7 +29,7 @@ const VALID_STATES = new Set<string>(getAllStates(2027).map((s) => s.code));
 export function readInitialBonusParams(search = '') {
   const defaults = {
     taxYear: 2027 as SupportedTaxYear,
-    payDate: '2027-01-01',
+    payDate: '2027-02-15',
     payFrequency: 'biweekly' as PayFrequency,
     stateCode: 'TX' as StateCode,
     localId: 'TX_NONE',
@@ -907,13 +907,13 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
                   },
                   {
                     state: 'Georgia (GA) & North Carolina (NC)',
-                    rate: taxYear === 2027 ? 'NC 3.59%' : 'NC 4.09%',
-                    note: 'North Carolina permits a separate supplemental rate. Georgia estimates depend on availability of the selected year.',
+                    rate: taxYear === 2027 ? 'GA 4.99% · NC 3.59%' : 'GA 4.99% · NC 4.09%',
+                    note: 'Georgia uses a tiered supplemental table (2.0%–4.99% per the 2027 Employer’s Tax Guide); North Carolina uses its statutory flat rate + 0.10% (3.59% in 2027 / 4.09% in 2026).',
                   },
                   {
                     state: 'Virginia (VA) & Ohio (OH)',
                     rate: '5.75% VA · 3.50% OH',
-                    note: 'VA mandates 5.75% supplemental flat withholding; OH mandates 3.50% state supplemental withholding plus applicable municipal city tax (2.0%–2.5%).',
+                    note: 'VA mandates 5.75% supplemental flat withholding; OH mandates 3.50% state supplemental withholding plus applicable municipal city tax (1.8%–2.5%).',
                   },
                   {
                     state: 'TX, FL, WA, NV, TN, WY, SD, AK, NH',

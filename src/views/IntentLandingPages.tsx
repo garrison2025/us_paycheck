@@ -17,6 +17,7 @@ import {
   useRuleManifestScope,
   useRuleManifestScopes,
 } from '../lib/maintenance/manifestGuard';
+import { getStateRules } from '../lib/tax/states';
 import type { StateCode, SupportedTaxYear } from '../lib/tax/types';
 
 interface IntentPageProps {
@@ -32,8 +33,10 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
   const [activeState, setActiveState] = useState<StateCode>('TX');
   const [preset, setPreset] = useState<WorkbenchExternalPreset | undefined>(undefined);
   const ladderPayDate = taxYear === 2027 ? '2027-02-15' : '2026-07-15';
+  const activeDefaultLocalId = getStateRules(activeState, taxYear).defaultLocalId;
   const ladderScopeAccess = useRuleManifestScope({
     jurisdiction: activeState,
+    localId: activeDefaultLocalId,
     taxYear,
     payDate: ladderPayDate,
   });
@@ -49,8 +52,9 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
       const base40 = calculateAnnualTaxLiability(
         createDefaultPaycheckInput({
           taxYear,
-          payDate: taxYear === 2027 ? '2027-02-15' : '2026-07-15',
+          payDate: ladderPayDate,
           stateCode: activeState,
+          localId: activeDefaultLocalId,
           filingStatus: 'single',
           payMode: 'hourly',
           hourlyRate: rate,
@@ -62,8 +66,9 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
       const with5Ot = calculateAnnualTaxLiability(
         createDefaultPaycheckInput({
           taxYear,
-          payDate: taxYear === 2027 ? '2027-02-15' : '2026-07-15',
+          payDate: ladderPayDate,
           stateCode: activeState,
+          localId: activeDefaultLocalId,
           filingStatus: 'single',
           payMode: 'hourly',
           hourlyRate: rate,
@@ -83,7 +88,7 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
         extraBiweeklyFrom5hOt: with5Ot.netPayPeriod - base40.netPayPeriod,
       };
     });
-  }, [taxYear, activeState]);
+  }, [taxYear, activeState, activeDefaultLocalId, ladderPayDate]);
 
   const applyRate = (rate: number) => {
     setPreset({
@@ -258,8 +263,8 @@ const NET_TARGETS = [50000, 65000, 80000, 100000, 125000, 150000];
 const BENCHMARK_STATES: Array<{ code: StateCode; localId?: string; label: string }> = [
   { code: 'TX', localId: 'TX_NONE', label: 'Texas (0%)' },
   { code: 'IL', localId: 'IL_NONE', label: 'Illinois (4.95%)' },
-  { code: 'WA', localId: 'WA_NONE', label: 'Washington' },
-  { code: 'FL', localId: 'FL_NONE', label: 'Florida' },
+  { code: 'CA', localId: 'CA_NONE', label: 'California' },
+  { code: 'NY', localId: 'NY_NYC', label: 'NY (NYC)' },
 ];
 
 export function NetToGrossPage({ onNavigate, urlSearch, modeSyncNonce }: IntentPageProps) {

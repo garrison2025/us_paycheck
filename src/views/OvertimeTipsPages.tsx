@@ -1,4 +1,4 @@
-import { shareScenario, readScenario } from '../lib/privateLink';
+import { shareScenario, readScenario, scenarioFragment } from '../lib/privateLink';
 import { AlertTriangle, ArrowRight, Check, CheckCircle2, Link2 } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedNumber } from '../components/AnimatedNumber';
@@ -504,7 +504,7 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
                   data-testid="ot-apply-to-workbench"
                   onClick={() =>
                     onNavigate(
-                      `/?y=${taxYear}&st=${stateCode}&fs=${filingStatus}&sal=${Math.round(magi)}&s125=0&k401=0&eng=annual&obbot=${Math.round(result.prePhaseoutDeduction)}`
+                      `/${scenarioFragment(`?y=${taxYear}&st=${stateCode}&fs=${filingStatus}&sal=${Math.round(magi)}&s125=0&k401=0&eng=annual&obbot=${Math.round(result.prePhaseoutDeduction)}`)}`
                     )
                   }
                   className="warp-btn-press inline-flex items-center gap-1.5 px-4 py-2 rounded-[3px] bg-[#0B0D0E] text-[#C4F82A] hover:bg-[#1C2023] font-mono text-xs font-medium cursor-pointer"
@@ -1140,7 +1140,7 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
                   data-testid="tip-apply-to-workbench"
                   onClick={() =>
                     onNavigate(
-                      `/?y=${taxYear}&st=${stateCode}&fs=${filingStatus}&sal=${Math.round(magi)}&s125=0&k401=0&eng=annual&obbtip=${Math.round(Math.min(result.eligibleTipsAfterBusinessCap, result.statutoryCap))}`
+                      `/${scenarioFragment(`?y=${taxYear}&st=${stateCode}&fs=${filingStatus}&sal=${Math.round(magi)}&s125=0&k401=0&eng=annual&obbtip=${Math.round(Math.min(result.eligibleTipsAfterBusinessCap, result.statutoryCap))}`)}`
                     )
                   }
                   className="warp-btn-press inline-flex items-center gap-1.5 px-4 py-2 rounded-[3px] bg-[#0B0D0E] text-[#C4F82A] hover:bg-[#1C2023] font-mono text-xs font-medium cursor-pointer"

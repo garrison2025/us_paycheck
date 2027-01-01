@@ -348,7 +348,7 @@ export function PaycheckWorkbench({
       const yr: SupportedTaxYear = prev.taxYear === 2027 ? 2027 : 2026;
       const cleanBase = createDefaultPaycheckInput({
         taxYear: yr,
-        payDate: `${yr}-07-15`,
+        payDate: yr === 2027 ? '2027-02-15' : '2026-07-15',
         stateCode: prev.stateCode,
         localId: prev.localId,
         filingStatus: externalPreset.filingStatus,
@@ -1048,11 +1048,15 @@ export function PaycheckWorkbench({
 
   const fmtOutflow = (v: number) => (v > 0 ? `-${formatCurrency(v)}` : '$0.00');
 
-  const renderLedgerPct = (annualAmount: number, barTone: 'dark' | 'muted' = 'dark') => {
+  const renderLedgerPct = (
+    annualAmount: number,
+    barTone: 'dark' | 'muted' = 'dark',
+    decimals = 2
+  ) => {
     const pct = hasGross ? Math.max(0, Math.min(1, annualAmount / gross)) : 0;
     return (
       <div className="flex flex-col items-end gap-1">
-        <span>{formatPercent(pct)}</span>
+        <span>{formatPercent(pct, decimals)}</span>
         <span className="w-12 h-[3px] bg-[#ECECE6] rounded-[1px] overflow-hidden block" aria-hidden="true">
           <span
             style={{ transform: `scaleX(${pct})`, transformOrigin: 'right' }}
@@ -2990,7 +2994,16 @@ export function PaycheckWorkbench({
                     <td className="py-2.5 text-right">{fmtOutflow(displayedResult.localTaxPeriod)}</td>
                     <td className="py-2.5 text-right">{fmtOutflow(displayedResult.localTaxAnnual)}</td>
                     <td className="py-2.5 text-right text-[#54585A]">
-                      {renderLedgerPct(displayedResult.localTaxAnnual, 'dark')}
+                      {renderLedgerPct(
+                        displayedResult.localTaxAnnual,
+                        'dark',
+                        hasGross &&
+                          Math.abs(
+                            Math.round((displayedResult.localTaxAnnual / gross) * 100000) % 10
+                          ) !== 0
+                          ? 3
+                          : 2
+                      )}
                     </td>
                   </tr>
                 )}
@@ -3000,7 +3013,11 @@ export function PaycheckWorkbench({
                     <td className="py-2.5 font-sans text-[13px] text-[#35393C]">
                       {prog.name}{' '}
                       <span className="font-mono text-[11px] text-[#6B7073]">
-                        ({(prog.employeeRate * 100).toFixed(2)}%)
+                        (
+                        {(prog.employeeRate * 100).toFixed(
+                          Math.abs(Math.round(prog.employeeRate * 100000) % 10) !== 0 ? 3 : 2
+                        )}
+                        %)
                       </span>
                     </td>
                     <td className="py-2.5 text-right">{fmtOutflow(prog.periodAmount)}</td>

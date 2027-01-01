@@ -86,7 +86,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
       "California CASDI & Pay Stub Estimator"
     ],
     "featureList": [
-      "California 10-bracket FTB schedule + $153 exemption credit",
+      "California 10-bracket schedule + $158/$316 exemption credit",
       "Uncapped 1.40% CA SDI payroll deduction modeling",
       "CA non-conforming HSA add-back & 10.23% bonus math"
     ],
@@ -95,20 +95,20 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     "heroLead": "Account for California’s 10 progressive FTB brackets (1%–13.3%), uncapped 1.40% CA SDI payroll tax, non-conforming HSA add-backs, and 10.23% bonus withholding."
   },
   "CO": {
-    "seoTitle": "Colorado Paycheck Calculator 2026–2027 · 4.4% CO & FAMLI",
-    "seoDescription": "Check 2026–2027 Colorado salary and hourly take-home pay with CO’s 4.40% flat tax, 0.44% CO FAMLI cap, rolling OBBBA conformity, and IRS Pub 15-T math.",
+    "seoTitle": "Colorado Paycheck Calculator 2027 – 3.7%–8.4% & FAMLI",
+    "seoDescription": "Check 2027 Colorado salary and hourly take-home pay with Amendment 87 brackets (3.7%–8.4%), 0.43% CO FAMLI, rolling conformity, and Pub 15-T.",
     "alternateNames": [
       "Denver Paycheck Calculator",
       "Colorado FAMLI & Net Pay Estimator"
     ],
     "featureList": [
-      "Colorado 4.40% flat tax anchored to Federal Taxable Income",
-      "0.44% CO FAMLI employee deduction & SSA cap sync",
+      "Colorado Amendment 87 brackets (3.70%–8.40%) on FTI base",
+      "0.43% CO FAMLI employee deduction ($826.89 cap) in 2027",
       "Rolling OBBBA overtime & tips state tax savings"
     ],
     "withholdingForm": "Form DR 0004 (Colorado Employee Withholding Certificate)",
-    "editorialKicker": "colorado payroll brief · 4.40% fti conformity & co famli leave",
-    "heroLead": "Colorado’s 4.40% flat tax flows directly from Federal Taxable Income (giving rolling OBBBA conformity), alongside a 0.44% employee CO FAMLI payroll deduction."
+    "editorialKicker": "colorado payroll brief · amendment 87 (3.7%–8.4%) & 0.43% co famli",
+    "heroLead": "Effective Jan 1, 2027, Colorado Amendment 87 shifts the state to 6 progressive brackets (3.70%–8.40%) anchored to Federal Taxable Income, plus 0.43% employee CO FAMLI."
   },
   "CT": {
     "seoTitle": "Connecticut Paycheck Calculator 2026–2027 · CT Tax & CTPL",
@@ -336,19 +336,19 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
   },
   "MD": {
     "seoTitle": "Maryland Paycheck Calculator 2026–2027 · MD & County Taxes",
-    "seoDescription": "Audit 2026–2027 Maryland salary and hourly take-home pay: MD 2%–5.75% tiers, mandatory county tax (2.25%–3.30%), Form MW507 reciprocity, and Pub 15-T.",
+    "seoDescription": "Audit 2027 Maryland salary and hourly take-home pay: MD 2%–6.50% tiers, county tax (2.25%–3.30%), 0.45% MD FAMLI, Form MW507, and Pub 15-T.",
     "alternateNames": [
       "Baltimore & Montgomery County Paycheck Calculator",
       "Maryland MW507 Estimator"
     ],
     "featureList": [
-      "Maryland 2.00%–5.75% brackets + $3,200 personal exemption",
+      "Maryland 2.00%–6.50% brackets + flat $3,350/$6,700 std deduction",
       "County & Baltimore City local tax selector (2.25%–3.30%)",
-      "Form MW507 DC/VA/PA/WV commuter reciprocity guidance"
+      "0.45% MD FAMLI employee share ($192,300 cap) & MW507"
     ],
     "withholdingForm": "Form MW507 (Maryland Employee’s Withholding & Reciprocity Exemption)",
-    "editorialKicker": "maryland payroll brief · dual state + county tax & mw507 reciprocity",
-    "heroLead": "Every Maryland paycheck stacks progressive state brackets (2.00%–5.75%) with a mandatory county or Baltimore City local tax ranging from 2.25% to 3.30%."
+    "editorialKicker": "maryland payroll brief · brfa brackets, county tax & 2027 md famli",
+    "heroLead": "Every 2027 Maryland paycheck stacks progressive state brackets (2.00%–6.50%), mandatory county or Baltimore City tax (2.25%–3.30%), and 0.45% MD FAMLI paid leave."
   },
   "MA": {
     "seoTitle": "Massachusetts Paycheck Calculator 2026–2027 · MA PFML & 5%",
@@ -359,12 +359,12 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "featureList": [
       "Massachusetts 5.00% flat tax + $4,400/$8,800 exemptions",
-      "4.00% Fair Share Surtax inflation-indexed threshold",
+      "4.00% Fair Share Surtax ($1,143,700 threshold)",
       "0.46% MA PFML employee cap & NH hybrid day apportionment"
     ],
     "withholdingForm": "Form M-4 (Massachusetts Employee’s Withholding Exemption Certificate)",
     "editorialKicker": "massachusetts payroll brief · 5% flat rate, fair share surtax & ma pfml",
-    "heroLead": "Massachusetts taxes wages at a flat 5.00% plus a 4.00% Fair Share Surtax above $1.10M—alongside mandatory 0.46% MA PFML employee deductions."
+    "heroLead": "Massachusetts taxes wages at a flat 5.00% plus a 4.00% Fair Share Surtax above $1.14M—alongside mandatory 0.46% MA PFML employee deductions."
   },
   "MI": {
     "seoTitle": "Michigan Paycheck Calculator 2026–2027 · 4.25% MI & Detroit",
@@ -380,7 +380,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "withholdingForm": "Form MI-W4 (Michigan Employee’s Withholding & Reciprocity Certificate)",
     "editorialKicker": "michigan payroll brief · 4.25% flat rate & 24 municipal city taxes",
-    "heroLead": "Michigan combines a flat 4.25% state tax and $6,000 personal exemption with 24 taxing cities—led by Detroit (2.40% Res / 1.20% Non-Res) and Grand Rapids (1.50% / 0.75%)."
+    "heroLead": "Michigan combines a flat 4.25% state tax and $6,100 personal exemption with 24 taxing cities—led by Detroit (2.40% Res / 1.20% Non-Res) and Grand Rapids (1.50% / 0.75%)."
   },
   "MN": {
     "seoTitle": "Minnesota Paycheck Calculator 2026–2027 · MN Tax & PFML",
@@ -416,19 +416,19 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
   },
   "MO": {
     "seoTitle": "Missouri Paycheck Calculator 2026–2027 · MO, KC & STL Tax",
-    "seoDescription": "Estimate 2026–2027 Missouri salary and hourly take-home pay: 4.70%/4.60% MO tiers, Kansas City & St. Louis 1% earnings tax, Form MO W-4, and Pub 15-T.",
+    "seoDescription": "Estimate 2026–2027 Missouri salary and hourly take-home pay: 4.70% MO top rate, Kansas City & St. Louis 1% earnings tax, Form MO W-4, and Pub 15-T.",
     "alternateNames": [
       "Kansas City Paycheck Calculator",
       "St. Louis Earnings Tax Estimator"
     ],
     "featureList": [
-      "Missouri 4.70% (2026) → 4.60% (2027) statutory brackets",
+      "Missouri 4.70% top bracket with 2027 $1,392 indexed steps",
       "Kansas City & St. Louis City 1.00% earnings tax selector",
       "Non-resident remote workday refund & Form MO W-4 rules"
     ],
     "withholdingForm": "Form MO W-4 (Missouri Employee’s Withholding Certificate)",
-    "editorialKicker": "missouri payroll brief · progressive cut & kc / st. louis 1% earnings tax",
-    "heroLead": "Missouri’s top bracket steps down to 4.60% in 2027, while Kansas City and St. Louis City levy a 1.00% earnings tax on gross wages."
+    "editorialKicker": "missouri payroll brief · indexed brackets & kc / st. louis 1% earnings tax",
+    "heroLead": "Missouri retains its 4.70% top bracket in 2027 with wider $1,392 bracket steps, while Kansas City and St. Louis City levy a 1.00% earnings tax on gross wages."
   },
   "MT": {
     "seoTitle": "Montana Paycheck Calculator 2026–2027 · 4.7%/5.9% MT & MW-4",
@@ -455,7 +455,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "featureList": [
       "Nebraska LB 754 4.55% (2026) → 3.99% (2027) top-bracket drop",
-      "$8,600/$17,200 standard deduction + $171 personal credit",
+      "$9,100/$18,200 standard deduction + $181 personal credit",
       "Omaha–Council Bluffs dual-state & Convenience Rule alerts"
     ],
     "withholdingForm": "Form W-4N (Nebraska Employee’s Withholding Allowance Certificate)",
@@ -503,7 +503,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     ],
     "featureList": [
       "New Jersey 7 progressive brackets (1.40%–10.75%)",
-      "NJ FLI ($545.82) & NJ TDI ($380.42) annual cap tracking",
+      "NJ FLI ($425.04), TDI ($425.04) & UI/WF ($197.20) cap tracking",
       "NJ HSA/Section 125 non-conformity & PA–NJ Form NJ-165"
     ],
     "withholdingForm": "Form NJ-W4 (New Jersey Withholding) / Form NJ-165 (PA Commuter Exemption)",
@@ -534,13 +534,13 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
       "NYC & Yonkers Pay Stub Estimator"
     ],
     "featureList": [
-      "NY State 9 brackets (4.00%–10.90%) & Form IT-2104 baseline",
+      "NY State 9 brackets (3.80%–10.90%) & Form IT-2104 baseline",
       "NYC resident (3.078%–3.876%) & Yonkers local tax toggle",
-      "NY PFL $354.53 cap & 11.70% + 4.25% bonus reconciliation"
+      "NY PFL $451.81 cap & 11.70% + 4.25% bonus reconciliation"
     ],
     "withholdingForm": "Form IT-2104 (New York State, NYC & Yonkers Withholding Allowance Certificate)",
     "editorialKicker": "new york payroll brief · ny state, nyc/yonkers local tax & form it-2104",
-    "heroLead": "New York stacks 9 state brackets (4.00%–10.90%), NYC progressive resident tax (3.078%–3.876%) or Yonkers surcharges, capped NY PFL (0.388%), and 11.70% bonus withholding."
+    "heroLead": "New York stacks 9 state brackets (3.80%–10.90% per NYS-50-T-NYS 1/27), NYC local tax (3.078%–3.876%) or Yonkers surcharges, NY PFL (0.452%), and 11.70% bonus withholding."
   },
   "NC": {
     "seoTitle": "NC Paycheck Calculator 2027 · 3.49% North Carolina",

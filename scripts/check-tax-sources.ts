@@ -131,7 +131,11 @@ async function fetchWithRetry(
       const res = await fetch(url, {
         signal: controller.signal,
         redirect: 'follow',
-        headers: { 'User-Agent': 'USPaycheckStudio-TaxPatrol/1.4' },
+        headers: {
+          'User-Agent': 'USPaycheckStudio-TaxPatrol/1.4',
+          Accept: 'text/html,application/pdf,*/*;q=0.8',
+          'Accept-Language': 'en-US,en;q=0.9',
+        },
       });
       clearTimeout(timeout);
 

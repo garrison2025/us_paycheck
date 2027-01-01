@@ -38,6 +38,7 @@ export interface RuntimeScopeQuery {
 
 export interface RuntimeScopeAccess {
   blocked: boolean;
+  loading: boolean;
   message: string | null;
   reasons: string[];
   revalidate: (targets?: RuntimeScopeQuery[]) => Promise<boolean>;
@@ -187,6 +188,7 @@ export function useRuleManifestScope(scope: RuntimeScopeQuery): RuntimeScopeAcce
     if (typeof window === 'undefined' || guard.status === 'loading') {
       return {
         blocked: true,
+        loading: true,
         message: null,
         reasons: [],
         revalidate: () => guard.revalidate([scope]),
@@ -195,7 +197,8 @@ export function useRuleManifestScope(scope: RuntimeScopeQuery): RuntimeScopeAcce
 
     if (!guard.manifest || guard.status === 'blocked') {
       return {
-        blocked: guard.status === 'blocked',
+        blocked: true,
+        loading: false,
         message: guard.message ?? UNAVAILABLE_TAKE_HOME_MESSAGE,
         reasons: guard.reasons,
         revalidate: () => guard.revalidate([scope]),
@@ -216,6 +219,7 @@ export function useRuleManifestScope(scope: RuntimeScopeQuery): RuntimeScopeAcce
 
     return {
       blocked: evaluation.serve !== 'SERVE',
+      loading: false,
       message: evaluation.message,
       reasons: evaluation.reasons,
       revalidate: () => guard.revalidate([scope]),
@@ -247,6 +251,7 @@ export function useRuleManifestScopes(scopes: RuntimeScopeQuery[]): RuntimeScope
     if (typeof window === 'undefined' || guard.status === 'loading') {
       return {
         blocked: true,
+        loading: true,
         message: null,
         reasons: [],
         revalidate: () => guard.revalidate(scopes),
@@ -255,7 +260,8 @@ export function useRuleManifestScopes(scopes: RuntimeScopeQuery[]): RuntimeScope
 
     if (!guard.manifest || guard.status === 'blocked') {
       return {
-        blocked: guard.status === 'blocked',
+        blocked: true,
+        loading: false,
         message: guard.message ?? UNAVAILABLE_TAKE_HOME_MESSAGE,
         reasons: guard.reasons,
         revalidate: () => guard.revalidate(scopes),
@@ -292,6 +298,7 @@ export function useRuleManifestScopes(scopes: RuntimeScopeQuery[]): RuntimeScope
 
     return {
       blocked: anyBlocked,
+      loading: false,
       message: anyBlocked ? (firstMessage ?? UNAVAILABLE_TAKE_HOME_MESSAGE) : null,
       reasons: Array.from(combinedReasons),
       revalidate: () => guard.revalidate(scopes),
@@ -352,6 +359,43 @@ export function RuleManifestBanner({
 }
 
 /**
+ * Calm neutral placeholder shown during SSR and brief manifest validation
+ * so verified pages never flash a false-alarm `role="alert"` error banner
+ * or shift layout height while `/rule-manifest.json` loads.
+ */
+export function RuleVerifyingPanel({
+  scopeLabel,
+}: {
+  scopeLabel?: string;
+}): React.ReactElement {
+  return React.createElement(
+    'div',
+    {
+      role: 'status',
+      'aria-live': 'polite',
+      'data-testid': 'rule-manifest-loading-panel',
+      className:
+        'bg-[#F7F7F3] text-[#0B0D0E] rounded-[4px] border border-[#D4D4CC] p-6 min-h-[260px] flex flex-col justify-center space-y-3',
+    },
+    React.createElement(
+      'p',
+      { className: 'font-mono text-[11px] uppercase tracking-[0.14em] text-[#54585A]' },
+      scopeLabel ? `[ verifying rules · ${scopeLabel} ]` : '[ verifying tax rules ]'
+    ),
+    React.createElement(
+      'p',
+      { className: 'text-base font-semibold text-[#0B0D0E] leading-relaxed' },
+      'Verifying 2027 tax rules…'
+    ),
+    React.createElement(
+      'p',
+      { className: 'text-xs text-[#4D5154] leading-relaxed max-w-xl' },
+      'Checking the live local rule manifest before displaying take-home pay estimates, reverse gross-up results, or exports.'
+    )
+  );
+}
+
+/**
  * Hard-blocking replacement card rendered in place of take-home pay readouts,
  * reverse net-to-gross results, and CSV/Print exports whenever the active scope
  * fails V1.4 runtime verification.
@@ -363,6 +407,10 @@ export function RuleUnavailablePanel({
   access: RuntimeScopeAccess;
   scopeLabel?: string;
 }): React.ReactElement {
+  if (access.loading) {
+    return React.createElement(RuleVerifyingPanel, { scopeLabel });
+  }
+
   return React.createElement(
     'div',
     {

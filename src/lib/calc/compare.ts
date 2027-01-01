@@ -2,7 +2,7 @@ import { calculateAnnualTaxLiability } from './engines';
 import { createDefaultPaycheckInput, round2 } from './helpers';
 import { checkCrossStateScope } from '../tax/conformity';
 import { getLocalOptionsForState, getWorkLocalOptionsForState } from '../tax/locals';
-import { getAllStates, getStateRules } from '../tax/states';
+import { getAllStates, getStateRules, isStateVerifiedForYear } from '../tax/states';
 import type { FilingStatus, PaycheckEngineResult, StateCode, SupportedTaxYear } from '../tax/types';
 
 export interface TotalCompOfferInput {
@@ -67,7 +67,7 @@ export function evaluateTotalCompOffer(
 
   const baseInput = createDefaultPaycheckInput({
     taxYear,
-    payDate: `${taxYear}-07-15`,
+    payDate: taxYear === 2027 ? '2027-02-15' : '2026-07-15',
     stateCode: effectiveState,
     workStateCode,
     localId: offer.localId,
@@ -295,7 +295,8 @@ export function resolveInitialCompareOffers(
     const fallbackPeer =
       rawB && VALID_STATE_CODES.has(rawB) && rawB !== rawA
         ? (rawB as StateCode)
-        : stateA.neighborStates[0] ?? (stateA.code === 'TX' ? 'NY' : 'TX');
+        : stateA.neighborStates.find((n) => isStateVerifiedForYear(n, taxYear)) ??
+          (stateA.code === 'TX' ? 'WA' : 'TX');
     const stateB = getStateRules(fallbackPeer, taxYear);
 
     return [

@@ -27,7 +27,7 @@
     },
     {
       "artifact": "rules/federal-2027.json",
-      "sha256": "37e17ae8d16443513ee46e521cfc39e65886331bf50742a7e8b629c371395b31",
+      "sha256": "d28db147cdbff912667bce29f56122187111dfcffe4ffaa0ed53b62761f9686a",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -47,7 +47,7 @@
     },
     {
       "artifact": "rules/states-2026.json",
-      "sha256": "a29be5ea5f8982342f41c6db28c6b2c9ddbb1c36698a695e2423e8173621059b",
+      "sha256": "4739e58d01c30341d79af9fb6683dfb889feefe7d3e8b7e883fe93cca70c55f3",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -135,7 +135,7 @@
     },
     {
       "artifact": "rules/states-2027.json",
-      "sha256": "d429477ef3ceb1eab179bc980919d8c427538da5e162b43f29be3b85bbef70d9",
+      "sha256": "0709bf49697fc5079021fe3cc30e89258fae8e9a2b6417996faeb5a1c49b5898",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"

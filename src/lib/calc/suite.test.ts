@@ -133,7 +133,7 @@ for (const year of TAX_YEARS) {
 // ---------------------------------------------------------------------------
 // 3. 2026 vs 2027 Statutory Rate Progression Checks
 // ---------------------------------------------------------------------------
-test('2027 statutory updates: IN drops 2.95% -> 2.90%, MO drops 4.70% -> 4.60%, WA PFML rises 1.13% -> 1.20%', () => {
+test('2027 statutory updates: IN drops 2.95% -> 2.90%, MO keeps 4.70% top rate with wider $1,392 brackets & $16,600 std ded, WA PFML rises 1.13% -> 1.20%', () => {
   const in26 = calculateAnnualTaxLiability(
     createDefaultPaycheckInput({ taxYear: 2026, stateCode: 'IN', annualSalary: 100000 })
   );
@@ -1144,6 +1144,78 @@ test('Verify pay stub FICA variance hint uses capped preTax401kAnnual rather tha
   assert.equal(sec125Cause.estimatedImpactHint, undefined);
 });
 
+test('2027 Federal Rev. Proc. 2026-35 & all 18 core states (26/51 total) are verified with exact statutory rules', () => {
+  const fed27 = getFederalRules(2027);
+  for (const fs of ['single', 'mfs', 'hoh'] as const) {
+    assert.equal(fed27.brackets[fs].find((b) => b.rate === 0.32)?.max, 264550);
+    assert.equal(fed27.brackets[fs].find((b) => b.rate === 0.35)?.min, 264550);
+  }
+
+  const verified27 = getAllStates(2027).filter((s) => s.status === 'verified');
+  assert.equal(verified27.length, 26);
+
+  // CO 2027 Amendment 87 progressive brackets & 0.43% FAMLI
+  const co27 = getStateRules('CO', 2027);
+  assert.equal(co27.taxType, 'progressive');
+  assert.equal(co27.mandatoryPrograms[0].employeeRate, 0.0043);
+  assert.equal(co27.mandatoryPrograms[0].wageCap, 192300);
+  const coLow = calculateAnnualTaxLiability(
+    createDefaultPaycheckInput({ taxYear: 2027, stateCode: 'CO', annualSalary: 36600, section125Annual: 0, retirement401k403b: { annualContribution: 0, ytdAmount: 0 } })
+  );
+  assert.equal(coLow.stateIncomeTaxAnnual, round2(20000 * 0.037));
+
+  // NY 2027 lowered bottom brackets, mfs/hoh upper tiers, and 0.452% PFL ($451.81 cap)
+  const ny27 = getStateRules('NY', 2027);
+  assert.equal(ny27.brackets?.single[0].rate, 0.038);
+  assert.equal(ny27.brackets?.mfs.length, 9);
+  assert.equal(ny27.brackets?.hoh.length, 9);
+  assert.equal(ny27.mandatoryPrograms[0].employeeRate, 0.00452);
+  assert.equal(ny27.mandatoryPrograms[0].annualMaxWithholding, 451.81);
+
+  // NJ 2026 & 2027 FLI/TDI/UI official rates
+  const nj26 = getStateRules('NJ', 2026);
+  const nj27 = getStateRules('NJ', 2027);
+  assert.equal(nj26.mandatoryPrograms.find((p) => p.id === 'NJ_FLI')?.employeeRate, 0.0023);
+  assert.equal(nj26.mandatoryPrograms.find((p) => p.id === 'NJ_TDI')?.employeeRate, 0.0019);
+  assert.equal(nj26.mandatoryPrograms.find((p) => p.id === 'NJ_UI')?.wageCap, 44800);
+  assert.equal(nj27.mandatoryPrograms.find((p) => p.id === 'NJ_FLI')?.employeeRate, 0.0024);
+  assert.equal(nj27.mandatoryPrograms.find((p) => p.id === 'NJ_TDI')?.employeeRate, 0.0024);
+  assert.equal(nj27.mandatoryPrograms.find((p) => p.id === 'NJ_UI')?.wageCap, 46400);
+
+  // MD 2027 BRFA flat std ded, 6.25%/6.50% brackets, and MD FAMLI (absent in 2026)
+  const md26 = getStateRules('MD', 2026);
+  const md27 = getStateRules('MD', 2027);
+  assert.equal(md26.mandatoryPrograms.length, 0);
+  assert.equal(md27.standardDeduction.single, 3350);
+  assert.equal(md27.standardDeduction.mfj, 6700);
+  assert.equal(md27.brackets?.single[md27.brackets.single.length - 1].rate, 0.065);
+  assert.equal(md27.mandatoryPrograms[0].id, 'MD_FAMLI');
+  assert.equal(md27.mandatoryPrograms[0].employeeRate, 0.0045);
+
+  // MA 2027 surtax threshold & PFML reallocation; CA 2027 EDD Method B & 1.40% SDI
+  const ma27 = getStateRules('MA', 2027);
+  assert.equal(ma27.surtax?.threshold, 1143700);
+  assert.match(ma27.mandatoryPrograms[0].description, /0\.28% Family \+ 0\.18% Medical/);
+  const ca27 = getStateRules('CA', 2027);
+  assert.equal(ca27.standardDeduction.single, 5900);
+  assert.equal(ca27.personalExemptionCredit?.single, 158);
+  assert.equal(ca27.mandatoryPrograms[0].employeeRate, 0.014);
+
+  // GA 2027 official guide; MO 2027 4.70% & $1,392 steps; PA 2027 defaultLocalId
+  assert.equal(getStateRules('GA', 2027).flatRate, 0.0499);
+  assert.equal(getStateRules('MO', 2027).brackets?.single[0].max, 1392);
+  assert.equal(getStateRules('MO', 2027).brackets?.single[7].rate, 0.047);
+  assert.equal(getStateRules('PA', 2027).defaultLocalId, 'PA_PHILA_RES');
+
+  // Privacy regression: Overtime & Tips workbench links use hash fragments, never /?y=
+  const otTipsSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/views/OvertimeTipsPages.tsx'),
+    'utf8'
+  );
+  assert.ok(!otTipsSrc.includes('`/?y='), 'OvertimeTipsPages must not pass scenario params in query string');
+  assert.ok(otTipsSrc.includes('scenarioFragment('));
+});
+
 test('NJ FLI/TDI and NY PFL mandatory insurance enforce annualMaxWithholding cap when YTD wages > 0', () => {
   const njRules = getStateRules('NJ', 2026);
   const njRes = calculatePayrollWithholding(
@@ -1703,8 +1775,8 @@ test('Bonus Tax mandatory state payroll programs apply YTD wages continuously at
     isSeparatelyStated: true,
     hasRegularWageWithholdingInCurrentOrPriorYear: true,
   });
-  // NJ FLI (0.33%) + NJ TDI (0.23%) = 0.56% of $20,000 = $112.00 for both YTD=$0 and YTD=$1
-  assert.equal(janYtd0.mandatoryProgramWithholding, 112);
+  // 2026 NJ FLI (0.23%) + NJ TDI (0.19%) + NJ UI/WF/SWF (0.425%) = 0.845% of $20,000 = $169.00 for both YTD=$0 and YTD=$1
+  assert.equal(janYtd0.mandatoryProgramWithholding, 169);
   assert.equal(janYtd0.mandatoryProgramWithholding, janYtd1.mandatoryProgramWithholding);
 
   // NY PFL (0.388%) also withholds continuously on January bonus at YTD=$0 even when regular salary > $91,374 cap

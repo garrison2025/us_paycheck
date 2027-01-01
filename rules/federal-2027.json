@@ -68,11 +68,11 @@
       },
       {
         "minCents": 20832500,
-        "maxCents": 26450000,
+        "maxCents": 26455000,
         "rateDecimal": "0.32"
       },
       {
-        "minCents": 26450000,
+        "minCents": 26455000,
         "maxCents": 66137500,
         "rateDecimal": "0.35"
       },
@@ -105,11 +105,11 @@
       },
       {
         "minCents": 20832500,
-        "maxCents": 26450000,
+        "maxCents": 26455000,
         "rateDecimal": "0.32"
       },
       {
-        "minCents": 26450000,
+        "minCents": 26455000,
         "maxCents": 39682500,
         "rateDecimal": "0.35"
       },
@@ -179,11 +179,11 @@
       },
       {
         "minCents": 20830000,
-        "maxCents": 26450000,
+        "maxCents": 26455000,
         "rateDecimal": "0.32"
       },
       {
-        "minCents": 26450000,
+        "minCents": 26455000,
         "maxCents": 66135000,
         "rateDecimal": "0.35"
       },

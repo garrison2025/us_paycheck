@@ -194,7 +194,13 @@ export function StateDirectoryIsland() {
                           >
                             <span className="font-medium text-[#0B0D0E] group-hover:translate-x-0.5 transition-transform duration-150">
                               {st.name}{' '}
-                              <span className="font-mono text-xs text-[#6B7073]">({st.code})</span> {st.status !== 'verified' && <small>Under review</small>}
+                              <span className="font-mono text-xs text-[#6B7073]">({st.code})</span>{' '}
+                              {st.code === 'PA' && (
+                                <small className="font-mono text-[10px] text-[#54585A]">Philly thru Jun 30</small>
+                              )}
+                              {st.status !== 'verified' && (
+                                <small className="font-mono text-[10px] text-[#6B7073]">2026 Verified</small>
+                              )}
                             </span>
                             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#4D5154] group-hover:text-[#0B0D0E] tabular-nums transition-colors">
                               <span>

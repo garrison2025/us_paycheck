@@ -50,7 +50,7 @@ export function buildPhase2StatesForYear(
   // Scheduled statutory 2026 -> 2027 rate transitions
   const msRate = taxYear === 2027 ? 0.0375 : 0.04;
   const neTopRate = taxYear === 2027 ? 0.0399 : 0.0455;
-  const miExemption = taxYear === 2027 ? 6000 : 5800;
+  const miExemption = taxYear === 2027 ? 6100 : 5900;
   const mnStdSingle = taxYear === 2027 ? 15350 : 14950;
   const mnStdMfj = taxYear === 2027 ? 30700 : 29900;
   const mnStdHoh = taxYear === 2027 ? 23050 : 22500;
@@ -964,44 +964,77 @@ export function buildPhase2StatesForYear(
       taxYear,
       effective_date: `${taxYear}-01-01`,
       source_url: 'https://revenue.nebraska.gov/individuals',
-      source_label: 'Nebraska Department of Revenue (LB 754)',
+      source_label: 'Nebraska Department of Revenue (LB 754 & Circular EN)',
       status: 'verified',
       code: 'NE',
       slug: 'nebraska',
       name: 'Nebraska',
       tier: 'C',
       taxType: 'progressive',
-      standardDeduction: { single: 8600, mfs: 8600, mfj: 17200, hoh: 12650 },
-      personalExemptionCredit: { single: 171, mfs: 171, mfj: 342, hoh: 171 },
-      brackets: {
-        single: [
-          { min: 0, max: 4030, rate: 0.0246 },
-          { min: 4030, max: 24120, rate: 0.0351 },
-          { min: 24120, max: null, rate: neTopRate },
-        ],
-        mfs: [
-          { min: 0, max: 4030, rate: 0.0246 },
-          { min: 4030, max: 24120, rate: 0.0351 },
-          { min: 24120, max: null, rate: neTopRate },
-        ],
-        mfj: [
-          { min: 0, max: 8040, rate: 0.0246 },
-          { min: 8040, max: 48250, rate: 0.0351 },
-          { min: 48250, max: null, rate: neTopRate },
-        ],
-        hoh: [
-          { min: 0, max: 7520, rate: 0.0246 },
-          { min: 7520, max: 38610, rate: 0.0351 },
-          { min: 38610, max: null, rate: neTopRate },
-        ],
-      },
+      standardDeduction:
+        taxYear === 2027
+          ? { single: 9100, mfs: 9100, mfj: 18200, hoh: 13400 }
+          : { single: 8850, mfs: 8850, mfj: 17700, hoh: 13000 },
+      personalExemptionCredit:
+        taxYear === 2027
+          ? { single: 181, mfs: 181, mfj: 362, hoh: 181 }
+          : { single: 176, mfs: 176, mfj: 352, hoh: 176 },
+      brackets:
+        taxYear === 2027
+          ? {
+              single: [
+                { min: 0, max: 4260, rate: 0.0246 },
+                { min: 4260, max: 25570, rate: 0.0351 },
+                { min: 25570, max: null, rate: 0.0399 },
+              ],
+              mfs: [
+                { min: 0, max: 4260, rate: 0.0246 },
+                { min: 4260, max: 25570, rate: 0.0351 },
+                { min: 25570, max: null, rate: 0.0399 },
+              ],
+              mfj: [
+                { min: 0, max: 8520, rate: 0.0246 },
+                { min: 8520, max: 51150, rate: 0.0351 },
+                { min: 51150, max: null, rate: 0.0399 },
+              ],
+              hoh: [
+                { min: 0, max: 7960, rate: 0.0246 },
+                { min: 7960, max: 40910, rate: 0.0351 },
+                { min: 40910, max: null, rate: 0.0399 },
+              ],
+            }
+          : {
+              single: [
+                { min: 0, max: 4030, rate: 0.0246 },
+                { min: 4030, max: 24120, rate: 0.0351 },
+                { min: 24120, max: null, rate: neTopRate },
+              ],
+              mfs: [
+                { min: 0, max: 4030, rate: 0.0246 },
+                { min: 4030, max: 24120, rate: 0.0351 },
+                { min: 24120, max: null, rate: neTopRate },
+              ],
+              mfj: [
+                { min: 0, max: 8040, rate: 0.0246 },
+                { min: 8040, max: 48250, rate: 0.0351 },
+                { min: 48250, max: null, rate: neTopRate },
+              ],
+              hoh: [
+                { min: 0, max: 7520, rate: 0.0246 },
+                { min: 7520, max: 38610, rate: 0.0351 },
+                { min: 38610, max: null, rate: neTopRate },
+              ],
+            },
       mandatoryPrograms: [],
       neighborStates: ['IA', 'KS', 'CO', 'SD'],
       primaryKeyword: 'Nebraska Paycheck Calculator',
       seoTitle: 'Nebraska Paycheck Calculator (2026–2027) – 4.55% / 3.99% NE',
       seoDescription:
         'Calculate 2026 & 2027 Nebraska salary and hourly take-home pay with LB 754 top-rate cuts (4.55% in 2026 to 3.99% in 2027), IRS Pub 15-T, and FICA caps.',
-      summaryNote: `Under LB 754, Nebraska’s top individual income tax bracket steps down from 4.55% in 2026 to 3.99% in 2027 (${(neTopRate * 100).toFixed(2)}% active for ${taxYear}) with no municipal wage tax.`,
+      summaryNote:
+        taxYear === 2027
+          ? 'Under LB 754 and 2027 Circular EN, Nebraska’s top bracket drops to 3.99% (above $25,570 Single / $51,150 MFJ), with a $9,100/$18,200 standard deduction and $181 personal exemption credit.'
+          : 'Under LB 754, Nebraska’s top bracket is 4.55% in 2026 (stepping down to 3.99% in 2027) with an $8,850/$17,700 standard deduction and $176 personal exemption credit.',
       defaultLocalId: 'NE_NONE',
     },
     NM: {

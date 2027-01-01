@@ -60,7 +60,7 @@
       "jurisdiction": "AZ",
       "name": "Arizona",
       "taxType": "flat",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://azdor.gov/individual-income-tax-information",
@@ -102,20 +102,20 @@
       "jurisdiction": "CA",
       "name": "California",
       "taxType": "progressive",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+      "sourceUrl": "https://edd.ca.gov/siteassets/files/pdf_pub_ctr/27methb.pdf",
       "sourceIds": [
         "state-ca-primary",
         "state-ca-ftb"
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 570600,
-        "mfs": 570600,
-        "mfj": 1141200,
-        "hoh": 1141200
+        "single": 590000,
+        "mfs": 590000,
+        "mfj": 1180000,
+        "hoh": 1180000
       },
       "mandatoryPrograms": [
         {
@@ -132,16 +132,16 @@
       "ruleId": "CO:state:2027",
       "jurisdiction": "CO",
       "name": "Colorado",
-      "taxType": "flat",
-      "status": "pending",
+      "taxType": "progressive",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://tax.colorado.gov/",
+      "sourceUrl": "https://tax.colorado.gov/sites/default/files/2026-11/DR_1098_2027.pdf",
       "sourceIds": [
         "state-co-primary",
         "state-co-famli"
       ],
-      "flatRateDecimal": "0.044",
+      "flatRateDecimal": null,
       "standardDeductionCents": {
         "single": 1660000,
         "mfs": 1660000,
@@ -151,8 +151,8 @@
       "mandatoryPrograms": [
         {
           "id": "CO_FAMLI",
-          "totalRateDecimal": "0.0088",
-          "employeeRateDecimal": "0.0044",
+          "totalRateDecimal": "0.0086",
+          "employeeRateDecimal": "0.0043",
           "wageCapCents": 19230000,
           "effectiveFrom": "2027-01-01",
           "effectiveToExclusive": "2028-01-01"
@@ -266,10 +266,10 @@
       "jurisdiction": "GA",
       "name": "Georgia",
       "taxType": "flat",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
-      "sourceUrl": "https://dor.georgia.gov/taxes/important-tax-updates",
+      "sourceUrl": "https://dor.georgia.gov/document/document/2027-employers-tax-guide/download",
       "sourceIds": [
         "state-ga-primary"
       ],
@@ -496,7 +496,7 @@
       "jurisdiction": "MD",
       "name": "Maryland",
       "taxType": "progressive",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf",
@@ -506,19 +506,28 @@
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 270000,
-        "mfs": 270000,
-        "mfj": 545000,
-        "hoh": 270000
+        "single": 335000,
+        "mfs": 335000,
+        "mfj": 670000,
+        "hoh": 670000
       },
-      "mandatoryPrograms": []
+      "mandatoryPrograms": [
+        {
+          "id": "MD_FAMLI",
+          "totalRateDecimal": "0.009",
+          "employeeRateDecimal": "0.0045",
+          "wageCapCents": 19230000,
+          "effectiveFrom": "2027-01-01",
+          "effectiveToExclusive": "2028-01-01"
+        }
+      ]
     },
     {
       "ruleId": "MA:state:2027",
       "jurisdiction": "MA",
       "name": "Massachusetts",
       "taxType": "flat",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://www.mass.gov/orgs/massachusetts-department-of-revenue",
@@ -673,10 +682,10 @@
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 860000,
-        "mfs": 860000,
-        "mfj": 1720000,
-        "hoh": 1265000
+        "single": 910000,
+        "mfs": 910000,
+        "mfj": 1820000,
+        "hoh": 1340000
       },
       "mandatoryPrograms": []
     },
@@ -727,7 +736,7 @@
       "jurisdiction": "NJ",
       "name": "New Jersey",
       "taxType": "progressive",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://www.nj.gov/treasury/taxation/",
@@ -745,17 +754,25 @@
       "mandatoryPrograms": [
         {
           "id": "NJ_FLI",
-          "totalRateDecimal": "0.0033",
-          "employeeRateDecimal": "0.0033",
-          "wageCapCents": 16540000,
+          "totalRateDecimal": "0.0024",
+          "employeeRateDecimal": "0.0024",
+          "wageCapCents": 17710000,
           "effectiveFrom": "2027-01-01",
           "effectiveToExclusive": "2028-01-01"
         },
         {
           "id": "NJ_TDI",
-          "totalRateDecimal": "0.0023",
-          "employeeRateDecimal": "0.0023",
-          "wageCapCents": 16540000,
+          "totalRateDecimal": "0.0024",
+          "employeeRateDecimal": "0.0024",
+          "wageCapCents": 17710000,
+          "effectiveFrom": "2027-01-01",
+          "effectiveToExclusive": "2028-01-01"
+        },
+        {
+          "id": "NJ_UI",
+          "totalRateDecimal": "0.00425",
+          "employeeRateDecimal": "0.00425",
+          "wageCapCents": 4640000,
           "effectiveFrom": "2027-01-01",
           "effectiveToExclusive": "2028-01-01"
         }
@@ -787,7 +804,7 @@
       "jurisdiction": "NY",
       "name": "New York",
       "taxType": "progressive",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://www.tax.ny.gov/bus/wt/wtidx.htm",
@@ -806,9 +823,9 @@
       "mandatoryPrograms": [
         {
           "id": "NY_PFL",
-          "totalRateDecimal": "0.00388",
-          "employeeRateDecimal": "0.00388",
-          "wageCapCents": 9137400,
+          "totalRateDecimal": "0.00452",
+          "employeeRateDecimal": "0.00452",
+          "wageCapCents": 9995700,
           "effectiveFrom": "2027-01-01",
           "effectiveToExclusive": "2028-01-01"
         }

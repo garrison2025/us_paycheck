@@ -2,6 +2,20 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
+export function isTrustedPreviewUrl(previewUrl, project, projectSubdomain) {
+  if (!previewUrl) return false;
+  try {
+    const url = new URL(previewUrl);
+    if (url.protocol !== 'https:') return false;
+    const host = url.hostname.toLowerCase();
+    const subdomain = (projectSubdomain || (project ? `${project}.pages.dev` : '')).toLowerCase();
+    if (!subdomain) return false;
+    return host === subdomain || host.endsWith('.' + subdomain);
+  } catch {
+    return false;
+  }
+}
+
 export function recoveryPlan({ live, attempted, previous, rules, approved, now }) {
   if (!attempted || live !== attempted || live === previous?.id) return 'stop';
   const expires = Date.parse(rules?.freshUntil);
@@ -40,15 +54,15 @@ async function main() {
     } : null));
     return;
   }
-  const live = await current();
+  const projectInfo = await api();
+  const live = projectInfo.canonical_deployment;
   if (live?.deployment_trigger?.metadata?.commit_hash !== env.CURRENT_SHA) throw Error('Live commit changed. Recovery stopped.');
   const previous = JSON.parse(fs.readFileSync(record));
   let rules;
-  if (previous?.id && previous.id === env.APPROVED_ROLLBACK_ID) {
+  if (previous?.id && previous.id === env.APPROVED_ROLLBACK_ID &&
+      isTrustedPreviewUrl(previous.url, project, projectInfo.subdomain)) {
     const url = new URL(previous.url);
-    if (url.protocol === 'https:' && url.hostname.endsWith('.' + project + '.pages.dev')) {
-      rules = await request(url.origin + '/rule-manifest.json').catch(() => null);
-    }
+    rules = await request(url.origin + '/rule-manifest.json').catch(() => null);
   }
   const plan = recoveryPlan({live:(await current()).id,attempted:live.id,previous,rules,
     approved:env.APPROVED_ROLLBACK_ID,now:Date.now()});

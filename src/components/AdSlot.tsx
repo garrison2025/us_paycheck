@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 interface AdSlotProps {
   /** AdSense ad-unit slot ID assigned after approval */
@@ -11,8 +11,8 @@ interface AdSlotProps {
 
 /**
  * Optional Google AdSense-ready display container.
- * Renders `null` when `VITE_ADSENSE_CLIENT` or `slotId` is unconfigured so local/pre-approval
- * builds stay completely clean with zero empty ad boxes or third-party script requests.
+ * Renders `null` when `PUBLIC_ADSENSE_CLIENT` / `VITE_ADSENSE_CLIENT` or `slotId` is unconfigured
+ * so local/pre-approval builds stay completely clean with zero empty ad boxes or third-party requests.
  * Always place strictly below primary above-the-fold calculator results.
  */
 export function AdSlot({
@@ -20,10 +20,25 @@ export function AdSlot({
   label = 'Advertisement',
   className = 'min-h-[90px] sm:min-h-[100px]',
 }: AdSlotProps): React.ReactElement | null {
+  const pushedRef = useRef(false);
   const client =
-    typeof import.meta !== 'undefined' && import.meta.env?.VITE_ADSENSE_CLIENT
-      ? String(import.meta.env.VITE_ADSENSE_CLIENT).trim()
+    typeof import.meta !== 'undefined'
+      ? String(
+          import.meta.env?.PUBLIC_ADSENSE_CLIENT || import.meta.env?.VITE_ADSENSE_CLIENT || ''
+        ).trim()
       : '';
+
+  useEffect(() => {
+    if (!client || !slotId || pushedRef.current || typeof window === 'undefined') return;
+    pushedRef.current = true;
+    try {
+      const w = window as unknown as { adsbygoogle?: unknown[] };
+      w.adsbygoogle = w.adsbygoogle || [];
+      w.adsbygoogle.push({});
+    } catch {
+      // Ignore ad-blocker or script-load errors without breaking calculator UI
+    }
+  }, [client, slotId]);
 
   if (!client || !slotId) {
     return null;

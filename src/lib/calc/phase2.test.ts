@@ -45,7 +45,7 @@ test('Phase 2 Registry: all 51 US jurisdictions have valid neighborStates, taxTy
 // ---------------------------------------------------------------------------
 // 2. Statutory 2026 -> 2027 Phase-2 State Rule Transitions & Utah Flat Credit
 // ---------------------------------------------------------------------------
-test('Phase 2 Statutory Transitions: NE drops 4.55%->3.99%, MS drops 4.00%->3.75%, MI exemption rises $5.8K->$6.0K, RI TDI cap rises', () => {
+test('Phase 2 Statutory Transitions: NE drops 4.55%->3.99%, MS drops 4.00%->3.75%, MI exemption rises $5.9K->$6.1K, RI TDI cap rises', () => {
   const ne26 = calculateAnnualTaxLiability(
     createDefaultPaycheckInput({
       taxYear: 2026,

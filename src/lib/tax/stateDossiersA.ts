@@ -324,19 +324,19 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
   CA: (taxYear) => ({
     code: 'CA',
     layoutArchetype: 'mandatory_leave_focus',
-    heroLead:
-      'Account for California’s 10 progressive FTB brackets (1%–13.3%), uncapped 1.30% CA SDI payroll tax, non-conforming HSA add-backs, and 10.23% bonus withholding.',
+    heroLead: `Account for California’s 10 progressive FTB brackets (1%–13.3%), uncapped ${taxYear === 2027 ? '1.40%' : '1.30%'} CA SDI payroll tax, non-conforming HSA add-backs, and 10.23% bonus withholding.`,
     editorialKicker: 'california payroll brief · ftb brackets, uncapped casdi & form de 4',
     editorialHeading: 'Inside a California Pay Stub: Uncapped CASDI, HSA Add-Backs & DE 4 Traps',
     researchLead:
-      'California paychecks carry more moving parts than almost any other state. Beyond the 10-bracket Franchise Tax Board schedule (where the 9.30% bracket starts at just $70,606 Single taxable income and tops out at 13.30% including the 1% Mental Health Services Tax over $1M), S.B. 951 eliminated the wage ceiling on California State Disability Insurance (CASDI).',
-    researchBody:
-      'As a result, every dollar of California W-2 wages—including RSUs, year-end bonuses, and commissions—pays 1.30% CASDI with zero annual stop-limit. On top of that, California is one of only two states (alongside New Jersey) that refuses to recognize federal HSA payroll exclusions: contributions to a Health Savings Account save federal income tax and FICA, but your employer must add them right back into Box 16 California state wages.',
+      taxYear === 2027
+        ? 'California paychecks carry more moving parts than almost any other state. Beyond the 10-bracket schedule (official 2027 EDD Method B 27methb.pdf brackets, where the 9.30% tier starts at $75,197 Single taxable income and tops out at 13.30% including the 1% Mental Health Services Tax over $1M), S.B. 951 eliminated the wage ceiling on California State Disability Insurance (CASDI).'
+        : 'California paychecks carry more moving parts than almost any other state. Beyond the 10-bracket Franchise Tax Board schedule (where the 9.30% bracket starts at $75,197 Single taxable income and tops out at 13.30% including the 1% Mental Health Services Tax over $1M), S.B. 951 eliminated the wage ceiling on California State Disability Insurance (CASDI).',
+    researchBody: `As a result, every dollar of California W-2 wages—including RSUs, year-end bonuses, and commissions—pays ${taxYear === 2027 ? '1.40%' : '1.30%'} CASDI with zero annual stop-limit. On top of that, California is one of only two states (alongside New Jersey) that refuses to recognize federal HSA payroll exclusions: contributions to a Health Savings Account save federal income tax and FICA, but your employer must add them right back into Box 16 California state wages.`,
     withholdingForm: 'Form DE 4 (California Employee’s Withholding Allowance Certificate)',
     supplementalBonusNote:
       'California EDD mandates a steep 10.23% flat supplemental withholding rate on bonuses and stock options (6.60% on other supplemental wages)—often causing significant over-withholding for workers in the 6%–8% brackets.',
-    spotlightTitle: 'Uncapped 1.30% CA SDI: Why High Earners Never See a Mid-Year Jump',
-    spotlightBody: `Prior to 2024, high-income California workers saw CASDI disappear mid-year alongside Social Security. In ${taxYear}, Social Security (6.2%) still stops at $${taxYear === 2027 ? '192,300' : '184,500'}, but 1.30% CASDI continues on every single check through December 31—costing $2,600/year at $200K and $6,500/year at $500K.`,
+    spotlightTitle: `Uncapped ${taxYear === 2027 ? '1.40%' : '1.30%'} CA SDI: Why High Earners Never See a Mid-Year Jump`,
+    spotlightBody: `Prior to 2024, high-income California workers saw CASDI disappear mid-year alongside Social Security. In ${taxYear}, Social Security (6.2%) still stops at $${taxYear === 2027 ? '192,300' : '184,500'}, but ${taxYear === 2027 ? '1.40%' : '1.30%'} CASDI continues on every single check through December 31—costing ${taxYear === 2027 ? '$2,800/year' : '$2,600/year'} at $200K and ${taxYear === 2027 ? '$7,000/year' : '$6,500/year'} at $500K.`,
     checkpoints: [
       {
         title: 'HSA Payroll Contributions Are Taxable in California',
@@ -345,16 +345,15 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
       },
       {
         title: '10.23% Bonus & RSU Supplemental Withholding',
-        detail:
-          'California withholds bonuses and equity vests at 10.23% state + 1.30% CASDI + 22% federal + FICA—roughly 41% total upfront before Medicare surtax. Most earners under $360K receive part of that 10.23% back at filing.',
+        detail: `California withholds bonuses and equity vests at 10.23% state + ${taxYear === 2027 ? '1.40%' : '1.30%'} CASDI + 22% federal + FICA—roughly ${taxYear === 2027 ? '41.3%' : '41.2%'} total upfront before Medicare surtax. Most earners under $384K receive part of that 10.23% back at filing.`,
       },
       {
-        title: 'Small Standard Deduction ($5,706) + $153 Exemption Credit',
+        title: 'Standard Deduction ($5,900) + $158 Exemption Credit',
         detail:
-          'California’s standard deduction is less than a third of the federal deduction, partially offset by a $153 ($306 MFJ) personal exemption tax credit applied after bracket math.',
+          'California’s standard deduction ($5,900 Single / $11,800 MFJ) is roughly a third of the federal deduction, partially offset by a $158 ($316 MFJ) personal exemption tax credit applied after bracket math.',
       },
     ],
-    benchmarkHeading: `California Take-Home Pay Ladder (${taxYear} FTB + 1.30% CASDI)`,
+    benchmarkHeading: `California Take-Home Pay Ladder (${taxYear} ${taxYear === 2027 ? 'EDD Method B' : 'FTB'} + ${taxYear === 2027 ? '1.40%' : '1.30%'} CASDI)`,
     benchmarkCaption:
       'Spans Bay Area, Los Angeles, and San Diego pay tiers from $65K to $350K to illustrate the 9.3% bracket jump and uncapped CASDI.',
     referenceSalaries: [65000, 100000, 150000, 225000, 350000],
@@ -363,8 +362,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     faqs: [
       {
         question: 'Is there any annual wage cap on California SDI (CASDI) deductions in 2026–2027?',
-        answer:
-          'No. California S.B. 951 permanently repealed the CASDI taxable wage ceiling. Every employee pays 1.30% CASDI on 100% of covered California wages—including bonuses and vested RSUs—with no upper limit.',
+        answer: `No. California S.B. 951 permanently repealed the CASDI taxable wage ceiling. Every employee pays ${taxYear === 2027 ? '1.40% in 2027 (up from 1.30% in 2026)' : '1.30% in 2026 (rising to 1.40% in 2027)'} on 100% of covered California wages—including bonuses and vested RSUs—with no upper limit.`,
       },
       {
         question: 'Why are my California Box 16 wages higher than my Federal Box 1 wages if I fund an HSA?',
@@ -378,17 +376,15 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
       },
       {
         question: 'Does California recognize federal OBBBA overtime or tip deductions on state taxes?',
-        answer:
-          'No. Under fixed-date IRC conformity (Rev. & Tax. Code § 17024.5), California has not adopted federal Schedule 1-A overtime or tip deductions. Both remain fully subject to California FTB income tax and 1.30% CASDI.',
+        answer: `No. Under fixed-date IRC conformity (Rev. & Tax. Code § 17024.5), California has not adopted federal Schedule 1-A overtime or tip deductions. Both remain fully subject to California FTB income tax and ${taxYear === 2027 ? '1.40%' : '1.30%'} CASDI.`,
       },
     ],
     seoTitle: 'California Paycheck Calculator 2026–2027 · CA SDI & FTB Tax',
-    seoDescription:
-      'Audit 2026–2027 California salary and hourly take-home pay: 1%–13.3% FTB brackets, uncapped 1.30% CA SDI, HSA add-backs, 10.23% bonus rules, and Pub 15-T.',
+    seoDescription: `Audit 2026–2027 California salary and hourly take-home pay: 1%–13.3% FTB brackets, uncapped ${taxYear === 2027 ? '1.40%' : '1.30%'} CA SDI, HSA add-backs, 10.23% bonus rules, and Pub 15-T.`,
     alternateNames: ['CA Take-Home Pay Calculator', 'California CASDI & Pay Stub Estimator'],
     featureList: [
-      'California 10-bracket FTB schedule + $153 exemption credit',
-      'Uncapped 1.30% CA SDI payroll deduction modeling',
+      'California 10-bracket schedule + $158/$316 exemption credit',
+      `Uncapped ${taxYear === 2027 ? '1.40%' : '1.30%'} CA SDI payroll deduction modeling`,
       'CA non-conforming HSA add-back & 10.23% bonus math',
     ],
   }),
@@ -397,28 +393,52 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     code: 'CO',
     layoutArchetype: 'rate_reform_focus',
     heroLead:
-      'Colorado’s 4.40% flat tax flows directly from Federal Taxable Income (giving rolling OBBBA conformity), alongside a 0.44% employee CO FAMLI payroll deduction.',
-    editorialKicker: 'colorado payroll brief · 4.40% fti conformity & co famli leave',
-    editorialHeading: 'Why Colorado’s Rolling Federal Conformity Makes OBBBA Relief Worth More',
+      taxYear === 2027
+        ? 'Effective Jan 1, 2027, Colorado Amendment 87 shifts the state to 6 progressive brackets (3.70%–8.40%) anchored to Federal Taxable Income, plus 0.43% employee CO FAMLI.'
+        : 'Colorado’s 4.40% flat tax flows directly from Federal Taxable Income (giving rolling OBBBA conformity), alongside a 0.44% employee CO FAMLI payroll deduction.',
+    editorialKicker:
+      taxYear === 2027
+        ? 'colorado payroll brief · amendment 87 (3.7%–8.4%) & 0.43% co famli'
+        : 'colorado payroll brief · 4.40% fti conformity & co famli leave',
+    editorialHeading:
+      taxYear === 2027
+        ? 'Colorado After Amendment 87: 6 Progressive Brackets (3.7%–8.4%) & Lower 0.43% FAMLI'
+        : 'Why Colorado’s Rolling Federal Conformity Makes OBBBA Relief Worth More',
     researchLead:
-      'Unlike most states that start from Federal Adjusted Gross Income, Colorado anchors its 4.40% flat income tax directly to Federal Taxable Income (C.R.S. § 39-22-104). That means federal standard deduction increases and federal Schedule 1-A deductions—like No Tax on Overtime and No Tax on Tips—automatically flow through to lower Colorado state tax unless the General Assembly enacts a specific statutory add-back.',
+      taxYear === 2027
+        ? 'Following voters’ passage of Amendment 87 in November 2026, Colorado retired its decades-old flat rate effective January 1, 2027. Taxable income now runs through 6 progressive brackets—3.70% ($0–$25K), 4.20% ($25K–$100K), 4.40% ($100K–$500K), 7.40% ($500K–$750K), 7.90% ($750K–$1M), and 8.40% above $1M—still anchored directly to Federal Taxable Income (C.R.S. § 39-22-104).'
+        : 'Unlike most states that start from Federal Adjusted Gross Income, Colorado anchors its 4.40% flat income tax directly to Federal Taxable Income (C.R.S. § 39-22-104). That means federal standard deduction increases and federal Schedule 1-A deductions—like No Tax on Overtime and No Tax on Tips—automatically flow through to lower Colorado state tax unless the General Assembly enacts a specific statutory add-back.',
     researchBody:
-      'On every paycheck, Colorado workers also see a mandatory Colorado Paid Family and Medical Leave Insurance (FAMLI) line item: 0.44% employee share (half of the 0.88% statutory rate) capped at the Social Security wage base. Note that Denver, Aurora, Greenwood Village, and Glendale also charge small flat monthly Occupational Privilege Taxes (OPT, e.g., $5.75/month in Denver) rather than percentage city income taxes.',
+      taxYear === 2027
+        ? 'For most Front Range earners below $100K of federal taxable income, 2027 withholding drops slightly compared to 2026’s flat 4.40%, while incomes above $500K step into the new 7.40%–8.40% upper tiers. Employee CO FAMLI also adjusts slightly downward to 0.43% (half of the 0.86% statutory rate) capped at the $192,300 Social Security wage base ($826.89/yr max). Denver, Aurora, Greenwood Village, and Glendale continue collecting flat monthly Occupational Privilege Taxes (e.g., $5.75/month in Denver).'
+        : 'On every paycheck, Colorado workers also see a mandatory Colorado Paid Family and Medical Leave Insurance (FAMLI) line item: 0.44% employee share (half of the 0.88% statutory rate) capped at the Social Security wage base. Note that Denver, Aurora, Greenwood Village, and Glendale also charge small flat monthly Occupational Privilege Taxes (OPT, e.g., $5.75/month in Denver) rather than percentage city income taxes.',
     withholdingForm: 'Form DR 0004 (Colorado Employee Withholding Certificate)',
     supplementalBonusNote:
-      'Colorado withholds supplemental bonuses at the flat 4.40% state rate plus 0.44% CO FAMLI (if under the annual SSA wage cap).',
-    spotlightTitle: 'CO FAMLI Cap & Denver $5.75/Month Occupational Privilege Tax',
-    spotlightBody: `Employee CO FAMLI (0.44%) caps at $${taxYear === 2027 ? '192,300' : '184,500'} (max ~$${taxYear === 2027 ? '846' : '812'}/yr) and drops to $0 on the exact same paycheck where Social Security stops. Denver workers earning over $500/month also see a flat $5.75/month employee OPT head tax.`,
+      taxYear === 2027
+        ? 'Colorado’s 2027 supplemental withholding follows DR 1098 schedules across the 3.70%–8.40% tiers plus 0.43% CO FAMLI (if under the $192,300 SSA wage cap).'
+        : 'Colorado withholds supplemental bonuses at the flat 4.40% state rate plus 0.44% CO FAMLI (if under the annual SSA wage cap).',
+    spotlightTitle:
+      taxYear === 2027
+        ? '2027 CO FAMLI Drop (0.43%) & High-Earner 7.4%–8.4% Tiers'
+        : 'CO FAMLI Cap & Denver $5.75/Month Occupational Privilege Tax',
+    spotlightBody:
+      taxYear === 2027
+        ? 'Employee CO FAMLI trims to 0.43% in 2027 and caps at $192,300 (max $826.89/yr), stopping on the same paycheck as Social Security. Denver workers earning over $500/month still see a flat $5.75/month OPT head tax.'
+        : 'Employee CO FAMLI (0.44%) caps at $184,500 (max ~$812/yr) and drops to $0 on the exact same paycheck where Social Security stops. Denver workers earning over $500/month also see a flat $5.75/month employee OPT head tax.',
     checkpoints: [
       {
         title: 'Double Tax Savings on Overtime & Tips (Rolling FTI)',
         detail:
-          'Because Colorado starts from Federal Taxable Income, qualifying FLSA overtime and voluntary tips save both your federal marginal rate AND 4.40% Colorado income tax at filing.',
+          taxYear === 2027
+            ? 'Because Colorado starts from Federal Taxable Income, qualifying FLSA overtime and voluntary tips save both your federal marginal rate AND your 3.70%–8.40% Colorado bracket at filing.'
+            : 'Because Colorado starts from Federal Taxable Income, qualifying FLSA overtime and voluntary tips save both your federal marginal rate AND 4.40% Colorado income tax at filing.',
       },
       {
         title: 'CO FAMLI Applies to Gross Wages (Including Overtime)',
         detail:
-          'Even when overtime or tips qualify for income tax deductions, CO FAMLI (0.44%) is still assessed on full gross wages up to the annual Social Security ceiling.',
+          taxYear === 2027
+            ? 'Even when overtime or tips qualify for income tax deductions, 2027 CO FAMLI (0.43%) is still assessed on full gross wages up to the $192,300 Social Security ceiling.'
+            : 'Even when overtime or tips qualify for income tax deductions, CO FAMLI (0.44%) is still assessed on full gross wages up to the annual Social Security ceiling.',
       },
       {
         title: 'Form DR 0004 Only Needed for Custom Adjustments',
@@ -426,7 +446,10 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
           'Colorado relies primarily on your federal Form W-4 unless you submit Form DR 0004 to claim a custom annual withholding allowance or extra per-check withholding.',
       },
     ],
-    benchmarkHeading: `Colorado Take-Home Pay Benchmarks (${taxYear} 4.40% + FAMLI)`,
+    benchmarkHeading:
+      taxYear === 2027
+        ? 'Colorado Take-Home Pay Benchmarks (2027 3.7%–8.4% + FAMLI)'
+        : 'Colorado Take-Home Pay Benchmarks (2026 4.40% + FAMLI)',
     benchmarkCaption:
       'Calibrated to Denver–Boulder tech, Colorado Springs defense, and Front Range healthcare pay scales.',
     referenceSalaries: [52000, 78000, 110000, 155000, 220000],
@@ -435,33 +458,48 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     faqs: [
       {
         question: 'How does Colorado FAMLI show up on a 2026–2027 pay stub?',
-        answer: `Employers deduct 0.44% of gross wages (the employee half of Colorado’s 0.88% statutory rate) labeled "CO FAMLI" until your YTD wages reach $${taxYear === 2027 ? '192,300' : '184,500'}. Once you pass the Social Security cap, both 6.2% Social Security and 0.44% CO FAMLI stop for the remainder of the year.`,
+        answer:
+          taxYear === 2027
+            ? 'Employers deduct 0.43% of gross wages (the employee half of Colorado’s 0.86% statutory rate for 2027) labeled "CO FAMLI" until your YTD wages reach $192,300 ($826.89/yr max). Once you pass the Social Security cap, both 6.2% Social Security and 0.43% CO FAMLI stop.'
+            : 'Employers deduct 0.44% of gross wages (the employee half of Colorado’s 0.88% statutory rate) labeled "CO FAMLI" until your YTD wages reach $184,500. Once you pass the Social Security cap, both 6.2% Social Security and 0.44% CO FAMLI stop for the remainder of the year.',
       },
       {
         question: 'Why does Colorado conform to federal OBBBA overtime and tip deductions when other states do not?',
         answer:
-          'Colorado calculates state taxable income starting from Federal Taxable Income (after federal standard/itemized and Schedule 1-A deductions) rather than Federal AGI. Unless specifically added back by Colorado statute, Schedule 1-A relief lowers your 4.40% Colorado bill too.',
+          'Colorado calculates state taxable income starting from Federal Taxable Income (after federal standard/itemized and Schedule 1-A deductions) rather than Federal AGI. Unless specifically added back by Colorado statute, Schedule 1-A relief lowers your Colorado bill too.',
+      },
+      {
+        question: 'How did Colorado income tax brackets change starting January 1, 2027?',
+        answer:
+          'Amendment 87 replaced Colorado’s 4.40% flat tax with six progressive brackets starting January 1, 2027: 3.70% up to $25,000, 4.20% ($25K–$100K), 4.40% ($100K–$500K), 7.40% ($500K–$750K), 7.90% ($750K–$1M), and 8.40% above $1M of taxable income.',
       },
       {
         question: 'Does Denver charge a percentage city income tax on paychecks?',
         answer:
           'No. Colorado prohibits percentage municipal income taxes. Instead, Denver (and a handful of suburbs like Aurora and Greenwood Village) collects a small flat monthly Occupational Privilege Tax—$5.75 per month for employees earning $500+ in Denver.',
       },
-      {
-        question: 'Do I need to file Form DR 0004 when starting a new job in Colorado?',
-        answer:
-          'Usually no. Colorado employers calculate state withholding directly from your federal Form W-4 unless you specifically want to alter Colorado withholding via Form DR 0004 (for example, to account for non-wage investment income or itemized deductions).',
-      },
     ],
-    seoTitle: 'Colorado Paycheck Calculator 2026–2027 · 4.4% CO & FAMLI',
+    seoTitle:
+      taxYear === 2027
+        ? 'Colorado Paycheck Calculator 2027 – 3.7%–8.4% & FAMLI'
+        : 'Colorado Paycheck Calculator 2026 – 4.4% Flat & FAMLI',
     seoDescription:
-      'Check 2026–2027 Colorado salary and hourly take-home pay with CO’s 4.40% flat tax, 0.44% CO FAMLI cap, rolling OBBBA conformity, and IRS Pub 15-T math.',
+      taxYear === 2027
+        ? 'Check 2027 Colorado salary and hourly take-home pay with Amendment 87 brackets (3.7%–8.4%), 0.43% CO FAMLI, rolling conformity, and Pub 15-T.'
+        : 'Check 2026 Colorado salary and hourly take-home pay with CO’s 4.40% flat tax, 0.44% CO FAMLI cap, rolling OBBBA conformity, and IRS Pub 15-T math.',
     alternateNames: ['Denver Paycheck Calculator', 'Colorado FAMLI & Net Pay Estimator'],
-    featureList: [
-      'Colorado 4.40% flat tax anchored to Federal Taxable Income',
-      '0.44% CO FAMLI employee deduction & SSA cap sync',
-      'Rolling OBBBA overtime & tips state tax savings',
-    ],
+    featureList:
+      taxYear === 2027
+        ? [
+            'Colorado Amendment 87 brackets (3.70%–8.40%) on FTI base',
+            '0.43% CO FAMLI employee deduction ($826.89 cap) in 2027',
+            'Rolling OBBBA overtime & tips state tax savings',
+          ]
+        : [
+            'Colorado 4.40% flat tax anchored to Federal Taxable Income',
+            '0.44% CO FAMLI employee deduction & SSA cap sync',
+            'Rolling OBBBA overtime & tips state tax savings',
+          ],
   }),
 
   CT: (taxYear) => ({
@@ -759,7 +797,9 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     editorialKicker: 'georgia payroll brief · h.b. 463 4.99% flat rate & form g-4',
     editorialHeading: 'Georgia After H.B. 463: 4.99% Flat Tax, $15K/$30K Deductions & OBBBA Non-Conformity',
     researchLead:
-      'Georgia accelerated its flat-tax glide path under H.B. 463, lowering the personal income tax rate from 5.19% to 4.99% retroactive to January 1, 2026. Equally important for middle-income paychecks across Metro Atlanta, Savannah, and Augusta is Georgia’s widened standard deduction: $15,000 for Single/Head of Household and $30,000 for Married Filing Jointly (replacing the old $12K/$24K allowances).',
+      taxYear === 2027
+        ? 'Per the official 2027 Georgia Employer’s Tax Guide, Georgia withholds at a flat 4.99% rate (note any further H.B. 463 step-down to 4.865% depends on statutory revenue triggers). Equally important for middle-income paychecks across Metro Atlanta, Savannah, and Augusta is Georgia’s widened standard deduction: $15,000 for Single/Head of Household and $30,000 for Married Filing Jointly (replacing the old $12K/$24K allowances).'
+        : 'Georgia accelerated its flat-tax glide path under H.B. 463, lowering the personal income tax rate from 5.19% to 4.99% retroactive to January 1, 2026. Equally important for middle-income paychecks across Metro Atlanta, Savannah, and Augusta is Georgia’s widened standard deduction: $15,000 for Single/Head of Household and $30,000 for Married Filing Jointly (replacing the old $12K/$24K allowances).',
     researchBody:
       'The single biggest trap for Georgia hourly workers in 2026–2027 is federal-state decoupling. Under O.C.G.A. § 48-7-27 fixed-date IRC conformity, Georgia has NOT adopted federal Schedule 1-A deductions for overtime pay or voluntary tips. That means an Atlanta nurse or logistics worker claiming $10,000 of federal overtime relief still owes 4.99% Georgia state tax on every dollar of that overtime.',
     withholdingForm: 'Form G-4 (Georgia Employee’s Withholding Allowance Certificate)',
@@ -1479,23 +1519,46 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     code: 'MD',
     layoutArchetype: 'metro_local_focus',
     heroLead:
-      'Every Maryland paycheck stacks progressive state brackets (2.00%–5.75%) with a mandatory county or Baltimore City local tax ranging from 2.25% to 3.30%.',
-    editorialKicker: 'maryland payroll brief · dual state + county tax & mw507 reciprocity',
-    editorialHeading: 'Maryland’s Mandatory County Tax Layer: Why Zip Codes Swing Take-Home Pay by 1.05%',
+      taxYear === 2027
+        ? 'Every 2027 Maryland paycheck stacks progressive state brackets (2.00%–6.50%), mandatory county or Baltimore City tax (2.25%–3.30%), and 0.45% MD FAMLI paid leave.'
+        : 'Every Maryland paycheck stacks progressive state brackets (2.00%–5.75%) with a mandatory county or Baltimore City local tax ranging from 2.25% to 3.30%.',
+    editorialKicker:
+      taxYear === 2027
+        ? 'maryland payroll brief · brfa brackets, county tax & 2027 md famli'
+        : 'maryland payroll brief · dual state + county tax & mw507 reciprocity',
+    editorialHeading:
+      taxYear === 2027
+        ? 'Maryland 2027: Upper 6.25%/6.50% Brackets, County Tax & MD FAMLI Launch'
+        : 'Maryland’s Mandatory County Tax Layer: Why Zip Codes Swing Take-Home Pay by 1.05%',
     researchLead:
-      'Maryland is the only state where every single county plus Baltimore City imposes a mandatory local income tax collected directly on your state paycheck line—ranging from 2.25% in Worcester County up to 3.20% in Montgomery County and Baltimore City and the statutory ceiling of 3.30% in Dorchester and Kent counties. Combined with Maryland’s 4.75%–5.75% state brackets, most Maryland W-2 earners face an effective state+local marginal rate between 7.5% and 9.05%.',
+      taxYear === 2027
+        ? 'Maryland is the only state where every county plus Baltimore City imposes a mandatory local income tax on your state paycheck line—ranging from 2.25% in Worcester County to 3.20% in Montgomery County and Baltimore City and 3.30% in Dorchester and Kent counties. Starting in 2027 under the BRFA, Maryland also replaced its 15%-capped standard deduction with a flat $3,350 Single / $6,700 MFJ standard deduction, added 6.25% and 6.50% top brackets above $500K/$1M Single, and launched MD FAMLI payroll contributions (0.45% employee share up to $192,300).'
+        : 'Maryland is the only state where every single county plus Baltimore City imposes a mandatory local income tax collected directly on your state paycheck line—ranging from 2.25% in Worcester County up to 3.20% in Montgomery County and Baltimore City and the statutory ceiling of 3.30% in Dorchester and Kent counties. Combined with Maryland’s 4.75%–5.75% state brackets, most Maryland W-2 earners face an effective state+local marginal rate between 7.5% and 9.05%.',
     researchBody:
       'Maryland’s Form MW507 is also the linchpin of the Mid-Atlantic commuter corridor. Under active reciprocity treaties with DC, Pennsylvania, Virginia, and West Virginia, residents of those four jurisdictions who commute into Maryland file Form MW507 to pay $0 Maryland state AND $0 county tax—whereas non-residents from non-reciprocal states (like Delaware) pay Maryland’s 2.25% Special Non-Resident Local Tax on top of MD state tax.',
     withholdingForm: 'Form MW507 (Maryland Employee’s Withholding & Reciprocity Exemption)',
     supplementalBonusNote:
-      'Maryland supplemental bonus withholding combines the state top marginal tier plus your county local rate (typically 7.5%–9.05% combined when paid separately).',
-    spotlightTitle: 'County Rate Spread (2.25% to 3.30%) & DC/VA/PA/WV Reciprocity',
-    spotlightBody: `Unlike Pennsylvania or Ohio where local taxes follow your workplace, Maryland county income tax follows your county of residence on December 31. In ${taxYear}, moving from Montgomery County (3.20%) to Anne Arundel (2.81%) saves ~$390/yr per $100K of taxable income.`,
+      taxYear === 2027
+        ? 'Maryland supplemental bonus withholding combines the state marginal tier (up to 6.50% for high earners) plus your county local rate and 0.45% MD FAMLI if under the $192,300 SSA cap.'
+        : 'Maryland supplemental bonus withholding combines the state top marginal tier plus your county local rate (typically 7.5%–9.05% combined when paid separately).',
+    spotlightTitle:
+      taxYear === 2027
+        ? 'MD FAMLI (0.45%), Flat $3,350 Std Deduction & County Rate Spread'
+        : 'County Rate Spread (2.25% to 3.30%) & DC/VA/PA/WV Reciprocity',
+    spotlightBody:
+      taxYear === 2027
+        ? 'MD FAMLI contributions begin January 1, 2027 at 0.45% employee share (0.90% total) capped at $192,300 ($865.35/yr max; benefits open Jan 2028). County tax follows your county of residence on Dec 31.'
+        : `Unlike Pennsylvania or Ohio where local taxes follow your workplace, Maryland county income tax follows your county of residence on December 31. In ${taxYear}, moving from Montgomery County (3.20%) to Anne Arundel (2.81%) saves ~$390/yr per $100K of taxable income.`,
     checkpoints: [
       {
-        title: 'Maryland Standard Deduction Is Small ($2,700 / $5,450)',
+        title:
+          taxYear === 2027
+            ? '2027 Flat Standard Deduction ($3,350 / $6,700) & Upper Tiers'
+            : 'Maryland Standard Deduction Is Small ($2,700 / $5,450)',
         detail:
-          'Unlike Virginia ($8,500) or federal ($16,100+), Maryland caps its standard deduction at 15% of AGI up to $2,700 Single ($5,450 MFJ), partially offset by a $3,200 personal exemption that phases out above $100K Single.',
+          taxYear === 2027
+            ? 'Maryland moved to a flat $3,350 Single / $6,700 MFJ standard deduction and added 6.25% ($500K–$1M Single) and 6.50% (>$1M Single) state brackets alongside the $3,200 personal exemption.'
+            : 'Unlike Virginia ($8,500) or federal ($16,100+), Maryland caps its standard deduction at 15% of AGI up to $2,700 Single ($5,450 MFJ), partially offset by a $3,200 personal exemption that phases out above $100K Single.',
       },
       {
         title: 'Reciprocity Waives BOTH MD State & County Tax',
@@ -1503,12 +1566,17 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
           'DC, PA, VA, and WV residents working in Bethesda, Silver Spring, or Baltimore owe $0 MD state and $0 MD county tax after filing Form MW507.',
       },
       {
-        title: 'Delaware Commuters Pay MD’s 2.25% Special Non-Resident Rate',
+        title:
+          taxYear === 2027
+            ? 'MD FAMLI Contributions Effective Jan 1, 2027 (Benefits 2028)'
+            : 'Delaware Commuters Pay MD’s 2.25% Special Non-Resident Rate',
         detail:
-          'Because Delaware is not in Maryland’s reciprocity group, DE residents working in MD pay MD state tax plus the 2.25% Special Non-Resident local rate.',
+          taxYear === 2027
+            ? 'Maryland deducts 0.45% employee MD FAMLI up to the $192,300 SSA wage base starting Jan 1, 2027 ($865.35 max), funding paid leave benefits launching January 1, 2028.'
+            : 'Because Delaware is not in Maryland’s reciprocity group, DE residents working in MD pay MD state tax plus the 2.25% Special Non-Resident local rate.',
       },
     ],
-    benchmarkHeading: `Maryland Net Pay Benchmarks (${taxYear} Montgomery County 3.20%)`,
+    benchmarkHeading: `Maryland Net Pay Benchmarks (${taxYear} Montgomery County 3.20%${taxYear === 2027 ? ' + FAMLI' : ''})`,
     benchmarkCaption:
       'Shown for Montgomery County (3.20%)—use the local selector above to compare Baltimore City (3.20%), Anne Arundel (2.81%), Dorchester/Kent (3.30%), or Worcester (2.25%).',
     referenceSalaries: [55000, 82000, 115000, 165000, 240000],
@@ -1530,37 +1598,53 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
           'File Maryland Form MW507 (claiming non-resident reciprocity exemption) with your Maryland employer. That halts both Maryland state and county withholding so you pay tax solely to VA, DC, or PA.',
       },
       {
-        question: 'Does Maryland conform to federal OBBBA overtime and voluntary tip deductions?',
+        question:
+          taxYear === 2027
+            ? 'When do Maryland FAMLI payroll deductions start and what is the 2027 employee rate?'
+            : 'Does Maryland conform to federal OBBBA overtime and voluntary tip deductions?',
         answer:
-          'No. Maryland starts from Federal AGI (Md. Code Tax-Gen. § 10-203), so Schedule 1-A overtime and tip deductions reduce federal tax only and do not lower Maryland state or county income tax.',
+          taxYear === 2027
+            ? 'MD FAMLI payroll contributions start January 1, 2027 at 0.45% employee share (0.90% total) capped at the $192,300 SSA wage base ($865.35/yr max). Paid leave benefits open January 1, 2028.'
+            : 'No. Maryland starts from Federal AGI (Md. Code Tax-Gen. § 10-203), so Schedule 1-A overtime and tip deductions reduce federal tax only and do not lower Maryland state or county income tax.',
       },
     ],
     seoTitle: 'Maryland Paycheck Calculator 2026–2027 · MD & County Taxes',
     seoDescription:
-      'Audit 2026–2027 Maryland salary and hourly take-home pay: MD 2%–5.75% tiers, mandatory county tax (2.25%–3.30%), Form MW507 reciprocity, and Pub 15-T.',
+      taxYear === 2027
+        ? 'Audit 2027 Maryland salary and hourly take-home pay: MD 2%–6.50% tiers, county tax (2.25%–3.30%), 0.45% MD FAMLI, Form MW507, and Pub 15-T.'
+        : 'Audit 2026 Maryland salary and hourly take-home pay: MD 2%–5.75% tiers, mandatory county tax (2.25%–3.30%), Form MW507 reciprocity, and Pub 15-T.',
     alternateNames: ['Baltimore & Montgomery County Paycheck Calculator', 'Maryland MW507 Estimator'],
-    featureList: [
-      'Maryland 2.00%–5.75% brackets + $3,200 personal exemption',
-      'County & Baltimore City local tax selector (2.25%–3.30%)',
-      'Form MW507 DC/VA/PA/WV commuter reciprocity guidance',
-    ],
+    featureList:
+      taxYear === 2027
+        ? [
+            'Maryland 2.00%–6.50% brackets + flat $3,350/$6,700 std deduction',
+            'County & Baltimore City local tax selector (2.25%–3.30%)',
+            '0.45% MD FAMLI employee share ($192,300 cap) & MW507',
+          ]
+        : [
+            'Maryland 2.00%–5.75% brackets + $3,200 personal exemption',
+            'County & Baltimore City local tax selector (2.25%–3.30%)',
+            'Form MW507 DC/VA/PA/WV commuter reciprocity guidance',
+          ],
   }),
 
   MA: (taxYear) => ({
     code: 'MA',
     layoutArchetype: 'mandatory_leave_focus',
-    heroLead: `Massachusetts taxes wages at a flat 5.00% plus a 4.00% Fair Share Surtax above $${taxYear === 2027 ? '1.10M' : '1.083M'}—alongside mandatory 0.46% MA PFML employee deductions.`,
+    heroLead: `Massachusetts taxes wages at a flat 5.00% plus a 4.00% Fair Share Surtax above $${taxYear === 2027 ? '1.14M' : '1.108M'}—alongside mandatory 0.46% MA PFML employee deductions.`,
     editorialKicker: 'massachusetts payroll brief · 5% flat rate, fair share surtax & ma pfml',
     editorialHeading: 'Boston & Massachusetts Pay Stubs: 5% Flat Tax, 0.46% PFML & the 4% Millionaire Surtax',
     researchLead:
-      'Massachusetts combines a straightforward 5.00% flat wage tax (with zero Boston or Cambridge city income taxes) with two high-impact payroll features: the 4.00% Fair Share Surtax on annual taxable income above the inflation-indexed millionaire threshold ($1,107,750 in 2026; $1,143,700 in the draft 2027 tables), and mandatory Massachusetts Paid Family and Medical Leave (MA PFML).',
+      'Massachusetts combines a straightforward 5.00% flat wage tax (with zero Boston or Cambridge city income taxes) with two high-impact payroll features: the 4.00% Fair Share Surtax on annual taxable income above the inflation-indexed millionaire threshold ($1,107,750 in 2026; $1,143,700 in official 2027 MA Circular M), and mandatory Massachusetts Paid Family and Medical Leave (MA PFML).',
     researchBody:
-      'For employees at firms with 25+ Massachusetts workers, MA PFML deducts 0.46% of wages (0.18% Family Leave + 0.28% Medical Leave) up to the Social Security cap. Also note a unique Massachusetts tax break: Massachusetts allows a deduction on Form 1 for employee FICA/Social Security/Medicare taxes paid (up to $2,000 per taxpayer), which lowers actual year-end MA tax slightly below raw 5.00% withholding.',
+      taxYear === 2027
+        ? 'For employees at firms with 25+ Massachusetts workers, 2027 MA PFML deducts 0.46% of wages (reallocated under Ch. 101 of Acts of 2026 to 0.28% Family Leave + 0.18% Medical Leave) up to the $192,300 Social Security cap. Also note Massachusetts allows a deduction on Form 1 for employee FICA taxes paid (up to $2,000 per taxpayer), which lowers actual year-end MA tax slightly below raw 5.00% withholding.'
+        : 'For employees at firms with 25+ Massachusetts workers, MA PFML deducts 0.46% of wages (0.18% Family Leave + 0.28% Medical Leave) up to the Social Security cap. Also note a unique Massachusetts tax break: Massachusetts allows a deduction on Form 1 for employee FICA/Social Security/Medicare taxes paid (up to $2,000 per taxpayer), which lowers actual year-end MA tax slightly below raw 5.00% withholding.',
     withholdingForm: 'Form M-4 (Massachusetts Employee’s Withholding Exemption Certificate)',
     supplementalBonusNote:
       'Massachusetts withholds separate bonuses and RSU vests at a flat 5.00% state rate (plus 0.46% MA PFML if under the SSA wage cap; high earners crossing the Fair Share threshold must plan for the extra 4% at filing or via W-4/M-4 extra withholding).',
     spotlightTitle: '0.46% MA PFML Split (Family + Medical) & NH Commuter Sourcing',
-    spotlightBody: `Employee MA PFML (0.46%) caps at $${taxYear === 2027 ? '192,300' : '184,500'} (max ~$${taxYear === 2027 ? '885' : '849'}/yr). Meanwhile, Southern New Hampshire commuters driving south into Greater Boston owe Massachusetts 5.00% non-resident tax and MA PFML strictly on days physically worked in MA—days worked from a NH home office are generally exempt from MA tax!`,
+    spotlightBody: `Employee MA PFML (0.46%) caps at $${taxYear === 2027 ? '192,300' : '184,500'} (max $${taxYear === 2027 ? '884.58' : '848.70'}/yr). Meanwhile, Southern New Hampshire commuters driving south into Greater Boston owe Massachusetts 5.00% non-resident tax and MA PFML strictly on days physically worked in MA—days worked from a NH home office are generally exempt from MA tax!`,
     checkpoints: [
       {
         title: 'NH Commuters Can Apportion Remote Days Out of MA Tax',
@@ -1587,7 +1671,10 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     faqs: [
       {
         question: 'How is the 0.46% Massachusetts PFML paycheck deduction calculated?',
-        answer: `For employers with 25+ covered workers, employees pay 0.46% (0.18% Family + 0.28% Medical) of gross wages up to the ${taxYear} Social Security ceiling ($${taxYear === 2027 ? '192,300' : '184,500'}), capping annual employee contributions at $${taxYear === 2027 ? '884.58' : '848.70'}.`,
+        answer:
+          taxYear === 2027
+            ? 'For employers with 25+ covered workers, employees pay 0.46% (0.28% Family + 0.18% Medical per Ch. 101 of Acts of 2026) of gross wages up to the 2027 Social Security ceiling ($192,300), capping annual employee deductions at $884.58.'
+            : 'For employers with 25+ covered workers, employees pay 0.46% (0.18% Family + 0.28% Medical) of gross wages up to the 2026 Social Security ceiling ($184,500), capping annual employee deductions at $848.70.',
       },
       {
         question: 'When does the Massachusetts 4.00% Fair Share Millionaire Surtax kick in?',
@@ -1610,7 +1697,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     alternateNames: ['Boston Paycheck Calculator', 'Massachusetts PFML & Surtax Estimator'],
     featureList: [
       'Massachusetts 5.00% flat tax + $4,400/$8,800 exemptions',
-      '4.00% Fair Share Surtax inflation-indexed threshold',
+      `4.00% Fair Share Surtax ($${taxYear === 2027 ? '1,143,700' : '1,107,750'} threshold)`,
       '0.46% MA PFML employee cap & NH hybrid day apportionment',
     ],
   }),
@@ -1618,10 +1705,10 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
   MI: (taxYear) => ({
     code: 'MI',
     layoutArchetype: 'metro_local_focus',
-    heroLead: `Michigan combines a flat 4.25% state tax and $${taxYear === 2027 ? '6,000' : '5,800'} personal exemption with 24 taxing cities—led by Detroit (2.40% Res / 1.20% Non-Res) and Grand Rapids (1.50% / 0.75%).`,
+    heroLead: `Michigan combines a flat 4.25% state tax and $${taxYear === 2027 ? '6,100' : '5,900'} personal exemption with 24 taxing cities—led by Detroit (2.40% Res / 1.20% Non-Res) and Grand Rapids (1.50% / 0.75%).`,
     editorialKicker: 'michigan payroll brief · 4.25% flat rate & 24 municipal city taxes',
     editorialHeading: 'Michigan’s City Tax Map: Detroit 2.40%/1.20%, Grand Rapids & 6-State Reciprocity',
-    researchLead: `Michigan levies a flat 4.25% state income tax with an inflation-adjusted personal exemption of $${taxYear === 2027 ? '6,000' : '5,800'} per person ($${taxYear === 2027 ? '12,000' : '11,600'} MFJ). Outside of Michigan’s 24 taxing cities—for instance in Ann Arbor, Troy, Novi, or Kalamazoo—that 4.25% state rate is the entire local/state burden.`,
+    researchLead: `Michigan levies a flat 4.25% state income tax with an inflation-adjusted personal exemption of $${taxYear === 2027 ? '6,100' : '5,900'} per person ($${taxYear === 2027 ? '12,200' : '11,800'} MFJ). Outside of Michigan’s 24 taxing cities—for instance in Ann Arbor, Troy, Novi, or Kalamazoo—that 4.25% state rate is the entire local/state burden.`,
     researchBody:
       'Inside the 24 taxing cities, however, municipal withholding changes paycheck math dramatically. Detroit charges 2.40% for city residents and 1.20% for suburban or out-of-state commuters working inside city limits; Grand Rapids charges 1.50% residents / 0.75% non-residents; Lansing, Flint, and Saginaw generally charge 1.00% / 0.50%. Importantly, Michigan’s 6-state reciprocity pact (IL, IN, KY, MN, OH, WI) covers ONLY the 4.25% state tax—NEVER Detroit or Grand Rapids non-resident city taxes.',
     withholdingForm: 'Form MI-W4 (Michigan Employee’s Withholding & Reciprocity Certificate)',
@@ -1637,9 +1724,9 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
           'Suburban Oakland/Macomb County commuters working hybrid schedules for a downtown Detroit employer only owe Detroit’s 1.20% non-resident tax on days physically worked inside the city—track WFH days for your Detroit Form 5119 refund.',
       },
       {
-        title: 'Big Personal Exemption ($5,800 / $6,000 Per Person)',
+        title: 'Big Personal Exemption ($5,900 / $6,100 Per Person)',
         detail:
-          `Because Michigan has no standard deduction, claiming your full exemptions on Form MI-W4 saves ~$${taxYear === 2027 ? '255' : '247'}/yr per household member.`,
+          `Because Michigan has no standard deduction, claiming your full exemptions on Form MI-W4 saves ~$${taxYear === 2027 ? '259' : '251'}/yr per household member.`,
       },
       {
         title: 'Zero Mandatory Employee Disability or Paid Leave Tax',
@@ -1666,7 +1753,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
       },
       {
         question: 'How much is Michigan’s personal exemption in 2026 and 2027?',
-        answer: `Michigan’s indexed personal exemption is $${taxYear === 2027 ? '6,000' : '5,800'} per taxpayer and dependent in ${taxYear} ($${taxYear === 2027 ? '12,000' : '11,600'} for Married Filing Jointly), directly reducing 4.25% taxable wages.`,
+        answer: `Michigan’s indexed personal exemption is $${taxYear === 2027 ? '6,100' : '5,900'} per taxpayer and dependent in ${taxYear} ($${taxYear === 2027 ? '12,200' : '11,800'} for Married Filing Jointly), directly reducing 4.25% taxable wages.`,
       },
       {
         question: 'Do federal OBBBA overtime and tip deductions lower Michigan’s 4.25% tax?',
@@ -1830,14 +1917,21 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
   MO: (taxYear) => ({
     code: 'MO',
     layoutArchetype: 'metro_local_focus',
-    heroLead: `Missouri’s top bracket steps down to ${taxYear === 2027 ? '4.60% in 2027' : '4.70% in 2026 (4.60% in 2027)'}, while Kansas City and St. Louis City levy a 1.00% earnings tax on gross wages.`,
-    editorialKicker: 'missouri payroll brief · progressive cut & kc / st. louis 1% earnings tax',
+    heroLead:
+      taxYear === 2027
+        ? 'Missouri retains its 4.70% top bracket in 2027 with wider $1,392 bracket steps, while Kansas City and St. Louis City levy a 1.00% earnings tax on gross wages.'
+        : 'Missouri tops out at 4.70% in 2026 ($1,313 bracket steps), while Kansas City and St. Louis City levy a 1.00% earnings tax on gross wages.',
+    editorialKicker: 'missouri payroll brief · indexed brackets & kc / st. louis 1% earnings tax',
     editorialHeading: 'Missouri Pay Stubs: Rapid Bracket Compression Plus Kansas City & St. Louis 1% Tax',
-    researchLead: `Missouri’s eight-bracket schedule looks progressive on paper, yet the top rate (${taxYear === 2027 ? '4.60% in 2027' : '4.70% in 2026, stepping to 4.60% in 2027'}) starts at just $9,191 of taxable income across every filing status. Fortunately, Missouri matches the full federal standard deduction ($16,100 Single / $32,200 MFJ in 2026; $16,600 / $33,200 in 2027), keeping effective state rates moderate.`,
+    researchLead:
+      taxYear === 2027
+        ? 'Missouri’s eight-bracket schedule stays at a 4.70% top rate in 2027 (the statutory revenue trigger did not fire), reaching 4.70% above $9,744 of taxable income with indexed $1,392 bracket steps across every filing status. Fortunately, Missouri matches the full federal standard deduction ($16,600 Single / $33,200 MFJ in 2027), keeping effective state rates moderate.'
+        : 'Missouri’s eight-bracket schedule tops out at 4.70% in 2026 above $9,191 of taxable income ($1,313 bracket steps across every filing status). Fortunately, Missouri matches the full federal standard deduction ($16,100 Single / $32,200 MFJ in 2026), keeping effective state rates moderate.',
     researchBody:
       'The decisive paycheck swing in Missouri is municipal: both Kansas City and St. Louis City charge a flat 1.00% Earnings Tax on gross wages earned by city residents OR by suburban/out-of-state commuters physically working inside city limits. Cross the border into St. Louis County (Clayton, Chesterfield) or Overland Park, KS, and that 1.00% city levy vanishes completely.',
     withholdingForm: 'Form MO W-4 (Missouri Employee’s Withholding Certificate)',
-    supplementalBonusNote: `Missouri sets a flat supplemental bonus withholding rate aligned with its top bracket (${taxYear === 2027 ? '4.60%' : '4.70%'}), plus 1.00% earnings tax if earned in Kansas City or St. Louis City.`,
+    supplementalBonusNote:
+      'Missouri sets a flat supplemental bonus withholding rate aligned with its 4.70% top bracket, plus 1.00% earnings tax if earned in Kansas City or St. Louis City.',
     spotlightTitle: 'St. Louis & Kansas City 1% Earnings Tax: Remote-Work Refund Rules',
     spotlightBody:
       'Non-residents working for a St. Louis City or Kansas City, MO employer who work remotely from St. Louis County, Illinois, or Kansas can claim an annual refund of the 1.00% earnings tax for days physically worked outside city limits (Form E-1R in St. Louis / Form RD-109 in Kansas City).',
@@ -1858,7 +1952,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
           'Keep an employer-signed log of work-from-home days outside KCMO or St. Louis City limits—non-residents can recover the 1% withheld on remote days.',
       },
     ],
-    benchmarkHeading: `Missouri Statewide Take-Home Pay (${taxYear} ${taxYear === 2027 ? '4.60%' : '4.70%'} Top Rate)`,
+    benchmarkHeading: `Missouri Statewide Take-Home Pay (${taxYear} 4.70% Top Rate)`,
     benchmarkCaption:
       'Shown outside KC and St. Louis City—toggle Kansas City (1.00%) or St. Louis (1.00%) in the calculator above to add city earnings tax.',
     referenceSalaries: [42000, 64000, 90000, 128000, 180000],
@@ -1873,7 +1967,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
       {
         question: 'How does Missouri’s top income tax rate change from 2026 to 2027?',
         answer:
-          'Missouri’s top marginal bracket is 4.70% in 2026 and steps down to 4.60% in 2027 (above $9,191 taxable income after the federal-matched standard deduction).',
+          'Per the Missouri DOR 2027 Withholding Tax Formula, the top marginal bracket stays at 4.70% in 2027 (the revenue trigger did not fire), while bracket widths expand from $1,313 to $1,392 per tier alongside the $16,600/$33,200 standard deduction.',
       },
       {
         question: 'Can suburban St. Louis or Kansas commuters get a refund of the 1% tax for WFH days?',
@@ -1888,10 +1982,10 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     ],
     seoTitle: 'Missouri Paycheck Calculator 2026–2027 · MO, KC & STL Tax',
     seoDescription:
-      'Estimate 2026–2027 Missouri salary and hourly take-home pay: 4.70%/4.60% MO tiers, Kansas City & St. Louis 1% earnings tax, Form MO W-4, and Pub 15-T.',
+      'Estimate 2026–2027 Missouri salary and hourly take-home pay: 4.70% MO top rate, Kansas City & St. Louis 1% earnings tax, Form MO W-4, and Pub 15-T.',
     alternateNames: ['Kansas City Paycheck Calculator', 'St. Louis Earnings Tax Estimator'],
     featureList: [
-      'Missouri 4.70% (2026) → 4.60% (2027) statutory brackets',
+      'Missouri 4.70% top bracket with 2027 $1,392 indexed steps',
       'Kansas City & St. Louis City 1.00% earnings tax selector',
       'Non-resident remote workday refund & Form MO W-4 rules',
     ],

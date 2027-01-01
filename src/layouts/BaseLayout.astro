@@ -43,6 +43,12 @@ const navLinkClass = (active: boolean) =>
       ? 'text-[#0B0D0E] underline decoration-[#C4F82A] decoration-2 underline-offset-8'
       : 'text-[#4D5154] hover:text-[#0B0D0E]'
   }`;
+
+const adsenseClient = String(
+  import.meta.env.PUBLIC_ADSENSE_CLIENT || import.meta.env.VITE_ADSENSE_CLIENT || ''
+).trim();
+const cfAnalyticsToken = String(import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN || '').trim();
+const gscVerification = String(import.meta.env.PUBLIC_GSC_VERIFICATION || '').trim();
 ---
 
 <!doctype html>
@@ -72,6 +78,23 @@ const navLinkClass = (active: boolean) =>
     <meta name="twitter:title" content={meta.title} />
     <meta name="twitter:description" content={meta.description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    {gscVerification && (
+      <meta name="google-site-verification" content={gscVerification} />
+    )}
+    {adsenseClient && (
+      <script
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
+        crossorigin="anonymous"
+      />
+    )}
+    {cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      />
+    )}
     {jsonLd && (
       <script type="application/ld+json" id="studio-jsonld" set:html={serializedJsonLd} />
     )}

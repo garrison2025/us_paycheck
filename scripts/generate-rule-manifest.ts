@@ -116,6 +116,9 @@ function main(): void {
       if (existing.verifiedAt !== verified.verifiedAt || existing.freshUntil !== verified.freshUntil) {
         throw new Error('public/rule-manifest.json freshness timestamps diverge from sources/verified-state.json.');
       }
+      if (JSON.stringify(existing.localFreshUntil ?? {}) !== JSON.stringify(verified.localFreshUntil ?? {})) {
+        throw new Error('public/rule-manifest.json localFreshUntil diverges from sources/verified-state.json.');
+      }
     }
     console.log(
       `[manifest:check] PASSED — release ${existing.releaseId} digests, buildStamp & verified-state match.`

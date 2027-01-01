@@ -92,11 +92,12 @@ function StateCalculatorInner({
 
   const activeLocal = getLocalOptionById(selectedLocalId, stateCode);
   const isPureZeroTax = state.taxType === 'none' && state.mandatoryPrograms.length === 0;
+  const benchmarkPayDate = taxYear === 2027 ? '2027-02-15' : '2026-07-15';
   const benchmarkScopeAccess = useRuleManifestScope({
     jurisdiction: stateCode,
     localId: selectedLocalId,
     taxYear,
-    payDate: `${taxYear}-07-15`,
+    payDate: benchmarkPayDate,
   });
 
   const referenceRows = useMemo(() => {
@@ -104,7 +105,7 @@ function StateCalculatorInner({
       const res = calculateAnnualTaxLiability(
         createDefaultPaycheckInput({
           taxYear,
-          payDate: `${taxYear}-07-15`,
+          payDate: benchmarkPayDate,
           stateCode,
           localId: selectedLocalId,
           filingStatus: tableStatus,
@@ -132,7 +133,7 @@ function StateCalculatorInner({
       const baseRes = calculateAnnualTaxLiability(
         createDefaultPaycheckInput({
           taxYear,
-          payDate: `${taxYear}-07-15`,
+          payDate: benchmarkPayDate,
           stateCode,
           localId: selectedLocalId,
           filingStatus: tableStatus,
@@ -149,7 +150,7 @@ function StateCalculatorInner({
       const otRes = calculateAnnualTaxLiability(
         createDefaultPaycheckInput({
           taxYear,
-          payDate: `${taxYear}-07-15`,
+          payDate: benchmarkPayDate,
           stateCode,
           localId: selectedLocalId,
           filingStatus: tableStatus,
@@ -215,7 +216,7 @@ function StateCalculatorInner({
           />
         </div>
 
-        {benchmarkScopeAccess.blocked ? (
+        {benchmarkScopeAccess.blocked && !benchmarkScopeAccess.loading ? (
           <>
           <p className="text-sm">Gross pay examples: {referenceSalaries.map(n => formatCurrencyWhole(n)).join(' · ')} per year or {referenceHourlyRates.map(n => `$${n}/hr`).join(' · ')}.</p>
           <RuleUnavailablePanel
@@ -258,7 +259,7 @@ function StateCalculatorInner({
                   </thead>
                   <tbody className="divide-y divide-[#ECECE6]">
                     {referenceRows.map((row) => (
-                      <tr key={row.salary} className="group hover:bg-[#F7F7F3] transition-colors">
+                      <tr key={row.salary} className="group hover:bg-[#F7F7F3] transition-colors h-[46px]">
                         <td className="py-3 font-mono font-semibold text-[#0B0D0E] tabular-nums">
                           <button
                             type="button"
@@ -272,36 +273,48 @@ function StateCalculatorInner({
                             </span>
                           </button>
                         </td>
-                        <td className="py-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums">
-                          <span className="px-1.5 py-0.5 rounded-[2px] bg-[#C4F82A]/35">
-                            {formatCurrency(row.biweeklyNet)}
-                          </span>
-                        </td>
-                        <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
-                          {formatCurrency(row.annualNet)}
-                        </td>
-                        {isPureZeroTax ? (
+                        {benchmarkScopeAccess.loading ? (
                           <>
-                            <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
-                              {formatCurrency(row.federalTax)}
-                            </td>
-                            <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
-                              {formatCurrency(row.ficaTax)}
-                            </td>
+                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">Verifying…</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
                           </>
                         ) : (
                           <>
-                            <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
-                              {formatCurrency(row.federalTax + row.ficaTax)}
+                            <td className="py-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums">
+                              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#C4F82A]/35">
+                                {formatCurrency(row.biweeklyNet)}
+                              </span>
                             </td>
-                            <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
-                              {formatCurrency(row.stateLocalAndMandatory)}
+                            <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
+                              {formatCurrency(row.annualNet)}
+                            </td>
+                            {isPureZeroTax ? (
+                              <>
+                                <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
+                                  {formatCurrency(row.federalTax)}
+                                </td>
+                                <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
+                                  {formatCurrency(row.ficaTax)}
+                                </td>
+                              </>
+                            ) : (
+                              <>
+                                <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
+                                  {formatCurrency(row.federalTax + row.ficaTax)}
+                                </td>
+                                <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
+                                  {formatCurrency(row.stateLocalAndMandatory)}
+                                </td>
+                              </>
+                            )}
+                            <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
+                              {formatPercent(row.effectiveRate)}
                             </td>
                           </>
                         )}
-                        <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
-                          {formatPercent(row.effectiveRate)}
-                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -332,7 +345,7 @@ function StateCalculatorInner({
                   </thead>
                   <tbody className="divide-y divide-[#ECECE6]">
                     {hourlyReferenceRows.map((row) => (
-                      <tr key={row.rate} className="group hover:bg-[#F7F7F3] transition-colors">
+                      <tr key={row.rate} className="group hover:bg-[#F7F7F3] transition-colors h-[46px]">
                         <td className="py-3 font-mono font-semibold text-[#0B0D0E] tabular-nums">
                           <button
                             type="button"
@@ -349,20 +362,31 @@ function StateCalculatorInner({
                         <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
                           {formatCurrencyWhole(row.annualGross)}
                         </td>
-                        <td className="py-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums">
-                          <span className="px-1.5 py-0.5 rounded-[2px] bg-[#C4F82A]/35">
-                            {formatCurrency(row.biweeklyNet40)}
-                          </span>
-                        </td>
-                        <td className="py-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums">
-                          {formatCurrency(row.biweeklyNet45Ot)}
-                        </td>
-                        <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
-                          {formatCurrency(row.annualNet40)}
-                        </td>
-                        <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
-                          {formatPercent(row.effectiveRate)}
-                        </td>
+                        {benchmarkScopeAccess.loading ? (
+                          <>
+                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">Verifying…</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
+                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
+                          </>
+                        ) : (
+                          <>
+                            <td className="py-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums">
+                              <span className="px-1.5 py-0.5 rounded-[2px] bg-[#C4F82A]/35">
+                                {formatCurrency(row.biweeklyNet40)}
+                              </span>
+                            </td>
+                            <td className="py-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums">
+                              {formatCurrency(row.biweeklyNet45Ot)}
+                            </td>
+                            <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
+                              {formatCurrency(row.annualNet40)}
+                            </td>
+                            <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
+                              {formatPercent(row.effectiveRate)}
+                            </td>
+                          </>
+                        )}
                       </tr>
                     ))}
                   </tbody>

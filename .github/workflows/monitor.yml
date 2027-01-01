@@ -36,6 +36,7 @@ jobs:
     outputs:
       needs_open: ${{ steps.run_patrol.outputs.needs_open }}
       needs_close: ${{ steps.run_patrol.outputs.needs_close }}
+      needs_renewal_review: ${{ steps.renew_rules.outputs.needs_renewal_review }}
       incident_key: ${{ steps.run_patrol.outputs.incident_key }}
       incident_title: ${{ steps.run_patrol.outputs.incident_title }}
       report_body: ${{ steps.run_patrol.outputs.report_body }}
@@ -119,7 +120,26 @@ jobs:
             exit "$EXIT_CODE"
           fi
 
+      - name: Commit refreshed patrol baseline hashes to main
+        if: github.ref == 'refs/heads/main' && inputs.dry_run != 'true' && inputs.update_baseline == 'true'
+        run: |
+          set -euo pipefail
+          if [ -f scripts/source-hashes.json ] && ! git diff --quiet -- scripts/source-hashes.json 2>/dev/null; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add scripts/source-hashes.json
+            git commit -m "Persist reviewed tax source patrol baseline hashes"
+            git push origin HEAD:main
+          elif [ -f scripts/source-hashes.json ] && [ -n "$(git status --porcelain scripts/source-hashes.json)" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add scripts/source-hashes.json
+            git commit -m "Persist reviewed tax source patrol baseline hashes"
+            git push origin HEAD:main
+          fi
+
       - name: Renew only approved, unchanged jurisdictions
+        id: renew_rules
         if: github.ref == 'refs/heads/main' && inputs.dry_run != 'true' && inputs.update_baseline != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -127,6 +147,7 @@ jobs:
           SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://us-paycheck-2qj.pages.dev' }}
         run: |
           set -euo pipefail
+          echo "needs_renewal_review=false" >> "$GITHUB_OUTPUT"
           if ! jq -e '.eligible | index("US") != null' maintenance-status.json >/dev/null; then
             echo "::warning::No approved federal match. Existing expiration dates retained."
             exit 0
@@ -140,13 +161,16 @@ jobs:
           npm run build
           npm run audit:gate
           npm run manifest:check
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add sources/verified-state.json public/rule-manifest.json src/lib/maintenance/buildStamp.ts
-          git commit -m "Renew reviewed payroll rule freshness after source patrol"
-          git push origin HEAD:main
-          if [ "$AUTO_PUBLISH" = true ]; then
+          if [ "$AUTO_PUBLISH" = "true" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add sources/verified-state.json public/rule-manifest.json src/lib/maintenance/buildStamp.ts
+            git commit -m "Renew reviewed payroll rule freshness after source patrol"
+            git push origin HEAD:main
             gh workflow run release.yml --ref main -f expected_sha="$(git rev-parse HEAD)" -f site_origin="$SITE_ORIGIN"
+          else
+            echo "needs_renewal_review=true" >> "$GITHUB_OUTPUT"
+            echo "[monitor] AUTO_PUBLISH is not 'true'; renewed manifest saved to workflow artifact only (no push to main)."
           fi
 
       - name: Upload patrol report and status ledger artifact
@@ -159,6 +183,9 @@ jobs:
             scripts/source-hashes.json
             maintenance-status.json
             patrol-report.md
+            sources/verified-state.json
+            public/rule-manifest.json
+            src/lib/maintenance/buildStamp.ts
 
   open-incident:
     needs: [patrol]
@@ -179,6 +206,16 @@ jobs:
       title: ${{ needs.patrol.outputs.incident_title }}
       body: 'Automated patrol verified all registered sources with zero unresolved drifts or errors.'
       action: close
+
+  notify-manual-renewal:
+    needs: patrol
+    if: needs.patrol.outputs.needs_renewal_review == 'true'
+    uses: ./.github/workflows/incidents.yml
+    with:
+      incident_key: 'PATROL:renewal-pending'
+      title: 'Renewed rule manifest ready for manual release'
+      body: 'AUTO_PUBLISH is disabled. All checks passed; download the renewed manifest files from the monitor workflow artifact to review and publish via release.yml.'
+      action: open
 
   renewal-failure:
     needs: patrol

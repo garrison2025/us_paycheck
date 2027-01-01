@@ -142,7 +142,7 @@ const adsenseSlotState = String(
           </h1>
         </div>
         <div class="lg:col-span-4">
-          <p class="text-[14px] text-[#4D5154] leading-relaxed">{state.status === 'verified' ? dossier.heroLead : `We are checking ${state.name} payroll rules for 2027. Use the gross wage examples below while net pay is paused. Prior-year references are for background only.`}</p>
+          <p class="text-[14px] text-[#4D5154] leading-relaxed">{state.status === 'verified' ? dossier.heroLead : `2027 ${state.name} withholding tables are pending official release. Switch the calculator to 2026 for verified take-home estimates or review ${state.name} gross pay benchmarks below.`}</p>
         </div>
       </div>
     </div>
@@ -266,6 +266,11 @@ const adsenseSlotState = String(
 
               {state.mandatoryPrograms.length > 0 && (
                 <div class={`pt-3 mt-2 border-t space-y-2.5 ${isDarkSpotlight ? 'border-white/15' : 'border-[#D4D4CC]'}`}>
+                  {state.status !== 'verified' && (
+                    <p class={`font-mono text-[10px] uppercase tracking-wider ${isDarkSpotlight ? 'text-[#C4F82A]' : 'text-[#54585A]'}`}>
+                      2026 Verified Reference (2027 Pending Official Release)
+                    </p>
+                  )}
                   {state.mandatoryPrograms.map((prog) => (
                     <div class="text-xs space-y-0.5">
                       <div class="flex items-baseline justify-between gap-2">
@@ -363,7 +368,9 @@ const adsenseSlotState = String(
               !hasReciprocityInfo && (
                 <div class="bg-white border border-[#D4D4CC] rounded-[4px] overflow-hidden">
                   <div class="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 font-mono text-[11px] text-[#54585A]">
-                    {taxYear} {state.code} single marginal brackets
+                    {state.status === 'verified'
+                      ? `${taxYear} ${state.code} single marginal brackets`
+                      : `2026 Verified Reference — ${state.code} single brackets (2027 Pending Official Release)`}
                   </div>
                   <div class="p-4">
                     <table class="w-full text-xs font-mono border-collapse">
@@ -560,6 +567,7 @@ const adsenseSlotState = String(
           data-ad-format="auto"
           data-full-width-responsive="true"
         />
+        <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
       </aside>
     )}
   </div>

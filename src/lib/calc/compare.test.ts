@@ -83,6 +83,11 @@ test('resolveInitialCompareOffers pre-populates Offer A from ?a=PA deep link and
   const invalidOffers = resolveInitialCompareOffers('?a=ZZ', 2026);
   assert.equal(invalidOffers[0].workState, 'TX');
   assert.equal(invalidOffers[1].workState, 'NY');
+
+  const pa2027Offers = resolveInitialCompareOffers('?a=PA', 2027);
+  assert.equal(pa2027Offers[0].workState, 'PA');
+  assert.equal(pa2027Offers[0].localId, 'PA_PHILA_RES');
+  assert.notEqual(pa2027Offers[1].workState, 'PA');
 });
 
 test('getStateFaqItems returns 4 clean, state-specific statutory Q&A items for all 51 jurisdictions (50 states + DC) across 2026 & 2027', () => {

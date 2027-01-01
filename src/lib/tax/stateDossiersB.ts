@@ -108,7 +108,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     heroLead: `Under LB 754, Nebraska’s top bracket drops from 4.55% in 2026 to 3.99% in 2027 (${taxYear === 2027 ? '3.99% active' : '4.55% active'})—paired with zero Omaha or Lincoln city wage taxes.`,
     editorialKicker: 'nebraska payroll brief · lb 754 rate cut & convenience sourcing rule',
     editorialHeading: 'Nebraska’s LB 754 Step-Down to 3.99% — Plus the Omaha–Council Bluffs Border Rule',
-    researchLead: `Nebraska is in the final stretch of its historic LB 754 income tax reduction: the top marginal bracket sits at 4.55% in 2026 and drops another 56 basis points to 3.99% effective January 1, 2027 (above $24,120 Single / $48,250 MFJ taxable income), alongside an $8,600 Single / $17,200 MFJ standard deduction and a $171 per-person exemption credit.`,
+    researchLead: `Nebraska is in the final stretch of its historic LB 754 income tax reduction: the top marginal bracket sits at 4.55% in 2026 and drops another 56 basis points to 3.99% effective January 1, 2027 (above $${taxYear === 2027 ? '25,570 Single / $51,150 MFJ' : '24,120 Single / $48,250 MFJ'} taxable income), alongside a $${taxYear === 2027 ? '9,100 Single / $18,200 MFJ' : '8,850 Single / $17,700 MFJ'} standard deduction and a $${taxYear === 2027 ? '181' : '176'} per-person exemption credit.`,
     researchBody:
       'While neither Omaha nor Lincoln imposes a municipal city income tax, Nebraska has one high-stakes rule that catches out-of-state remote workers off guard: Nebraska enforces a "Convenience of the Employer" sourcing statute. Remote employees assigned to an Omaha headquarters who work from home in Council Bluffs, IA (or anywhere else) by personal convenience can still see Nebraska non-resident tax withheld—and there is NO Nebraska–Iowa reciprocity treaty.',
     withholdingForm: 'Form W-4N (Nebraska Employee’s Withholding Allowance Certificate)',
@@ -144,7 +144,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         question: 'How much does Nebraska LB 754 cut paycheck taxes between 2026 and 2027?',
         answer:
-          'Under LB 754, Nebraska’s top bracket falls from 4.55% in 2026 to 3.99% in 2027 on taxable income above $24,120 Single ($48,250 MFJ), boosting annual take-home pay by roughly $370–$420 per $100,000 earned.',
+          'Under LB 754 and 2027 Circular EN, Nebraska’s top bracket falls from 4.55% in 2026 to 3.99% in 2027 on taxable income above $25,570 Single ($51,150 MFJ), boosting annual take-home pay by roughly $370–$420 per $100,000 earned.',
       },
       {
         question: 'Do Omaha or Lincoln charge a local municipal wage tax?',
@@ -168,7 +168,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     alternateNames: ['Omaha & Lincoln Paycheck Calculator', 'Nebraska LB 754 Tax Estimator'],
     featureList: [
       'Nebraska LB 754 4.55% (2026) → 3.99% (2027) top-bracket drop',
-      '$8,600/$17,200 standard deduction + $171 personal credit',
+      `$${taxYear === 2027 ? '9,100/$18,200' : '8,850/$17,700'} standard deduction + $${taxYear === 2027 ? '181' : '176'} personal credit`,
       'Omaha–Council Bluffs dual-state & Convenience Rule alerts',
     ],
   }),
@@ -329,13 +329,13 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     researchLead:
       'New Jersey’s Gross Income Tax Act operates independently of the federal Internal Revenue Code—creating two famous paycheck surprises. First, while traditional 401(k) deferrals ARE exempt from NJ state tax (N.J.S.A. 54A:6-21), New Jersey is the only state that taxes BOTH employee Section 125 cafeteria health/FSA premiums (for many non-statutory plans) AND employee HSA contributions! That is why NJ Box 16 state wages routinely exceed Federal Box 1 wages.',
     researchBody:
-      'Second, every NJ-situs employee pays mandatory NJ Family Leave Insurance (FLI, 0.33% up to $165,400 = $545.82 max) and NJ Temporary Disability Insurance (TDI, 0.23% up to $165,400 = $380.42 max), plus a small NJ SUI/WF/SWF unemployment line. High earners see a crisp mid-year take-home pay jump once YTD wages clear the NJ FLI/TDI ceiling. Meanwhile, PA commuters working in NJ file Form NJ-165 to pay $0 NJ income tax (while NY commuters in Manhattan file dual returns with a NJ resident credit).',
+      taxYear === 2027
+        ? 'Second, every NJ-situs employee pays mandatory NJ Family Leave Insurance (FLI, 0.24% up to $177,100 = $425.04 max), NJ Temporary Disability Insurance (TDI, 0.24% up to $177,100 = $425.04 max), and NJ UI/WF/SWF (0.425% up to $46,400 = $197.20 max). High earners see a crisp mid-year take-home pay jump once YTD wages clear the NJ FLI/TDI ceiling. Meanwhile, PA commuters working in NJ file Form NJ-165 to pay $0 NJ income tax (while NY commuters in Manhattan file dual returns with a NJ resident credit).'
+        : 'Second, every NJ-situs employee pays mandatory NJ Family Leave Insurance (FLI, 0.23% up to $171,100 = $393.53 max), NJ Temporary Disability Insurance (TDI, 0.19% up to $171,100 = $325.09 max), and NJ UI/WF/SWF (0.425% up to $44,800 = $190.40 max). High earners see a crisp mid-year take-home pay jump once YTD wages clear the NJ FLI/TDI ceiling. Meanwhile, PA commuters working in NJ file Form NJ-165 to pay $0 NJ income tax (while NY commuters in Manhattan file dual returns with a NJ resident credit).',
     withholdingForm: 'Form NJ-W4 (New Jersey Withholding) / Form NJ-165 (PA Commuter Exemption)',
-    supplementalBonusNote:
-      'New Jersey requires employers to withhold bonuses using either the aggregate method or NJ-W4 bracket tables—watch for NJ FLI/TDI deductions on early-year bonuses if under the $165,400 ceiling.',
+    supplementalBonusNote: `New Jersey requires employers to withhold bonuses using either the aggregate method or NJ-W4 bracket tables—watch for NJ FLI/TDI deductions on early-year bonuses if under the $${taxYear === 2027 ? '177,100' : '171,100'} ceiling.`,
     spotlightTitle: 'Mid-Year FLI/TDI Paycheck Jump & PA vs. NY Commuter Rules',
-    spotlightBody:
-      'Once your annual wages pass $165,400, NJ FLI ($545.82 max) and NJ TDI ($380.42 max) drop to $0 for the rest of the year. Note the opposite commuter rules at NJ’s two rivers: PA–NJ reciprocity (Form NJ-165 / REV-419) eliminates dual filing across the Delaware River, whereas crossing the Hudson into NYC has NO reciprocity and requires filing a NY non-resident return + NJ resident credit.',
+    spotlightBody: `Once your annual wages pass $${taxYear === 2027 ? '177,100' : '171,100'}, NJ FLI ($${taxYear === 2027 ? '425.04' : '393.53'} max) and NJ TDI ($${taxYear === 2027 ? '425.04' : '325.09'} max) drop to $0 for the rest of the year. Note the opposite commuter rules at NJ’s two rivers: PA–NJ reciprocity (Form NJ-165 / REV-419) eliminates dual filing across the Delaware River, whereas crossing the Hudson into NYC has NO reciprocity and requires filing a NY non-resident return + NJ resident credit.`,
     checkpoints: [
       {
         title: 'HSA & Section 125 Add-Back Into NJ Box 16 Wages',
@@ -344,8 +344,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       },
       {
         title: 'NJ FLI & TDI Cap Out Before Social Security',
-        detail:
-          `NJ FLI and TDI stop at $165,400 YTD—earlier than Social Security’s $${taxYear === 2027 ? '192,300' : '184,500'} cap—creating two distinct mid-year net-pay bumps for high earners.`,
+        detail: `NJ FLI and TDI stop at $${taxYear === 2027 ? '177,100' : '171,100'} YTD—earlier than Social Security’s $${taxYear === 2027 ? '192,300' : '184,500'} cap—creating two distinct mid-year net-pay bumps for high earners.`,
       },
       {
         title: 'Hudson River Commuters (NJ Resident / NYC Work)',
@@ -363,7 +362,9 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         question: 'Why do New Jersey paychecks jump mid-year after NJ FLI and TDI caps?',
         answer:
-          'NJ deducts 0.33% for Family Leave Insurance (max $545.82/yr) and 0.23% for Temporary Disability Insurance (max $380.42/yr) up to the $165,400 annual wage cap. Once your YTD pay crosses $165,400, both lines drop to $0 for the rest of the year.',
+          taxYear === 2027
+            ? 'In 2027, NJ deducts 0.24% for Family Leave Insurance (max $425.04/yr) and 0.24% for Temporary Disability Insurance (max $425.04/yr) up to $177,100, plus 0.425% UI/WF/SWF up to $46,400 ($197.20 max). Once YTD pay clears $177,100, FLI and TDI drop to $0.'
+            : 'In 2026, NJ deducts 0.23% for Family Leave Insurance (max $393.53/yr) and 0.19% for Temporary Disability Insurance (max $325.09/yr) up to $171,100, plus 0.425% UI/WF/SWF up to $44,800 ($190.40 max). Once YTD pay clears $171,100, FLI and TDI drop to $0.',
       },
       {
         question: 'Why are my NJ state taxable wages higher than my federal taxable wages on my pay stub?',
@@ -387,7 +388,9 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     alternateNames: ['New Jersey Pay Stub Calculator', 'NJ FLI & TDI Take-Home Estimator'],
     featureList: [
       'New Jersey 7 progressive brackets (1.40%–10.75%)',
-      'NJ FLI ($545.82) & NJ TDI ($380.42) annual cap tracking',
+      taxYear === 2027
+        ? 'NJ FLI ($425.04), TDI ($425.04) & UI/WF ($197.20) cap tracking'
+        : 'NJ FLI ($393.53), TDI ($325.09) & UI/WF ($190.40) cap tracking',
       'NJ HSA/Section 125 non-conformity & PA–NJ Form NJ-165',
     ],
   }),
@@ -469,11 +472,15 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     code: 'NY',
     layoutArchetype: 'metro_local_focus',
     heroLead:
-      'New York stacks 9 state brackets (4.00%–10.90%), NYC progressive resident tax (3.078%–3.876%) or Yonkers surcharges, capped NY PFL (0.388%), and 11.70% bonus withholding.',
+      taxYear === 2027
+        ? 'New York stacks 9 state brackets (3.80%–10.90% per NYS-50-T-NYS 1/27), NYC local tax (3.078%–3.876%) or Yonkers surcharges, NY PFL (0.452%), and 11.70% bonus withholding.'
+        : 'New York stacks 9 state brackets (4.00%–10.90%), NYC progressive resident tax (3.078%–3.876%) or Yonkers surcharges, capped NY PFL (0.388%), and 11.70% bonus withholding.',
     editorialKicker: 'new york payroll brief · ny state, nyc/yonkers local tax & form it-2104',
     editorialHeading: 'Inside an NYC & New York Pay Stub: Triple Tax Stacking, NY PFL & Convenience Rules',
     researchLead:
-      'A New York City pay stub is among the most complex in the United States. Five boroughs residents pay Federal Income Tax + FICA + New York State progressive brackets (4.00%–10.90%) + NYC Resident Local Tax (3.078%–3.876% above $50K Single) + mandatory NY Paid Family Leave (0.388% up to $91,374 = $354.53 max) + NY Statutory Disability (DBL, $0.60/week max). Combined marginal withholding easily crosses 40% for mid-to-senior Manhattan earners.',
+      taxYear === 2027
+        ? 'A New York City pay stub is among the most complex in the United States. Five boroughs residents pay Federal Income Tax + FICA + 2027 NY State brackets (lowered on the bottom five tiers to 3.80%–5.80%, topping at 10.90%) + NYC Resident Local Tax (3.078%–3.876% above $50K Single) + mandatory NY Paid Family Leave (0.452% up to $99,957 = $451.81 max) + NY Statutory Disability (DBL, $0.60/week max).'
+        : 'A New York City pay stub is among the most complex in the United States. Five boroughs residents pay Federal Income Tax + FICA + New York State progressive brackets (4.00%–10.90%) + NYC Resident Local Tax (3.078%–3.876% above $50K Single) + mandatory NY Paid Family Leave (0.388% up to $91,374 = $354.53 max) + NY Statutory Disability (DBL, $0.60/week max). Combined marginal withholding easily crosses 40% for mid-to-senior Manhattan earners.',
     researchBody:
       'Geography matters enormously right outside the five boroughs. Move north to Yonkers and NYC’s 3.876% disappears—replaced by a 16.75% Yonkers resident surcharge on your net NY State tax (while non-residents working inside Yonkers pay a 0.50% earnings tax). Move to Long Island, Westchester (outside Yonkers), Buffalo, or Albany, and local city tax drops to $0. Meanwhile, New York enforces the nation’s toughest "Convenience of the Employer" rule on out-of-state remote workers assigned to a NY office.',
     withholdingForm: 'Form IT-2104 (New York State, NYC & Yonkers Withholding Allowance Certificate)',
@@ -481,7 +488,9 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       'New York requires a steep 11.70% flat supplemental withholding rate on bonuses and RSU vests—PLUS 4.25% for NYC residents (15.95% combined state+city upfront)—routinely causing sizable spring tax refunds for workers earning under $1M.',
     spotlightTitle: 'NYC Resident (3.876%) vs. Yonkers (16.75% Surcharge) vs. Upstate ($0 Local)',
     spotlightBody:
-      'Only residents living inside the five boroughs (Manhattan, Brooklyn, Queens, Bronx, Staten Island) pay NYC local income tax—NJ, CT, and Long Island commuters working in Midtown pay $0 NYC local tax! Meanwhile, NY PFL caps early at $91,374 ($354.53/yr), giving NYC earners a small spring paycheck bump.',
+      taxYear === 2027
+        ? 'Only residents living inside the five boroughs (Manhattan, Brooklyn, Queens, Bronx, Staten Island) pay NYC local income tax—NJ, CT, and Long Island commuters working in Midtown pay $0 NYC local tax! Meanwhile, 2027 NY PFL caps at $99,957 ($451.81/yr), giving higher earners a spring paycheck bump.'
+        : 'Only residents living inside the five boroughs (Manhattan, Brooklyn, Queens, Bronx, Staten Island) pay NYC local income tax—NJ, CT, and Long Island commuters working in Midtown pay $0 NYC local tax! Meanwhile, NY PFL caps early at $91,374 ($354.53/yr), giving NYC earners a small spring paycheck bump.',
     checkpoints: [
       {
         title: '11.70% NY + 4.25% NYC Supplemental Bonus Over-Withholding',
@@ -519,7 +528,9 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         question: 'What is the maximum annual NY Paid Family Leave (NY PFL) deduction?',
         answer:
-          'NY PFL deducts 0.388% of gross wages up to the statewide average weekly wage cap ($91,374), capping annual employee deductions at $354.53/year—after which the NY PFL line drops to $0 for the remainder of the year.',
+          taxYear === 2027
+            ? 'In 2027, NY PFL deducts 0.452% of gross wages up to the statewide average weekly wage cap ($99,957), capping annual employee deductions at $451.81/year—after which NY PFL drops to $0 for the remainder of the year.'
+            : 'In 2026, NY PFL deducts 0.388% of gross wages up to the statewide average weekly wage cap ($91,374), capping annual employee deductions at $354.53/year—after which the NY PFL line drops to $0 for the remainder of the year.',
       },
       {
         question: 'Does New York conform to federal OBBBA overtime or tip deductions?',
@@ -532,9 +543,13 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       'New York paycheck calculator for 2026–2027 salary and hourly take-home pay: NY brackets, NYC & Yonkers local tax, NY PFL cap, 11.7% bonus, and Pub 15-T.',
     alternateNames: ['New York Paycheck Calculator', 'NYC & Yonkers Pay Stub Estimator'],
     featureList: [
-      'NY State 9 brackets (4.00%–10.90%) & Form IT-2104 baseline',
+      taxYear === 2027
+        ? 'NY State 9 brackets (3.80%–10.90%) & Form IT-2104 baseline'
+        : 'NY State 9 brackets (4.00%–10.90%) & Form IT-2104 baseline',
       'NYC resident (3.078%–3.876%) & Yonkers local tax toggle',
-      'NY PFL $354.53 cap & 11.70% + 4.25% bonus reconciliation',
+      taxYear === 2027
+        ? 'NY PFL $451.81 cap & 11.70% + 4.25% bonus reconciliation'
+        : 'NY PFL $354.53 cap & 11.70% + 4.25% bonus reconciliation',
     ],
   }),
 

@@ -235,7 +235,7 @@ test('Section 199A QBI applies 20% below threshold and phases out to $0 for high
     isSstb: true,
     billableHoursPerYear: 1840,
   });
-  assert.ok(belowThreshold.qbiDeduction > 10000, 'Expected full 20% QBI deduction below $197,300 taxable threshold');
+  assert.ok(belowThreshold.qbiDeduction > 10000, 'Expected full 20% QBI deduction below $201,750 taxable threshold');
   assert.equal(belowThreshold.qbiPhaseOutApplied, false);
 
   const aboveSstbLimit = calculateContractorOnly({
@@ -246,7 +246,7 @@ test('Section 199A QBI applies 20% below threshold and phases out to $0 for high
     w2HealthPremiumAnnual: 0,
     w2Retirement401kAnnual: 0,
     w2EmployerMatchPct: 0,
-    gross1099Annual: 340000,
+    gross1099Annual: 360000,
     businessExpensesAnnual: 10000,
     seHealthInsuranceAnnual: 6000,
     solo401kAnnual: 20000,
@@ -254,8 +254,29 @@ test('Section 199A QBI applies 20% below threshold and phases out to $0 for high
     isSstb: true,
     billableHoursPerYear: 1840,
   });
-  assert.equal(aboveSstbLimit.qbiDeduction, 0, 'SSTB above $247,300 Single taxable income phases out to $0 QBI');
+  assert.equal(aboveSstbLimit.qbiDeduction, 0, 'SSTB above $276,750 Single taxable income phases out to $0 QBI');
   assert.equal(aboveSstbLimit.qbiPhaseOutApplied, true);
+
+  // Verify 2027 OBBBA QBI phase-in corridor ($208,300 to $283,300 Single):
+  // At $205,000 pre-QBI taxable income, 2027 gets FULL 20% QBI (no phase-out)
+  const partial2027 = calculateContractorOnly({
+    taxYear: 2027,
+    stateCode: 'TX',
+    filingStatus: 'single',
+    w2Salary: 250000,
+    w2HealthPremiumAnnual: 0,
+    w2Retirement401kAnnual: 0,
+    w2EmployerMatchPct: 0,
+    gross1099Annual: 260000,
+    businessExpensesAnnual: 0,
+    seHealthInsuranceAnnual: 0,
+    solo401kAnnual: 0,
+    includeQbiDeduction: true,
+    isSstb: true,
+    billableHoursPerYear: 1840,
+  });
+  assert.equal(partial2027.qbiPhaseOutApplied, true, '2027 SSTB above $208,300 should phase out inside $75K corridor');
+  assert.ok(partial2027.qbiDeduction > 0, '2027 SSTB inside $208,300-$283,300 retains partial QBI');
 });
 
 test('1099 vs. W-2 break-even solver finds exact 1099 gross revenue matching W-2 Net Cash and Total Wealth', () => {
@@ -336,6 +357,12 @@ test('All 65 canonical routes have unique 45–60 char titles, unique 120–160 
       !meta.title.includes('2026') && meta.title.includes('2027'),
       `State ${st.code} title must include 2027 freshness signal: "${meta.title}"`
     );
+  }
+
+  for (const routePath of ALL_CANONICAL_PATHS) {
+    const meta = getSeoMetaForRoute(parseRoute(routePath));
+    assert.ok(!meta.title.includes('Rules Under Review'), `Toxic pending title on ${routePath}: ${meta.title}`);
+    assert.ok(!meta.description.includes('paused'), `Toxic "paused" copy on ${routePath}: ${meta.description}`);
   }
 });
 

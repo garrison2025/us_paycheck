@@ -22,10 +22,5 @@ export function getStateDossier(
   stateCode: StateCode,
   taxYear: SupportedTaxYear
 ): StateEditorialDossier {
-  const dossier = ALL_STATE_DOSSIERS[stateCode](taxYear);
-  if (taxYear !== 2027 || stateCode !== 'CA') return dossier;
-  // The CASDI rate also appears in example costs and the questions.
-  return JSON.parse(JSON.stringify(dossier)
-    .replaceAll('1.30%', '1.40%').replaceAll('$2,600/year', '$2,800/year')
-    .replaceAll('$6,500/year', '$7,000/year'));
+  return ALL_STATE_DOSSIERS[stateCode](taxYear);
 }

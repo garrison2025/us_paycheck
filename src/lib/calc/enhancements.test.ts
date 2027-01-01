@@ -1136,7 +1136,7 @@ test('OBBBA MAGI phase-out uses IRC § 224/225 Math.ceil ($100 per $1,000 or fra
 });
 
 test('1099 Contractor enforces § 199A W-2/UBIA limit above threshold and PA conformity/LST exemption', () => {
-  // Solo non-SSTB with $0 W-2 wages above $247,300 Single taxable income gets $0 QBI
+  // Solo non-SSTB with $0 W-2 wages above $276,750 Single taxable income gets $0 QBI
   const soloHigh = calculateContractorVsW2({
     taxYear: 2026,
     stateCode: 'TX',

@@ -275,7 +275,15 @@ export function ContractorPage({ onNavigate }: ContractorPageProps) {
               <button
                 key={preset.id}
                 type="button"
-                onClick={() => setInput((prev) => ({ ...prev, ...preset.patch }))}
+                onClick={() =>
+                  setInput((prev) => {
+                    const max401k = prev.taxYear === 2027 ? 25500 : 24500;
+                    const patch = { ...preset.patch };
+                    if (patch.solo401kAnnual === 24500) patch.solo401kAnnual = max401k;
+                    if (patch.w2Retirement401kAnnual === 24500) patch.w2Retirement401kAnnual = max401k;
+                    return { ...prev, ...patch };
+                  })
+                }
                 className="px-2.5 py-1 rounded-[2px] border border-[#D4D4CC] bg-[#FCFCFA] hover:border-[#0B0D0E] hover:bg-white font-mono text-[11px] text-[#0B0D0E] cursor-pointer transition-colors"
               >
                 {preset.label}
@@ -885,7 +893,7 @@ export function ContractorPage({ onNavigate }: ContractorPageProps) {
               Section 199A QBI Deduction &amp; Solo 401(k) Leverage
             </h3>
             <p>
-              Two provisions can tilt high-margin consulting back toward 1099: first, the <strong>Section 199A Qualified Business Income (QBI)</strong> deduction shelters up to 20% of qualified business profit from federal income tax (subject to SSTB phase-outs beginning at $197,300 Single / $394,600 MFJ in 2026 and $203,000 / $406,000 in 2027). Second, a <strong>Solo 401(k)</strong> lets sole proprietors contribute both the employee deferral ($24,500 in 2026; $25,500 in 2027) and an employer profit-sharing contribution of 20% of net self-employment earnings up to $72,000 (2026) / $75,000 (2027).
+              Two provisions can tilt high-margin consulting back toward 1099: first, the <strong>Section 199A Qualified Business Income (QBI)</strong> deduction shelters up to 20% of qualified business profit from federal income tax (with expanded OBBBA phase-in corridors of $75,000 Single / $150,000 MFJ starting at $201,750 Single / $403,500 MFJ in 2026 and $208,300 / $416,600 in 2027). Second, a <strong>Solo 401(k)</strong> lets sole proprietors contribute both the employee deferral ($24,500 in 2026; $25,500 in 2027) and an employer profit-sharing contribution of 20% of net self-employment earnings up to $72,000 (2026) / $75,000 (2027).
             </p>
             <h3 className="font-blueprint text-lg font-bold text-[#0B0D0E]">
               Quarterly Estimated Payments (Form 1040-ES Safe Harbor)

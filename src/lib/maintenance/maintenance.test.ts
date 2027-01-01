@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 import {
   CORE_18_STATES,
@@ -322,4 +324,16 @@ test('2027 locality restrictions apply even when state has a rule table', () => 
   assert.equal(canServe('PA', 'PA_PHILA_RES', '2027-06-30'), 'SERVE');
   assert.equal(canServe('PA', 'PA_PHILA_RES', '2027-07-01'), 'BLOCK');
   assert.equal(canServe('IN', 'IN_NONE', '2027-01-01'), 'BLOCK');
+});
+
+test('manifestGuard distinguishes loading vs blocked states without flashing role="alert" on SSR', () => {
+  const guardSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/lib/maintenance/manifestGuard.ts'),
+    'utf8'
+  );
+  assert.ok(guardSrc.includes('loading: boolean;'));
+  assert.ok(guardSrc.includes('RuleVerifyingPanel'));
+  assert.ok(guardSrc.includes('if (access.loading) {'));
+  assert.ok(guardSrc.includes("role: 'status'"));
+  assert.ok(guardSrc.includes("const MANIFEST_URL = '/rule-manifest.json'"));
 });

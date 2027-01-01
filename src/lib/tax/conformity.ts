@@ -73,7 +73,7 @@ export const STATE_CONFORMITY_RULES: Record<StateCode, StateConformityRule> = {
     traditional401kPreTaxConforms: true,
     section125PreTaxConforms: true,
     hsaPreTaxConforms: false,
-    conformitySummary: 'California fixed-date IRC conformity does NOT adopt federal OBBBA overtime/tips deductions or HSA deductions; CA SDI 1.30% applies to all wages.',
+    conformitySummary: 'California fixed-date IRC conformity does NOT adopt federal OBBBA overtime/tips deductions or HSA deductions; CA SDI (1.30% in 2026 / 1.40% in 2027, uncapped) applies to all wages.',
     statutoryNote: 'CA Rev. & Tax. Code § 17024.5.',
   },
   NY: {

@@ -11,20 +11,20 @@
   "pages": [
     {
       "route": "/1099-vs-w2-calculator/",
-      "title": "1099 vs. W-2 Tax Calculator (2026–2027) – SE Tax & QBI",
+      "title": "1099 vs. W-2 Tax Calculator (2027) – SE Tax & QBI",
       "h1_count": 1,
       "h1": [
-        "1099 vs. W-2 Tax & Take-Home Calculator (2026–2027)"
+        "1099 vs. W-2 Tax & Take-Home Calculator (2027)"
       ],
       "schema_count": 1,
-      "schema_sha256": "7ee0b1fe83b7b59c39d0ab2e6583bcf8e4f1c6fbd8741d655b481222251c5f0a",
+      "schema_sha256": "d38b7da5dc6a14a5057bae95a82f3003bbf82beec60aa00ad333508daee003a2",
       "canonical": [
         "https://uspaycheckstudio.com/1099-vs-w2-calculator/"
       ],
-      "in_site_links": 89,
+      "in_site_links": 201,
       "robots_meta": [],
       "description": [
-        "Compare 1099 independent contractor vs. W-2 employee take-home pay for 2026–2027 with 15.3% SE tax, 20% QBI, Solo 401(k), and break-even rate solver."
+        "Compare 1099 independent contractor vs. W-2 employee take-home pay for 2027 with 15.3% SE tax, 20% QBI, Solo 401(k), and break-even rate solver."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -40,12 +40,12 @@
       "schema_count": 0,
       "schema_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "canonical": [],
-      "in_site_links": 99,
+      "in_site_links": 211,
       "robots_meta": [
         "noindex, nofollow"
       ],
       "description": [
-        "The requested paycheck calculator URL could not be found. Browse our 2026–2027 US Paycheck Calculator, all 50 state + DC calculators, and specialized tools."
+        "The requested paycheck calculator URL could not be found. Browse our 2027 US Paycheck Calculator, all 50 state + DC calculators, and specialized tools."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -59,14 +59,14 @@
         "About Paycheck Studio"
       ],
       "schema_count": 1,
-      "schema_sha256": "24707feed518c05a75753bde02bb1a0de246d020b68bff83f3849eaa14043875",
+      "schema_sha256": "d8629e8f8141285ba91e19d1f96b46fce08d164058157a4380314da2c57d38a0",
       "canonical": [
         "https://uspaycheckstudio.com/about/"
       ],
-      "in_site_links": 91,
+      "in_site_links": 204,
       "robots_meta": [],
       "description": [
-        "Learn how US Paycheck Studio builds browser-local 2026 & 2027 payroll and annual tax models verified against official IRS, SSA, and state revenue tables."
+        "Learn how US Paycheck Studio builds browser-local 2027 payroll and annual tax models verified against official IRS, SSA, and state revenue tables."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -74,17 +74,17 @@
     },
     {
       "route": "/bonus-tax-calculator/",
-      "title": "Bonus Tax Calculator (2026–2027) – 22% Flat vs. Aggregate",
+      "title": "Bonus Tax Calculator (2027) – 22% Flat vs. Aggregate",
       "h1_count": 1,
       "h1": [
-        "Bonus Tax Calculator (2026) — 22% Flat vs. Aggregate"
+        "Bonus Tax Calculator (2027) — 22% Flat vs. Aggregate"
       ],
       "schema_count": 1,
       "schema_sha256": "187c83eeb66046daf87af7d5ae66c311f2daa37efae51e9bbfe403107077693c",
       "canonical": [
         "https://uspaycheckstudio.com/bonus-tax-calculator/"
       ],
-      "in_site_links": 91,
+      "in_site_links": 203,
       "robots_meta": [],
       "description": [
         "Compare IRS Pub 15 supplemental bonus withholding (22% flat, 37% over $1M, and Aggregate method) with precondition checks, YTD FICA caps, and refund impact."
@@ -101,14 +101,14 @@
         "Job Offer & Cross-State Relocation Salary Calculator"
       ],
       "schema_count": 1,
-      "schema_sha256": "ffc99e0597460581a00c9e0c749e45b072e28623c3e5453c9f604496c71da950",
+      "schema_sha256": "3e8bf46783c318d39a6128634aa0a641fbbf36e88b686f2bfabb49abc51d2ea3",
       "canonical": [
         "https://uspaycheckstudio.com/compare/"
       ],
-      "in_site_links": 93,
+      "in_site_links": 205,
       "robots_meta": [],
       "description": [
-        "Compare up to 3 job offers across all 50 US states & DC: take-home pay, bonus tax, 401(k)/457(b), employer match, reciprocity forms, and dual-state credits."
+        "Compare up to 3 job offers across supported US states: take-home pay, bonus tax, 401(k)/457(b), employer match, reciprocity forms, and dual-state credits."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -126,7 +126,7 @@
       "canonical": [
         "https://uspaycheckstudio.com/contact/"
       ],
-      "in_site_links": 92,
+      "in_site_links": 204,
       "robots_meta": [],
       "description": [
         "Submit official IRS, SSA, or state payroll tax table corrections, source citation updates, or technical feedback for US Paycheck Studio."
@@ -137,20 +137,20 @@
     },
     {
       "route": "/hourly-paycheck-calculator/",
-      "title": "Hourly Paycheck Calculator (2026–2027) – Wage & Overtime",
+      "title": "Hourly Paycheck Calculator (2027) – Wage & Overtime",
       "h1_count": 1,
       "h1": [
-        "Hourly Paycheck Calculator (2026–2027)"
+        "Hourly Paycheck Calculator (2027)"
       ],
       "schema_count": 1,
-      "schema_sha256": "1274fb6051fcbb53b548d57a24d7b29f7e6966f11a457552ff325b058deaa74b",
+      "schema_sha256": "0979929bc86f39a46ea6f99573a497865872fa4c2cef07d3bfc46dd68bae79d4",
       "canonical": [
         "https://uspaycheckstudio.com/hourly-paycheck-calculator/"
       ],
-      "in_site_links": 89,
+      "in_site_links": 201,
       "robots_meta": [],
       "description": [
-        "Calculate 2026 & 2027 US hourly take-home pay with 1.5x and 2.0x overtime, weekly or biweekly paychecks, FICA, and all 50 states + DC tax rules."
+        "Calculate 2027 US hourly take-home pay with 1.5x and 2.0x overtime, weekly or biweekly paychecks, FICA, and state rules where available."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -158,20 +158,20 @@
     },
     {
       "route": "/",
-      "title": "US Paycheck Calculator (2026–2027) – Salary & Hourly Net Pay",
+      "title": "US Paycheck Calculator (2027) – Salary & Hourly Net Pay",
       "h1_count": 1,
       "h1": [
         "US Paycheck Calculator, down to every tax bracket."
       ],
       "schema_count": 1,
-      "schema_sha256": "a4ee5e4623a0acf968b4f3c4937bfe8481252eae3f6c0c17b9e09dbc46ff92af",
+      "schema_sha256": "bd17869037f008d9e002c88c23762e72cb30df19d08d506a4255c9654eed7fd9",
       "canonical": [
         "https://uspaycheckstudio.com/"
       ],
-      "in_site_links": 145,
+      "in_site_links": 257,
       "robots_meta": [],
       "description": [
-        "Calculate 2026 & 2027 US take-home pay for salary and hourly wages with IRS Pub 15-T withholding, annual tax, pay stub checks, and all 50 states + DC tax rules."
+        "Calculate 2027 US take-home pay for salary and hourly wages with IRS Pub 15-T withholding, annual tax, pay stub checks, and state rules where available."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -179,20 +179,20 @@
     },
     {
       "route": "/methodology/",
-      "title": "2026 & 2027 Federal Tax Brackets & IRS Pub 15-T Methodology",
+      "title": "2027 Federal Tax Brackets & IRS Pub 15-T Methodology",
       "h1_count": 1,
       "h1": [
-        "Tax Methodology & 2026–2027 IRS Tables"
+        "Tax Methodology & 2027 IRS Tables"
       ],
       "schema_count": 1,
-      "schema_sha256": "823fe9f1e161b442a714335f05a0183a1488838fb4903fcf79b33df6c6aa6cd4",
+      "schema_sha256": "c1538c6886bbd148bdbfdf601eb6c184ea8b8cb2123f3dee463aafd182c6bcae",
       "canonical": [
         "https://uspaycheckstudio.com/methodology/"
       ],
-      "in_site_links": 153,
+      "in_site_links": 265,
       "robots_meta": [],
       "description": [
-        "Inspect 2026 & 2027 IRS Rev. Proc. 2025-32 & 2026-35 tax brackets, 401(k) limits, SSA wage bases, Pub 15-T rules, and our 50-state + DC reciprocity registry."
+        "Inspect 2027 IRS Rev. Proc. 2026-35 tax brackets, 401(k) limits, SSA wage bases, Pub 15-T rules, and our 50-state + DC reciprocity registry."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -200,20 +200,20 @@
     },
     {
       "route": "/net-to-gross-calculator/",
-      "title": "Net-to-Gross Paycheck Calculator (2026–2027) – Reverse Tax",
+      "title": "Net-to-Gross Paycheck Calculator (2027) – Reverse Tax",
       "h1_count": 1,
       "h1": [
-        "Net-to-Gross Paycheck & Salary Calculator (2026–2027)"
+        "Net-to-Gross Paycheck & Salary Calculator (2027)"
       ],
       "schema_count": 1,
-      "schema_sha256": "e2d1499a0a4a17461dc9e05d3441a5e372f1ebedbde0c9523d54a44d02cf58a9",
+      "schema_sha256": "9bcf3f8afbc110b7ecfd8c5abb32ead989149c8385a9a60855b57c5b04913ebf",
       "canonical": [
         "https://uspaycheckstudio.com/net-to-gross-calculator/"
       ],
-      "in_site_links": 87,
+      "in_site_links": 199,
       "robots_meta": [],
       "description": [
-        "Reverse-calculate the exact 2026 & 2027 gross salary needed for your target annual or biweekly net take-home pay across all 50 US states and DC."
+        "Reverse-calculate the exact 2027 gross salary needed for your target annual or biweekly net take-home pay for supported US jurisdictions."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -221,17 +221,17 @@
     },
     {
       "route": "/overtime-tax-calculator/",
-      "title": "Overtime Tax Calculator (2026–2027) – No Tax on Overtime",
+      "title": "Overtime Tax Calculator (2027) – No Tax on Overtime",
       "h1_count": 1,
       "h1": [
-        "Overtime Tax Calculator (2026) — No Tax on Overtime"
+        "Overtime Tax Calculator (2027) — No Tax on Overtime"
       ],
       "schema_count": 1,
       "schema_sha256": "697099eceb3a20477100a4eba728cd504b50d242b1496aee1ee3647221c1ffaa",
       "canonical": [
         "https://uspaycheckstudio.com/overtime-tax-calculator/"
       ],
-      "in_site_links": 91,
+      "in_site_links": 203,
       "robots_meta": [],
       "description": [
         "Calculate federal No Tax on Overtime savings under OBBBA & IRS Notice 2025-69 (W-2 Box 12 Code TT or 1.5x/2.0x pay), Schedule 1-A phase-out, and state rules."
@@ -242,20 +242,20 @@
     },
     {
       "route": "/pay-stub-calculator/",
-      "title": "Pay Stub Calculator & Verifier (2026–2027) – Check Net Pay",
+      "title": "Pay Stub Calculator & Verifier (2027) – Check Net Pay",
       "h1_count": 1,
       "h1": [
-        "Pay Stub Calculator & Withholding Verifier (2026–2027)"
+        "Pay Stub Calculator & Withholding Verifier (2027)"
       ],
       "schema_count": 1,
-      "schema_sha256": "2ebcd0b549bfa47f215aa37a668957e67fbff0015043213f423e34ce4858a897",
+      "schema_sha256": "66497c08bab848936df4daa2c585467e5af773809962c31aa6417db6ef6a2628",
       "canonical": [
         "https://uspaycheckstudio.com/pay-stub-calculator/"
       ],
-      "in_site_links": 87,
+      "in_site_links": 199,
       "robots_meta": [],
       "description": [
-        "Verify your actual 2026 & 2027 pay stub line by line, diagnose W-4, FICA, HSA, and state withholding variances, and print an itemized stub preview."
+        "Verify your actual 2027 pay stub line by line, diagnose W-4, FICA, HSA, and state withholding variances, and print an itemized stub preview."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -263,20 +263,20 @@
     },
     {
       "route": "/paycheck-calculator/alabama/",
-      "title": "Alabama Paycheck Calculator 2026–2027 · AL & Birmingham Tax",
+      "title": "Alabama Paycheck Calculator 2027 – AL Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Alabama Paycheck Calculator"
+        "Alabama Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "77826ae26118f6dba6d3654853cb111c375721c5976e980355a3141491c00292",
+      "schema_sha256": "f5abd250f295a197d5b6e11f1ed65c1cc14d3469502d56818d7385411091a993",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/alabama/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate Alabama salary and hourly take-home pay for 2026–2027: AL 2%–5% brackets, post-2025 overtime rules, Birmingham 1% occupational tax, and Pub 15-T."
+        "Alabama payroll: estimate verified 2026 salary and hourly take-home pay, check AL withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -284,20 +284,20 @@
     },
     {
       "route": "/paycheck-calculator/alaska/",
-      "title": "Alaska Paycheck Calculator 2026–2027 · 0% AK Net Pay Guide",
+      "title": "Alaska Paycheck Calculator 2027 · 0% AK Net Pay Guide",
       "h1_count": 1,
       "h1": [
-        "Alaska Paycheck Calculator"
+        "Alaska Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "e3e2c3ecf5b2dadd71dd08fb8715f4f8b38778ffd19f4d30ff3acc2baecdbc5a",
+      "schema_sha256": "a65258e7bab4fed10505e7872d151c73bb79747bef2e769b32a37b8670285511",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/alaska/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "See real 2026–2027 Alaska salary and hourly take-home pay with 0% AK income tax, federal Pub 15-T tables, rotational overtime math, and FICA wage caps."
+        "Alaska payroll: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and AK deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -305,20 +305,20 @@
     },
     {
       "route": "/paycheck-calculator/arizona/",
-      "title": "Arizona Paycheck Calculator 2026–2027 · 2.50% Flat AZ & A-4",
+      "title": "Arizona Paycheck Calculator 2027 · 2.50% Flat AZ & A-4",
       "h1_count": 1,
       "h1": [
-        "Arizona Paycheck Calculator"
+        "Arizona Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "a41c593eb4649d7e64276774ee07d1a5eba73c50c52bc7b0a9433ecf21b56cf4",
+      "schema_sha256": "8eb1e39647b1eb9bed53d09680e630db048b79208aa3a6960fa51cff40846898",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/arizona/"
       ],
-      "in_site_links": 101,
+      "in_site_links": 213,
       "robots_meta": [],
       "description": [
-        "Figure 2026–2027 Arizona salary and hourly take-home pay with AZ’s 2.50% flat tax, Form A-4 withholding elections, federal-aligned deductions, and Pub 15-T."
+        "Arizona Form A-4: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and AZ deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -326,20 +326,20 @@
     },
     {
       "route": "/paycheck-calculator/arkansas/",
-      "title": "Arkansas Paycheck Calculator 2026–2027 · 3.90% AR & AR4EC",
+      "title": "Arkansas Paycheck Calculator 2027 – AR Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Arkansas Paycheck Calculator"
+        "Arkansas Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "fde0302836ffc526cea103c69ed30b3cb237e8fe2c1a2218a30bec1a73379cab",
+      "schema_sha256": "512cdbf66f648182bde491671831c06ae10b83657aa5129c8e482b30fcfcbfc1",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/arkansas/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Break down 2026–2027 Arkansas salary and hourly take-home pay with AR’s 2.00%–3.90% brackets, Form AR4EC, zero local wage tax, and IRS Pub 15-T math."
+        "Arkansas payroll: estimate verified 2026 salary and hourly take-home pay, check AR withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -347,20 +347,20 @@
     },
     {
       "route": "/paycheck-calculator/california/",
-      "title": "California Paycheck Calculator 2026–2027 · CA SDI & FTB Tax",
+      "title": "California Paycheck Calculator 2027 · CA SDI & FTB Tax",
       "h1_count": 1,
       "h1": [
-        "California Paycheck Calculator"
+        "California Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "a4e8e1e4ddefb77841ed9068f3f0b30b8b12053eb6ecfea16c0e3c2f5f76e7a5",
+      "schema_sha256": "b8e591fe1375100fb8e34e6631916cfc60d3f16d62b311048b7fb7489fd9f20d",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/california/"
       ],
-      "in_site_links": 98,
+      "in_site_links": 210,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 California salary and hourly take-home pay: 1%–13.3% FTB brackets, uncapped 1.30% CA SDI, HSA add-backs, 10.23% bonus rules, and Pub 15-T."
+        "California CA SDI: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and CA deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -368,20 +368,20 @@
     },
     {
       "route": "/paycheck-calculator/colorado/",
-      "title": "Colorado Paycheck Calculator 2026–2027 · 4.4% CO & FAMLI",
+      "title": "Colorado Paycheck Calculator 2027 – 3.7%–8.4% & FAMLI",
       "h1_count": 1,
       "h1": [
-        "Colorado Paycheck Calculator"
+        "Colorado Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "abb85729ee1e4c82fcf6cd47555117a58b131a29da1d2225f59a847986847932",
+      "schema_sha256": "0333c7323af164432d1f15089447e2b94a1039491415967ef0c7cea5a2dd4b51",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/colorado/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Check 2026–2027 Colorado salary and hourly take-home pay with CO’s 4.40% flat tax, 0.44% CO FAMLI cap, rolling OBBBA conformity, and IRS Pub 15-T math."
+        "Colorado FAMLI: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and CO deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -389,20 +389,20 @@
     },
     {
       "route": "/paycheck-calculator/connecticut/",
-      "title": "Connecticut Paycheck Calculator 2026–2027 · CT Tax & CTPL",
+      "title": "Connecticut Paycheck Calculator 2027 – CT Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Connecticut Paycheck Calculator"
+        "Connecticut Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "a6d1b8fc054c4f8357a1e565849618d8bd755da5078f62304e4f1fcb05ec5080",
+      "schema_sha256": "e695f78fe4f4abb632242ec84b7309d40c566236968370ac595c9d4b8c71ee97",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/connecticut/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 Connecticut salary and hourly take-home pay with CT’s 2%–6.99% brackets, 0.50% CT Paid Leave cap, NY commuter math, and IRS Pub 15-T."
+        "Connecticut payroll: estimate verified 2026 salary and hourly take-home pay, check CT withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -410,20 +410,20 @@
     },
     {
       "route": "/paycheck-calculator/delaware/",
-      "title": "Delaware Paycheck Calculator 2026–2027 · DE PFML & City Tax",
+      "title": "Delaware Paycheck Calculator 2027 – DE Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Delaware Paycheck Calculator"
+        "Delaware Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "884de8ad1aef4bb1fa1cbbd50806de3c7f197065d858456549075287230976da",
+      "schema_sha256": "25b93fb9884386b3139ba0839acf5d839d191636482ba2b4a6088ead4be849cd",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/delaware/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Compute 2026–2027 Delaware salary and hourly take-home pay: DE 2.2%–6.6% tiers, 0.40% DE Paid Leave cap, Wilmington 1.25% wage tax, and IRS Pub 15-T."
+        "Delaware payroll: estimate verified 2026 salary and hourly take-home pay, check DE withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -431,20 +431,20 @@
     },
     {
       "route": "/paycheck-calculator/district-of-columbia/",
-      "title": "Washington DC Paycheck Calculator 2026–2027 · D-4A & Tiers",
+      "title": "Washington DC Paycheck Calculator 2027 – DC Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Washington DC Paycheck Calculator"
+        "Washington DC Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "afa024e63d9bf402855658fd93ce20994ecc15e1955749b0b965e6ccae599741",
+      "schema_sha256": "af45ddb7321ea0274e429529a7735bfcf56faef7bf5cc41f17e5cc01d9b582be",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/district-of-columbia/"
       ],
-      "in_site_links": 98,
+      "in_site_links": 210,
       "robots_meta": [],
       "description": [
-        "Model 2026–2027 Washington DC salary and hourly take-home pay with DC’s 4%–10.75% tiers, MD/VA Form D-4A commuter exemption, and IRS Pub 15-T tables."
+        "District of Columbia payroll: estimate verified 2026 salary and hourly take-home pay, check DC withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -452,20 +452,20 @@
     },
     {
       "route": "/paycheck-calculator/florida/",
-      "title": "Florida Paycheck Calculator 2026–2027 · 0% FL Take-Home Pay",
+      "title": "Florida Paycheck Calculator 2027 · 0% FL Take-Home Pay",
       "h1_count": 1,
       "h1": [
-        "Florida Paycheck Calculator"
+        "Florida Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "2ecbe1de667ef6c067a35d38d0632ac2a6d81379543dc2f86c5406859590d3e7",
+      "schema_sha256": "fcba98d45d33966a444863c8cffcc9b1fd4aee7f5952d8afaea7e527bc8d1c29",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/florida/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 Florida salary and hourly take-home pay with 0% FL income tax, IRS Pub 15-T federal brackets, FICA caps, tip rules, and 401(k) impact."
+        "Florida (0% FL wage tax): estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and FL deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -473,20 +473,20 @@
     },
     {
       "route": "/paycheck-calculator/georgia/",
-      "title": "Georgia Paycheck Calculator (2026–2027) · 4.99% GA Tax",
+      "title": "Georgia Paycheck Calculator (2027) · 4.99% GA Tax",
       "h1_count": 1,
       "h1": [
-        "Georgia Paycheck Calculator & Estimator (GA)"
+        "Georgia Paycheck Calculator & Estimator (GA) · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "4dec66cbf8d89bad1e0bd42afbe77c2cc2c99e7773ce51cb552be54d13f3306c",
+      "schema_sha256": "541cc34990f58baab3b6fd6c355f8d20cbceeaec17a9894b3d0658cb5f570794",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/georgia/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Paycheck estimator GA for 2026–2027 salary and hourly take-home pay: H.B. 463 4.99% flat tax, $15K/$30K deductions, Form G-4, OBBBA, and Pub 15-T."
+        "Paycheck Estimator GA: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and GA deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -494,20 +494,20 @@
     },
     {
       "route": "/paycheck-calculator/hawaii/",
-      "title": "Hawaii Paycheck Calculator 2026–2027 · Act 46 Tiers & HI TDI",
+      "title": "Hawaii Paycheck Calculator 2027 – HI Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Hawaii Paycheck Calculator"
+        "Hawaii Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "d75d36389c6ce2814fef25ecf3abd3fb71a946ce53e7d09d4d7e8e85743a9cbc",
+      "schema_sha256": "a0eb7f31b4442437f9f9d2b3dbc43c407e14884a40649399419a15bdc3ae9784",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/hawaii/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Project 2026–2027 Hawaii salary and hourly take-home pay: 12 Act 46 brackets (1.4%–11%), HI TDI weekly cap, Form HW-4 withholding, and IRS Pub 15-T."
+        "Hawaii payroll: estimate verified 2026 salary and hourly take-home pay, check HI withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -515,20 +515,20 @@
     },
     {
       "route": "/paycheck-calculator/idaho/",
-      "title": "Idaho Paycheck Calculator 2026–2027 · 5.30% Flat ID & HB 40",
+      "title": "Idaho Paycheck Calculator 2027 – ID Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Idaho Paycheck Calculator"
+        "Idaho Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "9386ba647e37acad13c81f8e4797a5074725b630b1f73ca1102debcbfbbb8224",
+      "schema_sha256": "2d3c9e33eb52504b2a35d6e894ce97ee940f642ca615f490737e9f77e4da1bc9",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/idaho/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Calculate 2026–2027 Idaho salary and hourly take-home pay: H.B. 40 5.30% flat tax, Form ID W-4, WA border commuter rules, OBBBA conformity, and Pub 15-T."
+        "Idaho payroll: estimate verified 2026 salary and hourly take-home pay, check ID withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -536,20 +536,20 @@
     },
     {
       "route": "/paycheck-calculator/illinois/",
-      "title": "Illinois Paycheck Calculator (2026–2027) · 4.95% Flat",
+      "title": "Illinois Paycheck Calculator (2027) · 4.95% Flat",
       "h1_count": 1,
       "h1": [
-        "Illinois Paycheck Calculator & Estimator"
+        "Illinois Paycheck Calculator & Estimator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "bb5eae0fef610dec514726526fee595e7ffc6632c0e59ab133f3931e6f0e3448",
+      "schema_sha256": "ed5bd8fed83c78a33e342b6af7649702736c5c923fb90ac68a92e4bea78ea10f",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/illinois/"
       ],
-      "in_site_links": 105,
+      "in_site_links": 217,
       "robots_meta": [],
       "description": [
-        "Paycheck estimator Illinois for 2026–2027 salary and hourly take-home pay: 4.95% flat rate, zero Chicago wage tax, IL-W-4, WI/IA/MI/KY reciprocity."
+        "Paycheck Estimator Illinois: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and IL deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -557,20 +557,20 @@
     },
     {
       "route": "/paycheck-calculator/indiana/",
-      "title": "Indiana Paycheck Calculator 2026–2027 · IN & County Taxes",
+      "title": "Indiana Paycheck Calculator 2027 · IN & County Taxes",
       "h1_count": 1,
       "h1": [
-        "Indiana Paycheck Calculator"
+        "Indiana Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "75493e66613726f44ebfee7a30b4a2a8799bbf2d0647e36f1c5f6ed8e1493d53",
+      "schema_sha256": "447ae1f772a68e4a6ab959a9b4dd1a1563da94e22b75823a97b96a6623352612",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/indiana/"
       ],
-      "in_site_links": 108,
+      "in_site_links": 220,
       "robots_meta": [],
       "description": [
-        "Project 2026–2027 Indiana salary and hourly take-home pay: 2.95%/2.90% flat IN tax, Marion/Hamilton/Lake county rates, WH-4 rules, and IRS Pub 15-T."
+        "Indiana county tax: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and IN deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -578,20 +578,20 @@
     },
     {
       "route": "/paycheck-calculator/iowa/",
-      "title": "Iowa Paycheck Calculator 2026–2027 · 3.80% Flat IA Tax",
+      "title": "Iowa Paycheck Calculator 2027 – IA Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Iowa Paycheck Calculator"
+        "Iowa Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "b3e8a227b7b715d3aa83661c71d6661266a14d3f2535046650264404ac759686",
+      "schema_sha256": "c097f941284e9b2464512ba931f11fb4e879507aad00add111db0aee3cac8e51",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/iowa/"
       ],
-      "in_site_links": 99,
+      "in_site_links": 211,
       "robots_meta": [],
       "description": [
-        "See 2026–2027 Iowa salary and hourly take-home pay: S.F. 2442 3.80% flat tax, Form 44-016 Illinois reciprocity, rolling OBBBA conformity, and Pub 15-T."
+        "Iowa payroll: estimate verified 2026 salary and hourly take-home pay, check IA withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -599,20 +599,20 @@
     },
     {
       "route": "/paycheck-calculator/kansas/",
-      "title": "Kansas Paycheck Calculator 2026–2027 · S.B. 1 KS Tax & K-4",
+      "title": "Kansas Paycheck Calculator 2027 – KS Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Kansas Paycheck Calculator"
+        "Kansas Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "8e7961721e5e275552d4babacde49b4ff30b8bf3ef317c75f542de30e1e45550",
+      "schema_sha256": "56ebf661c3f0fbd9d42752dab84d50685ab1f50c37afbf42508f645d265b024d",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/kansas/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 Kansas salary and hourly take-home pay: S.B. 1 5.20%–5.58% tiers, $9,160 exemption, KC border commuter rules, and IRS Pub 15-T."
+        "Kansas payroll: estimate verified 2026 salary and hourly take-home pay, check KS withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -620,20 +620,20 @@
     },
     {
       "route": "/paycheck-calculator/kentucky/",
-      "title": "Kentucky Paycheck Calculator 2026–2027 · 3.5% KY & City Tax",
+      "title": "Kentucky Paycheck Calculator 2027 – KY Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Kentucky Paycheck Calculator"
+        "Kentucky Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "78ebf540d764b6c60512b53ea81aa3b4cd43342d501b8c8c20416cb101810372",
+      "schema_sha256": "7f0948271d4b33b80e939c172f3f5c357e9e3f523d036a9021da2a4b2b25825c",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/kentucky/"
       ],
-      "in_site_links": 111,
+      "in_site_links": 223,
       "robots_meta": [],
       "description": [
-        "Break down 2026–2027 Kentucky salary and hourly take-home pay: 3.50% flat KY tax, Louisville & Lexington occupational fees, 7-state reciprocity, and Pub 15-T."
+        "Kentucky payroll: estimate verified 2026 salary and hourly take-home pay, check KY withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -641,20 +641,20 @@
     },
     {
       "route": "/paycheck-calculator/louisiana/",
-      "title": "Louisiana Paycheck Calculator 2026–2027 · 3.00% Flat LA Tax",
+      "title": "Louisiana Paycheck Calculator 2027 – LA Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Louisiana Paycheck Calculator"
+        "Louisiana Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "54567b59ce887ebf3974764dae41875f69627c08f8167d03dd546f5c420d9600",
+      "schema_sha256": "a91763193d53b67dc8766c65659073cd17636cc9c9e436f9d10acced86405abc",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/louisiana/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 Louisiana salary and hourly take-home pay: Act 11 3.00% flat tax, $12.5K/$25K deductions, Form L-4, zero parish wage tax, and Pub 15-T."
+        "Louisiana payroll: estimate verified 2026 salary and hourly take-home pay, check LA withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -662,20 +662,20 @@
     },
     {
       "route": "/paycheck-calculator/maine/",
-      "title": "Maine Paycheck Calculator 2026–2027 · ME 5.8%–7.15% & PFML",
+      "title": "Maine Paycheck Calculator 2027 – ME Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Maine Paycheck Calculator"
+        "Maine Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "8f385dbcabae03d4773390c0560de95d1c1d4cea5a58d9558a5de8e0a5f2f5a6",
+      "schema_sha256": "a97d3424c78b5dd917f8b3ec150ed207182a039f1db538cc5ae96ec405f3e0dc",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/maine/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Model 2026–2027 Maine salary and hourly take-home pay: 5.80%–7.15% ME brackets, 0.50% Maine PFML cap, Form W-4ME, NH commuter rules, and Pub 15-T."
+        "Maine payroll: estimate verified 2026 salary and hourly take-home pay, check ME withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -683,20 +683,20 @@
     },
     {
       "route": "/paycheck-calculator/maryland/",
-      "title": "Maryland Paycheck Calculator 2026–2027 · MD & County Taxes",
+      "title": "Maryland Paycheck Calculator 2027 · MD & County Taxes",
       "h1_count": 1,
       "h1": [
-        "Maryland Paycheck Calculator"
+        "Maryland Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "fe542d32158bc2fa8bd31f49e4f8adafc4f485f4869f4e8733d63c401b19126a",
+      "schema_sha256": "7ce30242a44fef2d2e4453498f63c17c1dd8b2787377b86e1e9f9eb6085abdaa",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/maryland/"
       ],
-      "in_site_links": 104,
+      "in_site_links": 216,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 Maryland salary and hourly take-home pay: MD 2%–5.75% tiers, mandatory county tax (2.25%–3.30%), Form MW507 reciprocity, and Pub 15-T."
+        "Maryland county rates: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and MD deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -704,20 +704,20 @@
     },
     {
       "route": "/paycheck-calculator/massachusetts/",
-      "title": "Massachusetts Paycheck Calculator 2026–2027 · MA PFML & 5%",
+      "title": "Massachusetts Paycheck Calculator 2027 · MA PFML & 5%",
       "h1_count": 1,
       "h1": [
-        "Massachusetts Paycheck Calculator"
+        "Massachusetts Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "54027558224721910678adc8ed7022d8890b8136f5afca98caf54e7e93597578",
+      "schema_sha256": "54fb87bcd693c21d96af726b8837ade92fbee133fdcf704b4255627939ec462a",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/massachusetts/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 Massachusetts salary and hourly take-home pay: 5% flat MA tax, 4% Fair Share surtax, 0.46% MA PFML cap, Form M-4, and Pub 15-T."
+        "Massachusetts MA PFML: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and MA deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -725,20 +725,20 @@
     },
     {
       "route": "/paycheck-calculator/michigan/",
-      "title": "Michigan Paycheck Calculator 2026–2027 · 4.25% MI & Detroit",
+      "title": "Michigan Paycheck Calculator 2027 · 4.25% MI & Detroit",
       "h1_count": 1,
       "h1": [
-        "Michigan Paycheck Calculator"
+        "Michigan Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "8d3517399a425172f5fbbb6f3f485402d9af03b9211e6ef8fadc611973c9d083",
+      "schema_sha256": "9a83070e66564e563250fedf6ed5bd84a4f6aab2f5abd129fa14fdf1287f80d9",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/michigan/"
       ],
-      "in_site_links": 109,
+      "in_site_links": 221,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 Michigan salary and hourly take-home pay: 4.25% flat MI tax, Detroit (2.40%/1.20%) & Grand Rapids city tax, MI-W4, and IRS Pub 15-T."
+        "Michigan payroll: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and MI deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -746,20 +746,20 @@
     },
     {
       "route": "/paycheck-calculator/minnesota/",
-      "title": "Minnesota Paycheck Calculator 2026–2027 · MN Tax & PFML",
+      "title": "Minnesota Paycheck Calculator 2027 – MN Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Minnesota Paycheck Calculator"
+        "Minnesota Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "9b445684fb97d6e3202f9c96b0e78898eb67bf8e6869caeac794dfc6f5b37ded",
+      "schema_sha256": "81c33592949ac8808f2cbb1eca058afd28f638ea0f57aee3b02e4987d650714f",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/minnesota/"
       ],
-      "in_site_links": 101,
+      "in_site_links": 213,
       "robots_meta": [],
       "description": [
-        "Check 2026–2027 Minnesota salary and hourly take-home pay: 5.35%–9.85% MN tiers, 0.44% MN Paid Leave cap, ND/MI Form MWR reciprocity, and Pub 15-T."
+        "Minnesota payroll: estimate verified 2026 salary and hourly take-home pay, check MN withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -767,20 +767,20 @@
     },
     {
       "route": "/paycheck-calculator/mississippi/",
-      "title": "Mississippi Paycheck Calculator 2026–2027 · 4% / 3.75% MS",
+      "title": "Mississippi Paycheck Calculator 2027 · 4% / 3.75% MS",
       "h1_count": 1,
       "h1": [
-        "Mississippi Paycheck Calculator"
+        "Mississippi Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "4507f99919a08b797c93392eb219cb3b3120f1eb0a4ff59068d8fa905738de0c",
+      "schema_sha256": "324a3910f1be6df86639735839703d1f807e2386e10954cf6b6967017eba7b11",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/mississippi/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Calculate 2026–2027 Mississippi salary and hourly take-home pay: 4.00%→3.75% flat MS rate, $10K zero bracket, Form 89-350, and IRS Pub 15-T tables."
+        "Mississippi payroll: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and MS deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -788,20 +788,20 @@
     },
     {
       "route": "/paycheck-calculator/missouri/",
-      "title": "Missouri Paycheck Calculator 2026–2027 · MO, KC & STL Tax",
+      "title": "Missouri Paycheck Calculator 2027 · MO, KC & STL Tax",
       "h1_count": 1,
       "h1": [
-        "Missouri Paycheck Calculator"
+        "Missouri Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "d249d4dca765f81e36a0152ba27b9022b0deb5e2ef48226376e3c7a4114a24cd",
+      "schema_sha256": "3249dba88876afeed2747411e8390de0d9dee053ef78bf257134b7efdb5f0ed8",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/missouri/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 Missouri salary and hourly take-home pay: 4.70%/4.60% MO tiers, Kansas City & St. Louis 1% earnings tax, Form MO W-4, and Pub 15-T."
+        "Missouri and Kansas City: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and MO deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -809,20 +809,20 @@
     },
     {
       "route": "/paycheck-calculator/montana/",
-      "title": "Montana Paycheck Calculator 2026–2027 · 4.7%/5.9% MT & MW-4",
+      "title": "Montana Paycheck Calculator 2027 – MT Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Montana Paycheck Calculator"
+        "Montana Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "285eace091d8e1eba4ae30be264890440ca26bf2de4ed2e244340daeff90a3f2",
+      "schema_sha256": "7ff24a0774e684a4c3751b15f14ceee5f4bf701f0def4fd3f0b43c1aa07c734f",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/montana/"
       ],
-      "in_site_links": 99,
+      "in_site_links": 211,
       "robots_meta": [],
       "description": [
-        "Model 2026–2027 Montana salary and hourly take-home pay: 4.70%–5.90% MT tiers, rolling FTI OBBBA conformity, ND Form MW-4 reciprocity, and Pub 15-T."
+        "Montana payroll: estimate verified 2026 salary and hourly take-home pay, check MT withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -830,20 +830,20 @@
     },
     {
       "route": "/paycheck-calculator/nebraska/",
-      "title": "Nebraska Paycheck Calculator 2026–2027 · LB 754 NE Tax Cuts",
+      "title": "Nebraska Paycheck Calculator 2027 · LB 754 NE Tax Cuts",
       "h1_count": 1,
       "h1": [
-        "Nebraska Paycheck Calculator"
+        "Nebraska Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "ab8c511ae7f053048571e66c28cf5761f165b4198a78ee246fadf0583c2b559a",
+      "schema_sha256": "6c9c3d64435adac5c2de9b3867bf5408c09ccff616a4846be2a4604fdd5193fb",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/nebraska/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Compare 2026–2027 Nebraska salary and hourly take-home pay: LB 754 top-rate drop (4.55%→3.99%), Form W-4N, Omaha border rules, and IRS Pub 15-T."
+        "Nebraska payroll: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and NE deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -851,20 +851,20 @@
     },
     {
       "route": "/paycheck-calculator/nevada/",
-      "title": "Nevada Paycheck Calculator 2026–2027 · 0% NV Tax & Las Vegas",
+      "title": "Nevada Paycheck Calculator 2027 · 0% NV Tax & Las Vegas",
       "h1_count": 1,
       "h1": [
-        "Nevada Paycheck Calculator"
+        "Nevada Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "f640ea32c808de7b16926adc0a878f2b7a7fe2a32fc452557c4f5a125e0a3062",
+      "schema_sha256": "4b023c9f5abe6aad0363657cbf2a9ffdd82ea6fea6676b7d15912fd26c302489",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/nevada/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Project 2026–2027 Nevada salary and hourly take-home pay with 0% NV income tax, zero local wage fees, IRS Pub 15-T tables, tip rules, and FICA caps."
+        "Nevada (0% NV wage tax): estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and NV deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -872,20 +872,20 @@
     },
     {
       "route": "/paycheck-calculator/new-hampshire/",
-      "title": "New Hampshire Paycheck Calculator 2026–2027 · 0% NH Net Pay",
+      "title": "New Hampshire Paycheck Calculator 2027 · 0% NH Net Pay",
       "h1_count": 1,
       "h1": [
-        "New Hampshire Paycheck Calculator"
+        "New Hampshire Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "964db80081c190effd1ac0fb9724f3c351090092d02b17a74921d2583ca72320",
+      "schema_sha256": "1f4f1b9595148f3993bc7a3603c2612e9c4f83530360d1d3d0722b88806d763e",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/new-hampshire/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 New Hampshire salary and hourly take-home pay with 0% NH wage tax, Boston hybrid commuter rules, IRS Pub 15-T tables, and FICA caps."
+        "New Hampshire payroll: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and NH deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -893,20 +893,20 @@
     },
     {
       "route": "/paycheck-calculator/new-jersey/",
-      "title": "NJ Paycheck Calculator (2026–2027) · NJ Pay Stub & FLI",
+      "title": "NJ Paycheck Calculator (2027) · NJ Pay Stub & FLI",
       "h1_count": 1,
       "h1": [
-        "NJ Paycheck & New Jersey Pay Stub Calculator"
+        "NJ Paycheck & New Jersey Pay Stub Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "fe33b0c36c7877bd80b56d26b5b725a3d148410d5c9b73f1f83458cc520445ae",
+      "schema_sha256": "4d757c40bfdf800907f7ffe988a637ab19decd1f713fe51bcfb854b7297fa361",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/new-jersey/"
       ],
-      "in_site_links": 99,
+      "in_site_links": 211,
       "robots_meta": [],
       "description": [
-        "New Jersey pay stub calculator for 2026–2027 salary and hourly take-home pay: NJ 1.4%–10.75% brackets, FLI/TDI caps, HSA add-backs, and Pub 15-T."
+        "New Jersey Pay Stub Calculator: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and NJ deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -914,20 +914,20 @@
     },
     {
       "route": "/paycheck-calculator/new-mexico/",
-      "title": "New Mexico Paycheck Calculator 2026–2027 · H.B. 252 NM Tiers",
+      "title": "New Mexico Paycheck Calculator 2027 – NM Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "New Mexico Paycheck Calculator"
+        "New Mexico Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "7f337de6cb1025dcdbe738efdb1a97096a10349f2a10875c3c446f0e1ffb2a58",
+      "schema_sha256": "e922bd80b336adef76d6676e9191d0ba3b5d6aa965e391d5c7ff77c6e238ce0b",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/new-mexico/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 New Mexico salary and hourly take-home pay: H.B. 252 1.5%–5.9% brackets, federal-matched deductions, El Paso border rules, and Pub 15-T."
+        "New Mexico payroll: estimate verified 2026 salary and hourly take-home pay, check NM withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -935,20 +935,20 @@
     },
     {
       "route": "/paycheck-calculator/new-york/",
-      "title": "NYC Paycheck Calculator & Pay Stub Calculator NY (2026–2027)",
+      "title": "NYC Paycheck Calculator & Pay Stub Calculator NY (2027)",
       "h1_count": 1,
       "h1": [
-        "NYC Paycheck & NY Pay Stub Calculator"
+        "NYC Paycheck & NY Pay Stub Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "a054a2cbe4defe99ed4dada77ba31b2c317a15c60c05ca1459ef9c0172726443",
+      "schema_sha256": "fba8c49fb6abcd8289ab2cdaae46dd2eaf8de8db00ed095ab5659a06673ba255",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/new-york/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "New York paycheck calculator for 2026–2027 salary and hourly take-home pay: NY brackets, NYC & Yonkers local tax, NY PFL cap, 11.7% bonus, and Pub 15-T."
+        "New York Paycheck Calculator: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and NY deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -956,20 +956,20 @@
     },
     {
       "route": "/paycheck-calculator/north-carolina/",
-      "title": "NC Paycheck Calculator 2026–2027 · 3.99% North Carolina",
+      "title": "NC Paycheck Calculator 2027 · 3.49% North Carolina",
       "h1_count": 1,
       "h1": [
-        "NC Paycheck Calculator (North Carolina)"
+        "NC Paycheck Calculator (North Carolina) · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "7c23d2961a6452b97ea013a1b272f6557705874471eacee1ba2c151aa379fd88",
+      "schema_sha256": "a30c668f756cec978f18cb50cd9690508c13eedef5b6152780aa419dd805ed9e",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/north-carolina/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 North Carolina salary and hourly take-home pay: NC 3.99% flat tax cut, $12.75K/$25.5K deductions, Form NC-4, and IRS Pub 15-T math."
+        "North Carolina withholding: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and NC deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -977,20 +977,20 @@
     },
     {
       "route": "/paycheck-calculator/north-dakota/",
-      "title": "North Dakota Paycheck Calculator 2026–2027 · 0%–2.5% ND Tax",
+      "title": "North Dakota Paycheck Calculator 2027 – ND Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "North Dakota Paycheck Calculator"
+        "North Dakota Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "47c86ee8b2624b5db372665d4b239c007742f3f6145ded50c1130a7be7b63709",
+      "schema_sha256": "e867c04c7998731dc4bd8749ac5644a9fafd14b1d447761796cd69f895652e19",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/north-dakota/"
       ],
-      "in_site_links": 101,
+      "in_site_links": 213,
       "robots_meta": [],
       "description": [
-        "See 2026–2027 North Dakota salary and hourly take-home pay: ND’s $48,475 0% bracket, 1.95%/2.50% tiers, MN/MT reciprocity, OBBBA conformity, and Pub 15-T."
+        "North Dakota payroll: estimate verified 2026 salary and hourly take-home pay, check ND withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -998,20 +998,20 @@
     },
     {
       "route": "/paycheck-calculator/ohio/",
-      "title": "Ohio Paycheck Calculator 2026–2027 · 2.75% OH & City Taxes",
+      "title": "Ohio Paycheck Calculator 2027 – OH Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Ohio Paycheck Calculator"
+        "Ohio Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "0d408394f6f5eba54d7409c9c619bbb0ca305d6d6401d0b8fca55506ff3bd3be",
+      "schema_sha256": "0f2ab9a9052859cab09f4af53290e5d9aec7290d0d40139d111e6cb74f6a8d50",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/ohio/"
       ],
-      "in_site_links": 107,
+      "in_site_links": 219,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 Ohio salary and hourly take-home pay: H.B. 96 2.75% state tax over $26K, Columbus/Cleveland/Cincinnati city tax, IT-4NR, and Pub 15-T."
+        "Ohio payroll: estimate verified 2026 salary and hourly take-home pay, check OH withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1019,20 +1019,20 @@
     },
     {
       "route": "/paycheck-calculator/oklahoma/",
-      "title": "Oklahoma Paycheck Calculator 2026–2027 · H.B. 2764 4.50% OK",
+      "title": "Oklahoma Paycheck Calculator 2027 – OK Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Oklahoma Paycheck Calculator"
+        "Oklahoma Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "e423f3a9b7a80a3e6a559609bf318477816e96f489e9ff745f342e94e17995dd",
+      "schema_sha256": "b40305b22047980bc48a65f5f33bee93dd1a3e23a9bbe91a146d4c5167f192cd",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/oklahoma/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Compute 2026–2027 Oklahoma salary and hourly take-home pay: H.B. 2764 0.25%–4.50% brackets, Form OK-W-4, zero city wage tax, and IRS Pub 15-T math."
+        "Oklahoma payroll: estimate verified 2026 salary and hourly take-home pay, check OK withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1040,20 +1040,20 @@
     },
     {
       "route": "/paycheck-calculator/oregon/",
-      "title": "Oregon Paycheck Calculator 2026–2027 · OR, PLO & Portland",
+      "title": "Oregon Paycheck Calculator 2027 – OR Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Oregon Paycheck Calculator"
+        "Oregon Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "c3579a7841749cfbc9cce584125c0b61d51fef494bb1c022a631c7cfe3046964",
+      "schema_sha256": "008dad79817e57c1d2649e3ac5b2670e7c7c62cacb7652f78a9b441f22679ae2",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/oregon/"
       ],
-      "in_site_links": 98,
+      "in_site_links": 210,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 Oregon salary and hourly take-home pay: 4.75%–9.90% OR tiers, 0.60% Paid Leave OR, 0.10% Transit Tax, Portland SHS/PFA, and Pub 15-T."
+        "Oregon payroll: estimate verified 2026 salary and hourly take-home pay, check OR withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1061,20 +1061,20 @@
     },
     {
       "route": "/paycheck-calculator/pennsylvania/",
-      "title": "PA Paycheck Calculator (2026–2027) · Philadelphia & EIT",
+      "title": "PA Paycheck Calculator (2027) · Philadelphia & EIT",
       "h1_count": 1,
       "h1": [
-        "PA Paycheck Calculator (Pennsylvania & Philadelphia)"
+        "PA Paycheck Calculator (Pennsylvania & Philadelphia) · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "3d66b3f5e92f813313186263eada7015f40ffdc1109e259259a53d39dfb142e8",
+      "schema_sha256": "4bf7f0e36cccc3920c4ae7be76b2eefc52ee3bc9b94b4eef8dd7f44d90fc16af",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/pennsylvania/"
       ],
-      "in_site_links": 109,
+      "in_site_links": 221,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 PA salary and hourly take-home pay: 3.07% Pennsylvania flat tax, 401(k) add-back, July 1 Philadelphia Wage Tax, EIT/LST, and Pub 15-T."
+        "Philadelphia wage tax: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and PA deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1082,20 +1082,20 @@
     },
     {
       "route": "/paycheck-calculator/rhode-island/",
-      "title": "Rhode Island Paycheck Calculator 2026–2027 · RI & 1.3% TDI",
+      "title": "Rhode Island Paycheck Calculator 2027 – RI Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Rhode Island Paycheck Calculator"
+        "Rhode Island Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "8af32b702bd9753764200e35cd6f369d953469f03e6185160a493827b9651e46",
+      "schema_sha256": "bd7e1d175ef0cce350061029d8fc9e64a38169ac24c7a50c7adca1ab563de6a3",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/rhode-island/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Model 2026–2027 Rhode Island salary and hourly take-home pay: RI 3.75%–5.99% tiers, 1.30% RI TDI/TCI cap, Form RI W-4, and IRS Pub 15-T math."
+        "Rhode Island payroll: estimate verified 2026 salary and hourly take-home pay, check RI withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1103,20 +1103,20 @@
     },
     {
       "route": "/paycheck-calculator/south-carolina/",
-      "title": "South Carolina Paycheck Calculator 2026–2027 · 0%–6% SC Tax",
+      "title": "South Carolina Paycheck Calculator 2027 – SC Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "South Carolina Paycheck Calculator"
+        "South Carolina Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "562be4403012e8ee3da2669047efa1db4e3eec2aa56ce200b892be4a4f29aa99",
+      "schema_sha256": "f65d793c32643932783c9cc27248c5ca8fffc22edb2039d410ad6b109aadd8d3",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/south-carolina/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Calculate 2026–2027 South Carolina salary and hourly take-home pay: SC 0%–6.00% tiers, FTI OBBBA conformity, Form SC W-4, and IRS Pub 15-T tables."
+        "South Carolina payroll: estimate verified 2026 salary and hourly take-home pay, check SC withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1124,20 +1124,20 @@
     },
     {
       "route": "/paycheck-calculator/south-dakota/",
-      "title": "South Dakota Paycheck Calculator 2026–2027 · 0% SD Net Pay",
+      "title": "South Dakota Paycheck Calculator 2027 · 0% SD Net Pay",
       "h1_count": 1,
       "h1": [
-        "South Dakota Paycheck Calculator"
+        "South Dakota Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "0b8a4ce993ba751bbf5c9c480ae3030f2ca54dd1e49b9b946b26a107aff3393a",
+      "schema_sha256": "2f4d174112abcd99af939ac32f726779ffbe4e185e78307e584fcc6a3c70df38",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/south-dakota/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 South Dakota salary and hourly take-home pay: 0% SD state & city tax, IRS Pub 15-T withholding, FICA caps, and 401(k)/HSA math."
+        "South Dakota payroll: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and SD deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1145,20 +1145,20 @@
     },
     {
       "route": "/paycheck-calculator/tennessee/",
-      "title": "Tennessee Paycheck Calculator 2026–2027 · 0% TN & Nashville",
+      "title": "Tennessee Paycheck Calculator 2027 · 0% TN & Nashville",
       "h1_count": 1,
       "h1": [
-        "Tennessee Paycheck Calculator"
+        "Tennessee Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "1b528f5c1cd0b803a01b45a5446b9d0e6b05f4a314e475fc2b2dbd8619200f1e",
+      "schema_sha256": "5e88e5bd10556f62d22e581ec9e1bcf5a427faff9cd7eff93f8162be68da6af1",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/tennessee/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Check 2026–2027 Tennessee salary and hourly take-home pay: 0% TN state & city wage tax, IRS Pub 15-T tables, FICA caps, and Nashville/border tax math."
+        "Tennessee payroll: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and TN deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1166,20 +1166,20 @@
     },
     {
       "route": "/paycheck-calculator/texas/",
-      "title": "Texas Paycheck Calculator 2026–2027 · 0% TX Salary & Hourly",
+      "title": "Texas Paycheck Calculator 2027 · 0% TX Salary & Hourly",
       "h1_count": 1,
       "h1": [
-        "Texas Paycheck Calculator"
+        "Texas Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "0dabdcc2ec2e611b8cb7b47172e7545dc8822b5ed4a0c72e03a8c09d8e7e79c4",
+      "schema_sha256": "c788ffcf937f30e046a41e7bb3e4f9601ffbab8d750aaf016bd982f90ff14fa9",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/texas/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 Texas salary and hourly take-home pay: 0% TX income tax, IRS Pub 15-T federal brackets, FICA caps, 401(k)/HSA math, and bonus gaps."
+        "Texas (0% TX wage tax): estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and TX deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1187,20 +1187,20 @@
     },
     {
       "route": "/paycheck-calculator/utah/",
-      "title": "Utah Paycheck Calculator 2026–2027 · 4.50% Flat UT & Credit",
+      "title": "Utah Paycheck Calculator 2027 – UT Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Utah Paycheck Calculator"
+        "Utah Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "0b0692f9914db483ff07aa69ef209d5be82527566d5b52029b5a5684c95625b1",
+      "schema_sha256": "091ae37ae0413d9d5155fdad8681e76bcc7e24c74b111871e26947067616a6e6",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/utah/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 Utah salary and hourly take-home pay: UT 4.50% flat rate, 6% Taxpayer Tax Credit, zero city wage tax, and IRS Pub 15-T tables."
+        "Utah payroll: estimate verified 2026 salary and hourly take-home pay, check UT withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1208,20 +1208,20 @@
     },
     {
       "route": "/paycheck-calculator/vermont/",
-      "title": "Vermont Paycheck Calculator 2026–2027 · 3.35%–8.75% VT Tax",
+      "title": "Vermont Paycheck Calculator 2027 – VT Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Vermont Paycheck Calculator"
+        "Vermont Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "aefc365a25980d0e59a97629699e1fcf22f89afe81fa70f31cd982387619814d",
+      "schema_sha256": "149f2428d0398a40ddd5cc9e62a9527ec8803b935a291c0817c7d569b650e5e2",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/vermont/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 Vermont salary and hourly take-home pay: VT 3.35%–8.75% brackets, $7.4K deduction, Form W-4VT, NH border rules, and IRS Pub 15-T."
+        "Vermont payroll: estimate verified 2026 salary and hourly take-home pay, check VT withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1229,20 +1229,20 @@
     },
     {
       "route": "/paycheck-calculator/virginia/",
-      "title": "Virginia Paycheck Calculator 2026–2027 · 2%–5.75% VA & NoVA",
+      "title": "Virginia Paycheck Calculator 2027 · 2%–5.75% VA & NoVA",
       "h1_count": 1,
       "h1": [
-        "Virginia Paycheck Calculator"
+        "Virginia Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "b888a5947d184f8ffab8f88fb005ecdda9655f2969863ad3be7d261ba0a26beb",
+      "schema_sha256": "a31d1caa72eb8f551988a7f13499c17a2a7dee20a4d03e129f320bd0cc8dd615",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/virginia/"
       ],
-      "in_site_links": 107,
+      "in_site_links": 219,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 Virginia salary and hourly take-home pay: VA 2%–5.75% brackets, $8.5K/$17K deductions, DC/MD reciprocity (VA-4), and IRS Pub 15-T."
+        "Virginia 2%–5.75% brackets: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and VA deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1250,20 +1250,20 @@
     },
     {
       "route": "/paycheck-calculator/washington/",
-      "title": "Washington Paycheck Calculator 2026–2027 · WA PFML & Cares",
+      "title": "Washington Paycheck Calculator 2027 · WA PFML & Cares",
       "h1_count": 1,
       "h1": [
-        "Washington Paycheck Calculator"
+        "Washington Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "9db03e91a9991573d7ac36e70b468438105ea46a851381171493ea373a2ec2ec",
+      "schema_sha256": "bd8ae9ce2398b509edc355f40ef6b39f3512e601caa5080642e63a9197f5e6e7",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/washington/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Audit 2026–2027 Washington salary and hourly take-home pay: 0% WA income tax, uncapped 0.58% WA Cares, WA PFML employee share, RSUs, and IRS Pub 15-T."
+        "Washington WA PFML: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and WA deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1271,20 +1271,20 @@
     },
     {
       "route": "/paycheck-calculator/west-virginia/",
-      "title": "West Virginia Paycheck Calculator 2026–2027 · 2.22%–4.82% WV",
+      "title": "West Virginia Paycheck Calculator 2027 – WV Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "West Virginia Paycheck Calculator"
+        "West Virginia Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "0ddc95bb572fe3e643c734287433aa04485a551b334d3b959dce79fed314905d",
+      "schema_sha256": "beee86d6c78b179959f3fdebd3ac6fe48cf3a1b48974888ddb80b2792710d1d7",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/west-virginia/"
       ],
-      "in_site_links": 107,
+      "in_site_links": 219,
       "robots_meta": [],
       "description": [
-        "Estimate 2026–2027 West Virginia salary and hourly take-home pay: reduced 2.22%–4.82% WV brackets, 5-state reciprocity (WV/IT-104), and IRS Pub 15-T."
+        "West Virginia payroll: estimate verified 2026 salary and hourly take-home pay, check WV withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1292,20 +1292,20 @@
     },
     {
       "route": "/paycheck-calculator/wisconsin/",
-      "title": "Wisconsin Paycheck Calculator 2026–2027 · 3.5%–7.65% WI Tax",
+      "title": "Wisconsin Paycheck Calculator 2027 – WI Payroll Guide",
       "h1_count": 1,
       "h1": [
-        "Wisconsin Paycheck Calculator"
+        "Wisconsin Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "1736f92dd888aceb9879ee701c45d038462bf5c230d05964913938f4e2d5a779",
+      "schema_sha256": "cea31dcd6d70b93efe42ed0b05c26671c1e6ed82b275c203eb08b6b5454d705e",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/wisconsin/"
       ],
-      "in_site_links": 105,
+      "in_site_links": 217,
       "robots_meta": [],
       "description": [
-        "Calculate 2026–2027 Wisconsin salary and hourly take-home pay: WI 3.50%–7.65% tiers, IL/IN/KY/MI Form W-220 reciprocity, Form WT-4, and IRS Pub 15-T."
+        "Wisconsin payroll: estimate verified 2026 salary and hourly take-home pay, check WI withholding forms, and review 2027 gross pay benchmarks."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1313,20 +1313,20 @@
     },
     {
       "route": "/paycheck-calculator/wyoming/",
-      "title": "Wyoming Paycheck Calculator 2026–2027 · 0% WY Net Pay Guide",
+      "title": "Wyoming Paycheck Calculator 2027 · 0% WY Net Pay Guide",
       "h1_count": 1,
       "h1": [
-        "Wyoming Paycheck Calculator"
+        "Wyoming Paycheck Calculator · 2027"
       ],
       "schema_count": 1,
-      "schema_sha256": "35d6490a215b6cae11062b8aad48a6eb039b2e56faf4a67b870775ce0cab10c0",
+      "schema_sha256": "f5c077085a5c6e93fa6c45574dd6dab0bcb058a4c74c302f4e7dcc6c30d0dba7",
       "canonical": [
         "https://uspaycheckstudio.com/paycheck-calculator/wyoming/"
       ],
-      "in_site_links": 97,
+      "in_site_links": 209,
       "robots_meta": [],
       "description": [
-        "Project 2026–2027 Wyoming salary and hourly take-home pay: 0% WY state & local tax, IRS Pub 15-T withholding, FICA caps, and Front Range commuter math."
+        "Wyoming payroll: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and WY deductions by pay period."
       ],
       "html_lang": "en",
       "hreflang": [],
@@ -1344,7 +1344,7 @@
       "canonical": [
         "https://uspaycheckstudio.com/privacy/"
       ],
-      "in_site_links": 91,
+      "in_site_links": 204,
       "robots_meta": [],
       "description": [
         "All salary, tax, YTD, and deduction calculations execute strictly inside your browser with zero backend storage and zero financial telemetry."
@@ -1365,7 +1365,7 @@
       "canonical": [
         "https://uspaycheckstudio.com/terms/"
       ],
-      "in_site_links": 91,
+      "in_site_links": 203,
       "robots_meta": [],
       "description": [
         "Read the terms of use, educational estimate disclaimer, local-only processing policy, and verification-hold rules for US Paycheck Studio."
@@ -1376,17 +1376,17 @@
     },
     {
       "route": "/tip-tax-calculator/",
-      "title": "No Tax on Tips Calculator (2026–2027) – Tip Tax Deduction",
+      "title": "No Tax on Tips Calculator (2027) – Tip Tax Deduction",
       "h1_count": 1,
       "h1": [
-        "No Tax on Tips Calculator (2026) — OBBBA Tip Deduction"
+        "No Tax on Tips Calculator (2027) — OBBBA Tip Deduction"
       ],
       "schema_count": 1,
       "schema_sha256": "0b3af948e432cbcb94accc154b2dc16afd00c640ca9df51bfb7b157a8110d8e2",
       "canonical": [
         "https://uspaycheckstudio.com/tip-tax-calculator/"
       ],
-      "in_site_links": 91,
+      "in_site_links": 203,
       "robots_meta": [],
       "description": [
         "Estimate federal tax savings under the OBBBA No Tax on Tips deduction ($25K cap) with qualified occupation checks, voluntary tips rules, MAGI cap, and FICA."

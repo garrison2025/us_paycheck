@@ -266,7 +266,12 @@ test('Year-sensitive state dossiers dynamically reflect 2026 vs 2027 statutory s
   const mo26 = getStateDossier('MO', 2026);
   const mo27 = getStateDossier('MO', 2027);
   assert.match(mo26.researchLead, /4\.70%/);
-  assert.match(mo27.researchLead, /4\.60%/);
+  assert.match(mo27.researchLead, /4\.70%/);
+  assert.match(mo27.researchLead, /\$1,392/);
+
+  const co27 = getStateDossier('CO', 2027);
+  assert.match(co27.researchLead, /3\.70%/);
+  assert.match(co27.researchLead, /8\.40%/);
 
   const ne26 = getStateDossier('NE', 2026);
   const ne27 = getStateDossier('NE', 2027);

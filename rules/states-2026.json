@@ -112,10 +112,10 @@
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 570600,
-        "mfs": 570600,
-        "mfj": 1141200,
-        "hoh": 1141200
+        "single": 590000,
+        "mfs": 590000,
+        "mfj": 1180000,
+        "hoh": 1180000
       },
       "mandatoryPrograms": [
         {
@@ -673,10 +673,10 @@
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 860000,
-        "mfs": 860000,
-        "mfj": 1720000,
-        "hoh": 1265000
+        "single": 885000,
+        "mfs": 885000,
+        "mfj": 1770000,
+        "hoh": 1300000
       },
       "mandatoryPrograms": []
     },
@@ -745,17 +745,25 @@
       "mandatoryPrograms": [
         {
           "id": "NJ_FLI",
-          "totalRateDecimal": "0.0033",
-          "employeeRateDecimal": "0.0033",
-          "wageCapCents": 16540000,
+          "totalRateDecimal": "0.0023",
+          "employeeRateDecimal": "0.0023",
+          "wageCapCents": 17110000,
           "effectiveFrom": "2026-01-01",
           "effectiveToExclusive": "2027-01-01"
         },
         {
           "id": "NJ_TDI",
-          "totalRateDecimal": "0.0023",
-          "employeeRateDecimal": "0.0023",
-          "wageCapCents": 16540000,
+          "totalRateDecimal": "0.0019",
+          "employeeRateDecimal": "0.0019",
+          "wageCapCents": 17110000,
+          "effectiveFrom": "2026-01-01",
+          "effectiveToExclusive": "2027-01-01"
+        },
+        {
+          "id": "NJ_UI",
+          "totalRateDecimal": "0.00425",
+          "employeeRateDecimal": "0.00425",
+          "wageCapCents": 4480000,
           "effectiveFrom": "2026-01-01",
           "effectiveToExclusive": "2027-01-01"
         }

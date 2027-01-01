@@ -352,7 +352,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
                       isRelocating: true,
                       localId: 'CA_NONE',
                       section125Annual: 3000,
-                      contrib401k: 24500,
+                      contrib401k: taxYear === 2027 ? 25500 : 24500,
                       contrib457b: 0,
                     },
                     {
@@ -366,7 +366,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
                       isRelocating: true,
                       localId: 'WA_NONE',
                       section125Annual: 3000,
-                      contrib401k: 24500,
+                      contrib401k: taxYear === 2027 ? 25500 : 24500,
                       contrib457b: 0,
                     },
                   ]),
@@ -508,8 +508,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
         />
       )}
 
-      {/* Offer Configuration Cards */}
-      {!scopeAccess.blocked && (
+      {/* Offer Configuration Cards (always interactive so users can switch pending states or years) */}
       <section aria-labelledby="compare-offers-heading" className="space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h2 id="compare-offers-heading" className="font-blueprint text-xl font-bold text-[#0B0D0E]">
@@ -549,6 +548,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
             (item) => Math.abs(metricOf(item) - highestMetric) < 0.01
           ).length;
           const isTopOffer =
+            !scopeAccess.blocked &&
             highestMetric > 0 &&
             Math.abs(activeMetric - highestMetric) < 0.01 &&
             evaluated.length > 1;
@@ -1033,6 +1033,13 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
               </div>
 
               {/* Result Summary Footer */}
+              {scopeAccess.blocked ? (
+                <div className="p-4 border-t border-[#D4D4CC] bg-[#F7F7F3] text-xs font-mono text-[#54585A]">
+                  {scopeAccess.loading
+                    ? 'Verifying 2027 tax rules…'
+                    : 'Net pay hidden until verified rules apply. Adjust state or year above.'}
+                </div>
+              ) : (
               <div
                 className={`p-5 border-t space-y-2 transition-colors duration-200 ${
                   isTopOffer
@@ -1182,12 +1189,12 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
                   </div>
                 )}
               </div>
+              )}
             </div>
           );
         })}
       </div>
       </section>
-      )}
 
       {/* Independently Written Cross-State Relocation & Total Comp Guide */}
       <section className="bg-white border border-[#D4D4CC] rounded-[4px] p-6 space-y-5">

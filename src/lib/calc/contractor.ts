@@ -121,13 +121,21 @@ function getQbiThresholds(taxYear: SupportedTaxYear, filingStatus: FilingStatus)
   phaseOutRange: number;
 } {
   if (taxYear === 2027) {
-    return filingStatus === 'mfj'
-      ? { threshold: 406000, phaseOutRange: 100000 }
-      : { threshold: 203000, phaseOutRange: 50000 };
+    if (filingStatus === 'mfj') {
+      return { threshold: 416600, phaseOutRange: 150000 };
+    }
+    if (filingStatus === 'mfs') {
+      return { threshold: 208325, phaseOutRange: 75000 };
+    }
+    return { threshold: 208300, phaseOutRange: 75000 };
   }
-  return filingStatus === 'mfj'
-    ? { threshold: 394600, phaseOutRange: 100000 }
-    : { threshold: 197300, phaseOutRange: 50000 };
+  if (filingStatus === 'mfj') {
+    return { threshold: 403500, phaseOutRange: 150000 };
+  }
+  if (filingStatus === 'mfs') {
+    return { threshold: 201775, phaseOutRange: 75000 };
+  }
+  return { threshold: 201750, phaseOutRange: 75000 };
 }
 
 function computeContractorStateAndLocalTax(

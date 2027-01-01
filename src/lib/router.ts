@@ -151,12 +151,14 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       const focus = context[state.code] ?? `${state.name} payroll`;
       const title = dossier.seoTitle.replace(/2026(?:–2027| and 2027| & 2027)?/g, '2027');
       return {
-        title: state.status === 'verified' || ['NY','NC','NJ'].includes(state.code)
-          ? title
-          : `${state.code === 'DC' ? 'Washington DC' : state.name} Paycheck Calculator 2027 – Rules Under Review`,
-        description: state.status === 'verified'
-          ? `${focus}: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and ${state.code} deductions by pay period.`
-          : `${focus}: 2027 salary and hourly take-home pay is under review. Check ${state.code} forms and gross pay while net estimates are paused.`,
+        title:
+          state.status === 'verified'
+            ? title
+            : `${state.code === 'DC' ? 'Washington DC' : state.name} Paycheck Calculator 2027 – ${state.code} Payroll Guide`,
+        description:
+          state.status === 'verified'
+            ? `${focus}: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and ${state.code} deductions by pay period.`
+            : `${focus}: estimate verified 2026 salary and hourly take-home pay, check ${state.code} withholding forms, and review 2027 gross pay benchmarks.`,
         canonicalPath: `/paycheck-calculator/${state.slug}/`,
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -390,8 +392,14 @@ function getRouteStructuredMetadata(route: AppRoute): {
           `${state.name} Paycheck Calculator`,
           ...dossier.alternateNames,
         ],
-        featureList: state.status === 'verified' ? dossier.featureList :
-          [`${state.name} gross pay examples`, '2027 take-home pay under review', 'Payroll forms and links'],
+        featureList:
+          state.status === 'verified'
+            ? dossier.featureList
+            : [
+                `Verified 2026 ${state.name} paycheck and annual tax calculations`,
+                `${state.name} 2027 gross pay benchmarks and withholding forms`,
+                `2027 ${state.code} state tax table updates pending official publication`,
+              ],
       };
     }
     case 'overtime':
