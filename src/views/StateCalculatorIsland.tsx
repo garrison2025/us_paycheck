@@ -235,25 +235,30 @@ function StateCalculatorInner({
         ) : (
           <>
             <div className="space-y-2.5">
-              <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#54585A]">
-                {taxYear} {state.name} Annual Salary Schedule (${minSalaryK}K – ${maxSalaryK}K)
-              </h3>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#54585A]">
+                  {taxYear} {state.name} Annual Salary Schedule (${minSalaryK}K – ${maxSalaryK}K)
+                </h3>
+                <span className="sm:hidden font-mono text-[10px] text-[#6B7073]">
+                  Swipe table →
+                </span>
+              </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse">
+                <table className="w-full min-w-[580px] text-sm border-collapse">
                   <thead>
                     <tr className="border-b-2 border-[#0B0D0E] font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
-                      <th className="py-2.5 text-left font-medium">Annual Gross</th>
-                      <th className="py-2.5 text-right font-medium">Biweekly Net</th>
-                      <th className="py-2.5 text-right font-medium">Annual Net</th>
+                      <th className="py-2.5 pl-0 pr-3 text-left font-medium whitespace-nowrap">Annual Gross</th>
+                      <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">Biweekly Net</th>
+                      <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">Annual Net</th>
                       {isPureZeroTax ? (
                         <>
-                          <th className="py-2.5 text-right font-medium">Federal Tax</th>
-                          <th className="py-2.5 text-right font-medium">FICA (SS + Med)</th>
+                          <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">Federal Tax</th>
+                          <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">FICA (SS + Med)</th>
                         </>
                       ) : (
                         <>
-                          <th className="py-2.5 text-right font-medium">Federal + FICA</th>
-                          <th className="py-2.5 text-right font-medium">
+                          <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">Federal + FICA</th>
+                          <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">
                             {state.mandatoryPrograms.length > 0 && state.taxType === 'none'
                               ? `${state.code} Leave / Ins.`
                               : localOptions.length > 1
@@ -262,63 +267,63 @@ function StateCalculatorInner({
                           </th>
                         </>
                       )}
-                      <th className="py-2.5 text-right font-medium">Effective Rate</th>
+                      <th className="py-2.5 pl-3 pr-0 text-right font-medium whitespace-nowrap">Effective Rate</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#ECECE6]">
                     {referenceRows.map((row) => (
                       <tr key={row.salary} className="group hover:bg-[#F7F7F3] transition-colors h-[46px]">
-                        <td className="py-3 font-mono font-semibold text-[#0B0D0E] tabular-nums">
+                        <td className="py-3 pl-0 pr-3 font-mono font-semibold text-[#0B0D0E] tabular-nums whitespace-nowrap">
                           <button
                             type="button"
                             onClick={() => handleLoadReferenceSalary(row.salary)}
                             aria-label={`Load ${formatCurrencyWhole(row.salary)} ${tableStatus === 'mfj' ? 'Married Filing Jointly' : 'Single'} into workbench`}
-                            className="inline-flex items-center gap-1.5 text-left hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0D0E] rounded-[2px]"
+                            className="inline-flex items-center gap-1.5 text-left whitespace-nowrap hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0D0E] rounded-[2px]"
                           >
                             <span>{formatCurrencyWhole(row.salary)}</span>
-                            <span className="font-mono text-[10px] font-normal text-[#6B7073] opacity-70 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
+                            <span className="font-mono text-[10px] font-normal text-[#6B7073] opacity-70 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity whitespace-nowrap">
                               Load ↑
                             </span>
                           </button>
                         </td>
                         {benchmarkScopeAccess.loading ? (
                           <>
-                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">Verifying…</td>
-                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
-                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
-                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
-                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-xs text-[#6B7073] whitespace-nowrap">Verifying…</td>
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-xs text-[#6B7073] whitespace-nowrap">—</td>
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-xs text-[#6B7073] whitespace-nowrap">—</td>
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-xs text-[#6B7073] whitespace-nowrap">—</td>
+                            <td className="py-3 pl-3 pr-0 text-right font-mono text-xs text-[#6B7073] whitespace-nowrap">—</td>
                           </>
                         ) : (
                           <>
-                            <td className="py-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums">
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums whitespace-nowrap">
                               <span className="px-1.5 py-0.5 rounded-[2px] bg-[#C4F82A]/35">
                                 {formatCurrency(row.biweeklyNet)}
                               </span>
                             </td>
-                            <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-[#0B0D0E] tabular-nums whitespace-nowrap">
                               {formatCurrency(row.annualNet)}
                             </td>
                             {isPureZeroTax ? (
                               <>
-                                <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
+                                <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-[#4D5154] tabular-nums whitespace-nowrap">
                                   {formatCurrency(row.federalTax)}
                                 </td>
-                                <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
+                                <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-[#4D5154] tabular-nums whitespace-nowrap">
                                   {formatCurrency(row.ficaTax)}
                                 </td>
                               </>
                             ) : (
                               <>
-                                <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
+                                <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-[#4D5154] tabular-nums whitespace-nowrap">
                                   {formatCurrency(row.federalTax + row.ficaTax)}
                                 </td>
-                                <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
+                                <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-[#4D5154] tabular-nums whitespace-nowrap">
                                   {formatCurrency(row.stateLocalAndMandatory)}
                                 </td>
                               </>
                             )}
-                            <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
+                            <td className="py-3 pl-3 pr-0 text-right font-mono text-[#0B0D0E] tabular-nums whitespace-nowrap">
                               {formatPercent(row.effectiveRate)}
                             </td>
                           </>
@@ -336,61 +341,61 @@ function StateCalculatorInner({
                   {taxYear} {state.name} Hourly &amp; Overtime Schedule (${minHourly}/hr – ${maxHourly}/hr · 40h vs. +5h OT)
                 </h3>
                 <span className="font-mono text-[10px] text-[#6B7073]">
-                  Click any rate to load Hourly mode ↑
+                  <span className="sm:hidden">Swipe table → · </span>Click any rate to load Hourly mode ↑
                 </span>
               </div>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm border-collapse" data-testid="state-hourly-ref-table">
+                <table className="w-full min-w-[580px] text-sm border-collapse" data-testid="state-hourly-ref-table">
                   <thead>
                     <tr className="border-b-2 border-[#0B0D0E] font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
-                      <th className="py-2.5 text-left font-medium">Hourly Rate</th>
-                      <th className="py-2.5 text-right font-medium">40h Annual Gross</th>
-                      <th className="py-2.5 text-right font-medium">Biweekly Net (40h)</th>
-                      <th className="py-2.5 text-right font-medium">Biweekly (40h + 5h OT)</th>
-                      <th className="py-2.5 text-right font-medium">Annual Net (40h)</th>
-                      <th className="py-2.5 text-right font-medium">Effective Rate</th>
+                      <th className="py-2.5 pl-0 pr-3 text-left font-medium whitespace-nowrap">Hourly Rate</th>
+                      <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">40h Annual Gross</th>
+                      <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">Biweekly Net (40h)</th>
+                      <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">Biweekly (40h + 5h OT)</th>
+                      <th className="py-2.5 px-2.5 sm:px-3 text-right font-medium whitespace-nowrap">Annual Net (40h)</th>
+                      <th className="py-2.5 pl-3 pr-0 text-right font-medium whitespace-nowrap">Effective Rate</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#ECECE6]">
                     {hourlyReferenceRows.map((row) => (
                       <tr key={row.rate} className="group hover:bg-[#F7F7F3] transition-colors h-[46px]">
-                        <td className="py-3 font-mono font-semibold text-[#0B0D0E] tabular-nums">
+                        <td className="py-3 pl-0 pr-3 font-mono font-semibold text-[#0B0D0E] tabular-nums whitespace-nowrap">
                           <button
                             type="button"
                             onClick={() => handleLoadReferenceHourly(row.rate)}
                             aria-label={`Load $${row.rate} per hour ${tableStatus === 'mfj' ? 'Married Filing Jointly' : 'Single'} into workbench`}
-                            className="inline-flex items-center gap-1.5 text-left hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0D0E] rounded-[2px]"
+                            className="inline-flex items-center gap-1.5 text-left whitespace-nowrap hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B0D0E] rounded-[2px]"
                           >
                             <span>${row.rate}/hr</span>
-                            <span className="font-mono text-[10px] font-normal text-[#6B7073] opacity-70 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity">
+                            <span className="font-mono text-[10px] font-normal text-[#6B7073] opacity-70 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity whitespace-nowrap">
                               Load ↑
                             </span>
                           </button>
                         </td>
-                        <td className="py-3 text-right font-mono text-[#4D5154] tabular-nums">
+                        <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-[#4D5154] tabular-nums whitespace-nowrap">
                           {formatCurrencyWhole(row.annualGross)}
                         </td>
                         {benchmarkScopeAccess.loading ? (
                           <>
-                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">Verifying…</td>
-                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
-                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
-                            <td className="py-3 text-right font-mono text-xs text-[#6B7073]">—</td>
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-xs text-[#6B7073] whitespace-nowrap">Verifying…</td>
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-xs text-[#6B7073] whitespace-nowrap">—</td>
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-xs text-[#6B7073] whitespace-nowrap">—</td>
+                            <td className="py-3 pl-3 pr-0 text-right font-mono text-xs text-[#6B7073] whitespace-nowrap">—</td>
                           </>
                         ) : (
                           <>
-                            <td className="py-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums">
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums whitespace-nowrap">
                               <span className="px-1.5 py-0.5 rounded-[2px] bg-[#C4F82A]/35">
                                 {formatCurrency(row.biweeklyNet40)}
                               </span>
                             </td>
-                            <td className="py-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums">
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono font-semibold text-[#0B0D0E] tabular-nums whitespace-nowrap">
                               {formatCurrency(row.biweeklyNet45Ot)}
                             </td>
-                            <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
+                            <td className="py-3 px-2.5 sm:px-3 text-right font-mono text-[#0B0D0E] tabular-nums whitespace-nowrap">
                               {formatCurrency(row.annualNet40)}
                             </td>
-                            <td className="py-3 text-right font-mono text-[#0B0D0E] tabular-nums">
+                            <td className="py-3 pl-3 pr-0 text-right font-mono text-[#0B0D0E] tabular-nums whitespace-nowrap">
                               {formatPercent(row.effectiveRate)}
                             </td>
                           </>

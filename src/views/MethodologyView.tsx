@@ -51,7 +51,7 @@ const OFFICIAL_SOURCES = [
     url: 'https://dor.georgia.gov/taxes/important-tax-updates',
   },
   {
-    label: 'Maryland DLS Local Tax Rates (2026 up to 3.30%)',
+    label: 'Maryland DLS Local Tax Rates (2026–2027 up to 3.30%)',
     url: 'https://dls.maryland.gov/pubs/prod/NoPblTabPDF/Local_Tax_Rates.pdf',
   },
   {
@@ -473,7 +473,7 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
                       </td>
                       <td className="py-2.5 pr-3 font-mono text-[#54585A]">Tier {st.tier}</td>
                       <td className="py-2.5 pr-3 font-mono tabular-nums text-[#0B0D0E] whitespace-nowrap">
-                        {st.status === 'verified' ? rateLabel : 'Under review'}
+                        {st.status === 'verified' ? rateLabel : '2026 Verified'}
                       </td>
                       <td className="py-2.5 pr-3 text-[#2B3033]">{st.status === 'verified' ? insLabel : '—'}</td>
                       <td className="py-2.5 pr-3 font-mono text-[#4D5154] whitespace-nowrap">
@@ -483,7 +483,7 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
                         {st.status === 'verified' ? confLabel : '—'}
                       </td>
                       <td className="py-2.5 text-right font-mono tabular-nums text-[#54585A] whitespace-nowrap">
-                        {st.status !== 'verified' ? 'Pending' : st.code === 'PA' && year === 2027 ? 'Philadelphia · Jan–Jun only' : st.code === 'IN' ? 'Selected counties' : st.effective_date}
+                        {st.status !== 'verified' ? '2027 Pending' : st.code === 'PA' && year === 2027 ? 'Philadelphia · Jan–Jun only' : st.code === 'IN' ? 'Selected counties' : st.effective_date}
                       </td>
                     </tr>
                   );

@@ -512,7 +512,7 @@ export function PayStubCalculatorPage({ onNavigate, urlSearch, modeSyncNonce }: 
         <div className="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 font-mono text-[11px] text-[#54585A]">
           [ fig. 01 — pay stub abbreviation decoder &amp; top 6 withholding variance causes ]
         </div>
-        <div className="p-5 overflow-x-auto space-y-4">
+        <div className="p-5 space-y-4">
           <div className="space-y-1">
             <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
               Pay Stub Line-Item Decoder &amp; Common Variance Causes
@@ -520,30 +520,35 @@ export function PayStubCalculatorPage({ onNavigate, urlSearch, modeSyncNonce }: 
             <p className="text-sm text-[#4D5154]">
               Before emailing HR or payroll, cross-check these six line items that explain over 90% of differences between an online estimate and your actual direct deposit.
             </p>
+            <p className="sm:hidden font-mono text-[10px] text-[#6B7073] pt-0.5">
+              Swipe horizontally →
+            </p>
           </div>
 
-          <table className="w-full text-sm border-collapse">
-            <thead>
-              <tr className="border-b-2 border-[#0B0D0E] font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
-                <th className="py-2.5 pr-3 text-left font-medium">Stub Code</th>
-                <th className="py-2.5 pr-3 text-left font-medium">Full Name</th>
-                <th className="py-2.5 text-left font-medium">Why Your Actual Check May Differ</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#ECECE6] text-xs">
-              {PAY_STUB_CODES.map((item) => (
-                <tr key={item.code} className="warp-row-hover">
-                  <td className="py-3 pr-3 font-mono font-semibold text-[#0B0D0E] whitespace-nowrap">
-                    {item.code}
-                  </td>
-                  <td className="py-3 pr-3 font-medium text-[#0B0D0E] whitespace-nowrap">
-                    {item.meaning}
-                  </td>
-                  <td className="py-3 text-[#35393C] leading-relaxed">{item.cause}</td>
+          <div className="overflow-x-auto -mx-1 px-1">
+            <table className="w-full min-w-[540px] text-sm border-collapse">
+              <thead>
+                <tr className="border-b-2 border-[#0B0D0E] font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
+                  <th className="py-2.5 pr-3 text-left font-medium whitespace-nowrap">Stub Code</th>
+                  <th className="py-2.5 px-2.5 text-left font-medium whitespace-nowrap">Full Name</th>
+                  <th className="py-2.5 pl-2.5 text-left font-medium">Why Your Actual Check May Differ</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-[#ECECE6] text-xs">
+                {PAY_STUB_CODES.map((item) => (
+                  <tr key={item.code} className="warp-row-hover">
+                    <td className="py-3 pr-3 font-mono font-semibold text-[#0B0D0E] whitespace-nowrap">
+                      {item.code}
+                    </td>
+                    <td className="py-3 px-2.5 font-medium text-[#0B0D0E] sm:whitespace-nowrap">
+                      {item.meaning}
+                    </td>
+                    <td className="py-3 pl-2.5 text-[#35393C] leading-relaxed">{item.cause}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 

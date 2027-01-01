@@ -34,6 +34,7 @@ Optional public environment variables (all disabled by default when unset; zero 
 - `PUBLIC_GSC_VERIFICATION`: Google Search Console HTML meta verification token.
 - `PUBLIC_CF_ANALYTICS_TOKEN`: Cloudflare Web Analytics beacon token (aggregate pageviews only).
 - `PUBLIC_ADSENSE_CLIENT`: AdSense client ID (pair with optional slot IDs such as `PUBLIC_ADSENSE_SLOT_HOME`).
+- `PUBLIC_CONTACT_EMAIL`: Optional contact email displayed on `/about/` and `/contact/`.
 
 ## Automated Maintenance (V1.4 Sections 10-16)
 

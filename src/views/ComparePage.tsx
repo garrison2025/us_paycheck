@@ -510,11 +510,11 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
 
       {/* Offer Configuration Cards (always interactive so users can switch pending states or years) */}
       <section aria-labelledby="compare-offers-heading" className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
           <h2 id="compare-offers-heading" className="font-blueprint text-xl font-bold text-[#0B0D0E]">
             Side-by-Side Offer &amp; Relocation Net Pay Comparison ({taxYear})
           </h2>
-          <span className="font-mono text-[11px] text-[#54585A]">
+          <span className="font-mono text-[11px] text-[#54585A] whitespace-nowrap shrink-0">
             {offers.length} OFFERS ACTIVE · RANKED BY {rankMetric === 'totalWealth' ? 'TOTAL COMP' : 'NET CASH'}
           </span>
         </div>

@@ -164,13 +164,13 @@ export function buildStudioSearchCatalog(): StudioSearchEntry[] {
     ...cityEntries,
     {
       id: 'local-ca-sdi',
-      title: 'California SDI (1.30% Uncapped) & HSA Add-Back',
-      subtitle: 'CA progressive brackets + uncapped SDI + CA HSA state tax rule',
+      title: 'California SDI (1.40% Uncapped) & HSA Add-Back',
+      subtitle: 'CA progressive brackets · Form DE 4 · 1.40% uncapped SDI & HSA add-back',
       category: 'Local Tax',
       path: '/paycheck-calculator/california/',
       stateCode: 'CA',
       keywords:
-        'california ca sdi casdi disability 1.30 uncapped san francisco los angeles de 4 de4 hsa add back',
+        'california ca sdi casdi disability 1.40 1.30 uncapped san francisco los angeles de 4 de4 form de 4 hsa add back',
     },
     {
       id: 'local-wa-cares',
@@ -236,6 +236,14 @@ export function buildStudioSearchCatalog(): StudioSearchEntry[] {
   return [...toolEntries, ...localEntries, ...stateEntries];
 }
 
+function matchesSearchToken(haystack: string, tok: string): boolean {
+  if (tok.length <= 2 || /^\d+$/.test(tok)) {
+    const escaped = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, 'i').test(haystack);
+  }
+  return haystack.includes(tok);
+}
+
 export function searchStudioCatalog(
   query: string,
   catalog: StudioSearchEntry[] = buildStudioSearchCatalog(),
@@ -251,7 +259,7 @@ export function searchStudioCatalog(
   for (const entry of catalog) {
     const titleLower = entry.title.toLowerCase();
     const haystack = `${titleLower} ${entry.subtitle.toLowerCase()} ${entry.category.toLowerCase()} ${entry.keywords.toLowerCase()}`;
-    if (!tokens.every((tok) => haystack.includes(tok))) continue;
+    if (!tokens.every((tok) => matchesSearchToken(haystack, tok))) continue;
 
     let score = 0;
     if (entry.stateCode && entry.stateCode.toLowerCase() === normalized) score += 100;

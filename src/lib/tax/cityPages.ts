@@ -305,10 +305,10 @@ export const CITY_LANDING_PAGES: readonly CityLandingPageConfig[] = [
     primaryKeyword: 'Indianapolis Paycheck Calculator',
     seoTitle: 'Indianapolis Paycheck Calculator 2026–2027 · Marion LIT',
     seoDescription:
-      'Calculate 2026–2027 Indianapolis salary and hourly take-home pay with 2.02% Marion County local income tax, 2.95% Indiana flat tax, and IRS Pub 15-T.',
-    editorialKicker: 'indianapolis payroll brief · 2.02% marion county lit & 2.95% in flat tax',
+      'Calculate 2026–2027 Indianapolis salary and hourly take-home pay with 2.02% Marion County local income tax, 2.90% Indiana flat tax, and IRS Pub 15-T.',
+    editorialKicker: 'indianapolis payroll brief · 2.02% marion county lit & 2.90% in flat tax',
     heroLead:
-      'Calculate Indianapolis take-home pay with Marion County’s 2.02% local income tax (LIT) stacked on Indiana’s 2.95% flat state income tax and Form WH-4.',
+      'Calculate Indianapolis take-home pay with Marion County’s 2.02% local income tax (LIT) stacked on Indiana’s 2.90% flat state income tax and Form WH-4.',
     alternateNames: [
       'Indianapolis IN Paycheck Calculator',
       'Marion County Local Income Tax Calculator',
@@ -316,7 +316,7 @@ export const CITY_LANDING_PAGES: readonly CityLandingPageConfig[] = [
     ],
     featureList: [
       'Marion County 2.02% Local Income Tax (LIT) plus surrounding county switcher',
-      'Indiana 2.95% flat state tax and Form WH-4 exemption modeling',
+      'Indiana 2.90% flat state tax and Form WH-4 exemption modeling',
       'IRS Pub 15-T withholding, FICA caps, and 26-period paycheck calendar',
     ],
     searchKeywords: 'indianapolis indy marion county indiana in lit local income tax 2.02 wh-4',

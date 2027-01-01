@@ -379,7 +379,8 @@ test('Global Quick Search catalog surfaces all new tools, local taxes, mandatory
   assert.ok(casdiHits.some((e) => e.path === '/paycheck-calculator/california/'));
 
   const de4Hits = searchStudioCatalog('DE 4', catalog, 5);
-  assert.ok(de4Hits.some((e) => e.path === '/paycheck-calculator/california/'));
+  assert.ok(de4Hits.some((e) => e.path === '/paycheck-calculator/california/' && e.title.includes('1.40%')));
+  assert.ok(de4Hits.every((e) => e.id !== 'city-detroit' && e.id !== 'local-nyc'), `DE 4 returned noisy hits: ${de4Hits.map((e) => e.id).join(', ')}`);
 
   const nycHits = searchStudioCatalog('NYC', catalog, 5);
   assert.ok(nycHits.some((e) => e.path.includes('/paycheck-calculator/new-york/')));

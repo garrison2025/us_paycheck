@@ -47,6 +47,31 @@ export interface RuntimeScopeAccess {
 const MANIFEST_URL = '/rule-manifest.json';
 const FETCH_TIMEOUT_MS = 6000;
 
+let sharedManifestFetch: Promise<RuleManifest> | null = null;
+
+function fetchLiveManifest(): Promise<RuleManifest> {
+  if (!sharedManifestFetch) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    sharedManifestFetch = fetch(MANIFEST_URL, {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache' },
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`Manifest HTTP ${response.status}`);
+        }
+        return (await response.json()) as RuleManifest;
+      })
+      .finally(() => {
+        window.clearTimeout(timer);
+        sharedManifestFetch = null;
+      });
+  }
+  return sharedManifestFetch;
+}
+
 const DEFAULT_GUARD_STATE: ManifestGuardState = {
   status: 'loading',
   manifest: null,
@@ -92,21 +117,9 @@ export function useRuleManifestGuard(jurisdiction?: string): ManifestGuardState 
 
     inFlightRef.current = true;
     lastTriggerMsRef.current = Date.now();
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
     try {
-      const response = await fetch(MANIFEST_URL, {
-        cache: 'no-store',
-        headers: { 'Cache-Control': 'no-cache' },
-        signal: controller.signal,
-      });
-
-      if (!response.ok) {
-        throw new Error(`Manifest HTTP ${response.status}`);
-      }
-
-      const data = (await response.json()) as RuleManifest;
+      const data = await fetchLiveManifest();
 
       const evaluation = evaluateRuntimeRuleAccess({
         manifest: data,
@@ -135,7 +148,6 @@ export function useRuleManifestGuard(jurisdiction?: string): ManifestGuardState 
       setLastCheckedAt(new Date().toISOString());
       return false;
     } finally {
-      window.clearTimeout(timer);
       if (id === requestId.current) {
         inFlightRef.current = false;
       }
