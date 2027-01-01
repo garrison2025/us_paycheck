@@ -695,6 +695,7 @@
       "locator": "Mississippi employer withholding forms and notices",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
       "urlPrecision": "document",
+      "manualVerificationFallback": true,
       "checkCadence": "monthly",
       "nextCheckAt": "2027-01-01T06:23:00Z"
     },
@@ -1018,6 +1019,7 @@
       "locator": "TN personal income tax withholding rates, brackets & exemptions",
       "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
       "urlPrecision": "document",
+      "manualVerificationFallback": true,
       "checkCadence": "monthly",
       "nextCheckAt": "2027-01-01T06:23:00Z"
     },
