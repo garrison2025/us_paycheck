@@ -852,7 +852,8 @@ test('SEO Metadata covers V1.3 Semrush priority keywords across Home, all 50 sta
     NV: '0% nv',
   };
 
-  for (const st of getAllStates(2026)) {
+  const seenDescs = new Set<string>();
+  for (const st of getAllStates(2027)) {
     const m = getSeoMetaForRoute(parseRoute(`/paycheck-calculator/${st.slug}/`));
     const combined = `${m.title} ${m.description}`.toLowerCase();
     assert.ok(
@@ -863,9 +864,39 @@ test('SEO Metadata covers V1.3 Semrush priority keywords across Home, all 50 sta
       combined.includes('take-home pay'),
       `${st.code} missing take-home pay keyword coverage`
     );
+    assert.ok(
+      m.description.length >= 120 && m.description.length <= 162,
+      `${st.code} description length ${m.description.length} outside 120–162`
+    );
+    assert.ok(!seenDescs.has(m.description), `${st.code} duplicate meta description`);
+    seenDescs.add(m.description);
+    assert.ok(
+      !m.description.includes('Compare federal withholding, FICA and'),
+      `${st.code} must use bespoke dossier meta description, not cloned template`
+    );
+    if (st.status !== 'verified') {
+      assert.ok(
+        !m.description.includes('2027'),
+        `Pending state ${st.code} meta description must not claim 2027 take-home pay`
+      );
+    }
     const hook = stateSpecificHooks[st.code];
     if (hook) {
       assert.ok(combined.includes(hook), `${st.code} missing state differentiator keyword "${hook}"`);
+    }
+  }
+
+  for (const code of ['CA', 'NJ'] as const) {
+    const res = calculateAnnualTaxLiability(
+      createDefaultPaycheckInput({
+        taxYear: 2027,
+        stateCode: code,
+        annualSalary: 120000,
+        hsaAnnual: 3000,
+      })
+    );
+    for (const note of res.conformityNotes) {
+      assert.ok(!note.includes('.).'), `${code} HSA conformity note must not have double period: ${note}`);
     }
   }
 });
@@ -1182,9 +1213,12 @@ test('2027 Federal Rev. Proc. 2026-35 & all 18 core states (26/51 total) are ver
   assert.equal(nj27.mandatoryPrograms.find((p) => p.id === 'NJ_TDI')?.employeeRate, 0.0024);
   assert.equal(nj27.mandatoryPrograms.find((p) => p.id === 'NJ_UI')?.wageCap, 46400);
 
-  // MD 2027 BRFA flat std ded, 6.25%/6.50% brackets, and MD FAMLI (absent in 2026)
+  // MD 2026 & 2027 HB 352 flat std ded, 6.25%/6.50% brackets, and MD FAMLI (2027 only)
   const md26 = getStateRules('MD', 2026);
   const md27 = getStateRules('MD', 2027);
+  assert.equal(md26.standardDeduction.single, 3350);
+  assert.equal(md26.standardDeduction.mfj, 6700);
+  assert.equal(md26.brackets?.single[md26.brackets.single.length - 1].rate, 0.065);
   assert.equal(md26.mandatoryPrograms.length, 0);
   assert.equal(md27.standardDeduction.single, 3350);
   assert.equal(md27.standardDeduction.mfj, 6700);

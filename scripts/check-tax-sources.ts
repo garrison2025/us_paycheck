@@ -401,8 +401,11 @@ async function main(): Promise<void> {
   if (changed.length > 0 || (!updateBaseline && !fetchErrors.length && !canRefreshFreshness)) {
     process.exit(2);
   }
-  if (fetchErrors.length > 0) {
+  if (unexpectedFailedCount > 0) {
     process.exit(3);
+  }
+  if (wafBlockedCount > 0) {
+    process.exit(4);
   }
 }
 

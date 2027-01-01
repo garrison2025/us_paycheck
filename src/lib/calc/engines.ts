@@ -83,8 +83,9 @@ function computeSingleStateTaxAnnual(params: {
     pushConformityNote(conformity.conformitySummary);
   }
   if (!conformity.hsaPreTaxConforms && hsaAnnual > 0) {
+    const cleanCitation = conformity.statutoryNote.replace(/\.+$/, '');
     pushConformityNote(
-      `${state.name} HSA Add-Back: Payroll HSA contributions ($${Math.round(hsaAnnual).toLocaleString()}/yr) remain exempt from federal income tax and FICA, but do NOT reduce ${state.code} state taxable wages (${conformity.statutoryNote}).`
+      `${state.name} HSA Add-Back: Payroll HSA contributions ($${Math.round(hsaAnnual).toLocaleString()}/yr) remain exempt from federal income tax and FICA, but do NOT reduce ${state.code} state taxable wages (${cleanCitation}).`
     );
   }
   if (!conformity.traditional401kPreTaxConforms && preTax401kAnnual + preTax457bAnnual > 0) {

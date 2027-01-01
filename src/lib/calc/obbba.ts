@@ -712,9 +712,9 @@ export function calculateBonusWithholding(input: BonusWithholdingInput): BonusWi
         stateSupplementalNote = `New York DTF uses an 11.70% statutory supplemental flat rate${localLabel} on separately paid bonuses (excess over actual NY tax is refunded on Form IT-201).`;
       } else if (input.stateCode === 'MD') {
         const countyRate = resolveEffectiveLocalRate(localOpt, input.payDate);
-        const mdTotalRate = 0.0575 + countyRate;
+        const mdTotalRate = 0.065 + countyRate;
         flatStateAndLocalWithholding = round2(taxableStateBonus * mdTotalRate);
-        stateSupplementalNote = `Maryland Comptroller supplemental withholding combines the 5.75% top state rate + ${(countyRate * 100).toFixed(2)}% ${localOpt.shortLabel} rate (${(mdTotalRate * 100).toFixed(2)}% combined).`;
+        stateSupplementalNote = `Maryland Comptroller supplemental withholding (HB 352) combines the 6.50% top state rate + ${(countyRate * 100).toFixed(2)}% ${localOpt.shortLabel} rate (${(mdTotalRate * 100).toFixed(2)}% combined).`;
       } else if (SIMPLE_STATUTORY_RATES[input.stateCode]) {
         const cfg = SIMPLE_STATUTORY_RATES[input.stateCode]!;
         flatStateAndLocalWithholding = round2(taxableStateBonus * cfg.rate + localDeltaAnnual);

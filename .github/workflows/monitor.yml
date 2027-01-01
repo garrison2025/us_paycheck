@@ -50,16 +50,15 @@ jobs:
           node-version: '22'
           cache: 'npm'
 
-      - name: Restore persisted patrol baseline (source-hashes & maintenance-status)
+      - name: Restore persisted patrol status ledger (maintenance-status)
         if: inputs.dry_run != 'true'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            scripts/source-hashes.json
             maintenance-status.json
-          key: v14-patrol-baseline-${{ github.run_id }}
+          key: v14-patrol-status-${{ github.run_id }}
           restore-keys: |
-            v14-patrol-baseline-
+            v14-patrol-status-
 
       - name: Install dependencies
         run: npm ci
@@ -91,7 +90,7 @@ jobs:
             echo "report_body=Dry run completed cleanly with exit code $EXIT_CODE." >> "$GITHUB_OUTPUT"
           fi
 
-          if [ "${{ inputs.update_baseline }}" = "true" ] && { [ "$EXIT_CODE" -eq 0 ] || [ "$EXIT_CODE" -eq 2 ] || [ "$EXIT_CODE" -eq 3 ]; }; then
+          if [ "${{ inputs.update_baseline }}" = "true" ] && { [ "$EXIT_CODE" -eq 0 ] || [ "$EXIT_CODE" -eq 2 ] || [ "$EXIT_CODE" -eq 3 ] || [ "$EXIT_CODE" -eq 4 ]; }; then
             echo "needs_open=false" >> "$GITHUB_OUTPUT"
             echo "needs_close=false" >> "$GITHUB_OUTPUT"
             echo "incident_key=PATROL:$MONTH" >> "$GITHUB_OUTPUT"
@@ -106,6 +105,12 @@ jobs:
             echo "needs_close=false" >> "$GITHUB_OUTPUT"
             echo "incident_key=PATROL-FETCH-ERROR:$MONTH" >> "$GITHUB_OUTPUT"
             echo "incident_title=[Tax Monitor $MONTH] Official Tax Source Fetch / Validation Failures" >> "$GITHUB_OUTPUT"
+          elif [ "$EXIT_CODE" -eq 4 ]; then
+            echo "::warning::Only known manualVerificationFallback WAF-403 sources failed (unexpectedFailedCount=0, changedCount=0). Freshness NOT extended for those jurisdictions."
+            echo "needs_open=false" >> "$GITHUB_OUTPUT"
+            echo "needs_close=false" >> "$GITHUB_OUTPUT"
+            echo "incident_key=PATROL-FETCH-ERROR:$MONTH" >> "$GITHUB_OUTPUT"
+            echo "incident_title=[Tax Monitor $MONTH] Known WAF-403 Manual Review Only" >> "$GITHUB_OUTPUT"
           elif [ "$EXIT_CODE" -eq 0 ]; then
             echo "needs_open=false" >> "$GITHUB_OUTPUT"
             if [ "${{ inputs.dry_run }}" = "true" ]; then

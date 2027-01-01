@@ -91,6 +91,8 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
           next.workLocalId = undefined;
         } else if (next.workState === next.residenceState) {
           next.workLocalId = undefined;
+        } else if (next.workState === 'PA' && taxYear === 2027 && (!next.workLocalId || next.workState !== o.workState)) {
+          next.workLocalId = 'PA_PHILA_NONRES';
         } else if (next.workState !== o.workState) {
           next.workLocalId = undefined;
         }
@@ -268,7 +270,21 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
             tone="obsidian"
             className="min-w-[164px]"
             value={taxYear}
-            onChange={setTaxYear}
+            onChange={(nextYear) => {
+              setTaxYear(nextYear);
+              if (nextYear === 2027) {
+                setOffers((prev) =>
+                  prev.map((o) =>
+                    !o.isRelocating &&
+                    o.workState !== o.residenceState &&
+                    o.workState === 'PA' &&
+                    !o.workLocalId
+                      ? { ...o, workLocalId: 'PA_PHILA_NONRES' }
+                      : o
+                  )
+                );
+              }
+            }}
             options={[
               { value: 2026, label: '2026 archive' },
               { value: 2027, label: '2027 Rules' },

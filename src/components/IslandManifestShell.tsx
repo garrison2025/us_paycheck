@@ -79,7 +79,7 @@ export function syncModeQueryInPlace(
     resolvedSearch = qs ? `?${qs}` : '';
   }
   const nextUrl = `${window.location.pathname}${scenarioFragment(resolvedSearch)}`;
-  if (`${window.location.pathname}${readScenario()}` !== nextUrl) {
+  if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== nextUrl) {
     window.history.replaceState({}, '', nextUrl);
   }
 }

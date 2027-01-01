@@ -506,10 +506,10 @@
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 270000,
-        "mfs": 270000,
-        "mfj": 545000,
-        "hoh": 270000
+        "single": 335000,
+        "mfs": 335000,
+        "mfj": 670000,
+        "hoh": 670000
       },
       "mandatoryPrograms": []
     },

@@ -128,11 +128,11 @@ export function initHeaderInteractions(): void {
       loadSearchIndex(),
       import('./tax/states'),
     ]);
-    const stateMap = new Map(getAllStates(2026).map((s) => [s.code, s]));
+    const stateMap = new Map(getAllStates(2027).map((s) => [s.code, s]));
     for (const el of items) {
       const code = el.dataset.navStateCode;
       const st = code ? stateMap.get(code as typeof stateMap extends Map<infer K, unknown> ? K : never) : undefined;
-      const hit = st ? matchesStateDirectoryQuery(st, trimmed, 2026) : false;
+      const hit = st ? matchesStateDirectoryQuery(st, trimmed, 2027) : false;
       el.classList.toggle('hidden', !hit);
     }
     if (isDesktop) {

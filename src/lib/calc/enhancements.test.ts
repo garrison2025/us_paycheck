@@ -258,7 +258,7 @@ test('SavedScenario storage helpers validate, deduplicate, enforce max cap, and 
   assert.equal(afterRemove.length, MAX_SAVED_SCENARIOS - 1);
 });
 
-test('Bonus Tax engine supports statutory state supplemental flat rates (OR 8.00%, CT 6.99%, MN 6.25%, OH 3.50%, MD 5.75%+county)', () => {
+test('Bonus Tax engine supports statutory state supplemental flat rates (OR 8.00%, CT 6.99%, MN 6.25%, OH 3.50%, MD 6.50%+county)', () => {
   const cases: Array<{ state: 'OR' | 'CT' | 'MN' | 'OH' | 'NC'; expectedFlat: number; localId?: string }> = [
     { state: 'OR', expectedFlat: 800 }, // 8.00% of $10,000
     { state: 'CT', expectedFlat: 699 }, // 6.99% of $10,000
@@ -286,22 +286,28 @@ test('Bonus Tax engine supports statutory state supplemental flat rates (OR 8.00
     assert.ok(res.stateSupplementalNote && res.stateSupplementalNote.length > 20);
   }
 
-  // MD Montgomery County (3.20%) + 5.75% state = 8.95% ($895 on $10,000)
-  const mdRes = calculateBonusWithholding({
-    taxYear: 2026,
-    payDate: '2026-07-15',
-    stateCode: 'MD',
-    localId: 'MD_MONTGOMERY',
-    filingStatus: 'single',
-    regularAnnualSalary: 100000,
-    bonusAmount: 10000,
-    ytdBonusWages: 0,
-    ytdEmployerSsTaxableWages: 60000,
-    ytdEmployerMedicareTaxableWages: 60000,
-    isSeparatelyStated: true,
-    hasRegularWageWithholdingInCurrentOrPriorYear: true,
-  });
-  assert.equal(mdRes.flatStateAndLocalWithholding, 895);
+  // MD Montgomery County (3.20%) + 6.50% state (HB 352) = 9.70% ($970 on $10,000) for 2026 & 2027
+  for (const [taxYear, payDate] of [
+    [2026, '2026-07-15'],
+    [2027, '2027-02-15'],
+  ] as const) {
+    const mdRes = calculateBonusWithholding({
+      taxYear,
+      payDate,
+      stateCode: 'MD',
+      localId: 'MD_MONTGOMERY',
+      filingStatus: 'single',
+      regularAnnualSalary: 100000,
+      bonusAmount: 10000,
+      ytdBonusWages: 0,
+      ytdEmployerSsTaxableWages: 60000,
+      ytdEmployerMedicareTaxableWages: 60000,
+      isSeparatelyStated: true,
+      hasRegularWageWithholdingInCurrentOrPriorYear: true,
+    });
+    assert.equal(mdRes.flatStateAndLocalWithholding, 970, `Failed MD flat supplemental for ${taxYear}`);
+    assert.match(mdRes.stateSupplementalNote ?? '', /6\.50% top state rate/);
+  }
 });
 
 test('Bonus 401(k) pre-tax deferral reduces federal & conforming state tax, leaves FICA unchanged, respects IRS cap, and honors PA non-conformity', () => {

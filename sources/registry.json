@@ -1029,15 +1029,16 @@
       "group": "state-income-tax",
       "agency": "Texas Comptroller of Public Accounts",
       "indexUrl": "https://comptroller.texas.gov/taxes/",
-      "documentUrl": "https://comptroller.texas.gov/taxes/",
+      "documentUrl": "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.8.htm",
       "allowedDomains": [
+        "statutes.capitol.texas.gov",
         "comptroller.texas.gov"
       ],
-      "format": "html+pdf",
+      "format": "html",
       "parserVersion": "1.0.0",
-      "locator": "TX personal income tax withholding rates, brackets & exemptions",
-      "keyFootnotes": "Verify 2027 statutory notices separately before lifting pending carryover holds.",
-      "urlPrecision": "portal-needs-deep-link",
+      "locator": "Texas Constitution Art. VIII § 24-a — Individual Income Tax Prohibited",
+      "keyFootnotes": "Constitutional ban on personal net income tax (Tex. Const. Art. VIII § 24-a); verify Comptroller updates separately.",
+      "urlPrecision": "document",
       "checkCadence": "weekly",
       "windowRule": "year-end-30d",
       "nextCheckAt": "2027-01-05T05:37:00Z"

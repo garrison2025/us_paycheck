@@ -607,7 +607,18 @@ export function PaycheckWorkbench({
 
   const handleTaxYearSwitch = (yr: SupportedTaxYear) => {
     const nextPayDate = yr === 2027 ? '2027-02-15' : '2026-07-15';
-    setInput((prev) => ({ ...prev, taxYear: yr, payDate: nextPayDate }));
+    setInput((prev) => ({
+      ...prev,
+      taxYear: yr,
+      payDate: nextPayDate,
+      workLocalId:
+        yr === 2027 &&
+        prev.workStateCode === 'PA' &&
+        prev.stateCode !== 'PA' &&
+        !prev.workLocalId
+          ? 'PA_PHILA_NONRES'
+          : prev.workLocalId,
+    }));
     onTaxYearChange?.(yr);
   };
 
@@ -620,7 +631,18 @@ export function PaycheckWorkbench({
     const yearPrefix = Number(nextDate.slice(0, 4));
     if (yearPrefix === 2026 || yearPrefix === 2027) {
       const nextYear: SupportedTaxYear = yearPrefix;
-      setInput((prev) => ({ ...prev, taxYear: nextYear, payDate: nextDate }));
+      setInput((prev) => ({
+        ...prev,
+        taxYear: nextYear,
+        payDate: nextDate,
+        workLocalId:
+          nextYear === 2027 &&
+          prev.workStateCode === 'PA' &&
+          prev.stateCode !== 'PA' &&
+          !prev.workLocalId
+            ? 'PA_PHILA_NONRES'
+            : prev.workLocalId,
+      }));
       if (nextYear !== taxYear) {
         onTaxYearChange?.(nextYear);
       }
@@ -629,7 +651,18 @@ export function PaycheckWorkbench({
     // Clamp out-of-range typed dates strictly to supported 2027 rule bounds
     const clampedYear: SupportedTaxYear = yearPrefix < 2026 ? 2026 : 2027;
     const clampedDate = clampedYear === 2026 ? '2026-01-01' : '2027-12-31';
-    setInput((prev) => ({ ...prev, taxYear: clampedYear, payDate: clampedDate }));
+    setInput((prev) => ({
+      ...prev,
+      taxYear: clampedYear,
+      payDate: clampedDate,
+      workLocalId:
+        clampedYear === 2027 &&
+        prev.workStateCode === 'PA' &&
+        prev.stateCode !== 'PA' &&
+        !prev.workLocalId
+          ? 'PA_PHILA_NONRES'
+          : prev.workLocalId,
+    }));
     if (clampedYear !== taxYear) {
       onTaxYearChange?.(clampedYear);
     }
@@ -1861,7 +1894,10 @@ export function PaycheckWorkbench({
                         setInput((prev) => ({
                           ...prev,
                           workStateCode: nextWork === prev.stateCode ? undefined : nextWork,
-                          workLocalId: undefined,
+                          workLocalId:
+                            nextWork !== prev.stateCode && nextWork === 'PA' && taxYear === 2027
+                              ? 'PA_PHILA_NONRES'
+                              : undefined,
                         }));
                       }}
                       className={inputClass}

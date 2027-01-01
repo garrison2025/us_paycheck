@@ -220,10 +220,10 @@ test('T07: 2026 Single, MD Dorchester & Kent counties ($90,000) — 3.30% local 
       retirement401k403b: { annualContribution: 0, ytdAmount: 0 },
     })
   );
-  // MD taxable = 90,000 - 2,700 - 3,200 = 84,100; 84,100 * 3.30% = 2,775.30
+  // MD taxable (HB 352 flat std ded) = 90,000 - 3,350 - 3,200 = 83,450; 83,450 * 3.30% = 2,753.85
   assert.equal(dorchester.localRateApplied, 0.033);
-  assert.equal(dorchester.localTaxAnnual, 2775.3);
-  assert.equal(kent.localTaxAnnual, 2775.3);
+  assert.equal(dorchester.localTaxAnnual, 2753.85);
+  assert.equal(kent.localTaxAnnual, 2753.85);
   assert.ok(dorchester.stateIncomeTaxAnnual > 0);
 });
 

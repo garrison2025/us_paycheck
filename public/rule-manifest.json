@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.4.0",
-  "releaseId": "2027.01.01-v1.4.0-6432f9e9",
+  "releaseId": "2027.01.01-v1.4.0-88f1a4b4",
   "engineVersion": "1.4.0",
-  "generatedAt": "2027-01-01T09:29:45.809Z",
+  "generatedAt": "2027-01-01T23:17:42.640Z",
   "localFreshUntil": {
     "AK": "2027-01-15T04:00:00.000Z",
     "AZ": "2027-01-15T04:00:00.000Z",
@@ -158,10 +158,10 @@
   "disabledScopes": [],
   "ruleDigests": {
     "federal": "696cbae8dcab66a9e9fc0aa37c1430f5ed799a8fa492edfc113b52537d51213d",
-    "states": "218065d17f396d5d5832f72939abc9ae3c264bd49c1382d7c8ec17b5b4fdef5b",
+    "states": "076f420509a99eb771c122ae608ef886d2c96ad7bdbf5cc1e9247497a12762a2",
     "statesPhase2": "9adc534ed3b124278e0882a61d5aebbc02607608858d223450f0d201a63b3549",
     "locals": "edd4a5debab803923b0eafb286106cbcfe8e7874dd9f63777568c58a375bc5fc",
     "conformity": "67532926f156c5eecb42884f3859c84bf42c4d640a7e8321504635df4d06db69",
-    "rulesIndex": "d9ebac9e3bdde1867875c812225451871fe01b175cc2b7ac4001a97ff5e393ec"
+    "rulesIndex": "5927e6a8e9f3e70350b8acdbc372bcdcb1d3802a3f1d2537e6a2b09a69ae889b"
   }
 }

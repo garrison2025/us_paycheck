@@ -93,7 +93,7 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
 
   const stateMatch = clean.match(/^\/paycheck-calculator\/([a-z-]+)$/i);
   if (stateMatch) {
-    const found = getStateBySlug(stateMatch[1], 2026);
+    const found = getStateBySlug(stateMatch[1], 2027);
     if (found) {
       return { page: 'state', stateCode: found.code, slug: found.slug, initialMode, search };
     }
@@ -139,26 +139,17 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
     case 'state': {
       const state = getStateBySlug(route.slug, 2027)!;
       const dossier = getStateDossierMeta(state.code);
-      const context: Partial<Record<StateCode, string>> = {
-        GA: 'Paycheck Estimator GA', NJ: 'New Jersey Pay Stub Calculator',
-        NY: 'New York Paycheck Calculator', NC: 'North Carolina withholding',
-        VA: 'Virginia 2%–5.75% brackets', CA: 'California CA SDI', CO: 'Colorado FAMLI',
-        AZ: 'Arizona Form A-4', MD: 'Maryland county rates', MA: 'Massachusetts MA PFML',
-        IL: 'Paycheck Estimator Illinois', MO: 'Missouri and Kansas City', IN: 'Indiana county tax',
-        TX: 'Texas (0% TX wage tax)', FL: 'Florida (0% FL wage tax)', NV: 'Nevada (0% NV wage tax)',
-        WA: 'Washington WA PFML', PA: 'Philadelphia wage tax',
-      };
-      const focus = context[state.code] ?? `${state.name} payroll`;
       const title = dossier.seoTitle.replace(/2026(?:–2027| and 2027| & 2027)?/g, '2027');
+      const description =
+        state.status === 'verified'
+          ? dossier.seoDescription
+          : dossier.seoDescription.replace(/2026–2027/g, 'verified 2026');
       return {
         title:
           state.status === 'verified'
             ? title
             : `${state.code === 'DC' ? 'Washington DC' : state.name} Paycheck Calculator 2027 – ${state.code} Payroll Guide`,
-        description:
-          state.status === 'verified'
-            ? `${focus}: estimate 2027 salary and hourly take-home pay. Compare federal withholding, FICA and ${state.code} deductions by pay period.`
-            : `${focus}: estimate verified 2026 salary and hourly take-home pay, check ${state.code} withholding forms, and review 2027 gross pay benchmarks.`,
+        description,
         canonicalPath: `/paycheck-calculator/${state.slug}/`,
         breadcrumbs: [
           { name: 'Home', path: '/' },
