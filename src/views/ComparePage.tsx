@@ -274,14 +274,21 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
               setTaxYear(nextYear);
               if (nextYear === 2027) {
                 setOffers((prev) =>
-                  prev.map((o) =>
-                    !o.isRelocating &&
-                    o.workState !== o.residenceState &&
-                    o.workState === 'PA' &&
-                    !o.workLocalId
-                      ? { ...o, workLocalId: 'PA_PHILA_NONRES' }
-                      : o
-                  )
+                  prev.map((o) => {
+                    const effRes = o.isRelocating ? o.workState : o.residenceState;
+                    const upgradeLocal = effRes === 'PA' && o.localId === 'PA_NONE';
+                    const upgradeWorkLocal =
+                      !o.isRelocating &&
+                      o.workState !== o.residenceState &&
+                      o.workState === 'PA' &&
+                      !o.workLocalId;
+                    if (!upgradeLocal && !upgradeWorkLocal) return o;
+                    return {
+                      ...o,
+                      ...(upgradeLocal ? { localId: 'PA_PHILA_RES' } : {}),
+                      ...(upgradeWorkLocal ? { workLocalId: 'PA_PHILA_NONRES' } : {}),
+                    };
+                  })
                 );
               }
             }}

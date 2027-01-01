@@ -216,14 +216,11 @@ function buildStatesForYear(taxYear: SupportedTaxYear): Record<StateCode, StateT
     GA: {
       taxYear,
       effective_date: `${taxYear}-01-01`,
-      source_url:
-        taxYear === 2027
-          ? 'https://dor.georgia.gov/document/document/2027-employers-tax-guide/download'
-          : 'https://dor.georgia.gov/taxes/important-tax-updates',
+      source_url: 'https://dor.georgia.gov/document/document/2027-employers-tax-guide/download',
       source_label:
         taxYear === 2027
           ? 'Georgia DOR 2027 Employer’s Tax Guide'
-          : 'Georgia Department of Revenue (H.B. 463)',
+          : 'Georgia DOR Employer’s Tax Guide (H.B. 463)',
       status: 'verified',
       code: 'GA',
       slug: 'georgia',

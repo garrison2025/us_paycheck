@@ -1521,7 +1521,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     heroLead:
       taxYear === 2027
         ? 'Every 2027 Maryland paycheck stacks progressive state brackets (2.00%–6.50%), mandatory county or Baltimore City tax (2.25%–3.30%), and 0.45% MD FAMLI paid leave.'
-        : 'Every Maryland paycheck stacks progressive state brackets (2.00%–5.75%) with a mandatory county or Baltimore City local tax ranging from 2.25% to 3.30%.',
+        : 'Every 2026 Maryland paycheck stacks HB 352 progressive state brackets (2.00%–6.50%) and flat $3,350/$6,700 standard deduction with mandatory county or Baltimore City tax (2.25%–3.30%).',
     editorialKicker:
       taxYear === 2027
         ? 'maryland payroll brief · brfa brackets, county tax & 2027 md famli'
@@ -1532,15 +1532,15 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
         : 'Maryland’s Mandatory County Tax Layer: Why Zip Codes Swing Take-Home Pay by 1.05%',
     researchLead:
       taxYear === 2027
-        ? 'Maryland is the only state where every county plus Baltimore City imposes a mandatory local income tax on your state paycheck line—ranging from 2.25% in Worcester County to 3.20% in Montgomery County and Baltimore City and 3.30% in Dorchester and Kent counties. Starting in 2027 under the BRFA, Maryland also replaced its 15%-capped standard deduction with a flat $3,350 Single / $6,700 MFJ standard deduction, added 6.25% and 6.50% top brackets above $500K/$1M Single, and launched MD FAMLI payroll contributions (0.45% employee share up to $192,300).'
-        : 'Maryland is the only state where every single county plus Baltimore City imposes a mandatory local income tax collected directly on your state paycheck line—ranging from 2.25% in Worcester County up to 3.20% in Montgomery County and Baltimore City and the statutory ceiling of 3.30% in Dorchester and Kent counties. Combined with Maryland’s 4.75%–5.75% state brackets, most Maryland W-2 earners face an effective state+local marginal rate between 7.5% and 9.05%.',
+        ? 'Maryland is the only state where every county plus Baltimore City imposes a mandatory local income tax on your state paycheck line—ranging from 2.25% in Worcester County to 3.20% in Montgomery County and Baltimore City and 3.30% in Dorchester and Kent counties. Effective Jan 1, 2025 under HB 352 / BRFA, Maryland replaced its 15%-capped deduction with a flat $3,350 Single / $6,700 MFJ standard deduction and added 6.25% and 6.50% top brackets above $500K/$1M Single; 2027 launches MD FAMLI payroll contributions (0.45% employee share up to $192,300).'
+        : 'Maryland is the only state where every single county plus Baltimore City imposes a mandatory local income tax collected directly on your state paycheck line—ranging from 2.25% in Worcester County up to 3.20% in Montgomery County and Baltimore City and the statutory ceiling of 3.30% in Dorchester and Kent counties. Combined with Maryland’s HB 352 progressive state brackets (2.00%–6.50%), top earners face an effective state+local marginal rate between 7.5% and 9.80%.',
     researchBody:
       'Maryland’s Form MW507 is also the linchpin of the Mid-Atlantic commuter corridor. Under active reciprocity treaties with DC, Pennsylvania, Virginia, and West Virginia, residents of those four jurisdictions who commute into Maryland file Form MW507 to pay $0 Maryland state AND $0 county tax—whereas non-residents from non-reciprocal states (like Delaware) pay Maryland’s 2.25% Special Non-Resident Local Tax on top of MD state tax.',
     withholdingForm: 'Form MW507 (Maryland Employee’s Withholding & Reciprocity Exemption)',
     supplementalBonusNote:
       taxYear === 2027
-        ? 'Maryland supplemental bonus withholding combines the state marginal tier (up to 6.50% for high earners) plus your county local rate and 0.45% MD FAMLI if under the $192,300 SSA cap.'
-        : 'Maryland supplemental bonus withholding combines the state top marginal tier plus your county local rate (typically 7.5%–9.05% combined when paid separately).',
+        ? 'Maryland supplemental bonus withholding combines the 6.50% top state rate (HB 352) plus your county local rate (up to 9.80% combined) and 0.45% MD FAMLI if under the $192,300 SSA cap.'
+        : 'Maryland supplemental bonus withholding combines the 6.50% top state rate (HB 352) plus your county local rate (up to 9.80% combined when paid separately).',
     spotlightTitle:
       taxYear === 2027
         ? 'MD FAMLI (0.45%), Flat $3,350 Std Deduction & County Rate Spread'
@@ -1554,11 +1554,11 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
         title:
           taxYear === 2027
             ? '2027 Flat Standard Deduction ($3,350 / $6,700) & Upper Tiers'
-            : 'Maryland Standard Deduction Is Small ($2,700 / $5,450)',
+            : 'HB 352 Flat Standard Deduction ($3,350 / $6,700) & Upper Tiers',
         detail:
           taxYear === 2027
             ? 'Maryland moved to a flat $3,350 Single / $6,700 MFJ standard deduction and added 6.25% ($500K–$1M Single) and 6.50% (>$1M Single) state brackets alongside the $3,200 personal exemption.'
-            : 'Unlike Virginia ($8,500) or federal ($16,100+), Maryland caps its standard deduction at 15% of AGI up to $2,700 Single ($5,450 MFJ), partially offset by a $3,200 personal exemption that phases out above $100K Single.',
+            : 'Effective Jan 1, 2025 under HB 352, Maryland applies a flat $3,350 Single / $6,700 MFJ standard deduction (still smaller than Virginia’s $8,750 or federal $16,100) alongside 6.25% and 6.50% upper brackets and the $3,200 personal exemption.',
       },
       {
         title: 'Reciprocity Waives BOTH MD State & County Tax',
@@ -1612,7 +1612,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     seoDescription:
       taxYear === 2027
         ? 'Audit 2027 Maryland salary and hourly take-home pay: MD 2%–6.50% tiers, county tax (2.25%–3.30%), 0.45% MD FAMLI, Form MW507, and Pub 15-T.'
-        : 'Audit 2026 Maryland salary and hourly take-home pay: MD 2%–5.75% tiers, mandatory county tax (2.25%–3.30%), Form MW507 reciprocity, and Pub 15-T.',
+        : 'Audit 2026 Maryland salary and hourly take-home pay: MD 2%–6.50% tiers, mandatory county tax (2.25%–3.30%), Form MW507 reciprocity, and Pub 15-T.',
     alternateNames: ['Baltimore & Montgomery County Paycheck Calculator', 'Maryland MW507 Estimator'],
     featureList:
       taxYear === 2027

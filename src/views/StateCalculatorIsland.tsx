@@ -183,10 +183,17 @@ function StateCalculatorInner({
   const maxSalaryK = Math.round(referenceSalaries[referenceSalaries.length - 1] / 1000);
   const minHourly = referenceHourlyRates[0];
   const maxHourly = referenceHourlyRates[referenceHourlyRates.length - 1];
-  const activeBenchmarkHeading =
-    taxYear === 2026 && benchmarkHeading2026 ? benchmarkHeading2026 : benchmarkHeading;
-  const activeBenchmarkCaption =
-    taxYear === 2026 && benchmarkCaption2026 ? benchmarkCaption2026 : benchmarkCaption;
+  const isPending2027 = taxYear === 2027 && state.status !== 'verified';
+  const activeBenchmarkHeading = isPending2027
+    ? `${state.name} 2027 Gross Pay Benchmarks (Net Pay Pending)`
+    : taxYear === 2026 && benchmarkHeading2026
+      ? benchmarkHeading2026
+      : benchmarkHeading;
+  const activeBenchmarkCaption = isPending2027
+    ? `2027 ${state.name} withholding tables are pending official release. Switch to 2026 archive above for verified ${state.name} take-home pay tables.`
+    : taxYear === 2026 && benchmarkCaption2026
+      ? benchmarkCaption2026
+      : benchmarkCaption;
 
   const wageBenchmarksSection = (
     <section

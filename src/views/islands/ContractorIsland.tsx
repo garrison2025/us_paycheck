@@ -5,7 +5,13 @@ import { ContractorPage } from '../ContractorPage';
 export function ContractorIsland() {
   return (
     <IslandManifestShell>
-      {() => <ContractorPage onNavigate={navigateMpa} />}
+      {({ clientSearch, syncNonce }) => (
+        <ContractorPage
+          searchQuery={clientSearch}
+          navSyncNonce={syncNonce}
+          onNavigate={navigateMpa}
+        />
+      )}
     </IslandManifestShell>
   );
 }

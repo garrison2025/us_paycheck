@@ -607,10 +607,18 @@ export function PaycheckWorkbench({
 
   const handleTaxYearSwitch = (yr: SupportedTaxYear) => {
     const nextPayDate = yr === 2027 ? '2027-02-15' : '2026-07-15';
+    const upgradedLocal =
+      yr === 2027 && input.stateCode === 'PA' && input.localId === 'PA_NONE'
+        ? 'PA_PHILA_RES'
+        : undefined;
     setInput((prev) => ({
       ...prev,
       taxYear: yr,
       payDate: nextPayDate,
+      localId:
+        yr === 2027 && prev.stateCode === 'PA' && prev.localId === 'PA_NONE'
+          ? 'PA_PHILA_RES'
+          : prev.localId,
       workLocalId:
         yr === 2027 &&
         prev.workStateCode === 'PA' &&
@@ -619,6 +627,9 @@ export function PaycheckWorkbench({
           ? 'PA_PHILA_NONRES'
           : prev.workLocalId,
     }));
+    if (upgradedLocal) {
+      onLocalChange?.(upgradedLocal);
+    }
     onTaxYearChange?.(yr);
   };
 
@@ -631,10 +642,18 @@ export function PaycheckWorkbench({
     const yearPrefix = Number(nextDate.slice(0, 4));
     if (yearPrefix === 2026 || yearPrefix === 2027) {
       const nextYear: SupportedTaxYear = yearPrefix;
+      const upgradedLocal =
+        nextYear === 2027 && input.stateCode === 'PA' && input.localId === 'PA_NONE'
+          ? 'PA_PHILA_RES'
+          : undefined;
       setInput((prev) => ({
         ...prev,
         taxYear: nextYear,
         payDate: nextDate,
+        localId:
+          nextYear === 2027 && prev.stateCode === 'PA' && prev.localId === 'PA_NONE'
+            ? 'PA_PHILA_RES'
+            : prev.localId,
         workLocalId:
           nextYear === 2027 &&
           prev.workStateCode === 'PA' &&
@@ -643,6 +662,9 @@ export function PaycheckWorkbench({
             ? 'PA_PHILA_NONRES'
             : prev.workLocalId,
       }));
+      if (upgradedLocal) {
+        onLocalChange?.(upgradedLocal);
+      }
       if (nextYear !== taxYear) {
         onTaxYearChange?.(nextYear);
       }
@@ -651,10 +673,18 @@ export function PaycheckWorkbench({
     // Clamp out-of-range typed dates strictly to supported 2027 rule bounds
     const clampedYear: SupportedTaxYear = yearPrefix < 2026 ? 2026 : 2027;
     const clampedDate = clampedYear === 2026 ? '2026-01-01' : '2027-12-31';
+    const upgradedLocal =
+      clampedYear === 2027 && input.stateCode === 'PA' && input.localId === 'PA_NONE'
+        ? 'PA_PHILA_RES'
+        : undefined;
     setInput((prev) => ({
       ...prev,
       taxYear: clampedYear,
       payDate: clampedDate,
+      localId:
+        clampedYear === 2027 && prev.stateCode === 'PA' && prev.localId === 'PA_NONE'
+          ? 'PA_PHILA_RES'
+          : prev.localId,
       workLocalId:
         clampedYear === 2027 &&
         prev.workStateCode === 'PA' &&
@@ -663,6 +693,9 @@ export function PaycheckWorkbench({
           ? 'PA_PHILA_NONRES'
           : prev.workLocalId,
     }));
+    if (upgradedLocal) {
+      onLocalChange?.(upgradedLocal);
+    }
     if (clampedYear !== taxYear) {
       onTaxYearChange?.(clampedYear);
     }
@@ -1304,7 +1337,7 @@ export function PaycheckWorkbench({
                   />
                 </div>
                 <p className="text-xs text-[#54585A] leading-relaxed">
-                  Solves required gross salary within &lt;$1 round-trip error while preserving your 401(k), 457(b), and Section 125 deductions.
+                  Solves required gross salary within &lt;$0.05 round-trip error while preserving your 401(k), 457(b), and Section 125 deductions.
                 </p>
               </div>
             ) : input.payMode === 'salary' ? (

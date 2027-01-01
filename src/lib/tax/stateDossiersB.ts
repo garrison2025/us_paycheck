@@ -183,13 +183,13 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     researchLead:
       'Article 10, Section 1 of the Nevada Constitution bars personal state income tax, and neither Las Vegas, Henderson, Reno, nor Sparks levies local city wage taxes or mandatory state disability deductions. Instead, Nevada funds state government through gaming, sales, and employer-paid Modified Business Taxes (MBT)—none of which can legally be deducted from an employee’s W-2 paycheck.',
     researchBody:
-      'For Las Vegas Strip hospitality workers (dealers, cocktail servers, bartenders, valets), Nevada’s 0% income tax combines powerfully with the federal OBBBA Schedule 1-A No Tax on Tips deduction: up to $25,000 of voluntary reported tips can escape federal income tax too, leaving only 7.65% FICA on those tips. Meanwhile, Lake Tahoe and Reno transplants moving from California immediately reclaim 6%–13.3% CA FTB tax plus uncapped 1.30% CASDI.',
+      `For Las Vegas Strip hospitality workers (dealers, cocktail servers, bartenders, valets), Nevada’s 0% income tax combines powerfully with the federal OBBBA Schedule 1-A No Tax on Tips deduction: up to $25,000 of voluntary reported tips can escape federal income tax too, leaving only 7.65% FICA on those tips. Meanwhile, Lake Tahoe and Reno transplants moving from California immediately reclaim 6%–13.3% CA FTB tax plus uncapped ${taxYear === 2027 ? '1.40%' : '1.30%'} CASDI.`,
     withholdingForm: 'None — Federal Form W-4 Only (Nevada Constitutional 0% Income Tax)',
     supplementalBonusNote:
       'Nevada imposes 0% state withholding on bonuses, RSU vests, and commissions; only federal 22% flat supplemental withholding (37% over $1M YTD) and FICA apply.',
     spotlightTitle: 'California-to-Nevada Moves & Tipped Casino Paychecks',
     spotlightBody:
-      'On a $120,000 Single salary, moving from Sacramento or San Jose to Reno or Henderson saves over $8,700/year in CA state tax + uncapped 1.30% CASDI alone. For Strip hospitality staff, verify your W-2 distinguishes voluntary tips from mandatory banquet/bottle-service charges.',
+      `On a $120,000 Single salary, moving from Sacramento or San Jose to Reno or Henderson saves over $8,700/year in CA state tax + uncapped ${taxYear === 2027 ? '1.40%' : '1.30%'} CASDI alone. For Strip hospitality staff, verify your W-2 distinguishes voluntary tips from mandatory banquet/bottle-service charges.`,
     checkpoints: [
       {
         title: 'Employer Modified Business Tax (MBT) Is Never an Employee Deduction',
@@ -204,7 +204,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         title: 'Lake Tahoe / Truckee Border Commuters (NV Home / CA Work)',
         detail:
-          'Living in Incline Village, NV while physically working across the border in Truckee or South Lake Tahoe, CA still triggers California non-resident tax and 1.30% CASDI on CA workdays.',
+          `Living in Incline Village, NV while physically working across the border in Truckee or South Lake Tahoe, CA still triggers California non-resident tax and ${taxYear === 2027 ? '1.40%' : '1.30%'} CASDI on CA workdays.`,
       },
     ],
     benchmarkHeading: `Nevada Salary & Hourly Net Pay (${taxYear} 0% NV State Tax)`,
@@ -232,7 +232,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         question: 'How much more take-home pay do you keep in Nevada compared to California at $100K?',
         answer:
-          'A Single earner at $100,000 keeps roughly $6,900–$7,100 more per year in Nevada than in California by eliminating CA progressive income tax and California’s uncapped 1.30% CASDI deduction.',
+          `A Single earner at $100,000 keeps roughly $6,900–$7,100 more per year in Nevada than in California by eliminating CA progressive income tax and California’s uncapped ${taxYear === 2027 ? '1.40%' : '1.30%'} CASDI deduction.`,
       },
     ],
     seoTitle: 'Nevada Paycheck Calculator 2026–2027 · 0% NV Tax & Las Vegas',

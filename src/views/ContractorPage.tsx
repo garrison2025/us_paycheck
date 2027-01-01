@@ -1,5 +1,5 @@
-import { ArrowRight, Download, Info } from 'lucide-react';
-import React, { useMemo, useState } from 'react';
+import { ArrowRight, Check, Download, Info, Link2 } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedNumber } from '../components/AnimatedNumber';
 import { SlidingSwitch } from '../components/SlidingSwitch';
 import {
@@ -11,12 +11,97 @@ import {
   RuleUnavailablePanel,
   useRuleManifestScope,
 } from '../lib/maintenance/manifestGuard';
+import { readScenario, shareScenario } from '../lib/privateLink';
 import { getLocalOptionsForState } from '../lib/tax/locals';
 import { getAllStates, getStateRules } from '../lib/tax/states';
 import type { FilingStatus, StateCode, SupportedTaxYear } from '../lib/tax/types';
 
 interface ContractorPageProps {
+  searchQuery?: string;
+  navSyncNonce?: number;
   onNavigate?: (path: string) => void;
+}
+
+const VALID_FILING = new Set<string>(['single', 'mfj', 'mfs', 'hoh']);
+const VALID_STATES = new Set<string>(getAllStates(2027).map((s) => s.code));
+
+const DEFAULT_CONTRACTOR_INPUT: ContractorComparisonInput = {
+  taxYear: 2027,
+  stateCode: 'TX',
+  localId: 'TX_NONE',
+  filingStatus: 'single',
+  w2Salary: 120000,
+  w2HealthPremiumAnnual: 3000,
+  w2Retirement401kAnnual: 10000,
+  w2EmployerMatchPct: 4,
+  gross1099Annual: 150000,
+  businessExpensesAnnual: 8000,
+  seHealthInsuranceAnnual: 7800,
+  solo401kAnnual: 18000,
+  includeQbiDeduction: true,
+  isSstb: false,
+  billableHoursPerYear: 1840,
+};
+
+function readInitialContractorParams(search = ''): ContractorComparisonInput {
+  if (!search) return DEFAULT_CONTRACTOR_INPUT;
+  const p = new URLSearchParams(search);
+  const taxYear: SupportedTaxYear = p.get('y') === '2026' ? 2026 : 2027;
+  const stRaw = p.get('st')?.toUpperCase();
+  const stateCode: StateCode =
+    stRaw && VALID_STATES.has(stRaw) ? (stRaw as StateCode) : DEFAULT_CONTRACTOR_INPUT.stateCode;
+  const validLocals = getLocalOptionsForState(stateCode);
+  const locRaw = p.get('loc');
+  const localId =
+    locRaw && validLocals.some((o) => o.id === locRaw)
+      ? locRaw
+      : getStateRules(stateCode, taxYear).defaultLocalId;
+  const fsRaw = p.get('fs');
+  const filingStatus: FilingStatus =
+    fsRaw && VALID_FILING.has(fsRaw) ? (fsRaw as FilingStatus) : DEFAULT_CONTRACTOR_INPUT.filingStatus;
+  const num = (key: string, fallback: number, max: number) => {
+    const raw = p.get(key);
+    if (raw === null || raw.trim() === '') return fallback;
+    const n = Number(raw);
+    return Number.isFinite(n) && n >= 0 ? Math.min(max, n) : fallback;
+  };
+  return {
+    taxYear,
+    stateCode,
+    localId,
+    filingStatus,
+    w2Salary: num('w2', DEFAULT_CONTRACTOR_INPUT.w2Salary, 50_000_000),
+    w2HealthPremiumAnnual: num('w2h', DEFAULT_CONTRACTOR_INPUT.w2HealthPremiumAnnual, 500_000),
+    w2Retirement401kAnnual: num('w2k', DEFAULT_CONTRACTOR_INPUT.w2Retirement401kAnnual, 200_000),
+    w2EmployerMatchPct: num('w2m', DEFAULT_CONTRACTOR_INPUT.w2EmployerMatchPct, 100),
+    gross1099Annual: num('g1099', DEFAULT_CONTRACTOR_INPUT.gross1099Annual, 50_000_000),
+    businessExpensesAnnual: num('exp', DEFAULT_CONTRACTOR_INPUT.businessExpensesAnnual, 50_000_000),
+    seHealthInsuranceAnnual: num('seh', DEFAULT_CONTRACTOR_INPUT.seHealthInsuranceAnnual, 500_000),
+    solo401kAnnual: num('s401', DEFAULT_CONTRACTOR_INPUT.solo401kAnnual, 200_000),
+    includeQbiDeduction: p.get('qbi') !== '0',
+    isSstb: p.get('sstb') === '1',
+    billableHoursPerYear: Math.max(1, num('hrs', DEFAULT_CONTRACTOR_INPUT.billableHoursPerYear, 8760)),
+  };
+}
+
+function encodeContractorQuery(input: ContractorComparisonInput): string {
+  const p = new URLSearchParams();
+  p.set('y', String(input.taxYear));
+  p.set('st', input.stateCode);
+  if (input.localId) p.set('loc', input.localId);
+  p.set('fs', input.filingStatus);
+  p.set('w2', String(input.w2Salary));
+  p.set('w2h', String(input.w2HealthPremiumAnnual));
+  p.set('w2k', String(input.w2Retirement401kAnnual));
+  p.set('w2m', String(input.w2EmployerMatchPct));
+  p.set('g1099', String(input.gross1099Annual));
+  p.set('exp', String(input.businessExpensesAnnual));
+  p.set('seh', String(input.seHealthInsuranceAnnual));
+  p.set('s401', String(input.solo401kAnnual));
+  p.set('qbi', input.includeQbiDeduction ? '1' : '0');
+  p.set('sstb', input.isSstb ? '1' : '0');
+  p.set('hrs', String(input.billableHoursPerYear));
+  return `?${p.toString()}`;
 }
 
 interface ContractorPreset {
@@ -25,112 +110,132 @@ interface ContractorPreset {
   patch: Partial<ContractorComparisonInput>;
 }
 
-const CONTRACTOR_PRESETS: ContractorPreset[] = [
-  {
-    id: 'swe-tx',
-    label: 'TX Engineer ($150K W-2 vs $185K 1099)',
-    patch: {
-      stateCode: 'TX',
-      localId: 'TX_NONE',
-      filingStatus: 'single',
-      w2Salary: 150000,
-      w2HealthPremiumAnnual: 3600,
-      w2Retirement401kAnnual: 15000,
-      w2EmployerMatchPct: 4,
-      gross1099Annual: 185000,
-      businessExpensesAnnual: 8500,
-      seHealthInsuranceAnnual: 7800,
-      solo401kAnnual: 24500,
-      includeQbiDeduction: true,
-      isSstb: false,
-      billableHoursPerYear: 1840,
+function getContractorPresets(taxYear: SupportedTaxYear): ContractorPreset[] {
+  const electiveLimit = taxYear === 2027 ? 25500 : 24500;
+  return [
+    {
+      id: 'swe-tx',
+      label: 'TX Engineer ($150K W-2 vs $185K 1099)',
+      patch: {
+        stateCode: 'TX',
+        localId: 'TX_NONE',
+        filingStatus: 'single',
+        w2Salary: 150000,
+        w2HealthPremiumAnnual: 3600,
+        w2Retirement401kAnnual: 15000,
+        w2EmployerMatchPct: 4,
+        gross1099Annual: 185000,
+        businessExpensesAnnual: 8500,
+        seHealthInsuranceAnnual: 7800,
+        solo401kAnnual: electiveLimit,
+        includeQbiDeduction: true,
+        isSstb: false,
+        billableHoursPerYear: 1840,
+      },
     },
-  },
-  {
-    id: 'ca-consultant',
-    label: 'CA Consultant ($130K W-2 vs $165K 1099)',
-    patch: {
-      stateCode: 'CA',
-      localId: 'CA_NONE',
-      filingStatus: 'single',
-      w2Salary: 130000,
-      w2HealthPremiumAnnual: 3000,
-      w2Retirement401kAnnual: 12000,
-      w2EmployerMatchPct: 3,
-      gross1099Annual: 165000,
-      businessExpensesAnnual: 10000,
-      seHealthInsuranceAnnual: 8400,
-      solo401kAnnual: 20000,
-      includeQbiDeduction: true,
-      isSstb: true,
-      billableHoursPerYear: 1840,
+    {
+      id: 'ca-consultant',
+      label: 'CA Consultant ($130K W-2 vs $165K 1099)',
+      patch: {
+        stateCode: 'CA',
+        localId: 'CA_NONE',
+        filingStatus: 'single',
+        w2Salary: 130000,
+        w2HealthPremiumAnnual: 3000,
+        w2Retirement401kAnnual: 12000,
+        w2EmployerMatchPct: 3,
+        gross1099Annual: 165000,
+        businessExpensesAnnual: 10000,
+        seHealthInsuranceAnnual: 8400,
+        solo401kAnnual: 20000,
+        includeQbiDeduction: true,
+        isSstb: true,
+        billableHoursPerYear: 1840,
+      },
     },
-  },
-  {
-    id: 'nyc-designer',
-    label: 'NYC Freelancer ($115K W-2 vs $145K 1099)',
-    patch: {
-      stateCode: 'NY',
-      localId: 'NY_NYC',
-      filingStatus: 'single',
-      w2Salary: 115000,
-      w2HealthPremiumAnnual: 2800,
-      w2Retirement401kAnnual: 10000,
-      w2EmployerMatchPct: 4,
-      gross1099Annual: 145000,
-      businessExpensesAnnual: 7200,
-      seHealthInsuranceAnnual: 9600,
-      solo401kAnnual: 15000,
-      includeQbiDeduction: true,
-      isSstb: false,
-      billableHoursPerYear: 1800,
+    {
+      id: 'nyc-designer',
+      label: 'NYC Freelancer ($115K W-2 vs $145K 1099)',
+      patch: {
+        stateCode: 'NY',
+        localId: 'NY_NYC',
+        filingStatus: 'single',
+        w2Salary: 115000,
+        w2HealthPremiumAnnual: 2800,
+        w2Retirement401kAnnual: 10000,
+        w2EmployerMatchPct: 4,
+        gross1099Annual: 145000,
+        businessExpensesAnnual: 7200,
+        seHealthInsuranceAnnual: 9600,
+        solo401kAnnual: 15000,
+        includeQbiDeduction: true,
+        isSstb: false,
+        billableHoursPerYear: 1800,
+      },
     },
-  },
-  {
-    id: 'mfj-clinician',
-    label: 'FL Healthcare ($180K W-2 vs $225K 1099 · MFJ)',
-    patch: {
-      stateCode: 'FL',
-      localId: 'FL_NONE',
-      filingStatus: 'mfj',
-      w2Salary: 180000,
-      w2HealthPremiumAnnual: 6000,
-      w2Retirement401kAnnual: 24500,
-      w2EmployerMatchPct: 5,
-      gross1099Annual: 225000,
-      businessExpensesAnnual: 14000,
-      seHealthInsuranceAnnual: 14400,
-      solo401kAnnual: 35000,
-      includeQbiDeduction: true,
-      isSstb: true,
-      billableHoursPerYear: 1840,
+    {
+      id: 'mfj-clinician',
+      label: 'FL Healthcare ($180K W-2 vs $225K 1099 · MFJ)',
+      patch: {
+        stateCode: 'FL',
+        localId: 'FL_NONE',
+        filingStatus: 'mfj',
+        w2Salary: 180000,
+        w2HealthPremiumAnnual: 6000,
+        w2Retirement401kAnnual: electiveLimit,
+        w2EmployerMatchPct: 5,
+        gross1099Annual: 225000,
+        businessExpensesAnnual: 14000,
+        seHealthInsuranceAnnual: 14400,
+        solo401kAnnual: 35000,
+        includeQbiDeduction: true,
+        isSstb: true,
+        billableHoursPerYear: 1840,
+      },
     },
-  },
-];
+  ];
+}
 
 const parsePositive = (raw: string): number => {
   const n = Number(raw);
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 
-export function ContractorPage({ onNavigate }: ContractorPageProps) {
-  const [input, setInput] = useState<ContractorComparisonInput>({
-    taxYear: 2027,
-    stateCode: 'TX',
-    localId: 'TX_NONE',
-    filingStatus: 'single',
-    w2Salary: 120000,
-    w2HealthPremiumAnnual: 3000,
-    w2Retirement401kAnnual: 10000,
-    w2EmployerMatchPct: 4,
-    gross1099Annual: 150000,
-    businessExpensesAnnual: 8000,
-    seHealthInsuranceAnnual: 7800,
-    solo401kAnnual: 18000,
-    includeQbiDeduction: true,
-    isSstb: false,
-    billableHoursPerYear: 1840,
-  });
+export function ContractorPage({
+  searchQuery,
+  navSyncNonce = 0,
+  onNavigate,
+}: ContractorPageProps) {
+  const effectiveSearch =
+    searchQuery !== undefined
+      ? searchQuery
+      : typeof window !== 'undefined'
+        ? readScenario()
+        : '';
+
+  const [input, setInput] = useState<ContractorComparisonInput>(() =>
+    readInitialContractorParams(effectiveSearch)
+  );
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const prevNavRef = useRef({ search: effectiveSearch, nonce: navSyncNonce });
+  useEffect(() => {
+    const prev = prevNavRef.current;
+    if (prev.search === effectiveSearch && prev.nonce === navSyncNonce) return;
+    prevNavRef.current = { search: effectiveSearch, nonce: navSyncNonce };
+    setInput(readInitialContractorParams(effectiveSearch));
+  }, [effectiveSearch, navSyncNonce]);
+
+  const handleShareLink = () => {
+    if (typeof window === 'undefined') return;
+    const fullUrl = shareScenario(encodeContractorQuery(input));
+    if (!fullUrl) return;
+    if (typeof navigator !== 'undefined' && navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(fullUrl).catch(() => {});
+    }
+    setCopiedLink(true);
+    window.setTimeout(() => setCopiedLink(false), 1800);
+  };
 
   const allStates = getAllStates(input.taxYear);
   const localOptions = getLocalOptionsForState(input.stateCode);
@@ -271,19 +376,11 @@ export function ContractorPage({ onNavigate }: ContractorPageProps) {
             <span className="font-mono text-[11px] uppercase tracking-wider text-[#54585A]">
               Quick Scenarios:
             </span>
-            {CONTRACTOR_PRESETS.map((preset) => (
+            {getContractorPresets(input.taxYear).map((preset) => (
               <button
                 key={preset.id}
                 type="button"
-                onClick={() =>
-                  setInput((prev) => {
-                    const max401k = prev.taxYear === 2027 ? 25500 : 24500;
-                    const patch = { ...preset.patch };
-                    if (patch.solo401kAnnual === 24500) patch.solo401kAnnual = max401k;
-                    if (patch.w2Retirement401kAnnual === 24500) patch.w2Retirement401kAnnual = max401k;
-                    return { ...prev, ...patch };
-                  })
-                }
+                onClick={() => setInput((prev) => ({ ...prev, ...preset.patch }))}
                 className="px-2.5 py-1 rounded-[2px] border border-[#D4D4CC] bg-[#FCFCFA] hover:border-[#0B0D0E] hover:bg-white font-mono text-[11px] text-[#0B0D0E] cursor-pointer transition-colors"
               >
                 {preset.label}
@@ -297,7 +394,16 @@ export function ContractorPage({ onNavigate }: ContractorPageProps) {
             tone="obsidian"
             className="min-w-[140px]"
             value={input.taxYear}
-            onChange={(yr) => setInput((prev) => ({ ...prev, taxYear: yr }))}
+            onChange={(yr) =>
+              setInput((prev) => ({
+                ...prev,
+                taxYear: yr,
+                localId:
+                  yr === 2027 && prev.stateCode === 'PA' && prev.localId === 'PA_NONE'
+                    ? 'PA_PHILA_RES'
+                    : prev.localId,
+              }))
+            }
             options={[
               { value: 2026, label: '2026 archive' },
               { value: 2027, label: '2027' },
@@ -722,14 +828,35 @@ export function ContractorPage({ onNavigate }: ContractorPageProps) {
           <span className="font-mono text-[11px] text-[#54585A]">
             [ fig. 01 — {input.taxYear} {result.stateName} side-by-side w-2 vs. 1099 tax audit ledger ]
           </span>
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            className="warp-btn-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] border border-[#D4D4CC] bg-white hover:border-[#0B0D0E] font-mono text-[11px] font-medium text-[#0B0D0E] cursor-pointer"
-          >
-            <Download className="w-3 h-3 text-[#54585A]" />
-            <span>Export CSV</span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              data-testid="contractor-share-btn"
+              onClick={handleShareLink}
+              aria-label="Copy shareable 1099 vs. W-2 link"
+              className="warp-btn-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] border border-[#D4D4CC] bg-white hover:border-[#0B0D0E] font-mono text-[11px] font-medium text-[#0B0D0E] cursor-pointer"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="w-3 h-3 text-[#3F5900]" />
+                  <span>Link Copied</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="w-3 h-3 text-[#54585A]" />
+                  <span>Share</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="warp-btn-press inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] border border-[#D4D4CC] bg-white hover:border-[#0B0D0E] font-mono text-[11px] font-medium text-[#0B0D0E] cursor-pointer"
+            >
+              <Download className="w-3 h-3 text-[#54585A]" />
+              <span>Export CSV</span>
+            </button>
+          </div>
         </div>
 
         <div className="p-5 overflow-x-auto">

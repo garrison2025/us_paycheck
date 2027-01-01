@@ -146,6 +146,9 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
   const handleTaxYearChange = (yr: SupportedTaxYear) => {
     setTaxYear(yr);
     setPayDate(yr === 2027 ? '2027-02-15' : '2026-07-15');
+    if (yr === 2027 && stateCode === 'PA' && localId === 'PA_NONE') {
+      setLocalId('PA_PHILA_RES');
+    }
   };
 
   const handlePayDateChange = (nextDate: string) => {
@@ -157,11 +160,17 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
     if (yr === 2026 || yr === 2027) {
       setTaxYear(yr);
       setPayDate(nextDate);
+      if (yr === 2027 && stateCode === 'PA' && localId === 'PA_NONE') {
+        setLocalId('PA_PHILA_RES');
+      }
       return;
     }
     const clampedYr: SupportedTaxYear = yr < 2026 ? 2026 : 2027;
     setTaxYear(clampedYr);
     setPayDate(clampedYr === 2026 ? '2026-01-01' : '2027-12-31');
+    if (clampedYr === 2027 && stateCode === 'PA' && localId === 'PA_NONE') {
+      setLocalId('PA_PHILA_RES');
+    }
   };
 
   const result = useMemo(
@@ -845,6 +854,9 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
                       : `${formatCurrency(Math.abs(result.expectedStateRefundOrDueFromFlat))} additional state tax due`}
                   </strong>{' '}
                   at filing.
+                  {result.mandatoryProgramWithholding > 0
+                    ? ` (Mandatory state payroll insurance of ${formatCurrency(result.mandatoryProgramWithholding)} is separate and non-refundable.)`
+                    : ''}
                 </p>
               )}
             </div>

@@ -47,8 +47,8 @@ const OFFICIAL_SOURCES = [
     url: 'https://www.irs.gov/newsroom/what-the-no-tax-on-tips-deduction-means-for-you',
   },
   {
-    label: 'Georgia Dept. of Revenue (H.B. 463 4.99% Rate & Conformity)',
-    url: 'https://dor.georgia.gov/taxes/important-tax-updates',
+    label: 'Georgia Dept. of Revenue (2027 Employer’s Tax Guide · H.B. 463 4.99% Rate)',
+    url: 'https://dor.georgia.gov/document/document/2027-employers-tax-guide/download',
   },
   {
     label: 'Maryland DLS Local Tax Rates (2026–2027 up to 3.30%)',

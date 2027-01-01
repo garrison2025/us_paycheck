@@ -10,6 +10,7 @@ import {
   getLocalOptionsForState,
   resolveEffectiveLocalRate,
 } from '../tax/locals';
+import { getStateDossier } from '../tax/stateDossiers';
 import { getAllStates, getStateRules, isStateVerifiedForYear } from '../tax/states';
 import type { FilingStatus, PayFrequency, StateCode, SupportedTaxYear } from '../tax/types';
 import { computeFederalBracketSlices } from './brackets';
@@ -1853,6 +1854,29 @@ test('formatPaycheckSummaryText itemizes Pre-Tax and Post-Tax deductions so summ
   assert.ok(summary.includes('Post-Tax Deductions: -$1,500.00/yr'));
   assert.ok(summary.includes('Federal Income Tax:'));
   assert.ok(summary.includes('Net Take-Home:'));
+});
+
+test('Audit regressions: GA URL is not 404 important-tax-updates, MD 2026 dossier matches HB 352, NV 2027 dossier cites 1.40% CASDI', () => {
+  const methSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/views/MethodologyView.tsx'),
+    'utf8'
+  );
+  const statesSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/lib/tax/states.ts'),
+    'utf8'
+  );
+  assert.ok(!methSrc.includes('important-tax-updates'));
+  assert.ok(!statesSrc.includes('important-tax-updates'));
+
+  const md26Dossier = JSON.stringify(getStateDossier('MD', 2026));
+  assert.ok(md26Dossier.includes('6.50%'));
+  assert.ok(md26Dossier.includes('$3,350'));
+  assert.ok(!md26Dossier.includes('$2,700'));
+  assert.ok(!md26Dossier.includes('$8,500'));
+
+  const nv27Dossier = JSON.stringify(getStateDossier('NV', 2027));
+  assert.ok(nv27Dossier.includes('1.40% CASDI'));
+  assert.ok(!nv27Dossier.includes('1.30% CASDI'));
 });
 
 
