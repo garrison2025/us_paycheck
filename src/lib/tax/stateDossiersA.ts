@@ -107,7 +107,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     code: 'AK',
     layoutArchetype: 'zero_tax_focus',
     heroLead:
-      'Zero state income tax and zero city wage taxes—so every dollar of take-home variance in Alaska comes down to federal W-4 accuracy, FICA caps, and overtime differentials.',
+      `Alaska has no state income tax. Employees in covered jobs pay 0.50% unemployment insurance on the first $${taxYear === 2027 ? '56,900' : '54,200'} of wages. Check this deduction separately from federal withholding and FICA.`,
     editorialKicker: 'alaska payroll brief · 0% state tax & remote-site wage structure',
     editorialHeading: 'Alaska Take-Home Pay: Keeping 100% of Wages Free of State Income Tax',
     researchLead:

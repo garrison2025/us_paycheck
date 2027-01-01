@@ -44,7 +44,16 @@
         "mfj": 0,
         "hoh": 0
       },
-      "mandatoryPrograms": []
+      "mandatoryPrograms": [
+        {
+          "id": "AK_UI",
+          "totalRateDecimal": "0.005",
+          "employeeRateDecimal": "0.005",
+          "wageCapCents": 5690000,
+          "effectiveFrom": "2027-01-01",
+          "effectiveToExclusive": "2028-01-01"
+        }
+      ]
     },
     {
       "ruleId": "AZ:state:2027",

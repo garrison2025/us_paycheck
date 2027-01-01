@@ -528,3 +528,12 @@ test('Virginia January 2027 formula uses one $9200 payroll deduction, even for a
   assert.equal(calculatePayrollWithholding(wages).stateIncomeTaxPeriod,213.05);
   assert.equal(calculateAnnualTaxLiability(wages).stateIncomeTaxAnnual,2027.55);
 });
+
+test('AK employee UI stops at the 2027 taxable wage base', () => {
+  for (const [annualSalary, expected] of [[40000,200],[56900,284.50],[96000,284.50]]) {
+    const result = calculatePayrollWithholding(createDefaultPaycheckInput({
+      stateCode:'AK',annualSalary,taxYear:2027,payDate:'2027-01-15',payFrequency:'annual',
+      section125Annual:0, retirement401k403b:{annualContribution:0,ytdAmount:0}}));
+    assert.equal(result.mandatoryProgramsAnnual,expected);
+  }
+});

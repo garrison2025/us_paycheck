@@ -70,14 +70,20 @@ export function buildPhase2StatesForYear(
       tier: 'A',
       taxType: 'none',
       standardDeduction: { single: 0, mfs: 0, mfj: 0, hoh: 0 },
-      mandatoryPrograms: [],
+      mandatoryPrograms: [{
+        id: 'AK_UI', name: 'Alaska employee unemployment insurance', shortLabel: 'AK SUI',
+        employeeRate: 0.005, totalRate: 0.005, wageCap: taxYear === 2027 ? 56900 : 54200,
+        description: 'Employee portion on covered wages up to the annual Alaska wage base.',
+        effective_date: `${taxYear}-01-01`,
+        source_url: `https://labor.alaska.gov/estax/${taxYear}-experience-rates.html`,
+      }],
       neighborStates: ['WA', 'OR', 'CA', 'TX'],
       primaryKeyword: 'Alaska Paycheck Calculator',
       seoTitle: 'Alaska Paycheck Calculator (2026–2027) – 0% AK Income Tax',
       seoDescription:
         'Calculate 2026 & 2027 Alaska salary and hourly take-home pay with 0% AK state income tax, no local wage tax, IRS Pub 15-T withholding, and FICA caps.',
       summaryNote:
-        'Alaska imposes 0% state personal income tax and no local municipal wage taxes, leaving only federal income tax, FICA, and voluntary benefit deductions.',
+        'Alaska imposes 0% state personal income tax and no local municipal wage taxes, but covered wages are subject to employee unemployment insurance.',
       defaultLocalId: 'AK_NONE',
     },
     NH: {
