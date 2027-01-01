@@ -369,17 +369,17 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
       {/* 50 States + DC Verified Tax, Local & Conformity Registry */}
       <section className="bg-white border border-[#D4D4CC] rounded-[4px] overflow-hidden">
         <div className="bg-[#F7F7F3] border-b border-[#E5E5DF] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-[#54585A]">
-          <span>[ fig. 04 — 50-state + dc verified rate, local &amp; conformity registry ({year}) ]</span>
-          <span>ALL {states.length} JURISDICTIONS · STATUS: VERIFIED</span>
+          <span>[ fig. 04 — 50-state + dc rate, local &amp; conformity registry ({year}) ]</span>
+          <span>{states.filter(st => st.status === 'verified').length} OF {states.length} STATE TABLES AVAILABLE</span>
         </div>
         <div className="p-6 space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-                50-State + DC Verified Tax &amp; Layer 4 Conformity Registry ({year})
+                State Payroll Coverage and Tax Rules ({year})
               </h2>
               <p className="text-sm text-[#4D5154] mt-1">
-                Every US state and Washington, D.C. carries an audited effective date, local city/county schedule, mandatory payroll insurance table, and explicit OBBBA conformity flag.
+                A listed state table does not guarantee a complete paycheck. Pay date, local coverage and the live verification deadline also apply. Pending states have gross wage examples only.
               </p>
             </div>
             <div className="relative w-full sm:w-60">
@@ -473,17 +473,17 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
                       </td>
                       <td className="py-2.5 pr-3 font-mono text-[#54585A]">Tier {st.tier}</td>
                       <td className="py-2.5 pr-3 font-mono tabular-nums text-[#0B0D0E] whitespace-nowrap">
-                        {rateLabel}
+                        {st.status === 'verified' ? rateLabel : 'Under review'}
                       </td>
-                      <td className="py-2.5 pr-3 text-[#2B3033]">{insLabel}</td>
+                      <td className="py-2.5 pr-3 text-[#2B3033]">{st.status === 'verified' ? insLabel : '—'}</td>
                       <td className="py-2.5 pr-3 font-mono text-[#4D5154] whitespace-nowrap">
-                        {localCount}
+                        {st.status === 'verified' ? localCount : '—'}
                       </td>
                       <td className="py-2.5 pr-3 font-mono text-[#2B3033] whitespace-nowrap">
-                        {confLabel}
+                        {st.status === 'verified' ? confLabel : '—'}
                       </td>
                       <td className="py-2.5 text-right font-mono tabular-nums text-[#54585A] whitespace-nowrap">
-                        {st.effective_date} · {st.status}
+                        {st.status !== 'verified' ? 'Pending' : st.code === 'PA' && year === 2027 ? 'Philadelphia · Jan–Jun only' : st.code === 'IN' ? 'Selected counties' : st.effective_date}
                       </td>
                     </tr>
                   );

@@ -1,0 +1,37 @@
+name: Verify Cloudflare preview
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: preview-verification
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PREVIEW: https://us-paycheck-2qj.pages.dev
+    steps:
+      - name: Wait for the deployed commit and check preview headers
+        run: |
+          set -euo pipefail
+          for n in {1..12}; do
+            if curl -fsS --max-time 10 "$PREVIEW/build-info.json" -o build.json &&
+              jq -e --arg sha "$GITHUB_SHA" '.commit == $sha and .canonicalRoutesCount == 65' build.json; then
+              cat build.json
+              break
+            fi
+            if [ "$n" = 12 ]; then exit 1; fi
+            sleep 15
+          done
+          curl -fsS --max-time 15 "$PREVIEW/rule-manifest.json" -o manifest.json
+          jq -e --slurpfile build build.json '.releaseId == $build[0].releaseId and (.verifiedStatesByYear["2027"] | contains(["NC","VA","WA","TX"])) and (.freshUntil | sub("[.][0-9]+Z$";"Z") | fromdateiso8601) > now' manifest.json
+          for path in / /paycheck-calculator/north-carolina/ /paycheck-calculator/virginia/ /paycheck-calculator/california/; do
+            curl -fsS --max-time 15 -D headers "$PREVIEW$path" -o page.html
+            grep -i '^x-robots-tag:.*noindex' headers
+            grep -Eq '<title>[^<]*2027' page.html
+            grep -q '<astro-island' page.html
+          done

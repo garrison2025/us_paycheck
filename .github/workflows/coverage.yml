@@ -21,10 +21,10 @@ jobs:
           cache: npm
       - name: Inspect deployment endpoints
         env:
-          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://uspaycheckstudio.com' }}
-          CF_PROJECT: ${{ vars.CF_PAGES_PROJECT_NAME || 'us-paycheck-studio' }}
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://us-paycheck-2qj.pages.dev' }}
+          CF_PROJECT: ${{ vars.CF_PAGES_PROJECT_NAME || 'us-paycheck-2qj' }}
         run: |
-          for site in "$SITE_ORIGIN" "https://$CF_PROJECT.pages.dev"; do
+          for site in "$SITE_ORIGIN"; do
             echo "$site"
             if curl --max-time 12 -fsS "$site/build-info.json" -o /tmp/live.json && jq -e '.commit, .releaseId' /tmp/live.json; then
               jq -e --arg sha "$GITHUB_SHA" '.commit == $sha' /tmp/live.json || echo "::warning::Live revision differs"

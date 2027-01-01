@@ -178,8 +178,7 @@ export function useRuleManifestGuard(jurisdiction?: string): ManifestGuardState 
 /**
  * Evaluates whether a specific calculator scope (jurisdiction, localId, taxYear, payDate)
  * may display net-pay results, reverse gross-up results, or exports (V1.4 Section 13 / M07-M10).
- * During SSR or initial mount before fetch resolves, returns `blocked: false` to preserve
- * zero-flash hydration and static prerendering.
+ * Net amounts stay hidden during SSR and until the live manifest is validated.
  */
 export function useRuleManifestScope(scope: RuntimeScopeQuery): RuntimeScopeAccess {
   const guard = useContext(RuleManifestContext);

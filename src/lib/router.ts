@@ -245,7 +245,7 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
       return {
         title: 'Job Offer & Relocation Salary Calculator – State Comparison',
         description:
-          'Compare up to 3 job offers across all 50 US states & DC: take-home pay, bonus tax, 401(k)/457(b), employer match, reciprocity forms, and dual-state credits.',
+          'Compare up to 3 job offers across supported US states: take-home pay, bonus tax, 401(k)/457(b), employer match, reciprocity forms, and dual-state credits.',
         canonicalPath: '/compare/',
         breadcrumbs: [
           { name: 'Home', path: '/' },
@@ -429,7 +429,7 @@ function getRouteStructuredMetadata(route: AppRoute): {
         appName: 'Job Offer & Relocation Salary Calculator — US Paycheck Studio',
         alternateNames: ['State-to-State Salary Comparison Calculator', 'Total Compensation Offer Compare'],
         featureList: [
-          'Side-by-side comparison of up to 3 job offers across all 50 US states & DC',
+          'Side-by-side comparison of up to 3 job offers across supported US states',
           'Marginal bonus tax, employer 401(k) match, and independent 401(k)/457(b) pools',
           'Interstate reciprocity exemption forms, dual-state resident tax credits, and work-state PFML situs',
         ],

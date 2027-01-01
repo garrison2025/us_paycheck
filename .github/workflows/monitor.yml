@@ -124,7 +124,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
-          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://uspaycheckstudio.com' }}
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN || 'https://us-paycheck-2qj.pages.dev' }}
         run: |
           set -euo pipefail
           if ! jq -e '.eligible | index("US") != null' maintenance-status.json >/dev/null; then

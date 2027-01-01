@@ -257,7 +257,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
             Job Offer &amp; Cross-State Relocation Salary Calculator
           </h1>
           <p className="text-sm text-[#4D5154]">
-            Compare net cash take-home and total compensation wealth (base salary, marginally taxed bonus, 401(k)/457(b), match, interstate reciprocity, and dual-state credits) across all 50 US states &amp; DC.
+            Compare net cash take-home and total compensation wealth (base salary, marginally taxed bonus, 401(k)/457(b), match, interstate reciprocity, and dual-state credits) across supported states.
           </p>
         </div>
 
