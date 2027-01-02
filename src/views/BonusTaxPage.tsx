@@ -635,6 +635,7 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
               <RuleUnavailablePanel
                 access={scopeAccess}
                 scopeLabel={`${stateCode} · ${taxYear} · ${payDate}`}
+                onSwitchTo2026={taxYear === 2027 ? () => handleTaxYearChange(2026) : undefined}
               />
             ) : (
               <>

@@ -1567,6 +1567,55 @@ test('Regression: ContractorPage share link round-trips Section 199A w2w and ubi
   assert.ok(!queryZero.includes('ubia='));
 });
 
+test('Regression: low-salary over-deferral reserves room for mandatory FICA and statutory taxes with exact ledger identity', () => {
+  const states: Array<{ code: 'TX' | 'AK' | 'CA' | 'PA' | 'IL'; localId?: string }> = [
+    { code: 'TX', localId: 'TX_NONE' },
+    { code: 'AK', localId: 'AK_NONE' },
+    { code: 'CA', localId: 'CA_NONE' },
+    { code: 'PA', localId: 'PA_PHILA_RES' },
+    { code: 'IL', localId: 'IL_NONE' },
+  ];
+
+  for (const st of states) {
+    const input = createDefaultPaycheckInput({
+      taxYear: 2027,
+      payDate: '2027-02-15',
+      stateCode: st.code,
+      localId: st.localId,
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+      annualSalary: 15000,
+      section125Annual: 2600,
+      hsaAnnual: 4400,
+      hsaCoverage: 'self',
+      retirement401k403b: { annualContribution: 10000, ytdAmount: 0 },
+      postTaxDeductionsAnnual: 0,
+    });
+    for (const run of [calculatePayrollWithholding, calculateAnnualTaxLiability]) {
+      const r = run(input);
+      assert.ok(r.netPayAnnual >= 0, `${st.code} ${r.engine} netPayAnnual must be >= 0`);
+      assert.ok(r.netPayPeriod >= 0, `${st.code} ${r.engine} netPayPeriod must be >= 0`);
+      const recon = round2(
+        r.grossAnnual -
+          r.preTaxSection125Annual -
+          r.preTaxHsaAnnual -
+          r.preTax401kAnnual -
+          r.preTax457bAnnual -
+          r.totalTaxesAnnual -
+          r.postTaxAnnual
+      );
+      assert.ok(
+        Math.abs(recon - r.netPayAnnual) <= 0.02,
+        `${st.code} ${r.engine} identity drift: ${recon} vs ${r.netPayAnnual}`
+      );
+      assert.ok(
+        r.retirementLimitWarnings.some((w) => /mandatory FICA and statutory payroll taxes/i.test(w)),
+        `${st.code} ${r.engine} missing statutory tax floor reduction warning`
+      );
+    }
+  }
+});
+
 
 
 

@@ -360,6 +360,7 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
               <RuleUnavailablePanel
                 access={scopeAccess}
                 scopeLabel={`${stateCode} · ${taxYear}`}
+                onSwitchTo2026={taxYear === 2027 ? () => setTaxYear(2026) : undefined}
               />
             ) : (
               <>
@@ -972,6 +973,7 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
               <RuleUnavailablePanel
                 access={scopeAccess}
                 scopeLabel={`${stateCode} · ${taxYear}`}
+                onSwitchTo2026={taxYear === 2027 ? () => setTaxYear(2026) : undefined}
               />
             ) : (
               <>

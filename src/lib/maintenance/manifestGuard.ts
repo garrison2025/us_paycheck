@@ -428,13 +428,29 @@ export function RuleVerifyingPanel({
 export function RuleUnavailablePanel({
   access,
   scopeLabel,
+  onSwitchTo2026,
+  switch2026Label,
 }: {
   access: RuntimeScopeAccess;
   scopeLabel?: string;
+  onSwitchTo2026?: () => void;
+  switch2026Label?: string;
 }): React.ReactElement {
   if (access.loading) {
     return React.createElement(RuleVerifyingPanel, { scopeLabel });
   }
+
+  const canSwitchTo2026 =
+    Boolean(onSwitchTo2026) &&
+    access.reasons.some(
+      (r) =>
+        r.endsWith(':2027') ||
+        r === 'local_expired' ||
+        r === 'pa_local_review' ||
+        r === 'county_required'
+    ) &&
+    !access.reasons.includes('manifest_expired') &&
+    !access.reasons.includes('manifest_fetch_failed');
 
   return React.createElement(
     'div',
@@ -466,6 +482,19 @@ export function RuleUnavailablePanel({
     React.createElement(
       'div',
       { className: 'flex flex-wrap items-center gap-3 pt-1' },
+      canSwitchTo2026
+        ? React.createElement(
+            'button',
+            {
+              type: 'button',
+              'data-testid': 'switch-to-2026-btn',
+              onClick: onSwitchTo2026,
+              className:
+                'px-4 py-2 rounded-[3px] bg-[#C4F82A] text-[#0B0D0E] font-mono text-xs font-semibold hover:opacity-90 cursor-pointer',
+            },
+            switch2026Label ?? 'Switch to Verified 2026'
+          )
+        : null,
       React.createElement(
         'button',
         {
@@ -473,8 +502,9 @@ export function RuleUnavailablePanel({
           onClick: () => {
             void access.revalidate();
           },
-          className:
-            'px-4 py-2 rounded-[3px] bg-[#C4F82A] text-[#0B0D0E] font-mono text-xs font-semibold hover:opacity-90 cursor-pointer',
+          className: canSwitchTo2026
+            ? 'px-4 py-2 rounded-[3px] border border-white/30 bg-transparent text-white font-mono text-xs font-medium hover:bg-white/10 cursor-pointer'
+            : 'px-4 py-2 rounded-[3px] bg-[#C4F82A] text-[#0B0D0E] font-mono text-xs font-semibold hover:opacity-90 cursor-pointer',
         },
         'Re-verify Rules'
       )

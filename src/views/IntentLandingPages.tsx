@@ -106,10 +106,10 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
     <div className="space-y-8">
       <div className="pb-6 border-b border-[#D4D4CC] space-y-2.5">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#54585A]">
-          [ module — hourly wage, overtime 1.5×/2.0× &amp; biweekly net pay (2027) ]
+          [ module — hourly wage, overtime 1.5×/2.0× &amp; biweekly net pay ({taxYear}) ]
         </p>
         <h1 className="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E] leading-tight">
-          Hourly Paycheck Calculator (2027)
+          Hourly Paycheck Calculator ({taxYear})
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
           Convert any US hourly wage into exact weekly, biweekly, or semi-monthly take-home pay after Federal Pub 15-T withholding, 7.65% FICA, state income tax, local city/county taxes, and mandatory SDI/PFML insurance—with built-in 1.5× and 2.0× overtime support.
@@ -123,6 +123,7 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
         urlSearch={urlSearch}
         modeSyncNonce={modeSyncNonce}
         externalPreset={preset}
+        externalTaxYear={taxYear}
         onTaxYearChange={setTaxYear}
         onActiveStateChange={setActiveState}
       />
@@ -147,6 +148,7 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
             <RuleUnavailablePanel
               access={ladderScopeAccess}
               scopeLabel={`${activeState} · ${taxYear}`}
+              onSwitchTo2026={taxYear === 2027 ? () => setTaxYear(2026) : undefined}
             />
           ) : (
             <table className="w-full text-sm border-collapse">
@@ -204,7 +206,7 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
             [ guide — hourly paychecks, flsa overtime &amp; shift differentials ]
           </p>
           <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-            How Hourly Paychecks &amp; Overtime Withholding Work in 2027
+            How Hourly Paychecks &amp; Overtime Withholding Work in {taxYear}
           </h2>
         </div>
 
@@ -321,7 +323,7 @@ export function NetToGrossPage({ onNavigate, urlSearch, modeSyncNonce }: IntentP
           [ module — reverse gross-up solver · monotonic binary search &lt; $0.05 round-trip error ]
         </p>
         <h1 className="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E] leading-tight">
-          Net-to-Gross Paycheck &amp; Salary Calculator (2027)
+          Net-to-Gross Paycheck &amp; Salary Calculator ({taxYear})
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
           Enter the exact annual or per-paycheck take-home pay you need to live on—our reverse solver calculates the exact pre-tax gross salary required in any US state or city after Federal brackets, FICA caps, state/local income taxes, HSA, and 401(k) contributions.
@@ -333,6 +335,7 @@ export function NetToGrossPage({ onNavigate, urlSearch, modeSyncNonce }: IntentP
         initialMode="reverse"
         urlSearch={urlSearch}
         modeSyncNonce={modeSyncNonce}
+        externalTaxYear={taxYear}
         onTaxYearChange={setTaxYear}
       />
 
@@ -356,6 +359,7 @@ export function NetToGrossPage({ onNavigate, urlSearch, modeSyncNonce }: IntentP
             <RuleUnavailablePanel
               access={matrixScopeAccess}
               scopeLabel={`Benchmark Matrix · ${taxYear}`}
+              onSwitchTo2026={taxYear === 2027 ? () => setTaxYear(2026) : undefined}
             />
           ) : (
             <table className="w-full text-sm border-collapse">
@@ -413,7 +417,7 @@ export function NetToGrossPage({ onNavigate, urlSearch, modeSyncNonce }: IntentP
               Nonlinear Marginal Thresholds &amp; the Social Security Wage Cap
             </h3>
             <p>
-              Dividing your desired take-home pay by <code className="font-mono text-xs px-1 py-0.5 bg-[#F2F2EC] rounded-[2px]">(1 − taxRate)</code> breaks down as soon as the gross-up pushes your wages across a progressive Federal or state bracket—or past the Social Security wage cap ($192,300 in 2027), where the 6.2% OASDI tax abruptly drops to 0% while Additional Medicare (+0.9%) turns on at $200,000. Our solver runs monotonic binary search over the full forward tax engine to keep round-trip error below $0.05.
+              Dividing your desired take-home pay by <code className="font-mono text-xs px-1 py-0.5 bg-[#F2F2EC] rounded-[2px]">(1 − taxRate)</code> breaks down as soon as the gross-up pushes your wages across a progressive Federal or state bracket—or past the Social Security wage cap ($192,300 in 2027; $184,500 in 2026), where the 6.2% OASDI tax abruptly drops to 0% while Additional Medicare (+0.9%) turns on at $200,000. Our solver runs monotonic binary search over the full forward tax engine to keep round-trip error below $0.05.
             </p>
           </div>
           <div className="space-y-3">
@@ -480,6 +484,7 @@ const PAY_STUB_CODES = [
 ];
 
 export function PayStubCalculatorPage({ onNavigate, urlSearch, modeSyncNonce }: IntentPageProps) {
+  const [taxYear, setTaxYear] = useState<SupportedTaxYear>(2027);
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (!onNavigate || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -493,7 +498,7 @@ export function PayStubCalculatorPage({ onNavigate, urlSearch, modeSyncNonce }: 
           [ module — real pay stub verifier, printable stub preview &amp; variance diagnostics ]
         </p>
         <h1 className="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E] leading-tight">
-          Pay Stub Calculator &amp; Withholding Verifier (2027)
+          Pay Stub Calculator &amp; Withholding Verifier ({taxYear})
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
           Audit your actual ADP, Workday, Gusto, or Paychex paycheck line by line. Enter your real net deposit below to diagnose whether a variance comes from W-4 Step 2, Section 125 vs. 401(k) FICA rules, California/NJ HSA add-backs, YTD Social Security caps, or supplemental bonus withholding—and switch to the <strong>Pay Stub</strong> tab to print or inspect an itemized stub.
@@ -505,6 +510,8 @@ export function PayStubCalculatorPage({ onNavigate, urlSearch, modeSyncNonce }: 
         initialMode="verify"
         urlSearch={urlSearch}
         modeSyncNonce={modeSyncNonce}
+        externalTaxYear={taxYear}
+        onTaxYearChange={setTaxYear}
       />
 
       {/* Pay Stub Line-Item Decoder & Top Variance Diagnostics */}

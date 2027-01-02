@@ -528,6 +528,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
         <RuleUnavailablePanel
           access={scopeAccess}
           scopeLabel={`Offer Compare · ${taxYear}`}
+          onSwitchTo2026={taxYear === 2027 ? () => setTaxYear(2026) : undefined}
         />
       )}
 
@@ -707,8 +708,12 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
                   </div>
                 </div>
 
-                <label className="flex items-center gap-2 text-xs text-[#2B3033] cursor-pointer">
+                <label
+                  htmlFor={`reloc-${offer.id}`}
+                  className="flex items-center gap-2 text-xs text-[#2B3033] cursor-pointer"
+                >
                   <input
+                    id={`reloc-${offer.id}`}
                     type="checkbox"
                     checked={offer.isRelocating}
                     onChange={(e) => updateOffer(offer.id, { isRelocating: e.target.checked })}

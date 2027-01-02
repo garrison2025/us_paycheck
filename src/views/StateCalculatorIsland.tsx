@@ -237,6 +237,7 @@ function StateCalculatorInner({
           <RuleUnavailablePanel
             access={benchmarkScopeAccess}
             scopeLabel={`${state.code} ${taxYear} Wage Benchmarks`}
+            onSwitchTo2026={taxYear === 2027 ? () => setTaxYear(2026) : undefined}
           />
           </>
         ) : (
@@ -461,6 +462,7 @@ function StateCalculatorInner({
         modeSyncNonce={syncNonce}
         externalLocalId={selectedLocalId}
         externalPreset={workbenchPreset}
+        externalTaxYear={taxYear}
         onModeChange={syncModeQueryInPlace}
         onLocalChange={(id) => setSelectedLocalId(id)}
         onStateChange={(nextCode, nextSearch) => {

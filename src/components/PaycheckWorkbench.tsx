@@ -89,6 +89,7 @@ interface PaycheckWorkbenchProps {
   lockStateSelection?: boolean;
   externalLocalId?: string;
   externalPreset?: WorkbenchExternalPreset;
+  externalTaxYear?: SupportedTaxYear;
   onLocalChange?: (localId: string) => void;
   onStateChange?: (stateCode: StateCode, nextSearch?: string) => void;
   /** Passive state observer that syncs sibling UI without intercepting URL/scenario state switches */
@@ -130,6 +131,7 @@ export function PaycheckWorkbench({
   lockStateSelection = false,
   externalLocalId,
   externalPreset,
+  externalTaxYear,
   onLocalChange,
   onStateChange,
   onActiveStateChange,
@@ -909,6 +911,16 @@ export function PaycheckWorkbench({
     persistSavedScenarios(upsertSavedScenario(savedScenarios, scenario));
   };
 
+  const prevExternalTaxYearRef = useRef<SupportedTaxYear | undefined>(externalTaxYear);
+  useEffect(() => {
+    if (externalTaxYear && externalTaxYear !== prevExternalTaxYearRef.current) {
+      prevExternalTaxYearRef.current = externalTaxYear;
+      if (externalTaxYear !== input.taxYear) {
+        handleTaxYearSwitch(externalTaxYear);
+      }
+    }
+  }, [externalTaxYear]);
+
   const handleLoadScenario = (scenario: SavedScenario) => {
     if (!lockStateSelection && onStateChange && scenario.stateCode !== input.stateCode) {
       onStateChange(scenario.stateCode, scenario.query);
@@ -932,9 +944,16 @@ export function PaycheckWorkbench({
     setEngineMode(decoded.engineMode ?? scenario.engineMode);
     setK401Mode(decoded.k401Percent !== undefined ? 'percent' : 'dollar');
     setK401Percent(decoded.k401Percent ?? 0);
+    setSec125Unit('annual');
     setTargetNetAmount(decoded.targetNetAmount ?? 85000);
     setTargetBasis(decoded.targetBasis ?? 'annual');
     setShowAdvanced(Boolean(decoded.hasAdvancedParams));
+    clearVerifyActualInputs();
+    setConfirmedW4Details(false);
+    setConfirmedPreTaxTypes(false);
+    setConfirmedYtdWages(false);
+    setIncludesBonusOrCommission(false);
+    setIsMultiStateOrReciprocity(false);
     onTaxYearChange?.(finalInput.taxYear === 2027 ? 2027 : 2026);
     if (finalInput.localId) onLocalChange?.(finalInput.localId);
   };
@@ -2567,6 +2586,7 @@ export function PaycheckWorkbench({
             <RuleUnavailablePanel
               access={activeBlockedAccess}
               scopeLabel={`${currentState.code} · ${taxYear} · ${input.payDate}`}
+              onSwitchTo2026={taxYear === 2027 ? () => handleTaxYearSwitch(2026) : undefined}
             />
           ) : (
             <>

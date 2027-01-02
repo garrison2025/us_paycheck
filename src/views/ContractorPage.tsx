@@ -760,6 +760,11 @@ export function ContractorPage({
         <RuleUnavailablePanel
           access={scopeAccess}
           scopeLabel={`${input.stateCode} · ${input.taxYear}`}
+          onSwitchTo2026={
+            input.taxYear === 2027
+              ? () => setInput((prev) => ({ ...prev, taxYear: 2026 }))
+              : undefined
+          }
         />
       ) : (
         <>

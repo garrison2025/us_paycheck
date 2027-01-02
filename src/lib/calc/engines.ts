@@ -504,42 +504,20 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
     grossAnnual,
     Math.max(0, grossAnnual - section125Annual - hsaAnnual)
   );
-  const preTax401kPeriod = round2(ret.allowed401kAnnual / periods);
-  const preTax457bPeriod = round2(ret.allowed457bAnnual / periods);
-  const combinedWarnings = hsaEval.warning ? [...ret.warnings, hsaEval.warning] : ret.warnings;
+  let allowed401kAnnual = ret.allowed401kAnnual;
+  let allowed457bAnnual = ret.allowed457bAnnual;
+  let preTax401kPeriod = round2(allowed401kAnnual / periods);
+  let preTax457bPeriod = round2(allowed457bAnnual / periods);
+  const combinedWarnings = hsaEval.warning ? [...ret.warnings, hsaEval.warning] : [...ret.warnings];
 
   const requestedPostTaxAnnual = round2(
     Math.max(0, input.postTaxDeductionsAnnual) + ret.mandatoryRothCatchupAnnual
   );
   const requestedPostTaxPeriod = round2(requestedPostTaxAnnual / periods);
 
-  // Step 1: IRS Pub 15-T Adjusted Annual Wage Amount
-  // Federal taxable wage per period = Gross - Sec125 - HSA - 401k - 457b
-  const fedTaxablePeriod = Math.max(
-    0,
-    grossPeriod - section125Period - hsaPeriod - preTax401kPeriod - preTax457bPeriod
-  );
-  const annualizedWages = fedTaxablePeriod * periods;
-
-  // Add W-4 Step 4(a) other income, subtract Step 4(b) deductions & Pub 15-T standard deduction
   const pub15t = getPub15TBrackets(fed, input.filingStatus, input.w4.step2MultipleJobs);
-  const adjustedAnnualWage = Math.max(
-    0,
-    annualizedWages + Math.max(0, input.w4.step4aOtherIncome) - Math.max(0, input.w4.step4bDeductions)
-  );
-  const pub15tTaxable = Math.max(0, adjustedAnnualWage - pub15t.stdDeduction);
-
-  // Step 2: Tentative Withholding Amount
-  const tentativeAnnualTax = computeProgressiveTax(pub15tTaxable, pub15t.brackets);
-  const tentativePeriodTax = tentativeAnnualTax / periods;
-
-  // Step 3: Subtract W-4 Step 3 Dependents Credit (divided by pay periods)
   const periodCredit = Math.max(0, input.w4.step3DependentsCredit) / periods;
-  const afterCreditPeriod = Math.max(0, tentativePeriodTax - periodCredit);
-
-  // Step 4: W-4 Step 4(c) Extra Withholding per pay period (applied & bounded to available paycheck funds after FICA/state)
   const requestedStep4cPerPeriod = Math.max(0, input.w4.step4cExtraWithholdingPerPeriod);
-  const marginalFederalRate = getMarginalRate(pub15tTaxable, pub15t.brackets);
 
   // FICA Withholding: Section 125 & Payroll HSA lower FICA wages; 401(k)/457(b) do NOT!
   const ficaWagesPeriod = Math.max(0, grossPeriod - section125Period - hsaPeriod);
@@ -595,63 +573,133 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
     additionalMedicarePeriod = round2(additionalMedicareAnnual / periods);
   }
 
-  // State, Local & Mandatory Programs
-  const stateLocal = computeStateLocalAndPrograms({
-    input,
-    grossAnnual,
-    grossPeriod,
-    periods,
-    section125Annual,
-    hsaAnnual,
-    preTax401kAnnual: ret.allowed401kAnnual,
-    preTax457bAnnual: ret.allowed457bAnnual,
-    obbbaOvertimeDeduction: 0,
-    obbbaTipDeduction: 0,
-    engine: 'withholding',
-  });
+  // Converge voluntary pre-tax retirement deferrals against mandatory FICA & statutory state taxes
+  // so low-salary over-deferral never produces negative net pay or unbalanced ledgers.
+  let marginalFederalRate = 0;
+  let stateLocal!: ReturnType<typeof computeStateLocalAndPrograms>;
+  let federalIncomeTaxPeriod = 0;
+  let federalIncomeTaxAnnual = 0;
+  let totalTaxesPeriod = 0;
+  let totalTaxesAnnual = 0;
+  let wasReducedForStatutoryTaxes = false;
 
-  // Cap total period federal withholding (base Pub 15-T + W-4 Step 4(c)) against remaining
-  // paycheck gross after pre-tax deductions, FICA, state/local taxes, and mandatory programs.
-  const nonFedDeductionsAndTaxesPeriod =
-    section125Period +
-    hsaPeriod +
-    preTax401kPeriod +
-    preTax457bPeriod +
-    socialSecurityPeriod +
-    medicarePeriod +
-    additionalMedicarePeriod +
-    stateLocal.stateIncomeTaxPeriod +
-    stateLocal.localTaxPeriod +
-    stateLocal.mandatoryProgramsPeriod;
-  const maxTotalFedWithholdingPeriod = Math.max(
-    0,
-    round2(grossPeriod - nonFedDeductionsAndTaxesPeriod)
-  );
-  const requestedTotalFedPeriod = round2(afterCreditPeriod + requestedStep4cPerPeriod);
-  const federalIncomeTaxPeriod = round2(
-    Math.min(requestedTotalFedPeriod, maxTotalFedWithholdingPeriod)
-  );
-  const federalIncomeTaxAnnual = round2(federalIncomeTaxPeriod * periods);
+  for (let iter = 0; iter < 6; iter += 1) {
+    preTax401kPeriod = round2(allowed401kAnnual / periods);
+    preTax457bPeriod = round2(allowed457bAnnual / periods);
 
-  const totalTaxesPeriod = round2(
-    federalIncomeTaxPeriod +
+    // Step 1: IRS Pub 15-T Adjusted Annual Wage Amount
+    const fedTaxablePeriod = Math.max(
+      0,
+      grossPeriod - section125Period - hsaPeriod - preTax401kPeriod - preTax457bPeriod
+    );
+    const annualizedWages = fedTaxablePeriod * periods;
+
+    const adjustedAnnualWage = Math.max(
+      0,
+      annualizedWages + Math.max(0, input.w4.step4aOtherIncome) - Math.max(0, input.w4.step4bDeductions)
+    );
+    const pub15tTaxable = Math.max(0, adjustedAnnualWage - pub15t.stdDeduction);
+
+    // Step 2: Tentative Withholding Amount
+    const tentativeAnnualTax = computeProgressiveTax(pub15tTaxable, pub15t.brackets);
+    const tentativePeriodTax = tentativeAnnualTax / periods;
+
+    // Step 3: Subtract W-4 Step 3 Dependents Credit (divided by pay periods)
+    const afterCreditPeriod = Math.max(0, tentativePeriodTax - periodCredit);
+    marginalFederalRate = getMarginalRate(pub15tTaxable, pub15t.brackets);
+
+    // State, Local & Mandatory Programs
+    stateLocal = computeStateLocalAndPrograms({
+      input,
+      grossAnnual,
+      grossPeriod,
+      periods,
+      section125Annual,
+      hsaAnnual,
+      preTax401kAnnual: allowed401kAnnual,
+      preTax457bAnnual: allowed457bAnnual,
+      obbbaOvertimeDeduction: 0,
+      obbbaTipDeduction: 0,
+      engine: 'withholding',
+    });
+
+    // Cap total period federal withholding (base Pub 15-T + W-4 Step 4(c)) against remaining
+    // paycheck gross after pre-tax deductions, FICA, state/local taxes, and mandatory programs.
+    const nonFedDeductionsAndTaxesPeriod =
+      section125Period +
+      hsaPeriod +
+      preTax401kPeriod +
+      preTax457bPeriod +
       socialSecurityPeriod +
       medicarePeriod +
       additionalMedicarePeriod +
       stateLocal.stateIncomeTaxPeriod +
       stateLocal.localTaxPeriod +
-      stateLocal.mandatoryProgramsPeriod
-  );
+      stateLocal.mandatoryProgramsPeriod;
+    const maxTotalFedWithholdingPeriod = Math.max(
+      0,
+      round2(grossPeriod - nonFedDeductionsAndTaxesPeriod)
+    );
+    const requestedTotalFedPeriod = round2(afterCreditPeriod + requestedStep4cPerPeriod);
+    federalIncomeTaxPeriod = round2(
+      Math.min(requestedTotalFedPeriod, maxTotalFedWithholdingPeriod)
+    );
+    federalIncomeTaxAnnual = round2(federalIncomeTaxPeriod * periods);
 
-  const totalTaxesAnnual = round2(
-    federalIncomeTaxAnnual +
-      socialSecurityAnnual +
-      medicareAnnual +
-      additionalMedicareAnnual +
-      stateLocal.stateIncomeTaxAnnual +
-      stateLocal.localTaxAnnual +
-      stateLocal.mandatoryProgramsAnnual
-  );
+    totalTaxesPeriod = round2(
+      federalIncomeTaxPeriod +
+        socialSecurityPeriod +
+        medicarePeriod +
+        additionalMedicarePeriod +
+        stateLocal.stateIncomeTaxPeriod +
+        stateLocal.localTaxPeriod +
+        stateLocal.mandatoryProgramsPeriod
+    );
+
+    totalTaxesAnnual = round2(
+      federalIncomeTaxAnnual +
+        socialSecurityAnnual +
+        medicareAnnual +
+        additionalMedicareAnnual +
+        stateLocal.stateIncomeTaxAnnual +
+        stateLocal.localTaxAnnual +
+        stateLocal.mandatoryProgramsAnnual
+    );
+
+    const shortfallAnnual = round2(
+      section125Annual +
+        hsaAnnual +
+        allowed401kAnnual +
+        allowed457bAnnual +
+        totalTaxesAnnual -
+        grossAnnual
+    );
+    const shortfallPeriod = round2(
+      section125Period +
+        hsaPeriod +
+        preTax401kPeriod +
+        preTax457bPeriod +
+        totalTaxesPeriod -
+        grossPeriod
+    );
+    const shortfall = Math.max(shortfallAnnual, round2(shortfallPeriod * periods));
+    const currentRetTotal = round2(allowed401kAnnual + allowed457bAnnual);
+    if (shortfall <= 0.01 || currentRetTotal <= 0) {
+      break;
+    }
+    const nextTotal = Math.max(0, round2(currentRetTotal - shortfall));
+    const scale = nextTotal / currentRetTotal;
+    allowed401kAnnual = round2(allowed401kAnnual * scale);
+    allowed457bAnnual =
+      allowed457bAnnual > 0 ? round2(Math.max(0, nextTotal - allowed401kAnnual)) : 0;
+    wasReducedForStatutoryTaxes = true;
+  }
+
+  if (wasReducedForStatutoryTaxes) {
+    combinedWarnings.push(
+      `Retirement deferral reduced to $${round2(allowed401kAnnual + allowed457bAnnual).toLocaleString()} to leave room for mandatory FICA and statutory payroll taxes.`
+    );
+  }
 
   const disposableBeforePostTaxPeriod = Math.max(
     0,
@@ -670,8 +718,8 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
       grossAnnual -
         section125Annual -
         hsaAnnual -
-        ret.allowed401kAnnual -
-        ret.allowed457bAnnual -
+        allowed401kAnnual -
+        allowed457bAnnual -
         totalTaxesAnnual
     )
   );
@@ -721,9 +769,9 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
     preTaxHsaAnnual: hsaAnnual,
     hsaLimitWarning: hsaEval.warning,
     preTax401kPeriod,
-    preTax401kAnnual: ret.allowed401kAnnual,
+    preTax401kAnnual: allowed401kAnnual,
     preTax457bPeriod,
-    preTax457bAnnual: ret.allowed457bAnnual,
+    preTax457bAnnual: allowed457bAnnual,
     ...(mandatoryRothCatchupAnnual > 0
       ? { mandatoryRothCatchupPeriod, mandatoryRothCatchupAnnual }
       : {}),
@@ -795,45 +843,15 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
     grossAnnual,
     Math.max(0, grossAnnual - section125Annual - hsaAnnual)
   );
-  const preTax401kPeriod = round2(ret.allowed401kAnnual / periods);
-  const preTax457bPeriod = round2(ret.allowed457bAnnual / periods);
-  const combinedWarnings = hsaEval.warning ? [...ret.warnings, hsaEval.warning] : ret.warnings;
+  let allowed401kAnnual = ret.allowed401kAnnual;
+  let allowed457bAnnual = ret.allowed457bAnnual;
+  let preTax401kPeriod = round2(allowed401kAnnual / periods);
+  let preTax457bPeriod = round2(allowed457bAnnual / periods);
+  const combinedWarnings = hsaEval.warning ? [...ret.warnings, hsaEval.warning] : [...ret.warnings];
 
   const requestedPostTaxAnnual = round2(
     Math.max(0, input.postTaxDeductionsAnnual) + ret.mandatoryRothCatchupAnnual
   );
-
-  // Federal AGI & Taxable Income
-  const federalAgi = Math.max(
-    0,
-    grossAnnual -
-      section125Annual -
-      hsaAnnual -
-      ret.allowed401kAnnual -
-      ret.allowed457bAnnual +
-      Math.max(0, input.w4.step4aOtherIncome)
-  );
-  const stdDed = fed.standardDeduction[input.filingStatus];
-  const obbbaEval = computeAllowableObbbaDeductions(
-    input.filingStatus,
-    federalAgi,
-    input.obbbaOvertimeDeduction ?? 0,
-    input.obbbaTipDeduction ?? 0
-  );
-  const obbbaTotal = obbbaEval.totalAllowable;
-
-  const fedTaxableIncome = Math.max(
-    0,
-    federalAgi - stdDed - Math.max(0, input.w4.step4bDeductions) - obbbaTotal
-  );
-
-  const fedBrackets = fed.brackets[input.filingStatus];
-  const grossFedTax = computeProgressiveTax(fedTaxableIncome, fedBrackets);
-  const federalIncomeTaxAnnual = round2(
-    Math.max(0, grossFedTax - Math.max(0, input.w4.step3DependentsCredit))
-  );
-  const federalIncomeTaxPeriod = round2(federalIncomeTaxAnnual / periods);
-  const marginalFederalRate = getMarginalRate(fedTaxableIncome, fedBrackets);
 
   // Annual FICA Liability (Section 125 & Payroll HSA reduce FICA; 401(k)/457(b)/OBBBA do NOT)
   const ficaWagesAnnual = Math.max(0, grossAnnual - section125Annual - hsaAnnual);
@@ -851,32 +869,107 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
   );
   const additionalMedicarePeriod = round2(additionalMedicareAnnual / periods);
 
-  // State, Local & Mandatory Programs
-  const stateLocal = computeStateLocalAndPrograms({
-    input,
-    grossAnnual,
-    grossPeriod,
-    periods,
-    section125Annual,
-    hsaAnnual,
-    preTax401kAnnual: ret.allowed401kAnnual,
-    preTax457bAnnual: ret.allowed457bAnnual,
-    obbbaOvertimeDeduction: obbbaEval.allowableOvertime,
-    obbbaTipDeduction: obbbaEval.allowableTips,
-    engine: 'annual',
-  });
+  const stdDed = fed.standardDeduction[input.filingStatus];
+  const fedBrackets = fed.brackets[input.filingStatus];
+  const availableBudgetAnnual = grossAnnual + Math.max(0, input.w4.step4aOtherIncome);
 
-  const totalTaxesAnnual = round2(
-    federalIncomeTaxAnnual +
-      socialSecurityAnnual +
-      medicareAnnual +
-      additionalMedicareAnnual +
-      stateLocal.stateIncomeTaxAnnual +
-      stateLocal.localTaxAnnual +
-      stateLocal.mandatoryProgramsAnnual
-  );
+  // Converge voluntary pre-tax retirement deferrals against mandatory FICA & statutory state taxes
+  // so low-salary over-deferral never produces negative net pay or unbalanced ledgers.
+  let obbbaEval!: ReturnType<typeof computeAllowableObbbaDeductions>;
+  let obbbaTotal = 0;
+  let federalIncomeTaxAnnual = 0;
+  let federalIncomeTaxPeriod = 0;
+  let marginalFederalRate = 0;
+  let stateLocal!: ReturnType<typeof computeStateLocalAndPrograms>;
+  let totalTaxesAnnual = 0;
+  let totalTaxesPeriod = 0;
+  let wasReducedForStatutoryTaxes = false;
 
-  const totalTaxesPeriod = round2(totalTaxesAnnual / periods);
+  for (let iter = 0; iter < 6; iter += 1) {
+    preTax401kPeriod = round2(allowed401kAnnual / periods);
+    preTax457bPeriod = round2(allowed457bAnnual / periods);
+
+    // Federal AGI & Taxable Income
+    const federalAgi = Math.max(
+      0,
+      grossAnnual -
+        section125Annual -
+        hsaAnnual -
+        allowed401kAnnual -
+        allowed457bAnnual +
+        Math.max(0, input.w4.step4aOtherIncome)
+    );
+    obbbaEval = computeAllowableObbbaDeductions(
+      input.filingStatus,
+      federalAgi,
+      input.obbbaOvertimeDeduction ?? 0,
+      input.obbbaTipDeduction ?? 0
+    );
+    obbbaTotal = obbbaEval.totalAllowable;
+
+    const fedTaxableIncome = Math.max(
+      0,
+      federalAgi - stdDed - Math.max(0, input.w4.step4bDeductions) - obbbaTotal
+    );
+
+    const grossFedTax = computeProgressiveTax(fedTaxableIncome, fedBrackets);
+    federalIncomeTaxAnnual = round2(
+      Math.max(0, grossFedTax - Math.max(0, input.w4.step3DependentsCredit))
+    );
+    federalIncomeTaxPeriod = round2(federalIncomeTaxAnnual / periods);
+    marginalFederalRate = getMarginalRate(fedTaxableIncome, fedBrackets);
+
+    // State, Local & Mandatory Programs
+    stateLocal = computeStateLocalAndPrograms({
+      input,
+      grossAnnual,
+      grossPeriod,
+      periods,
+      section125Annual,
+      hsaAnnual,
+      preTax401kAnnual: allowed401kAnnual,
+      preTax457bAnnual: allowed457bAnnual,
+      obbbaOvertimeDeduction: obbbaEval.allowableOvertime,
+      obbbaTipDeduction: obbbaEval.allowableTips,
+      engine: 'annual',
+    });
+
+    totalTaxesAnnual = round2(
+      federalIncomeTaxAnnual +
+        socialSecurityAnnual +
+        medicareAnnual +
+        additionalMedicareAnnual +
+        stateLocal.stateIncomeTaxAnnual +
+        stateLocal.localTaxAnnual +
+        stateLocal.mandatoryProgramsAnnual
+    );
+    totalTaxesPeriod = round2(totalTaxesAnnual / periods);
+
+    const shortfall = round2(
+      section125Annual +
+        hsaAnnual +
+        allowed401kAnnual +
+        allowed457bAnnual +
+        totalTaxesAnnual -
+        availableBudgetAnnual
+    );
+    const currentRetTotal = round2(allowed401kAnnual + allowed457bAnnual);
+    if (shortfall <= 0.01 || currentRetTotal <= 0) {
+      break;
+    }
+    const nextTotal = Math.max(0, round2(currentRetTotal - shortfall));
+    const scale = nextTotal / currentRetTotal;
+    allowed401kAnnual = round2(allowed401kAnnual * scale);
+    allowed457bAnnual =
+      allowed457bAnnual > 0 ? round2(Math.max(0, nextTotal - allowed401kAnnual)) : 0;
+    wasReducedForStatutoryTaxes = true;
+  }
+
+  if (wasReducedForStatutoryTaxes) {
+    combinedWarnings.push(
+      `Retirement deferral reduced to $${round2(allowed401kAnnual + allowed457bAnnual).toLocaleString()} to leave room for mandatory FICA and statutory payroll taxes.`
+    );
+  }
 
   const disposableBeforePostTaxAnnual = Math.max(
     0,
@@ -884,8 +977,8 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
       grossAnnual -
         section125Annual -
         hsaAnnual -
-        ret.allowed401kAnnual -
-        ret.allowed457bAnnual -
+        allowed401kAnnual -
+        allowed457bAnnual -
         totalTaxesAnnual
     )
   );
@@ -975,9 +1068,9 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
     preTaxHsaAnnual: hsaAnnual,
     hsaLimitWarning: hsaEval.warning,
     preTax401kPeriod,
-    preTax401kAnnual: ret.allowed401kAnnual,
+    preTax401kAnnual: allowed401kAnnual,
     preTax457bPeriod,
-    preTax457bAnnual: ret.allowed457bAnnual,
+    preTax457bAnnual: allowed457bAnnual,
     ...(mandatoryRothCatchupAnnual > 0
       ? { mandatoryRothCatchupPeriod, mandatoryRothCatchupAnnual }
       : {}),
