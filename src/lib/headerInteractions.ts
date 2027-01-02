@@ -185,6 +185,15 @@ export function initHeaderInteractions(): void {
 
   let currentResults: StudioSearchEntry[] = [];
   let activeIndex = 0;
+  let suppressNextSlashInput = false;
+  let slashSuppressTimer: number | null = null;
+  const clearSlashSuppression = () => {
+    suppressNextSlashInput = false;
+    if (slashSuppressTimer !== null) {
+      window.clearTimeout(slashSuppressTimer);
+      slashSuppressTimer = null;
+    }
+  };
 
   const renderResults = () => {
     if (!resultsEl) return;
@@ -231,18 +240,25 @@ export function initHeaderInteractions(): void {
 
   const setQuickSearchOpen = (open: boolean) => {
     if (!modal) return;
+    const wasHidden = modal.classList.contains('hidden');
     modal.classList.toggle('hidden', !open);
     modal.classList.toggle('flex', open);
     if (open) {
       setStatesMenuOpen(false);
       setMobileMenuOpen(false);
+      if (wasHidden && input) {
+        input.value = '';
+      }
       input?.focus();
       activeIndex = 0;
       void runQuickSearch();
       requestAnimationFrame(() => input?.focus());
-    } else if (input) {
-      input.value = '';
-      clearBtn?.classList.add('hidden');
+    } else {
+      clearSlashSuppression();
+      if (input) {
+        input.value = '';
+        clearBtn?.classList.add('hidden');
+      }
     }
   };
 
@@ -251,7 +267,19 @@ export function initHeaderInteractions(): void {
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) setQuickSearchOpen(false);
   });
-  input?.addEventListener('input', () => void runQuickSearch());
+  input?.addEventListener('beforeinput', (e) => {
+    if (suppressNextSlashInput && e.data === '/') {
+      e.preventDefault();
+      clearSlashSuppression();
+    }
+  });
+  input?.addEventListener('input', () => {
+    if (suppressNextSlashInput && input.value === '/') {
+      input.value = '';
+      clearSlashSuppression();
+    }
+    void runQuickSearch();
+  });
   clearBtn?.addEventListener('click', () => {
     if (!input) return;
     input.value = '';
@@ -286,6 +314,12 @@ export function initHeaderInteractions(): void {
     }
   });
 
+  window.addEventListener('keyup', (e) => {
+    if (e.key === '/') {
+      clearSlashSuppression();
+    }
+  });
+
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       setStatesMenuOpen(false);
@@ -306,9 +340,13 @@ export function initHeaderInteractions(): void {
       !e.altKey &&
       !(e.target instanceof HTMLInputElement) &&
       !(e.target instanceof HTMLTextAreaElement) &&
-      !(e.target instanceof HTMLSelectElement)
+      !(e.target instanceof HTMLSelectElement) &&
+      !(e.target instanceof HTMLElement && e.target.isContentEditable)
     ) {
       e.preventDefault();
+      clearSlashSuppression();
+      suppressNextSlashInput = true;
+      slashSuppressTimer = window.setTimeout(clearSlashSuppression, 80);
       setQuickSearchOpen(true);
     }
   });
