@@ -370,7 +370,7 @@
       "rateDecimal": "0",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.in.gov/dor/",
+      "sourceUrl": "https://www.in.gov/dor/tax-forms/withholding-tax-forms/",
       "sourceIds": [
         "state-in-primary",
         "state-in-county"
@@ -457,7 +457,7 @@
       "rateDecimal": "0.025",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.columbus.gov/Services/Taxes-Payments/Income-Tax",
+      "sourceUrl": "https://www.columbus.gov/Government/City-Auditor/Income-Tax-Division",
       "sourceIds": [
         "state-oh-primary"
       ]
@@ -473,7 +473,7 @@
       "rateDecimal": "0.025",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.ccatax.ci.cleveland.oh.us/",
+      "sourceUrl": "https://www.ccaohio.gov/",
       "sourceIds": [
         "state-oh-primary"
       ]
@@ -601,7 +601,7 @@
       "rateDecimal": "0.022",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.metrorevenue.org/",
+      "sourceUrl": "https://louisvilleky.gov/government/revenue-commission",
       "sourceIds": [
         "state-ky-primary"
       ]
@@ -617,7 +617,7 @@
       "rateDecimal": "0.0145",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.metrorevenue.org/",
+      "sourceUrl": "https://louisvilleky.gov/government/revenue-commission",
       "sourceIds": [
         "state-ky-primary"
       ]
@@ -665,7 +665,7 @@
       "rateDecimal": "0.0125",
       "annualFlatTaxCents": null,
       "versionedRates": [],
-      "sourceUrl": "https://www.wilmingtonde.gov/residents/city-taxes",
+      "sourceUrl": "https://www.wilmingtonde.gov/",
       "sourceIds": [
         "state-de-primary"
       ]

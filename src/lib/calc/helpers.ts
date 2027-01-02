@@ -91,6 +91,7 @@ export function evaluateIndependentRetirementPools(
 ): {
   allowed401kAnnual: number;
   allowed457bAnnual: number;
+  mandatoryRothCatchupAnnual: number;
   limit401k: number;
   limit457b: number;
   warnings: string[];
@@ -107,6 +108,7 @@ export function evaluateIndependentRetirementPools(
 
   let allowed401kAnnual = Math.min(req401k, limit401k);
   let allowed457bAnnual = Math.min(req457b, limit457b);
+  let mandatoryRothCatchupAnnual = 0;
 
   if (req401k > limit401k) {
     const noticeRef = fed.taxYear === 2027 ? 'Notice 2026-66' : 'Notice 2025-67';
@@ -126,11 +128,16 @@ export function evaluateIndependentRetirementPools(
     warnings.push(`YTD 457(b) has reached the $${limit457b.toLocaleString()} annual cap.`);
   }
 
-  // Mandatory Roth Catch-up warning (SECURE 2.0 / Notice 2026-66)
-  if (
-    (pool401k.ageBracket === 'age50to59' ||
-      pool401k.ageBracket === 'age60to63' ||
-      pool401k.ageBracket === 'age64plus') &&
+  // Mandatory Roth Catch-up (SECURE 2.0 § 603 / Notice 2026-66)
+  const isCatchupAge =
+    pool401k.ageBracket === 'age50to59' ||
+    pool401k.ageBracket === 'age60to63' ||
+    pool401k.ageBracket === 'age64plus';
+  if (isCatchupAge && pool401k.mandatoryRothCatchup && allowed401kAnnual > fed.retirementLimits.limit401k403b) {
+    mandatoryRothCatchupAnnual = round2(allowed401kAnnual - fed.retirementLimits.limit401k403b);
+    allowed401kAnnual = fed.retirementLimits.limit401k403b;
+  } else if (
+    isCatchupAge &&
     req401k > fed.retirementLimits.limit401k403b &&
     grossAnnual > fed.retirementLimits.mandatoryRothCatchupPriorFicaThreshold
   ) {
@@ -141,19 +148,28 @@ export function evaluateIndependentRetirementPools(
 
   // Prevent deferrals exceeding available gross pay (including $0 salary!)
   const availableGross = Math.max(0, maxDeferrableGross);
-  const totalReq = allowed401kAnnual + allowed457bAnnual;
+  const totalReq = allowed401kAnnual + allowed457bAnnual + mandatoryRothCatchupAnnual;
   if (availableGross <= 0) {
     allowed401kAnnual = 0;
     allowed457bAnnual = 0;
+    mandatoryRothCatchupAnnual = 0;
   } else if (totalReq > availableGross) {
     const scale = availableGross / totalReq;
     allowed401kAnnual = round2(allowed401kAnnual * scale);
     allowed457bAnnual = round2(allowed457bAnnual * scale);
+    mandatoryRothCatchupAnnual = round2(mandatoryRothCatchupAnnual * scale);
+  }
+
+  if (mandatoryRothCatchupAnnual > 0) {
+    warnings.push(
+      `SECURE 2.0 § 603 active: $${mandatoryRothCatchupAnnual.toLocaleString()} catch-up above the $${fed.retirementLimits.limit401k403b.toLocaleString()} base limit is routed to Roth (after-tax) withholding and does not reduce taxable income.`
+    );
   }
 
   return {
     allowed401kAnnual: round2(allowed401kAnnual),
     allowed457bAnnual: round2(allowed457bAnnual),
+    mandatoryRothCatchupAnnual: round2(mandatoryRothCatchupAnnual),
     limit401k,
     limit457b,
     warnings,
@@ -382,7 +398,17 @@ export function formatPaycheckSummaryText(params: {
   }
 
   if (postTaxAnnual > 0) {
-    lines.push(`Post-Tax Deductions: -${formatCurrency(postTaxAnnual)}/yr`);
+    const rothCatchup = round2(result.mandatoryRothCatchupAnnual ?? 0);
+    const otherPostTax = round2(Math.max(0, postTaxAnnual - rothCatchup));
+    if (rothCatchup > 0 && otherPostTax > 0) {
+      lines.push(
+        `Post-Tax Deductions (Mandatory Roth Catch-Up ${formatCurrency(rothCatchup)} + Other ${formatCurrency(otherPostTax)}): -${formatCurrency(postTaxAnnual)}/yr`
+      );
+    } else if (rothCatchup > 0) {
+      lines.push(`Mandatory Roth Catch-Up (SECURE 2.0): -${formatCurrency(rothCatchup)}/yr`);
+    } else {
+      lines.push(`Post-Tax Deductions: -${formatCurrency(postTaxAnnual)}/yr`);
+    }
   }
 
   lines.push(

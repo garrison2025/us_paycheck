@@ -19,7 +19,8 @@
     "manifest:check": "tsx scripts/generate-rule-manifest.ts --check",
     "golden:export": "tsx scripts/export-observed-cases.ts",
     "audit:gate": "tsx scripts/audit-gate.ts",
-    "patrol:sources": "tsx scripts/check-tax-sources.ts"
+    "patrol:sources": "tsx scripts/check-tax-sources.ts",
+    "check:secondary-urls": "tsx scripts/check-secondary-urls.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

@@ -170,6 +170,9 @@ export function PaycheckWorkbench({
         ...base.retirement401k403b,
         ...(decoded.patch.retirement401k403b ?? {}),
         ...(decoded.ageBracket ? { ageBracket: decoded.ageBracket } : {}),
+        ...(decoded.mandatoryRothCatchup !== undefined
+          ? { mandatoryRothCatchup: decoded.mandatoryRothCatchup }
+          : {}),
       },
       retirement457b: {
         ...base.retirement457b,
@@ -244,6 +247,9 @@ export function PaycheckWorkbench({
   // Verification mode state (auto-tracks expected net until user enters an actual stub amount)
   const [actualNetInput, setActualNetInput] = useState<string>('');
   const [hasEditedActualNet, setHasEditedActualNet] = useState(false);
+  const [actualFedInput, setActualFedInput] = useState<string>('');
+  const [actualStateLocalInput, setActualStateLocalInput] = useState<string>('');
+  const [actualFicaInput, setActualFicaInput] = useState<string>('');
   const [confirmedW4Details, setConfirmedW4Details] = useState(false);
   const [confirmedPreTaxTypes, setConfirmedPreTaxTypes] = useState(false);
   const [confirmedYtdWages, setConfirmedYtdWages] = useState(false);
@@ -290,6 +296,9 @@ export function PaycheckWorkbench({
       setShowAdvanced(Boolean(decoded.hasAdvancedParams));
       setHasEditedActualNet(false);
       setActualNetInput('');
+      setActualFedInput('');
+      setActualStateLocalInput('');
+      setActualFicaInput('');
       setConfirmedW4Details(false);
       setConfirmedPreTaxTypes(false);
       setConfirmedYtdWages(false);
@@ -339,6 +348,9 @@ export function PaycheckWorkbench({
     setSec125Unit('annual');
     setHasEditedActualNet(false);
     setActualNetInput('');
+    setActualFedInput('');
+    setActualStateLocalInput('');
+    setActualFicaInput('');
     setConfirmedW4Details(false);
     setConfirmedPreTaxTypes(false);
     setConfirmedYtdWages(false);
@@ -484,6 +496,11 @@ export function PaycheckWorkbench({
     if (workbenchMode !== 'verify') return null;
     const parsedActual = parseFloat(effectiveActualNetInput);
     const validActual = Number.isFinite(parsedActual) && parsedActual >= 0 ? parsedActual : 0;
+    const parseOptionalLine = (raw: string): number | undefined => {
+      if (raw.trim() === '') return undefined;
+      const n = parseFloat(raw);
+      return Number.isFinite(n) && n >= 0 ? n : undefined;
+    };
     return diagnosePaycheckVariance({
       actualNetPayPeriod: validActual,
       expectedResult: verifyExpectedResult,
@@ -494,6 +511,9 @@ export function PaycheckWorkbench({
           singleCheckFicaMode: true,
         },
       },
+      actualFederalTaxPeriod: parseOptionalLine(actualFedInput),
+      actualStateLocalTaxPeriod: parseOptionalLine(actualStateLocalInput),
+      actualFicaTaxPeriod: parseOptionalLine(actualFicaInput),
       confirmedW4Details,
       confirmedPreTaxTypes,
       confirmedYtdWages,
@@ -503,6 +523,9 @@ export function PaycheckWorkbench({
   }, [
     workbenchMode,
     effectiveActualNetInput,
+    actualFedInput,
+    actualStateLocalInput,
+    actualFicaInput,
     verifyExpectedResult,
     input,
     confirmedW4Details,
@@ -529,7 +552,10 @@ export function PaycheckWorkbench({
           ? {
               retirement401k403b: {
                 ...input.retirement401k403b,
-                annualContribution: reverseResult.verifiedResult.preTax401kAnnual,
+                annualContribution: round2(
+                  reverseResult.verifiedResult.preTax401kAnnual +
+                    (reverseResult.verifiedResult.mandatoryRothCatchupAnnual ?? 0)
+                ),
               },
             }
           : {}),
@@ -997,8 +1023,23 @@ export function PaycheckWorkbench({
     for (const prog of displayedResult.mandatoryPrograms) {
       pushRow(prog.name, prog.periodAmount, prog.annualAmount);
     }
-    if (displayedResult.postTaxAnnual > 0) {
-      pushRow('Post-Tax Deductions', displayedResult.postTaxPeriod, displayedResult.postTaxAnnual);
+    const mandatoryRothAnnualCsv = displayedResult.mandatoryRothCatchupAnnual ?? 0;
+    const mandatoryRothPeriodCsv = displayedResult.mandatoryRothCatchupPeriod ?? 0;
+    if (mandatoryRothAnnualCsv > 0) {
+      pushRow(
+        'Mandatory Roth Catch-Up (SECURE 2.0)',
+        mandatoryRothPeriodCsv,
+        mandatoryRothAnnualCsv
+      );
+    }
+    const otherPostTaxAnnualCsv = round2(
+      Math.max(0, displayedResult.postTaxAnnual - mandatoryRothAnnualCsv)
+    );
+    const otherPostTaxPeriodCsv = round2(
+      Math.max(0, displayedResult.postTaxPeriod - mandatoryRothPeriodCsv)
+    );
+    if (otherPostTaxAnnualCsv > 0) {
+      pushRow('Post-Tax Deductions', otherPostTaxPeriodCsv, otherPostTaxAnnualCsv);
     }
     rows.push([
       'Net Take-Home Pay',
@@ -1051,6 +1092,7 @@ export function PaycheckWorkbench({
     input.retirement401k403b.annualContribution !== defaultBaseline.retirement401k403b.annualContribution ||
     input.retirement401k403b.ytdAmount !== defaultBaseline.retirement401k403b.ytdAmount ||
     input.retirement401k403b.ageBracket !== defaultBaseline.retirement401k403b.ageBracket ||
+    Boolean(input.retirement401k403b.mandatoryRothCatchup) ||
     input.retirement457b.annualContribution !== defaultBaseline.retirement457b.annualContribution ||
     input.retirement457b.ytdAmount !== defaultBaseline.retirement457b.ytdAmount ||
     input.retirement457b.ageBracket !== defaultBaseline.retirement457b.ageBracket ||
@@ -1073,6 +1115,9 @@ export function PaycheckWorkbench({
     (workbenchMode === 'reverse' && (targetNetAmount !== 85000 || targetBasis !== 'annual')) ||
     (workbenchMode === 'verify' &&
       (hasEditedActualNet ||
+        actualFedInput.trim() !== '' ||
+        actualStateLocalInput.trim() !== '' ||
+        actualFicaInput.trim() !== '' ||
         confirmedW4Details ||
         confirmedPreTaxTypes ||
         confirmedYtdWages ||
@@ -1089,6 +1134,9 @@ export function PaycheckWorkbench({
     setTargetBasis('annual');
     setHasEditedActualNet(false);
     setActualNetInput('');
+    setActualFedInput('');
+    setActualStateLocalInput('');
+    setActualFicaInput('');
     setConfirmedW4Details(false);
     setConfirmedPreTaxTypes(false);
     setConfirmedYtdWages(false);
@@ -2024,7 +2072,11 @@ export function PaycheckWorkbench({
                             const ageBracket = e.target.value as PaycheckInput['retirement401k403b']['ageBracket'];
                             setInput((prev) => ({
                               ...prev,
-                              retirement401k403b: { ...prev.retirement401k403b, ageBracket },
+                              retirement401k403b: {
+                                ...prev.retirement401k403b,
+                                ageBracket,
+                                ...(ageBracket === 'under50' ? { mandatoryRothCatchup: false } : {}),
+                              },
                               retirement457b: { ...prev.retirement457b, ageBracket },
                             }));
                           }}
@@ -2045,6 +2097,39 @@ export function PaycheckWorkbench({
                         </select>
                       </div>
                     </div>
+                    {(input.retirement401k403b.ageBracket === 'age50to59' ||
+                      input.retirement401k403b.ageBracket === 'age60to63' ||
+                      input.retirement401k403b.ageBracket === 'age64plus') && (
+                      <label
+                        htmlFor="mandatory-roth-catchup"
+                        className="flex items-start gap-2.5 p-2.5 rounded-[3px] border border-[#D4D4CC] bg-[#F7F7F3] text-xs text-[#25282A] cursor-pointer"
+                      >
+                        <input
+                          id="mandatory-roth-catchup"
+                          type="checkbox"
+                          checked={Boolean(input.retirement401k403b.mandatoryRothCatchup)}
+                          onChange={(e) =>
+                            setInput((prev) => ({
+                              ...prev,
+                              retirement401k403b: {
+                                ...prev.retirement401k403b,
+                                mandatoryRothCatchup: e.target.checked,
+                              },
+                            }))
+                          }
+                          className="mt-0.5 w-4 h-4 accent-[#0B0D0E] shrink-0"
+                        />
+                        <span className="leading-relaxed">
+                          <span className="font-semibold text-[#0B0D0E]">
+                            SECURE 2.0 Mandatory Roth Catch-Up:
+                          </span>{' '}
+                          Prior-year FICA wages exceeded $
+                          {fedRules.retirementLimits.mandatoryRothCatchupPriorFicaThreshold.toLocaleString()}{' '}
+                          — route catch-up above $
+                          {fedRules.retirementLimits.limit401k403b.toLocaleString()} into Roth (after-tax) withholding.
+                        </span>
+                      </label>
+                    )}
                     <div>
                       <label htmlFor="post-tax-annual" className="block font-mono text-[11px] text-[#54585A] mb-1">
                         Post-Tax Deductions ($/yr · Roth 401(k), Union Dues, Life Ins.)
@@ -2631,6 +2716,101 @@ export function PaycheckWorkbench({
                   </div>
                 </div>
 
+                {/* Optional Line-Item Stub Reconciliation (Per Period) */}
+                <div className="pt-3 border-t border-[#ECECE6] space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#54585A]">
+                      Optional Line-Item Stub Reconciliation (Per Period)
+                    </span>
+                    {(actualFedInput.trim() !== '' ||
+                      actualStateLocalInput.trim() !== '' ||
+                      actualFicaInput.trim() !== '') && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActualFedInput('');
+                          setActualStateLocalInput('');
+                          setActualFicaInput('');
+                        }}
+                        className="font-mono text-[10px] text-[#54585A] hover:text-[#0B0D0E] underline underline-offset-2 cursor-pointer"
+                      >
+                        Clear lines
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div>
+                      <label htmlFor="actual-fed-tax" className="block font-mono text-[10px] text-[#54585A] mb-1">
+                        Actual Fed Tax (Est. {formatCurrency(verifyExpectedResult.federalIncomeTaxPeriod)})
+                      </label>
+                      <input
+                        id="actual-fed-tax"
+                        type="number"
+                        min={0}
+                        step={0.01}
+                        placeholder={verifyExpectedResult.federalIncomeTaxPeriod.toFixed(2)}
+                        value={actualFedInput}
+                        onChange={(e) => setActualFedInput(e.target.value)}
+                        className={`${inputClass} font-mono text-xs tabular-nums`}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="actual-state-local-tax" className="block font-mono text-[10px] text-[#54585A] mb-1">
+                        Actual State/Local (Est.{' '}
+                        {formatCurrency(
+                          round2(
+                            verifyExpectedResult.stateIncomeTaxPeriod +
+                              verifyExpectedResult.localTaxPeriod +
+                              verifyExpectedResult.mandatoryProgramsPeriod
+                          )
+                        )}
+                        )
+                      </label>
+                      <input
+                        id="actual-state-local-tax"
+                        type="number"
+                        min={0}
+                        step={0.01}
+                        placeholder={round2(
+                          verifyExpectedResult.stateIncomeTaxPeriod +
+                            verifyExpectedResult.localTaxPeriod +
+                            verifyExpectedResult.mandatoryProgramsPeriod
+                        ).toFixed(2)}
+                        value={actualStateLocalInput}
+                        onChange={(e) => setActualStateLocalInput(e.target.value)}
+                        className={`${inputClass} font-mono text-xs tabular-nums`}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="actual-fica-tax" className="block font-mono text-[10px] text-[#54585A] mb-1">
+                        Actual FICA (Est.{' '}
+                        {formatCurrency(
+                          round2(
+                            verifyExpectedResult.socialSecurityPeriod +
+                              verifyExpectedResult.medicarePeriod +
+                              verifyExpectedResult.additionalMedicarePeriod
+                          )
+                        )}
+                        )
+                      </label>
+                      <input
+                        id="actual-fica-tax"
+                        type="number"
+                        min={0}
+                        step={0.01}
+                        placeholder={round2(
+                          verifyExpectedResult.socialSecurityPeriod +
+                            verifyExpectedResult.medicarePeriod +
+                            verifyExpectedResult.additionalMedicarePeriod
+                        ).toFixed(2)}
+                        value={actualFicaInput}
+                        onChange={(e) => setActualFicaInput(e.target.value)}
+                        className={`${inputClass} font-mono text-xs tabular-nums`}
+                      />
+                    </div>
+                  </div>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#25282A]">
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input
@@ -2704,6 +2884,40 @@ export function PaycheckWorkbench({
                   <p className="text-xs text-[#4D5154] leading-relaxed">
                     {verificationResult.summaryStatement}
                   </p>
+                  {verificationResult.itemizedVariances.length > 0 && (
+                    <div
+                      data-testid="itemized-variance-breakdown"
+                      className="pt-2 border-t border-[#ECECE6] space-y-1.5"
+                    >
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#54585A]">
+                        Itemized Stub Reconciliation
+                      </p>
+                      <div className="grid grid-cols-1 gap-1 font-mono text-[11px] tabular-nums">
+                        {verificationResult.itemizedVariances.map((item) => (
+                          <div
+                            key={item.id}
+                            className="flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-[2px] bg-white border border-[#E5E5DF]"
+                          >
+                            <span className="font-sans text-xs font-medium text-[#0B0D0E]">
+                              {item.label}
+                            </span>
+                            <span className="text-[#54585A]">
+                              Stub {formatCurrency(item.actual)} vs Est {formatCurrency(item.expected)} ·{' '}
+                              <span
+                                className={
+                                  item.status === 'match'
+                                    ? 'font-semibold text-[#3F5900]'
+                                    : 'font-semibold text-[#B45309]'
+                                }
+                              >
+                                {formatCurrency(item.delta, true)}
+                              </span>
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                   {verificationResult.missingInputs.length > 0 && (
                     <div className="pt-1.5 border-t border-[#ECECE6] text-[11px] text-[#54585A]">
                       <span className="font-mono font-semibold text-[#0B0D0E]">Unconfirmed inputs: </span>
@@ -3104,15 +3318,69 @@ export function PaycheckWorkbench({
                   </tr>
                 ))}
 
-                {displayedResult.postTaxAnnual > 0 && (
+                {(displayedResult.mandatoryRothCatchupAnnual ?? 0) > 0 && (
+                  <tr className="warp-row-hover" data-testid="mandatory-roth-catchup-row">
+                    <td className="py-2.5 font-sans text-[13px] text-[#35393C]">
+                      Mandatory Roth Catch-Up{' '}
+                      <span className="font-mono text-[11px] text-[#6B7073]">
+                        (SECURE 2.0 § 603 · After-Tax)
+                      </span>
+                    </td>
+                    <td className="py-2.5 text-right">
+                      {fmtOutflow(displayedResult.mandatoryRothCatchupPeriod ?? 0)}
+                    </td>
+                    <td className="py-2.5 text-right">
+                      {fmtOutflow(displayedResult.mandatoryRothCatchupAnnual ?? 0)}
+                    </td>
+                    <td className="py-2.5 text-right text-[#54585A]">
+                      {renderLedgerPct(displayedResult.mandatoryRothCatchupAnnual ?? 0, 'muted')}
+                    </td>
+                  </tr>
+                )}
+
+                {round2(
+                  Math.max(
+                    0,
+                    displayedResult.postTaxAnnual - (displayedResult.mandatoryRothCatchupAnnual ?? 0)
+                  )
+                ) > 0 && (
                   <tr className="warp-row-hover">
                     <td className="py-2.5 font-sans text-[13px] text-[#35393C]">
                       Post-Tax Deductions (Roth 401(k) / Dues / Life)
                     </td>
-                    <td className="py-2.5 text-right">{fmtOutflow(displayedResult.postTaxPeriod)}</td>
-                    <td className="py-2.5 text-right">{fmtOutflow(displayedResult.postTaxAnnual)}</td>
+                    <td className="py-2.5 text-right">
+                      {fmtOutflow(
+                        round2(
+                          Math.max(
+                            0,
+                            displayedResult.postTaxPeriod -
+                              (displayedResult.mandatoryRothCatchupPeriod ?? 0)
+                          )
+                        )
+                      )}
+                    </td>
+                    <td className="py-2.5 text-right">
+                      {fmtOutflow(
+                        round2(
+                          Math.max(
+                            0,
+                            displayedResult.postTaxAnnual -
+                              (displayedResult.mandatoryRothCatchupAnnual ?? 0)
+                          )
+                        )
+                      )}
+                    </td>
                     <td className="py-2.5 text-right text-[#54585A]">
-                      {renderLedgerPct(displayedResult.postTaxAnnual, 'muted')}
+                      {renderLedgerPct(
+                        round2(
+                          Math.max(
+                            0,
+                            displayedResult.postTaxAnnual -
+                              (displayedResult.mandatoryRothCatchupAnnual ?? 0)
+                          )
+                        ),
+                        'muted'
+                      )}
                     </td>
                   </tr>
                 )}

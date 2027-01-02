@@ -193,6 +193,8 @@ export interface RetirementPoolInput {
   annualContribution: number;
   ytdAmount: number;
   ageBracket?: 'under50' | 'age50to59' | 'age60to63' | 'age64plus';
+  /** SECURE 2.0 § 603: route catch-up above base elective limit to after-tax Roth when prior-year FICA exceeds threshold */
+  mandatoryRothCatchup?: boolean;
 }
 
 export interface W4Input {
@@ -279,6 +281,9 @@ export interface PaycheckEngineResult {
   preTax401kAnnual: number;
   preTax457bPeriod: number;
   preTax457bAnnual: number;
+  /** SECURE 2.0 § 603 mandatory Roth (after-tax) catch-up portion included inside postTaxPeriod/postTaxAnnual */
+  mandatoryRothCatchupPeriod?: number;
+  mandatoryRothCatchupAnnual?: number;
   retirementLimitWarnings: string[];
   postTaxPeriod: number;
   postTaxAnnual: number;

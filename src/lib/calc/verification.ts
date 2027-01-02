@@ -12,10 +12,23 @@ export interface DiagnosticCause {
   estimatedImpactHint?: string;
 }
 
+export interface ItemizedVarianceItem {
+  id: 'federal' | 'state_local' | 'fica';
+  label: string;
+  actual: number;
+  expected: number;
+  delta: number;
+  status: 'match' | 'higher_withheld' | 'lower_withheld';
+}
+
 export interface VerificationInput {
   actualNetPayPeriod: number;
   expectedResult: PaycheckEngineResult;
   paycheckInput: PaycheckInput;
+  /** Optional per-period actual tax amounts from the user's real pay stub for line-by-line reconciliation */
+  actualFederalTaxPeriod?: number;
+  actualStateLocalTaxPeriod?: number;
+  actualFicaTaxPeriod?: number;
   /** Completeness checklist flags provided by user */
   confirmedW4Details: boolean;
   confirmedPreTaxTypes: boolean;
@@ -35,13 +48,14 @@ export interface VerificationDiagnosticResult {
   missingInputs: string[];
   ruleCoverage: 'Full Single-State Coverage' | 'Multi-State Reciprocity / Credit Mode';
   summaryStatement: string;
+  itemizedVariances: ItemizedVarianceItem[];
   candidateCauses: DiagnosticCause[];
 }
 
 /**
  * Paycheck Verification Diagnostic Engine (Spec Section 2.1 & T18)
  * - Explicitly ABOLISHES fixed $25 anomaly thresholds.
- * - Evaluates deltaAmount + deltaPercent + input completeness + rule coverage + ranked causes with confidence.
+ * - Evaluates deltaAmount + deltaPercent + input completeness + rule coverage + optional itemized deltas + ranked causes with confidence.
  * - Always uses neutral "Variance Pending Verification" copy instead of blaming employer error.
  */
 export function diagnosePaycheckVariance(
@@ -51,6 +65,9 @@ export function diagnosePaycheckVariance(
     actualNetPayPeriod,
     expectedResult,
     paycheckInput,
+    actualFederalTaxPeriod,
+    actualStateLocalTaxPeriod,
+    actualFicaTaxPeriod,
     confirmedW4Details,
     confirmedPreTaxTypes,
     confirmedYtdWages,
@@ -89,15 +106,80 @@ export function diagnosePaycheckVariance(
     ? 'Multi-State Reciprocity / Credit Mode'
     : 'Full Single-State Coverage';
 
+  // Optional line-item stub reconciliation (Federal / State+Local+Insurance / FICA)
+  const itemizedVariances: ItemizedVarianceItem[] = [];
+  const lineCauses: DiagnosticCause[] = [];
+
+  const evaluateLine = (
+    id: ItemizedVarianceItem['id'],
+    label: string,
+    actualVal: number | undefined,
+    expectedVal: number,
+    higherHint: string,
+    lowerHint: string
+  ) => {
+    if (typeof actualVal !== 'number' || !Number.isFinite(actualVal) || actualVal < 0) return;
+    const act = round2(actualVal);
+    const exp = round2(expectedVal);
+    const delta = round2(act - exp);
+    const status: ItemizedVarianceItem['status'] =
+      Math.abs(delta) <= 1.5 ? 'match' : delta > 0 ? 'higher_withheld' : 'lower_withheld';
+    itemizedVariances.push({ id, label, actual: act, expected: exp, delta, status });
+    if (status !== 'match') {
+      const sign = delta > 0 ? '+' : '-';
+      lineCauses.push({
+        id: `line_${id}`,
+        label: `${label} Line Variance (${sign}$${Math.abs(delta).toFixed(2)}/check)`,
+        confidence: 'High',
+        explanation: delta > 0 ? higherHint : lowerHint,
+        estimatedImpactHint: `Stub withheld $${act.toFixed(2)} vs. expected $${exp.toFixed(2)} (${sign}$${Math.abs(delta).toFixed(2)}).`,
+      });
+    }
+  };
+
+  evaluateLine(
+    'federal',
+    'Federal Income Tax',
+    actualFederalTaxPeriod,
+    expectedResult.federalIncomeTaxPeriod,
+    'Actual federal withholding exceeds the Pub 15-T estimate. Common drivers include W-4 Step 2(c) Multiple Jobs checked, Step 4(c) extra withholding, Step 4(a) other income, or supplemental/bonus annualization.',
+    'Actual federal withholding is lower than the Pub 15-T estimate. Common drivers include W-4 Step 3 dependent credits, Step 4(b) deductions, additional pre-tax 401(k)/HSA/Section 125 deductions, or Married Filing Jointly status on file.'
+  );
+  evaluateLine(
+    'state_local',
+    `${paycheckInput.stateCode} State, Local & Insurance`,
+    actualStateLocalTaxPeriod,
+    round2(
+      expectedResult.stateIncomeTaxPeriod +
+        expectedResult.localTaxPeriod +
+        expectedResult.mandatoryProgramsPeriod
+    ),
+    'Actual state/local withholding exceeds the estimate. Check state withholding form elections (e.g., DE 4, IT-2104, NJ-W4, MW507), local city/county tax situs, PA 401(k) or CA/NJ HSA add-backs, or mandatory SDI/PFML rates.',
+    'Actual state/local withholding is lower than expected. Check state personal allowances/exemptions, active reciprocity exemption forms, or mid-year SDI/PFML/FLI wage-cap completion.'
+  );
+  evaluateLine(
+    'fica',
+    'FICA (Social Security + Medicare)',
+    actualFicaTaxPeriod,
+    round2(
+      expectedResult.socialSecurityPeriod +
+        expectedResult.medicarePeriod +
+        expectedResult.additionalMedicarePeriod
+    ),
+    `Actual FICA exceeds the estimate. Verify whether health/HSA deductions are post-tax (not Section 125), whether YTD wages passed $200,000 (+0.9% Additional Medicare), or whether group-term life imputed income is included.`,
+    `Actual FICA is lower than expected. Common drivers include pre-tax Section 125 medical/dental/FSA/HSA deductions reducing FICA wages, or current-employer YTD wages crossing the $${expectedResult.taxYear === 2027 ? '192,300' : '184,500'} Social Security cap.`
+  );
+
   const absDelta = Math.abs(deltaAmount);
   const absPct = Math.abs(deltaPercent);
 
-  const isRoundingMatch = absDelta <= 1.5 && absPct <= 0.15;
+  const hasItemizedMismatch = itemizedVariances.some((v) => v.status !== 'match');
+  const isRoundingMatch = absDelta <= 1.5 && absPct <= 0.15 && !hasItemizedMismatch;
   const statusLabel: VerificationDiagnosticResult['statusLabel'] = isRoundingMatch
     ? 'Within Rounding Tolerance'
     : 'Variance Pending Verification';
 
-  const candidateCauses: DiagnosticCause[] = [];
+  const candidateCauses: DiagnosticCause[] = [...lineCauses];
 
   if (
     effectiveMultiState &&
@@ -177,7 +259,9 @@ export function diagnosePaycheckVariance(
   const direction = deltaAmount < 0 ? 'lower' : 'higher';
   const summaryStatement = isRoundingMatch
     ? `Your actual take-home pay ($${actual.toFixed(2)}) matches the Pub 15-T estimate ($${expected.toFixed(2)}) within standard payroll rounding tolerance (${deltaAmount >= 0 ? '+' : ''}$${deltaAmount.toFixed(2)} / ${deltaPercent >= 0 ? '+' : ''}${deltaPercent.toFixed(2)}%).`
-    : `Variance Pending Verification: Actual take-home pay is $${Math.abs(deltaAmount).toFixed(2)} (${Math.abs(deltaPercent).toFixed(2)}%) ${direction} than the current estimate. Input completeness is ${completenessPercent}%; review the ranked items below before assuming a payroll error.`;
+    : hasItemizedMismatch && absDelta <= 1.5 && absPct <= 0.15
+      ? `Variance Pending Verification: Net take-home pay ($${actual.toFixed(2)}) is within rounding tolerance of the estimate ($${expected.toFixed(2)}), but one or more itemized tax lines differ from the Pub 15-T breakdown. Review the line-item variance below before assuming a payroll error.`
+      : `Variance Pending Verification: Actual take-home pay is $${Math.abs(deltaAmount).toFixed(2)} (${Math.abs(deltaPercent).toFixed(2)}%) ${direction} than the current estimate. Input completeness is ${completenessPercent}%; review the ranked items below before assuming a payroll error.`;
 
   return {
     actualNetPayPeriod: actual,
@@ -189,6 +273,7 @@ export function diagnosePaycheckVariance(
     missingInputs,
     ruleCoverage,
     summaryStatement,
+    itemizedVariances,
     candidateCauses,
   };
 }

@@ -508,7 +508,9 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
   const preTax457bPeriod = round2(ret.allowed457bAnnual / periods);
   const combinedWarnings = hsaEval.warning ? [...ret.warnings, hsaEval.warning] : ret.warnings;
 
-  const requestedPostTaxAnnual = round2(Math.max(0, input.postTaxDeductionsAnnual));
+  const requestedPostTaxAnnual = round2(
+    Math.max(0, input.postTaxDeductionsAnnual) + ret.mandatoryRothCatchupAnnual
+  );
   const requestedPostTaxPeriod = round2(requestedPostTaxAnnual / periods);
 
   // Step 1: IRS Pub 15-T Adjusted Annual Wage Amount
@@ -675,6 +677,10 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
   );
   const postTaxPeriod = round2(Math.min(requestedPostTaxPeriod, disposableBeforePostTaxPeriod));
   const postTaxAnnual = round2(Math.min(requestedPostTaxAnnual, disposableBeforePostTaxAnnual));
+  const mandatoryRothCatchupAnnual = round2(Math.min(ret.mandatoryRothCatchupAnnual, postTaxAnnual));
+  const mandatoryRothCatchupPeriod = round2(
+    Math.min(round2(ret.mandatoryRothCatchupAnnual / periods), postTaxPeriod)
+  );
 
   const netPayPeriod = round2(Math.max(0, disposableBeforePostTaxPeriod - postTaxPeriod));
   const netPayAnnual = round2(Math.max(0, disposableBeforePostTaxAnnual - postTaxAnnual));
@@ -718,6 +724,9 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
     preTax401kAnnual: ret.allowed401kAnnual,
     preTax457bPeriod,
     preTax457bAnnual: ret.allowed457bAnnual,
+    ...(mandatoryRothCatchupAnnual > 0
+      ? { mandatoryRothCatchupPeriod, mandatoryRothCatchupAnnual }
+      : {}),
     retirementLimitWarnings: combinedWarnings,
     postTaxPeriod,
     postTaxAnnual,
@@ -790,7 +799,9 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
   const preTax457bPeriod = round2(ret.allowed457bAnnual / periods);
   const combinedWarnings = hsaEval.warning ? [...ret.warnings, hsaEval.warning] : ret.warnings;
 
-  const requestedPostTaxAnnual = round2(Math.max(0, input.postTaxDeductionsAnnual));
+  const requestedPostTaxAnnual = round2(
+    Math.max(0, input.postTaxDeductionsAnnual) + ret.mandatoryRothCatchupAnnual
+  );
 
   // Federal AGI & Taxable Income
   const federalAgi = Math.max(
@@ -880,6 +891,10 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
   );
   const postTaxAnnual = round2(Math.min(requestedPostTaxAnnual, disposableBeforePostTaxAnnual));
   const postTaxPeriod = round2(postTaxAnnual / periods);
+  const mandatoryRothCatchupAnnual = round2(Math.min(ret.mandatoryRothCatchupAnnual, postTaxAnnual));
+  const mandatoryRothCatchupPeriod = round2(
+    Math.min(round2(mandatoryRothCatchupAnnual / periods), postTaxPeriod)
+  );
 
   const netPayAnnual = round2(Math.max(0, disposableBeforePostTaxAnnual - postTaxAnnual));
   const netPayPeriod = round2(netPayAnnual / periods);
@@ -963,6 +978,9 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
     preTax401kAnnual: ret.allowed401kAnnual,
     preTax457bPeriod,
     preTax457bAnnual: ret.allowed457bAnnual,
+    ...(mandatoryRothCatchupAnnual > 0
+      ? { mandatoryRothCatchupPeriod, mandatoryRothCatchupAnnual }
+      : {}),
     retirementLimitWarnings: combinedWarnings,
     postTaxPeriod,
     postTaxAnnual,

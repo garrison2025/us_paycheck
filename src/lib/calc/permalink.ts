@@ -28,6 +28,7 @@ export interface DecodedWorkbenchQuery {
   targetBasis?: 'annual' | 'period';
   k401Percent?: number;
   ageBracket?: RetirementAgeBracket;
+  mandatoryRothCatchup?: boolean;
   patch: Partial<PaycheckInput>;
 }
 
@@ -120,6 +121,9 @@ export function encodeWorkbenchQuery(
   }
   if (input.retirement401k403b.ageBracket && input.retirement401k403b.ageBracket !== 'under50') {
     params.set('age', input.retirement401k403b.ageBracket);
+    if (input.retirement401k403b.mandatoryRothCatchup) {
+      params.set('rothc', '1');
+    }
   }
   if (input.postTaxDeductionsAnnual !== 0) {
     params.set('post', String(Math.round(input.postTaxDeductionsAnnual)));
@@ -198,6 +202,7 @@ export function decodeWorkbenchQuery(
     'k401p',
     'k457',
     'age',
+    'rothc',
     'post',
     'w4s2',
     'w4s3',
@@ -316,6 +321,8 @@ export function decodeWorkbenchQuery(
   const ageRaw = params.get('age');
   const ageBracket: RetirementAgeBracket | undefined =
     ageRaw && VALID_AGE_BRACKET.has(ageRaw) ? (ageRaw as RetirementAgeBracket) : undefined;
+  const mandatoryRothCatchup =
+    params.get('rothc') === '1' && Boolean(ageBracket && ageBracket !== 'under50');
 
   const k401 = parseBoundedNumber(params.get('k401'), 0, 100_000);
   if (k401 !== undefined) {
@@ -323,6 +330,7 @@ export function decodeWorkbenchQuery(
       annualContribution: k401,
       ytdAmount: 0,
       ...(ageBracket ? { ageBracket } : {}),
+      ...(mandatoryRothCatchup ? { mandatoryRothCatchup: true } : {}),
     };
   }
 
@@ -426,6 +434,7 @@ export function decodeWorkbenchQuery(
     (obbtip ?? 0) > 0 ||
     (k457 ?? 0) > 0 ||
     (post ?? 0) > 0 ||
+    mandatoryRothCatchup ||
     (ageBracket !== undefined && ageBracket !== 'under50');
 
   return {
@@ -437,6 +446,7 @@ export function decodeWorkbenchQuery(
     targetBasis,
     k401Percent,
     ageBracket,
+    mandatoryRothCatchup,
     patch,
   };
 }

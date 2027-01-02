@@ -1245,6 +1245,225 @@ test('High-income Check #1 (YTD=$0) with singleCheckFicaMode yields exact 6.2% S
   assert.equal(diag.statusLabel, 'Within Rounding Tolerance');
 });
 
+test('P3 Enhancement #1: SECURE 2.0 § 603 Mandatory Roth Catch-Up splits base pre-tax and after-tax catch-up across both engines, schedule, summary, and permalink', () => {
+  const base2027 = createDefaultPaycheckInput({
+    taxYear: 2027,
+    payDate: '2027-02-15',
+    stateCode: 'TX',
+    filingStatus: 'single',
+    payFrequency: 'biweekly',
+    annualSalary: 180000,
+    section125Annual: 0,
+    retirement401k403b: {
+      annualContribution: 37250, // $25,500 base + $11,750 super catch-up (Age 60-63)
+      ytdAmount: 0,
+      ageBracket: 'age60to63',
+      mandatoryRothCatchup: false,
+    },
+    postTaxDeductionsAnnual: 0,
+  });
+
+  const roth2027 = {
+    ...base2027,
+    retirement401k403b: {
+      ...base2027.retirement401k403b,
+      mandatoryRothCatchup: true,
+    },
+  };
+
+  for (const run of [calculatePayrollWithholding, calculateAnnualTaxLiability]) {
+    const preTaxRes = run(base2027);
+    const rothRes = run(roth2027);
+
+    assert.equal(preTaxRes.preTax401kAnnual, 37250);
+    assert.equal(preTaxRes.mandatoryRothCatchupAnnual, undefined);
+    assert.equal(preTaxRes.postTaxAnnual, 0);
+
+    assert.equal(rothRes.preTax401kAnnual, 25500);
+    assert.equal(rothRes.mandatoryRothCatchupAnnual, 11750);
+    assert.equal(rothRes.mandatoryRothCatchupPeriod, round2(11750 / 26));
+    assert.equal(rothRes.postTaxAnnual, 11750);
+    assert.ok(
+      rothRes.federalIncomeTaxAnnual > preTaxRes.federalIncomeTaxAnnual + 2500,
+      'Mandatory Roth catch-up must increase federal income tax because catch-up is after-tax'
+    );
+    assert.ok(
+      rothRes.retirementLimitWarnings.some((w) => /SECURE 2\.0 § 603 active/i.test(w)),
+      'Expected SECURE 2.0 active note in retirementLimitWarnings'
+    );
+
+    // Exact accounting identity preserved
+    const reconstructedAnnual = round2(
+      rothRes.grossAnnual -
+        rothRes.preTaxSection125Annual -
+        rothRes.preTaxHsaAnnual -
+        rothRes.preTax401kAnnual -
+        rothRes.preTax457bAnnual -
+        rothRes.totalTaxesAnnual -
+        rothRes.postTaxAnnual
+    );
+    assert.equal(reconstructedAnnual, rothRes.netPayAnnual);
+  }
+
+  // Coexistence with additional user post-tax deductions (e.g. $2,600/yr)
+  const rothWithOtherPostTax = calculatePayrollWithholding({
+    ...roth2027,
+    postTaxDeductionsAnnual: 2600,
+  });
+  assert.equal(rothWithOtherPostTax.mandatoryRothCatchupAnnual, 11750);
+  assert.equal(rothWithOtherPostTax.postTaxAnnual, 14350);
+  const summaryText = formatPaycheckSummaryText({
+    result: rothWithOtherPostTax,
+    taxYear: 2027,
+    stateName: 'Texas',
+    frequencyLabel: 'Biweekly',
+  });
+  assert.match(summaryText, /Mandatory Roth Catch-Up \$11,750\.00 \+ Other \$2,600\.00/);
+
+  // 26-period schedule preserves exact annual total
+  const schedule = generateAnnualPaySchedule(roth2027);
+  assert.equal(schedule.periods.length, 26);
+  assert.ok(schedule.totals.postTax >= 11749.5 && schedule.totals.postTax <= 11750.5);
+
+  // Permalink round-trips rothc=1 and sets hasAdvancedParams
+  const q = encodeWorkbenchQuery(roth2027, 'withholding', 'stub');
+  assert.match(q, /(?:^|[?&])rothc=1(?:&|$)/);
+  const decoded = decodeWorkbenchQuery(q, 'TX');
+  assert.equal(decoded.ageBracket, 'age60to63');
+  assert.equal(decoded.mandatoryRothCatchup, true);
+  assert.equal(decoded.hasAdvancedParams, true);
+
+  // 2026 Age 50-59 limit ($24,500 base + $8,000 catch-up = $32,500)
+  const roth2026 = calculateAnnualTaxLiability(
+    createDefaultPaycheckInput({
+      taxYear: 2026,
+      payDate: '2026-07-15',
+      stateCode: 'CA',
+      annualSalary: 165000,
+      section125Annual: 0,
+      retirement401k403b: {
+        annualContribution: 32500,
+        ytdAmount: 0,
+        ageBracket: 'age50to59',
+        mandatoryRothCatchup: true,
+      },
+      postTaxDeductionsAnnual: 0,
+    })
+  );
+  assert.equal(roth2026.preTax401kAnnual, 24500);
+  assert.equal(roth2026.mandatoryRothCatchupAnnual, 8000);
+  assert.equal(roth2026.postTaxAnnual, 8000);
+});
+
+test('P3 Enhancement #2: Pay Stub Verifier optional line-item stub reconciliation pinpoints Federal, State/Local, and FICA deltas with neutral framing', () => {
+  const input = createDefaultPaycheckInput({
+    taxYear: 2027,
+    payDate: '2027-02-15',
+    stateCode: 'CA',
+    filingStatus: 'single',
+    payFrequency: 'biweekly',
+    annualSalary: 120000,
+    ytd: {
+      singleCheckFicaMode: true,
+      remainingPayPeriods: 26,
+      ytdEmployerSsTaxableWages: 0,
+      ytdEmployerMedicareTaxableWages: 0,
+      ytdEmployerSsWithheld: 0,
+      ytdEmployerMedicareWithheld: 0,
+      ytdAllEmployersGrossTaxableIncome: 0,
+      ytdFedWithheld: 0,
+      ytdStateWithheld: 0,
+      ytdBonusWages: 0,
+    },
+  });
+  const expected = calculatePayrollWithholding(input);
+  const expectedStateLocal = round2(
+    expected.stateIncomeTaxPeriod + expected.localTaxPeriod + expected.mandatoryProgramsPeriod
+  );
+  const expectedFica = round2(
+    expected.socialSecurityPeriod + expected.medicarePeriod + expected.additionalMedicarePeriod
+  );
+
+  // Case A: All 3 lines match within rounding tolerance
+  const exactDiag = diagnosePaycheckVariance({
+    actualNetPayPeriod: expected.netPayPeriod,
+    expectedResult: expected,
+    paycheckInput: input,
+    actualFederalTaxPeriod: expected.federalIncomeTaxPeriod,
+    actualStateLocalTaxPeriod: expectedStateLocal,
+    actualFicaTaxPeriod: expectedFica,
+    confirmedW4Details: true,
+    confirmedPreTaxTypes: true,
+    confirmedYtdWages: true,
+    includesBonusOrCommission: false,
+    isMultiStateOrReciprocity: false,
+  });
+  assert.equal(exactDiag.statusLabel, 'Within Rounding Tolerance');
+  assert.equal(exactDiag.itemizedVariances.length, 3);
+  assert.ok(exactDiag.itemizedVariances.every((v) => v.status === 'match'));
+
+  // Case B: Federal tax withheld is +$150.00 higher (net pay $150.00 lower)
+  const fedOverDiag = diagnosePaycheckVariance({
+    actualNetPayPeriod: round2(expected.netPayPeriod - 150),
+    expectedResult: expected,
+    paycheckInput: input,
+    actualFederalTaxPeriod: round2(expected.federalIncomeTaxPeriod + 150),
+    confirmedW4Details: false,
+    confirmedPreTaxTypes: false,
+    confirmedYtdWages: false,
+    includesBonusOrCommission: false,
+    isMultiStateOrReciprocity: false,
+  });
+  assert.equal(fedOverDiag.statusLabel, 'Variance Pending Verification');
+  assert.doesNotMatch(fedOverDiag.summaryStatement, /employer error/i);
+  assert.equal(fedOverDiag.itemizedVariances.length, 1);
+  assert.equal(fedOverDiag.itemizedVariances[0].id, 'federal');
+  assert.equal(fedOverDiag.itemizedVariances[0].delta, 150);
+  assert.equal(fedOverDiag.itemizedVariances[0].status, 'higher_withheld');
+  assert.equal(fedOverDiag.candidateCauses[0].id, 'line_federal');
+  assert.equal(fedOverDiag.candidateCauses[0].confidence, 'High');
+
+  // Case C: Offsetting tax variances (+$100 Federal, -$100 State/Local) -> Net matches, but itemized lines flag neutral pending verification
+  const offsetDiag = diagnosePaycheckVariance({
+    actualNetPayPeriod: expected.netPayPeriod,
+    expectedResult: expected,
+    paycheckInput: input,
+    actualFederalTaxPeriod: round2(expected.federalIncomeTaxPeriod + 100),
+    actualStateLocalTaxPeriod: round2(Math.max(0, expectedStateLocal - 100)),
+    confirmedW4Details: true,
+    confirmedPreTaxTypes: true,
+    confirmedYtdWages: true,
+    includesBonusOrCommission: false,
+    isMultiStateOrReciprocity: false,
+  });
+  assert.equal(offsetDiag.statusLabel, 'Variance Pending Verification');
+  assert.match(offsetDiag.summaryStatement, /within rounding tolerance.*itemized tax lines differ/i);
+  assert.ok(offsetDiag.candidateCauses.some((c) => c.id === 'line_federal' && c.confidence === 'High'));
+  assert.ok(offsetDiag.candidateCauses.some((c) => c.id === 'line_state_local' && c.confidence === 'High'));
+});
+
+test('P3 Enhancement #3: Secondary city tax URLs in locals.ts exclude all 5 retired/broken endpoints', () => {
+  const localsSrc = fs.readFileSync(
+    path.resolve(process.cwd(), 'src/lib/tax/locals.ts'),
+    'utf-8'
+  );
+  const bannedFragments = [
+    'columbus.gov/Services/Taxes-Payments/Income-Tax',
+    'wilmingtonde.gov/residents/city-taxes',
+    'ccatax.ci.cleveland.oh.us',
+    'metrorevenue.org',
+    "'https://www.in.gov/dor/'",
+  ];
+  for (const frag of bannedFragments) {
+    assert.equal(
+      localsSrc.includes(frag),
+      false,
+      `locals.ts should not contain retired/dead URL fragment: ${frag}`
+    );
+  }
+});
+
+
 
 
 

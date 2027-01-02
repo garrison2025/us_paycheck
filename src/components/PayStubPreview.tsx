@@ -223,11 +223,28 @@ export function PayStubPreview({
                     <td className="py-2 px-2.5 sm:px-3.5 text-right text-[#4D5154] whitespace-nowrap">-{formatCurrency(result.preTax457bAnnual)}</td>
                   </tr>
                 )}
-                {result.postTaxAnnual > 0 && (
+                {(result.mandatoryRothCatchupAnnual ?? 0) > 0 && (
+                  <tr>
+                    <td className="py-2 px-2.5 sm:px-3.5 font-sans text-[#35393C]">
+                      Mandatory Roth Catch-Up (SECURE 2.0)
+                    </td>
+                    <td className="py-2 px-2 sm:px-2.5 text-right whitespace-nowrap">
+                      -{formatCurrency(result.mandatoryRothCatchupPeriod ?? 0)}
+                    </td>
+                    <td className="py-2 px-2.5 sm:px-3.5 text-right text-[#4D5154] whitespace-nowrap">
+                      -{formatCurrency(result.mandatoryRothCatchupAnnual ?? 0)}
+                    </td>
+                  </tr>
+                )}
+                {round2(Math.max(0, result.postTaxAnnual - (result.mandatoryRothCatchupAnnual ?? 0))) > 0 && (
                   <tr>
                     <td className="py-2 px-2.5 sm:px-3.5 font-sans text-[#35393C]">Post-Tax Deductions</td>
-                    <td className="py-2 px-2 sm:px-2.5 text-right whitespace-nowrap">-{formatCurrency(result.postTaxPeriod)}</td>
-                    <td className="py-2 px-2.5 sm:px-3.5 text-right text-[#4D5154] whitespace-nowrap">-{formatCurrency(result.postTaxAnnual)}</td>
+                    <td className="py-2 px-2 sm:px-2.5 text-right whitespace-nowrap">
+                      -{formatCurrency(round2(Math.max(0, result.postTaxPeriod - (result.mandatoryRothCatchupPeriod ?? 0))))}
+                    </td>
+                    <td className="py-2 px-2.5 sm:px-3.5 text-right text-[#4D5154] whitespace-nowrap">
+                      -{formatCurrency(round2(Math.max(0, result.postTaxAnnual - (result.mandatoryRothCatchupAnnual ?? 0))))}
+                    </td>
                   </tr>
                 )}
                 {totalPreTaxAnnual === 0 && result.postTaxAnnual === 0 && (

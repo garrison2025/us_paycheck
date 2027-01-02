@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.4.0",
-  "releaseId": "2027.01.01-v1.4.0-fe57223a",
+  "releaseId": "2027.01.01-v1.4.0-52ec6a0f",
   "engineVersion": "1.4.0",
-  "generatedAt": "2027-01-01T23:39:52.269Z",
+  "generatedAt": "2027-01-02T00:02:18.097Z",
   "localFreshUntil": {
     "AK": "2027-01-15T04:00:00.000Z",
     "AZ": "2027-01-15T04:00:00.000Z",
@@ -160,8 +160,8 @@
     "federal": "696cbae8dcab66a9e9fc0aa37c1430f5ed799a8fa492edfc113b52537d51213d",
     "states": "50d4370b727dbf0121bced24f2039504e996798320a01b4ead5c5b9a55965e12",
     "statesPhase2": "9adc534ed3b124278e0882a61d5aebbc02607608858d223450f0d201a63b3549",
-    "locals": "edd4a5debab803923b0eafb286106cbcfe8e7874dd9f63777568c58a375bc5fc",
+    "locals": "e8e174640bd4a403e71c8b862d331ff662be9be348e6ceadfd4e1e472f4f5137",
     "conformity": "67532926f156c5eecb42884f3859c84bf42c4d640a7e8321504635df4d06db69",
-    "rulesIndex": "157471b6b34f0ca5ce5c27c7908856a645be75b97cf8373c528a5af1df858424"
+    "rulesIndex": "184075ebde38f68e6e5bc9b7b09fcb22509d74472e08fbef548c1092062f7ccd"
   }
 }

@@ -223,7 +223,7 @@
     },
     {
       "artifact": "rules/locals-2026.json",
-      "sha256": "86cd532c688995102c5813c5db2090979814401398a2b148cea80ad390fe8807",
+      "sha256": "7f3bb8a6dd09908a07070140308f5efcad8bad3c329c98c71825dc6fee85614a",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
