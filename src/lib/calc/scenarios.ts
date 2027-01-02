@@ -19,6 +19,8 @@ export interface RaiseImpactResult {
   ficaDeltaAnnual: number;
   stateLocalDeltaAnnual: number;
   preTaxDeltaAnnual: number;
+  postTaxDeltaAnnual: number;
+  mandatoryRothCatchupDeltaAnnual: number;
   effectiveMarginalTaxRate: number;
   takeHomeRetentionRate: number;
   oldMarginalFedRate: number;
@@ -116,12 +118,20 @@ export function calculateRaiseImpact(params: {
   const stateLocalDeltaAnnual = round2(raisedStateLocal - baseStateLocal);
 
   const basePreTax =
-    baseResult.preTaxSection125Annual + baseResult.preTax401kAnnual + baseResult.preTax457bAnnual;
+    baseResult.preTaxSection125Annual +
+    baseResult.preTaxHsaAnnual +
+    baseResult.preTax401kAnnual +
+    baseResult.preTax457bAnnual;
   const raisedPreTax =
     raisedResult.preTaxSection125Annual +
+    raisedResult.preTaxHsaAnnual +
     raisedResult.preTax401kAnnual +
     raisedResult.preTax457bAnnual;
   const preTaxDeltaAnnual = round2(raisedPreTax - basePreTax);
+  const postTaxDeltaAnnual = round2(raisedResult.postTaxAnnual - baseResult.postTaxAnnual);
+  const mandatoryRothCatchupDeltaAnnual = round2(
+    (raisedResult.mandatoryRothCatchupAnnual ?? 0) - (baseResult.mandatoryRothCatchupAnnual ?? 0)
+  );
 
   const totalTaxDeltaAnnual = round2(federalDeltaAnnual + ficaDeltaAnnual + stateLocalDeltaAnnual);
   const effectiveMarginalTaxRate =
@@ -144,6 +154,8 @@ export function calculateRaiseImpact(params: {
     ficaDeltaAnnual,
     stateLocalDeltaAnnual,
     preTaxDeltaAnnual,
+    postTaxDeltaAnnual,
+    mandatoryRothCatchupDeltaAnnual,
     effectiveMarginalTaxRate,
     takeHomeRetentionRate,
     oldMarginalFedRate: baseResult.marginalFederalRate,

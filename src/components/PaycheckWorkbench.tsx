@@ -272,6 +272,14 @@ export function PaycheckWorkbench({
     effectiveUrlSearch,
   });
 
+  const clearVerifyActualInputs = () => {
+    setHasEditedActualNet(false);
+    setActualNetInput('');
+    setActualFedInput('');
+    setActualStateLocalInput('');
+    setActualFicaInput('');
+  };
+
   useEffect(() => {
     const prev = prevInitialRef.current;
     const navTriggered = prev.modeSyncNonce !== modeSyncNonce;
@@ -294,11 +302,7 @@ export function PaycheckWorkbench({
       setTargetNetAmount(decoded.targetNetAmount ?? 85000);
       setTargetBasis(decoded.targetBasis ?? 'annual');
       setShowAdvanced(Boolean(decoded.hasAdvancedParams));
-      setHasEditedActualNet(false);
-      setActualNetInput('');
-      setActualFedInput('');
-      setActualStateLocalInput('');
-      setActualFicaInput('');
+      clearVerifyActualInputs();
       setConfirmedW4Details(false);
       setConfirmedPreTaxTypes(false);
       setConfirmedYtdWages(false);
@@ -317,12 +321,47 @@ export function PaycheckWorkbench({
   }, [initialMode, modeSyncNonce, effectiveUrlSearch]);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onHashChange = () => {
+      if (!window.location.hash.startsWith('#scenario=')) return;
+      const decoded = decodeWorkbenchQuery(readScenario(), initialStateCode);
+      if (!decoded.hasParams) return;
+      const nextInput = buildInputFromUrlState(decoded);
+      setInput(nextInput);
+      setWorkbenchMode(decoded.workbenchMode ?? initialMode);
+      setEngineMode(decoded.engineMode ?? 'withholding');
+      setK401Mode(decoded.k401Percent !== undefined ? 'percent' : 'dollar');
+      setK401Percent(decoded.k401Percent ?? 0);
+      setSec125Unit('annual');
+      setTargetNetAmount(decoded.targetNetAmount ?? 85000);
+      setTargetBasis(decoded.targetBasis ?? 'annual');
+      setShowAdvanced(Boolean(decoded.hasAdvancedParams));
+      clearVerifyActualInputs();
+      setConfirmedW4Details(false);
+      setConfirmedPreTaxTypes(false);
+      setConfirmedYtdWages(false);
+      setIncludesBonusOrCommission(false);
+      setIsMultiStateOrReciprocity(false);
+      onTaxYearChange?.(nextInput.taxYear === 2027 ? 2027 : 2026);
+      if (nextInput.localId) {
+        onLocalChange?.(nextInput.localId);
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, [initialStateCode, initialMode, initialLocalId, initialPayMode, lockStateSelection, onStateChange, onTaxYearChange, onLocalChange]);
+
+  useEffect(() => {
     const prev = prevInitialRef.current;
     if (prev.initialStateCode === initialStateCode && prev.initialLocalId === initialLocalId) {
       return;
     }
+    const stateChanged = prev.initialStateCode !== initialStateCode;
     prevInitialRef.current.initialStateCode = initialStateCode;
     prevInitialRef.current.initialLocalId = initialLocalId;
+    if (stateChanged) {
+      clearVerifyActualInputs();
+    }
     const st = getStateRules(initialStateCode, input.taxYear as SupportedTaxYear);
     setInput((curr) => ({
       ...curr,
@@ -632,6 +671,9 @@ export function PaycheckWorkbench({
   ]);
 
   const handleTaxYearSwitch = (yr: SupportedTaxYear) => {
+    if (yr !== taxYear) {
+      clearVerifyActualInputs();
+    }
     const nextPayDate = yr === 2027 ? '2027-02-15' : '2026-07-15';
     const upgradedLocal =
       yr === 2027 && input.stateCode === 'PA' && input.localId === 'PA_NONE'
@@ -692,6 +734,7 @@ export function PaycheckWorkbench({
         onLocalChange?.(upgradedLocal);
       }
       if (nextYear !== taxYear) {
+        clearVerifyActualInputs();
         onTaxYearChange?.(nextYear);
       }
       return;
@@ -723,11 +766,15 @@ export function PaycheckWorkbench({
       onLocalChange?.(upgradedLocal);
     }
     if (clampedYear !== taxYear) {
+      clearVerifyActualInputs();
       onTaxYearChange?.(clampedYear);
     }
   };
 
   const handleStateSelect = (code: StateCode) => {
+    if (code !== input.stateCode) {
+      clearVerifyActualInputs();
+    }
     const st = getStateRules(code, taxYear);
     setInput((prev) => ({
       ...prev,
@@ -1741,7 +1788,10 @@ export function PaycheckWorkbench({
                               ...prev,
                               retirement401k403b: {
                                 ...prev.retirement401k403b,
-                                annualContribution: Math.round(reverseResult.verifiedResult.preTax401kAnnual),
+                                annualContribution: Math.round(
+                                  reverseResult.verifiedResult.preTax401kAnnual +
+                                    (reverseResult.verifiedResult.mandatoryRothCatchupAnnual ?? 0)
+                                ),
                               },
                             }));
                           }
@@ -1844,7 +1894,10 @@ export function PaycheckWorkbench({
                   {k401Mode === 'percent'
                     ? `= ${formatCurrencyWhole(
                         workbenchMode === 'reverse' && reverseResult
-                          ? reverseResult.verifiedResult.preTax401kAnnual
+                          ? round2(
+                              reverseResult.verifiedResult.preTax401kAnnual +
+                                (reverseResult.verifiedResult.mandatoryRothCatchupAnnual ?? 0)
+                            )
                           : input.retirement401k403b.annualContribution
                       )}/yr · Cap $${active401kLimit.toLocaleString()}`
                     : `IRS max $${active401kLimit.toLocaleString()} · FICA applies`}

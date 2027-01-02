@@ -4,6 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { evaluateTotalCompOffer } from './compare';
 import { calculateContractorVsW2 } from './contractor';
+import { encodeContractorQuery, readInitialContractorParams } from '../../views/ContractorPage';
 import { calculateAnnualTaxLiability, calculatePayrollWithholding, computeAllowableObbbaDeductions } from './engines';
 import {
   createDefaultPaycheckInput,
@@ -1461,6 +1462,109 @@ test('P3 Enhancement #3: Secondary city tax URLs in locals.ts exclude all 5 reti
       `locals.ts should not contain retired/dead URL fragment: ${frag}`
     );
   }
+});
+
+test('Regression: calculateRaiseImpact tracks Mandatory Roth Catch-Up, post-tax, and HSA deltas with exact identity', () => {
+  // 2027 TX Single $165K -> +10% ($181.5K), 15% 401(k), Age 50-59, Mandatory Roth Catch-Up
+  const base = createDefaultPaycheckInput({
+    taxYear: 2027,
+    payDate: '2027-02-15',
+    stateCode: 'TX',
+    filingStatus: 'single',
+    payFrequency: 'biweekly',
+    annualSalary: 165000,
+    section125Annual: 0,
+    hsaAnnual: 0,
+    retirement401k403b: {
+      annualContribution: 24750,
+      ytdAmount: 0,
+      ageBracket: 'age50to59',
+      mandatoryRothCatchup: true,
+    },
+    postTaxDeductionsAnnual: 0,
+  });
+
+  const impact = calculateRaiseImpact({
+    baseInput: base,
+    raiseMode: 'percent',
+    raiseValue: 10,
+    engineMode: 'withholding',
+    k401Percent: 15,
+  });
+
+  assert.equal(impact.grossDeltaAnnual, 16500);
+  assert.equal(impact.preTaxDeltaAnnual, 750);
+  assert.equal(impact.mandatoryRothCatchupDeltaAnnual, 1725);
+  assert.equal(impact.postTaxDeltaAnnual, 1725);
+  assert.equal(
+    round2(
+      impact.netDeltaAnnual +
+        impact.federalDeltaAnnual +
+        impact.ficaDeltaAnnual +
+        impact.stateLocalDeltaAnnual +
+        impact.preTaxDeltaAnnual +
+        impact.postTaxDeltaAnnual
+    ),
+    impact.grossDeltaAnnual
+  );
+
+  // Low gross where HSA was clipped before the raise -> HSA delta is included in preTaxDeltaAnnual
+  const lowBase = createDefaultPaycheckInput({
+    taxYear: 2027,
+    payDate: '2027-02-15',
+    stateCode: 'TX',
+    filingStatus: 'single',
+    payFrequency: 'biweekly',
+    annualSalary: 2000,
+    section125Annual: 0,
+    hsaAnnual: 4500,
+    hsaCoverage: 'self',
+    retirement401k403b: { annualContribution: 0, ytdAmount: 0 },
+    postTaxDeductionsAnnual: 0,
+  });
+  const lowImpact = calculateRaiseImpact({
+    baseInput: lowBase,
+    raiseMode: 'dollar',
+    raiseValue: 3000,
+    engineMode: 'annual',
+  });
+  assert.equal(lowImpact.preTaxDeltaAnnual, 2500);
+});
+
+test('Regression: ContractorPage share link round-trips Section 199A w2w and ubia and omits zero values', () => {
+  const queryWith = encodeContractorQuery({
+    taxYear: 2027,
+    stateCode: 'TX',
+    localId: 'TX_NONE',
+    filingStatus: 'single',
+    w2Salary: 250000,
+    w2HealthPremiumAnnual: 0,
+    w2Retirement401kAnnual: 0,
+    w2EmployerMatchPct: 0,
+    gross1099Annual: 320000,
+    businessExpensesAnnual: 0,
+    seHealthInsuranceAnnual: 0,
+    solo401kAnnual: 0,
+    includeQbiDeduction: true,
+    isSstb: false,
+    w2WagesPaidAnnual: 200000,
+    ubiaPropertyAnnual: 150000,
+    billableHoursPerYear: 1840,
+  });
+  assert.match(queryWith, /w2w=200000/);
+  assert.match(queryWith, /ubia=150000/);
+
+  const restored = readInitialContractorParams(queryWith);
+  assert.equal(restored.w2WagesPaidAnnual, 200000);
+  assert.equal(restored.ubiaPropertyAnnual, 150000);
+
+  const queryZero = encodeContractorQuery({
+    ...restored,
+    w2WagesPaidAnnual: 0,
+    ubiaPropertyAnnual: 0,
+  });
+  assert.ok(!queryZero.includes('w2w='));
+  assert.ok(!queryZero.includes('ubia='));
 });
 
 

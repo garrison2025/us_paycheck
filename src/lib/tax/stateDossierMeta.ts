@@ -288,7 +288,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
   },
   "KY": {
     "seoTitle": "Kentucky Paycheck Calculator 2026–2027 · 3.5% KY & City Tax",
-    "seoDescription": "Break down 2026–2027 Kentucky salary and hourly take-home pay: 3.50% flat KY tax, Louisville & Lexington occupational fees, 7-state reciprocity, and Pub 15-T.",
+    "seoDescription": "Break down 2026–2027 Kentucky salary and hourly take-home pay: 3.50% KY tax, Louisville & Lexington fees, 7-state reciprocity, and Pub 15-T.",
     "alternateNames": [
       "Louisville Paycheck Calculator",
       "Lexington KY Net Pay Estimator"

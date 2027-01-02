@@ -43,7 +43,7 @@ const DEFAULT_CONTRACTOR_INPUT: ContractorComparisonInput = {
   billableHoursPerYear: 1840,
 };
 
-function readInitialContractorParams(search = ''): ContractorComparisonInput {
+export function readInitialContractorParams(search = ''): ContractorComparisonInput {
   if (!search) return DEFAULT_CONTRACTOR_INPUT;
   const p = new URLSearchParams(search);
   const taxYear: SupportedTaxYear = p.get('y') === '2026' ? 2026 : 2027;
@@ -65,6 +65,8 @@ function readInitialContractorParams(search = ''): ContractorComparisonInput {
     const n = Number(raw);
     return Number.isFinite(n) && n >= 0 ? Math.min(max, n) : fallback;
   };
+  const w2WagesPaidAnnual = num('w2w', 0, 50_000_000);
+  const ubiaPropertyAnnual = num('ubia', 0, 500_000_000);
   return {
     taxYear,
     stateCode,
@@ -80,11 +82,13 @@ function readInitialContractorParams(search = ''): ContractorComparisonInput {
     solo401kAnnual: num('s401', DEFAULT_CONTRACTOR_INPUT.solo401kAnnual, 200_000),
     includeQbiDeduction: p.get('qbi') !== '0',
     isSstb: p.get('sstb') === '1',
+    ...(w2WagesPaidAnnual > 0 ? { w2WagesPaidAnnual } : {}),
+    ...(ubiaPropertyAnnual > 0 ? { ubiaPropertyAnnual } : {}),
     billableHoursPerYear: Math.max(1, num('hrs', DEFAULT_CONTRACTOR_INPUT.billableHoursPerYear, 8760)),
   };
 }
 
-function encodeContractorQuery(input: ContractorComparisonInput): string {
+export function encodeContractorQuery(input: ContractorComparisonInput): string {
   const p = new URLSearchParams();
   p.set('y', String(input.taxYear));
   p.set('st', input.stateCode);
@@ -100,6 +104,8 @@ function encodeContractorQuery(input: ContractorComparisonInput): string {
   p.set('s401', String(input.solo401kAnnual));
   p.set('qbi', input.includeQbiDeduction ? '1' : '0');
   p.set('sstb', input.isSstb ? '1' : '0');
+  if ((input.w2WagesPaidAnnual ?? 0) > 0) p.set('w2w', String(input.w2WagesPaidAnnual));
+  if ((input.ubiaPropertyAnnual ?? 0) > 0) p.set('ubia', String(input.ubiaPropertyAnnual));
   p.set('hrs', String(input.billableHoursPerYear));
   return `?${p.toString()}`;
 }
@@ -362,10 +368,10 @@ export function ContractorPage({
           [ spec. 1099 — Schedule SE 15.3% · 50% SE Deduction · § 199A QBI · Solo 401(k) ]
         </p>
         <h1 className="font-blueprint text-3xl sm:text-[40px] font-bold tracking-[-0.03em] text-[#0B0D0E] leading-tight">
-          1099 vs. W-2 Tax &amp; Take-Home Calculator (2027)
+          1099 vs. W-2 Tax &amp; Take-Home Calculator ({input.taxYear})
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
-          Compare a W-2 employee offer against a 1099 independent contractor rate with real 2027 IRS math: Schedule SE self-employment tax (15.3% on 92.35% of net profit up to the Social Security cap), the 50% SE tax adjustment, Section 199A 20% QBI deduction, Solo 401(k) limits, quarterly Form 1040-ES payments, and the exact 1099 rate needed to match W-2 take-home.
+          Compare a W-2 employee offer against a 1099 independent contractor rate with real {input.taxYear} IRS math: Schedule SE self-employment tax (15.3% on 92.35% of net profit up to the Social Security cap), the 50% SE tax adjustment, Section 199A 20% QBI deduction, Solo 401(k) limits, quarterly Form 1040-ES payments, and the exact 1099 rate needed to match W-2 take-home.
         </p>
       </div>
 

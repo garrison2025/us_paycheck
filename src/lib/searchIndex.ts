@@ -129,13 +129,22 @@ export function buildStudioSearchCatalog(): StudioSearchEntry[] {
       keywords: 'compare job offers relocation cross state 401k 457b salary',
     },
     {
+      id: 'tool-roth-catchup',
+      title: 'SECURE 2.0 Mandatory Roth Catch-Up (Age 50+)',
+      subtitle: '2026–2027 401(k) catch-up & high-earner Roth routing ($150K/$155K)',
+      category: 'Policy Tool',
+      path: '/#scenario=y=2027&st=TX&fs=single&freq=biweekly&sal=180000&k401=37250&age=age60to63&rothc=1',
+      keywords:
+        'roth catch up catchup catch-up secure 2.0 603 401k 403b age 50 60 63 super catchup notice 2026-66 high earner after tax',
+    },
+    {
       id: 'ref-methodology',
       title: '2027 IRS Tax Tables & Methodology',
       subtitle: 'Rev. Proc. 2025-32, 2026-35, HSA limits & reciprocity matrix',
       category: 'Reference',
       path: '/methodology/',
       keywords:
-        'irs tables methodology rev proc 2025-32 2026-35 brackets standard deduction fica hsa reciprocity',
+        'irs tables methodology rev proc 2025-32 2026-35 brackets standard deduction fica hsa reciprocity roth secure 2.0 603 catch-up 401k',
     },
   ];
 

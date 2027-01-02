@@ -201,6 +201,7 @@ export function initHeaderInteractions(): void {
       .join('');
 
     for (const anchor of resultsEl.querySelectorAll<HTMLAnchorElement>('a[data-qs-index]')) {
+      anchor.addEventListener('click', () => setQuickSearchOpen(false));
       anchor.addEventListener('mouseenter', () => {
         const idx = Number(anchor.dataset.qsIndex);
         if (Number.isFinite(idx) && idx !== activeIndex) {

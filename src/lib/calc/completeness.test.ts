@@ -349,6 +349,10 @@ test('All 65 canonical routes have unique 45–60 char titles, unique 120–160 
       meta.title.length >= 45 && meta.title.length <= 60,
       `Title out of 45–60 range (${meta.title.length}): ${meta.title}`
     );
+    assert.ok(
+      meta.description.length <= 160,
+      `Description exceeds 160 chars (${meta.description.length}) on ${routePath}: ${meta.description}`
+    );
   }
 
   for (const st of getAllStates(2026)) {
@@ -388,4 +392,11 @@ test('Global Quick Search catalog surfaces all new tools, local taxes, mandatory
   const hsaHits = searchStudioCatalog('HSA', catalog, 8);
   assert.ok(hsaHits.some((e) => e.path === '/paycheck-calculator/california/'));
   assert.ok(hsaHits.some((e) => e.path === '/paycheck-calculator/new-jersey/'));
+
+  const rothHits = searchStudioCatalog('Roth', catalog, 5);
+  assert.ok(rothHits.some((e) => e.id === 'tool-roth-catchup' && e.path.includes('rothc=1')));
+  assert.ok(rothHits.some((e) => e.id === 'ref-methodology'));
+
+  const secureHits = searchStudioCatalog('SECURE 2.0', catalog, 5);
+  assert.ok(secureHits.some((e) => e.id === 'tool-roth-catchup'));
 });

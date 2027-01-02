@@ -1,6 +1,6 @@
 import { Bookmark, Check, Plus, Trash2, TrendingUp } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
-import { formatCurrency, formatCurrencyWhole } from '../lib/calc/helpers';
+import { formatCurrency, formatCurrencyWhole, round2 } from '../lib/calc/helpers';
 import {
   calculateRaiseImpact,
   type RaiseMode,
@@ -245,6 +245,14 @@ export function RaiseAndScenariosPanel({
               </p>
               <p className="text-[10px] text-[#6B7073]">
                 Marginal tax {(raiseImpact.effectiveMarginalTaxRate * 100).toFixed(1)}%
+                {(() => {
+                  const deferralDelta = round2(
+                    raiseImpact.preTaxDeltaAnnual + raiseImpact.postTaxDeltaAnnual
+                  );
+                  return raiseImpact.grossDeltaAnnual > 0 && deferralDelta > 0.01
+                    ? ` · Deferrals ${((deferralDelta / raiseImpact.grossDeltaAnnual) * 100).toFixed(1)}%`
+                    : '';
+                })()}
               </p>
             </div>
             <div>
@@ -259,6 +267,32 @@ export function RaiseAndScenariosPanel({
                   ? ` · Fed ${Math.round(raiseImpact.oldMarginalFedRate * 100)}%→${Math.round(raiseImpact.newMarginalFedRate * 100)}%`
                   : ''}
               </p>
+              {(() => {
+                const otherPostTaxDelta = round2(
+                  raiseImpact.postTaxDeltaAnnual - raiseImpact.mandatoryRothCatchupDeltaAnnual
+                );
+                const parts: string[] = [];
+                if (Math.abs(raiseImpact.preTaxDeltaAnnual) > 0.01) {
+                  parts.push(`Pre-Tax ${formatCurrencyWhole(raiseImpact.preTaxDeltaAnnual)}`);
+                }
+                if (Math.abs(raiseImpact.mandatoryRothCatchupDeltaAnnual) > 0.01) {
+                  parts.push(
+                    `Roth Catch-Up ${formatCurrencyWhole(raiseImpact.mandatoryRothCatchupDeltaAnnual)}`
+                  );
+                }
+                if (Math.abs(otherPostTaxDelta) > 0.01) {
+                  parts.push(`Post-Tax ${formatCurrencyWhole(otherPostTaxDelta)}`);
+                }
+                if (parts.length === 0) return null;
+                return (
+                  <p
+                    data-testid="raise-deduction-delta"
+                    className="text-[10px] text-[#3F5900] font-medium mt-0.5"
+                  >
+                    {parts.join(' · ')}
+                  </p>
+                );
+              })()}
             </div>
           </div>
         </div>
