@@ -789,6 +789,15 @@ test('Regression: decodeWorkbenchQuery aligns taxYear and payDate year bidirecti
   const dtOnly2026 = decodeWorkbenchQuery('?dt=2026-03-15', 'PA');
   assert.equal(dtOnly2026.patch.taxYear, 2026);
   assert.equal(dtOnly2026.patch.payDate, '2026-03-15');
+
+  // Missing dt defaults to 2027-02-15 for 2027 and 2026-07-15 for 2026
+  const missingDt2027 = decodeWorkbenchQuery('?y=2027&st=TX&sal=180000', 'CA');
+  assert.equal(missingDt2027.patch.taxYear, 2027);
+  assert.equal(missingDt2027.patch.payDate, '2027-02-15');
+
+  const missingDt2026 = decodeWorkbenchQuery('?y=2026&st=TX&sal=180000', 'CA');
+  assert.equal(missingDt2026.patch.taxYear, 2026);
+  assert.equal(missingDt2026.patch.payDate, '2026-07-15');
 });
 
 

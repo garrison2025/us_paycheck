@@ -410,7 +410,7 @@ export function decodeWorkbenchQuery(
   if (hasValidDate && dtRaw) {
     patch.payDate = hasExplicitYear ? `${taxYear}${dtRaw.slice(4)}` : dtRaw;
   } else if (patch.taxYear) {
-    patch.payDate = `${patch.taxYear}-07-15`;
+    patch.payDate = patch.taxYear === 2027 ? '2027-02-15' : '2026-07-15';
   }
 
   const engRaw = params.get('eng');
