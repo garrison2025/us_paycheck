@@ -259,7 +259,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
             Job Offer &amp; Cross-State Relocation Salary Calculator
           </h1>
           <p className="text-sm text-[#4D5154]">
-            Compare net cash take-home and total compensation wealth (base salary, marginally taxed bonus, 401(k)/457(b), match, interstate reciprocity, and dual-state credits) across supported states.
+            Run a cross-state salary comparison for net cash take-home and total compensation wealth (base salary, marginally taxed bonus, 401(k)/457(b), match, interstate reciprocity, and dual-state credits) across supported states.
           </p>
         </div>
 
@@ -1273,6 +1273,7 @@ export function ComparePage({ searchQuery, navSyncNonce = 0, onNavigate }: Compa
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono">
           {[
             { label: 'US Paycheck Calculator', href: '/' },
+            { label: 'W-4 Withholding Calculator', href: '/w4-calculator/' },
             { label: 'Texas Paycheck Calculator', href: '/paycheck-calculator/texas/' },
             { label: 'California Paycheck Calculator', href: '/paycheck-calculator/california/' },
             { label: 'NYC Paycheck Calculator', href: '/paycheck-calculator/new-york/' },

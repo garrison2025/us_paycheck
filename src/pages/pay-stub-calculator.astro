@@ -1,8 +1,10 @@
 ---
+import AstroAdSlot from '../components/AstroAdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { PayStubIsland } from '../views/islands/PayStubIsland';
 ---
 
 <BaseLayout route={{ page: 'paystub' }}>
   <PayStubIsland client:load />
+  <AstroAdSlot slotKey="PAYSTUB" />
 </BaseLayout>

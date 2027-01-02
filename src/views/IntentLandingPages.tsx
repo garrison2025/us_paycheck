@@ -213,10 +213,10 @@ export function HourlyPaycheckPage({ onNavigate, urlSearch, modeSyncNonce }: Int
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#2B3033] leading-relaxed">
           <div className="space-y-3">
             <h3 className="font-blueprint text-lg font-bold text-[#0B0D0E]">
-              The 2,080-Hour Formula vs. Variable Biweekly Checks
+              Hourly to Salary &amp; Salary to Hourly Conversion (2,080 Hours)
             </h3>
             <p>
-              Full-time hourly jobs are annualized at 40 hours × 52 weeks = <strong>2,080 hours/year</strong>, which produces 26 biweekly paychecks of 80 hours each. Because IRS Pub 15-T payroll software annualizes each paycheck independently, working 15 hours of overtime in a single busy week can make payroll withhold federal income tax as if you earned that spike every pay period all year—even though your actual annual bracket stays lower.
+              Full-time hourly jobs convert from hourly to salary at 40 hours × 52 weeks = <strong>2,080 hours/year</strong> (or salary to hourly by dividing annual pay by 2,080), producing 52 weekly or 26 biweekly paychecks of 80 hours each. Switch pay frequency above to run a weekly paycheck calculator or biweekly paycheck calculator. Because IRS Pub 15-T annualizes each check independently, working 15 hours of overtime in a single busy week can trigger higher temporary withholding than your actual annual bracket.
             </p>
             <h3 className="font-blueprint text-lg font-bold text-[#0B0D0E]">
               FLSA 1.5× Federal Overtime vs. State Daily Double-Time
@@ -326,7 +326,7 @@ export function NetToGrossPage({ onNavigate, urlSearch, modeSyncNonce }: IntentP
           Net-to-Gross Paycheck &amp; Salary Calculator ({taxYear})
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
-          Enter the exact annual or per-paycheck take-home pay you need to live on—our reverse solver calculates the exact pre-tax gross salary required in any US state or city after Federal brackets, FICA caps, state/local income taxes, HSA, and 401(k) contributions.
+          Use this reverse paycheck calculator for exact net to gross salary planning: enter the annual or per-paycheck take-home pay you need, and our solver computes the pre-tax gross salary required in any US state or city after Federal brackets, FICA caps, state/local income taxes, HSA, and 401(k) contributions.
         </p>
       </div>
 
@@ -501,7 +501,7 @@ export function PayStubCalculatorPage({ onNavigate, urlSearch, modeSyncNonce }: 
           Pay Stub Calculator &amp; Withholding Verifier ({taxYear})
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
-          Audit your actual ADP, Workday, Gusto, or Paychex paycheck line by line. Enter your real net deposit below to diagnose whether a variance comes from W-4 Step 2, Section 125 vs. 401(k) FICA rules, California/NJ HSA add-backs, YTD Social Security caps, or supplemental bonus withholding—and switch to the <strong>Pay Stub</strong> tab to print or inspect an itemized stub.
+          Use this paycheck verifier to audit your actual ADP, Workday, Gusto, or Paychex deposit line by line. Enter your real net deposit below to check whether a variance comes from W-4 Step 2, Section 125 vs. 401(k) FICA rules, California/NJ HSA add-backs, YTD Social Security caps, or supplemental bonus withholding, then switch to the <strong>Pay Stub</strong> tab to print an itemized stub.
         </p>
       </div>
 
@@ -578,7 +578,15 @@ export function PayStubCalculatorPage({ onNavigate, urlSearch, modeSyncNonce }: 
               How do I check whether my W-4 will cause a tax bill or refund next April?
             </h3>
             <p>
-              Expand the W-4 section above, enter your exact Step 2/3/4 entries, and look at the <strong>W-4 Year-End Refund / Tax Due Forecast</strong> bar inside the workbench—it compares our Pub 15-T Payroll Withholding engine directly against our Rev. Proc. Annual Tax Liability engine and calculates the exact Step 4(c) extra withholding per paycheck if you are projected to owe. You can also check{' '}
+              Expand the W-4 section above, enter your exact Step 2/3/4 entries, or open our dedicated{' '}
+              <a
+                href="/w4-calculator/"
+                onClick={(e) => handleLink(e, '/w4-calculator/')}
+                className="font-medium text-[#0B0D0E] underline underline-offset-4"
+              >
+                W-4 Withholding Calculator
+              </a>{' '}
+              to compute exact Step 3 and Step 4(c) entries. You can also check{' '}
               <a
                 href="/bonus-tax-calculator/"
                 onClick={(e) => handleLink(e, '/bonus-tax-calculator/')}

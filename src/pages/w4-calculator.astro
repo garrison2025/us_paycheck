@@ -1,0 +1,10 @@
+---
+import AstroAdSlot from '../components/AstroAdSlot.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { W4CalculatorIsland } from '../views/islands/W4CalculatorIsland';
+---
+
+<BaseLayout route={{ page: 'w4' }}>
+  <W4CalculatorIsland client:load />
+  <AstroAdSlot slotKey="W4" />
+</BaseLayout>

@@ -164,7 +164,7 @@
       "jurisdiction": "CT",
       "name": "Connecticut",
       "taxType": "progressive",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://portal.ct.gov/DRS/Withholding/Withholding-Forms",
@@ -317,7 +317,7 @@
       "jurisdiction": "ID",
       "name": "Idaho",
       "taxType": "flat",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://tax.idaho.gov/taxes/income-tax/individual-income/",
@@ -382,7 +382,7 @@
       "jurisdiction": "IA",
       "name": "Iowa",
       "taxType": "flat",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax",
@@ -424,7 +424,7 @@
       "jurisdiction": "KY",
       "name": "Kentucky",
       "taxType": "flat",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://revenue.ky.gov/Individual/Pages/default.aspx",
@@ -433,10 +433,10 @@
       ],
       "flatRateDecimal": "0.035",
       "standardDeductionCents": {
-        "single": 336000,
-        "mfs": 336000,
-        "mfj": 672000,
-        "hoh": 336000
+        "single": 347000,
+        "mfs": 347000,
+        "mfj": 694000,
+        "hoh": 347000
       },
       "mandatoryPrograms": []
     },
@@ -879,7 +879,7 @@
       "jurisdiction": "OH",
       "name": "Ohio",
       "taxType": "progressive",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://tax.ohio.gov/",
@@ -921,7 +921,7 @@
       "jurisdiction": "OR",
       "name": "Oregon",
       "taxType": "progressive",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://www.oregon.gov/dor/programs/individuals/pages/default.aspx",
@@ -930,10 +930,10 @@
       ],
       "flatRateDecimal": null,
       "standardDeductionCents": {
-        "single": 283500,
-        "mfs": 283500,
-        "mfj": 567000,
-        "hoh": 456000
+        "single": 291000,
+        "mfs": 291000,
+        "mfj": 582000,
+        "hoh": 470000
       },
       "mandatoryPrograms": [
         {
@@ -1106,14 +1106,14 @@
       "jurisdiction": "UT",
       "name": "Utah",
       "taxType": "flat",
-      "status": "pending",
+      "status": "verified",
       "effectiveFrom": "2027-01-01",
       "effectiveToExclusive": "2028-01-01",
       "sourceUrl": "https://incometax.utah.gov/",
       "sourceIds": [
         "state-ut-primary"
       ],
-      "flatRateDecimal": "0.045",
+      "flatRateDecimal": "0.0445",
       "standardDeductionCents": {
         "single": 0,
         "mfs": 0,

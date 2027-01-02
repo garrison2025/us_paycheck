@@ -1,5 +1,5 @@
 import { shareScenario, readScenario, scenarioFragment } from '../lib/privateLink';
-import { AlertTriangle, ArrowRight, Check, CheckCircle2, Link2 } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Check, CheckCircle2, Download, Link2 } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedNumber } from '../components/AnimatedNumber';
 import { SlidingSwitch } from '../components/SlidingSwitch';
@@ -141,6 +141,37 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
     payDate: taxYear === 2027 ? '2027-02-15' : '2026-07-15',
   });
 
+  const handleExportOvertimeCsv = async () => {
+    if (scopeAccess.blocked || !(await scopeAccess.revalidate())) return;
+    const rows: Array<[string, string]> = [
+      ['OBBBA Overtime Metric', 'Value'],
+      ['Tax Year', String(taxYear)],
+      ['Filing Status', filingStatus.toUpperCase()],
+      ['State', stateCode],
+      ['Annual MAGI ($)', magi.toFixed(2)],
+      ['Input Mode', inputMode],
+      ['Amount Entered ($)', amountEntered.toFixed(2)],
+      ['Qualified FLSA 0.5x Premium ($)', result.qualifiedOvertimeHalfPremium.toFixed(2)],
+      ['Statutory Annual Cap ($)', result.statutoryCap.toFixed(2)],
+      ['MAGI Phase-Out Reduction ($)', (-result.phaseoutReductionAmount).toFixed(2)],
+      ['Allowable Schedule 1-A Deduction ($)', result.allowableFederalDeduction.toFixed(2)],
+      ['Estimated Federal Tax Savings ($)', result.estimatedFederalTaxSavings.toFixed(2)],
+      ['Estimated State Tax Savings ($)', result.estimatedStateTaxSavings.toFixed(2)],
+      ['Estimated Total Tax Savings ($)', result.estimatedTotalTaxSavings.toFixed(2)],
+      ['FICA Tax Still Withheld ($)', result.ficaTaxOnOvertime.toFixed(2)],
+    ];
+    const csv = rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `overtime-tax-${taxYear}-${stateCode.toLowerCase()}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-8">
       <div className="pb-6 border-b border-[#D4D4CC] flex flex-wrap items-end justify-between gap-4">
@@ -237,6 +268,17 @@ export function OvertimeTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: P
                 </>
               )}
             </button>
+            {!scopeAccess.blocked && (
+              <button
+                type="button"
+                onClick={() => void handleExportOvertimeCsv()}
+                aria-label="Export overtime tax breakdown as CSV"
+                className="warp-btn-press inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] border border-[#D4D4CC] bg-white hover:border-[#0B0D0E] text-[#0B0D0E] text-[10px] font-medium cursor-pointer whitespace-nowrap"
+              >
+                <Download className="w-3 h-3 text-[#54585A]" />
+                <span>CSV</span>
+              </button>
+            )}
           </div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#D4D4CC]">
@@ -732,6 +774,36 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
     payDate: taxYear === 2027 ? '2027-02-15' : '2026-07-15',
   });
 
+  const handleExportTipCsv = async () => {
+    if (scopeAccess.blocked || !(await scopeAccess.revalidate())) return;
+    const rows: Array<[string, string]> = [
+      ['OBBBA Tip Tax Metric', 'Value'],
+      ['Tax Year', String(taxYear)],
+      ['Filing Status', filingStatus.toUpperCase()],
+      ['State', stateCode],
+      ['Annual MAGI ($)', magi.toFixed(2)],
+      ['Reported Voluntary Tips ($)', reportedTips.toFixed(2)],
+      ['Self-Employed Mode', isSelfEmployed ? 'Yes (Schedule C)' : 'No (W-2)'],
+      ['Statutory Annual Cap ($)', result.statutoryCap.toFixed(2)],
+      ['MAGI Phase-Out Reduction ($)', (-result.phaseoutReductionAmount).toFixed(2)],
+      ['Allowable Schedule 1-A Tip Deduction ($)', result.allowableFederalDeduction.toFixed(2)],
+      ['Estimated Federal Tax Savings ($)', result.estimatedFederalTaxSavings.toFixed(2)],
+      ['Estimated State Tax Savings ($)', result.estimatedStateTaxSavings.toFixed(2)],
+      ['Estimated Total Tax Savings ($)', result.estimatedTotalTaxSavings.toFixed(2)],
+      [isSelfEmployed ? 'SE Tax Still Owed ($)' : 'FICA Tax Still Owed ($)', result.ficaTaxOnTips.toFixed(2)],
+    ];
+    const csv = rows.map((r) => r.map((c) => `"${c.replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `tip-tax-${taxYear}-${stateCode.toLowerCase()}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-8">
       <div className="pb-6 border-b border-[#D4D4CC] flex flex-wrap items-end justify-between gap-4">
@@ -743,7 +815,7 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
             No Tax on Tips Calculator ({taxYear}) — OBBBA Tip Deduction
           </h1>
           <p className="text-sm text-[#4D5154] leading-relaxed">
-            Estimate federal Schedule 1-A tax savings on qualified voluntary tips up to the $25,000 annual cap, MAGI phase-out, FICA payroll tax, and 50-state + DC conformity.
+            Use this tip tax calculator to estimate federal Schedule 1-A savings on qualified voluntary tips up to the $25,000 annual cap, MAGI phase-out, FICA payroll tax, and 50-state + DC conformity.
           </p>
         </div>
         <SlidingSwitch<'overtime' | 'tips'>
@@ -832,6 +904,17 @@ export function TipTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Policy
                 </>
               )}
             </button>
+            {!scopeAccess.blocked && (
+              <button
+                type="button"
+                onClick={() => void handleExportTipCsv()}
+                aria-label="Export tip tax breakdown as CSV"
+                className="warp-btn-press inline-flex items-center gap-1 px-2.5 py-1 rounded-[2px] border border-[#D4D4CC] bg-white hover:border-[#0B0D0E] text-[#0B0D0E] text-[10px] font-medium cursor-pointer whitespace-nowrap"
+              >
+                <Download className="w-3 h-3 text-[#54585A]" />
+                <span>CSV</span>
+              </button>
+            )}
           </div>
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#D4D4CC]">

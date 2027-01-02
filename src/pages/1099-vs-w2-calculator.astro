@@ -1,8 +1,10 @@
 ---
+import AstroAdSlot from '../components/AstroAdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { ContractorIsland } from '../views/islands/ContractorIsland';
 ---
 
 <BaseLayout route={{ page: 'contractor' }}>
   <ContractorIsland client:load />
+  <AstroAdSlot slotKey="1099" />
 </BaseLayout>

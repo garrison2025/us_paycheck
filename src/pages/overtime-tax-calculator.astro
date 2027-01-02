@@ -1,8 +1,10 @@
 ---
+import AstroAdSlot from '../components/AstroAdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { OvertimeTaxIsland } from '../views/islands/OvertimeTaxIsland';
 ---
 
 <BaseLayout route={{ page: 'overtime' }}>
   <OvertimeTaxIsland client:load />
+  <AstroAdSlot slotKey="OVERTIME" />
 </BaseLayout>

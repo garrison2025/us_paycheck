@@ -297,7 +297,7 @@ function runAntiTemplateGate(distDir: string): void {
 }
 
 function runSitemapAndPrerenderGate(): void {
-  check(ALL_CANONICAL_PATHS.length === 65, `Expected 65 canonical routes, found ${ALL_CANONICAL_PATHS.length}`);
+  check(ALL_CANONICAL_PATHS.length === 66, `Expected 66 canonical routes, found ${ALL_CANONICAL_PATHS.length}`);
 
   const sitemapPath = path.resolve(process.cwd(), 'public/sitemap.xml');
   check(fs.existsSync(sitemapPath), 'Missing public/sitemap.xml');

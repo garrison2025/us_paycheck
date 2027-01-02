@@ -4,8 +4,8 @@
   "artifacts": {
     "federal-2026.json": "ac0767f56630eaab634acd34345f5849e70c575cc3a075f951b6c56912c3aca7",
     "federal-2027.json": "d28db147cdbff912667bce29f56122187111dfcffe4ffaa0ed53b62761f9686a",
-    "states-2026.json": "99a665f8ebbeff3e477b9a5367989040054d49a773eda43a85b3764fe5d07fcc",
-    "states-2027.json": "0709bf49697fc5079021fe3cc30e89258fae8e9a2b6417996faeb5a1c49b5898",
+    "states-2026.json": "6c7efae53b1dd3cd30ef615ccf5a97665b9adc389eaf818ff33037017b0ff46c",
+    "states-2027.json": "8d4e1394aebc459d34956a5dde57dad9efd827f60f3969939ac8f913f27e8b09",
     "locals-2026.json": "7f3bb8a6dd09908a07070140308f5efcad8bad3c329c98c71825dc6fee85614a"
   }
 }

@@ -1,8 +1,10 @@
 ---
+import AstroAdSlot from '../components/AstroAdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { TipTaxIsland } from '../views/islands/TipTaxIsland';
 ---
 
 <BaseLayout route={{ page: 'tips' }}>
   <TipTaxIsland client:load />
+  <AstroAdSlot slotKey="TIPS" />
 </BaseLayout>

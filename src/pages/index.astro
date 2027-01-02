@@ -65,6 +65,12 @@ const workflowLinks = [
     href: '/pay-stub-calculator/',
   },
   {
+    tag: 'FORM W-4',
+    title: 'W-4 Withholding Calculator',
+    sub: 'Dial in Step 3 & Step 4(c) for $0 tax due',
+    href: '/w4-calculator/',
+  },
+  {
     tag: '1099 vs W-2',
     title: '1099 vs. W-2 Tax Calculator',
     sub: '15.3% SE tax, § 199A QBI & parity rate',
@@ -168,7 +174,7 @@ const workflowLinks = [
         ))}
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         {workflowLinks.map((item) => (
           <a
             href={item.href}
@@ -259,28 +265,32 @@ const workflowLinks = [
             Pre-Tax Order: Section 125 &amp; HSA vs. 401(k) FICA Treatment
           </h3>
           <p>
-            Not all pre-tax deductions save the same taxes. Employer-sponsored <strong>Section 125</strong> health, dental, vision, and FSA premiums—plus payroll-deducted <strong>HSA contributions</strong> ($4,500 / $9,000 in 2027)—reduce Federal income tax <em>and</em> 7.65% FICA payroll tax (note that California and New Jersey add HSA contributions back to state taxable income). By contrast, traditional <strong>401(k), 403(b), and 457(b)</strong> deferrals ($25,500 in 2027) reduce Federal and most state income taxes, but Social Security and Medicare still apply in full.
+            This take home pay calculator and gross to net calculator applies IRS pre-tax ordering so you can use it as both a 401(k) paycheck calculator and an HSA paycheck calculator. Employer-sponsored <strong>Section 125</strong> health, dental, vision, and FSA premiums plus payroll <strong>HSA contributions</strong> ($4,500 self / $9,000 family in 2027) reduce Federal income tax and 7.65% FICA payroll tax (California and New Jersey add HSA contributions back to state taxable income). Traditional <strong>401(k), 403(b), and 457(b)</strong> deferrals ($25,500 in 2027) reduce Federal and most state income taxes while FICA still applies. Under <strong>SECURE 2.0 Roth catch-up</strong> rules, workers age 50+ with prior-year FICA wages above $155,000 in 2027 ($150,000 in 2026) must route catch-up deferrals ($8,500 standard; $11,750 ages 60–63) to after-tax Roth.
           </p>
           <h3 class="font-blueprint text-lg font-bold text-[#0B0D0E]">
-            Biweekly (26 Checks) vs. Semi-Monthly (24 Checks)
+            Weekly, Biweekly (26 Checks), Semi-Monthly (24) &amp; Monthly Pay Schedules
           </h3>
           <p>
-            A $100,000 salary pays $3,846.15 gross every two weeks (26 pay periods, producing two &ldquo;3-paycheck months&rdquo; each year) versus $4,166.67 gross twice a month (24 pay periods). Annual tax liability is identical under both frequencies, though single-check take-home appears ~8.3% higher on a semi-monthly schedule simply because the year is divided into 24 slices instead of 26.
+            Switch the Pay Frequency control above to run a weekly paycheck calculator (52 checks), biweekly paycheck calculator (26 checks), semi-monthly paycheck calculator (24 checks), or monthly paycheck calculator (12 checks). A $100,000 salary pays $3,846.15 gross biweekly (producing two &ldquo;3-paycheck months&rdquo; each year) versus $4,166.67 semi-monthly. Annual tax liability is identical under every schedule, even though single-check net pay shifts by check count.
           </p>
         </div>
 
         <div class="space-y-3">
           <h3 class="font-blueprint text-lg font-bold text-[#0B0D0E]">
-            Social Security Wage Cap &amp; Additional Medicare Mid-Year Shift
+            FICA Tax, Social Security Wage Cap &amp; Standard Deduction 2027
           </h3>
           <p>
-            Employees pay 6.2% Social Security (OASDI) only up to the SSA annual wage base—<strong>$192,300 in 2027</strong> ($11,922.60 max, up from <strong>$184,500 in 2026</strong>)—after which net pay jumps by 6.2% for the rest of the calendar year. Medicare (1.45%) has no wage cap, and employers must automatically begin withholding the extra <strong>+0.9% Additional Medicare Tax</strong> once single-employer YTD FICA wages pass $200,000 (even for Married Filing Jointly households whose Form 8959 annual threshold is $250,000).
+            Use the FICA tax calculator breakdown above to track 6.2% Social Security (OASDI) up to the SSA annual wage base, which rises to <strong>$192,300 in 2027</strong> ($11,922.60 max, up from <strong>$184,500 in 2026</strong>). After crossing that cap, net pay rises by 6.2% for the rest of the calendar year. Medicare (1.45%) has no cap, and employers withhold an extra <strong>+0.9% Additional Medicare Tax</strong> once single-employer YTD FICA wages pass $200,000 (even when Married Filing Jointly Form 8959 starts at $250,000). Under IRS Rev. Proc. 2026-35, the federal standard deduction 2027 increases to $16,600 Single, $33,200 MFJ, and $24,925 Head of Household.
           </p>
           <h3 class="font-blueprint text-lg font-bold text-[#0B0D0E]">
-            Why Paycheck Withholding Differs from Your April Tax Return
+            Paycheck Withholding vs. April Tax Return &amp; Form W-4 Tuning
           </h3>
           <p>
-            Payroll software computes each check using IRS Publication 15-T formulas based on your Form W-4, assuming you earn that exact check all year. Mid-year raises, bonuses, multiple jobs without W-4 Step 2(c), or OBBBA overtime/tip deductions create a spread between payroll withholding and annual Form 1040 liability. Toggle between <strong>Payroll Withholding</strong> and <strong>Annual Tax Liability</strong> in the workbench above to forecast your exact year-end refund or balance due.
+            Payroll systems compute each check using IRS Publication 15-T formulas based on Form W-4, assuming you earn that exact check all year. Mid-year raises, bonuses, multiple jobs without W-4 Step 2(c), or OBBBA overtime and tip deductions create a spread between payroll withholding and annual Form 1040 liability. Toggle between <strong>Payroll Withholding</strong> and <strong>Annual Tax Liability</strong> above, or open our dedicated{' '}
+            <a href="/w4-calculator/" class="font-medium text-[#0B0D0E] underline underline-offset-4">
+              W-4 Withholding Calculator
+            </a>{' '}
+            to compute exact Step 3 and Step 4(c) entries.
           </p>
         </div>
       </div>

@@ -875,10 +875,10 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
         <div className="p-6 space-y-5">
           <div className="space-y-1">
             <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-              2027 State Supplemental Withholding Rates &amp; RSU Rules
+              2027 State Supplemental Withholding Rates: Bonuses, Commissions, RSUs &amp; Severance
             </h2>
             <p className="text-sm text-[#4D5154]">
-              In addition to the 22% federal supplemental flat rate (37% above $1,000,000 YTD supplemental wages), many states mandate their own statutory supplemental flat withholding rate on bonuses, commissions, and vesting RSUs.
+              IRS Publication 15 applies the same 22% federal supplemental flat rate (37% above $1,000,000 YTD) across bonuses, sales commissions, vesting RSUs, severance packages, and lump-sum PTO payout checks—so this tool works directly as a commission tax calculator, RSU tax calculator, and severance tax calculator.
             </p>
           </div>
 
@@ -975,6 +975,7 @@ export function BonusTaxPage({ searchQuery, navSyncNonce = 0, onNavigate }: Bonu
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono">
           {[
             { label: 'US Paycheck Calculator', href: '/' },
+            { label: 'W-4 Withholding Calculator', href: '/w4-calculator/' },
             { label: 'Relocation Salary Comparison', href: '/compare/' },
             { label: 'NYC & NY Pay Stub Calculator', href: '/paycheck-calculator/new-york/' },
             { label: 'California Paycheck Calculator', href: '/paycheck-calculator/california/' },

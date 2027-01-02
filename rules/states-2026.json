@@ -1104,7 +1104,7 @@
       "sourceIds": [
         "state-ut-primary"
       ],
-      "flatRateDecimal": "0.045",
+      "flatRateDecimal": "0.0445",
       "standardDeductionCents": {
         "single": 0,
         "mfs": 0,

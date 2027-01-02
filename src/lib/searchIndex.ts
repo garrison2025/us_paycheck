@@ -118,7 +118,16 @@ export function buildStudioSearchCatalog(): StudioSearchEntry[] {
       subtitle: 'IRS Pub 15 · Supplemental withholding & $1M 37% tier',
       category: 'Policy Tool',
       path: '/bonus-tax-calculator/',
-      keywords: 'bonus supplemental 22% 37% aggregate rsu commission refund',
+      keywords: 'bonus supplemental 22% 37% aggregate rsu commission severance pto payout refund',
+    },
+    {
+      id: 'tool-w4',
+      title: 'W-4 Withholding & Refund Calculator (2027)',
+      subtitle: 'IRS Form W-4 Step 2(c), Step 3 & Step 4(c) extra withholding planner',
+      category: 'Policy Tool',
+      path: '/w4-calculator/',
+      keywords:
+        'w-4 w4 withholding calculator refund tax bill step 2c step 3 step 4a 4b 4c child tax credit pub 15-t safe harbor',
     },
     {
       id: 'tool-compare',

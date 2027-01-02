@@ -3,11 +3,12 @@ import test from 'node:test';
 import { ALL_CANONICAL_PATHS, getSeoMetaForRoute, parseRoute } from '../router';
 import { buildStudioSearchCatalog, searchStudioCatalog } from '../searchIndex';
 import { getFederalRules } from '../tax/federal';
-import { getAllStates } from '../tax/states';
+import { getAllStates, getStateRules, getVerifiedStatesForYear } from '../tax/states';
 import { calculateContractorOnly, calculateContractorVsW2 } from './contractor';
 import { calculateAnnualTaxLiability, calculatePayrollWithholding } from './engines';
 import { createDefaultPaycheckInput } from './helpers';
 import { decodeWorkbenchQuery, encodeWorkbenchQuery } from './permalink';
+import { calculateW4Plan, createDefaultW4Input } from './w4';
 
 // ---------------------------------------------------------------------------
 // 1. HSA Pre-Tax Deduction, 2026/2027 IRS Statutory Caps & CA/NJ Add-Back
@@ -330,10 +331,10 @@ test('1099 vs. W-2 break-even solver finds exact 1099 gross revenue matching W-2
 });
 
 // ---------------------------------------------------------------------------
-// 3. 65-Route SEO Completeness & Global Quick Search Catalog
+// 3. 66-Route SEO Completeness & Global Quick Search Catalog
 // ---------------------------------------------------------------------------
-test('All 65 canonical routes have unique 45–60 char titles, unique 120–160 char descriptions, and 2027 coverage across all 51 states + DC', () => {
-  assert.equal(ALL_CANONICAL_PATHS.length, 65);
+test('All 66 canonical routes have unique 45–60 char titles, unique 120–160 char descriptions, and 2027 coverage across all 51 states + DC', () => {
+  assert.equal(ALL_CANONICAL_PATHS.length, 66);
   const titles = new Set<string>();
   const descriptions = new Set<string>();
 
@@ -399,4 +400,93 @@ test('Global Quick Search catalog surfaces all new tools, local taxes, mandatory
 
   const secureHits = searchStudioCatalog('SECURE 2.0', catalog, 5);
   assert.ok(secureHits.some((e) => e.id === 'tool-roth-catchup'));
+
+  const w4Hits = searchStudioCatalog('W-4', catalog, 5);
+  assert.ok(w4Hits.some((e) => e.path === '/w4-calculator/'));
+});
+
+// ---------------------------------------------------------------------------
+// 4. Form W-4 Withholding Planner & Newly Verified 2027 States (OH, KY, OR, CT, IA, ID, UT)
+// ---------------------------------------------------------------------------
+test('W-4 Withholding Planner closes bonus + side-income shortfall cleanly via Step 4(a)/4(c) and models 2027 $2,300 CTC', () => {
+  // High-bracket single earner with bonus (22% flat < 24% marginal) + $6,000 side income
+  const plan = calculateW4Plan(
+    createDefaultW4Input({
+      taxYear: 2027,
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+      annualSalary: 145000,
+      expectedBonusAnnual: 25000,
+      preTaxSection125Annual: 2600,
+      preTax401kAnnual: 15000,
+      otherIncomeStep4a: 6000,
+      qualifyingChildrenUnder17: 0,
+    })
+  );
+  assert.ok(plan.currentProjectedRefundOrDue < -1000, 'Expected substantial under-withholding on unadjusted W-4');
+  assert.equal(plan.recommendedStep4aOtherIncome, 6000);
+  assert.ok(plan.recommendedStep4cExtraPerCheck > 0, 'Expected positive Line 4(c) extra withholding for 22% vs 24% bonus gap');
+  assert.ok(
+    Math.abs(plan.recommendedProjectedRefundOrDue) <= 25,
+    `Recommended W-4 should converge near $0 April balance (got ${plan.recommendedProjectedRefundOrDue})`
+  );
+
+  // Family with 2 qualifying children under 17 in 2027 ($2,300 x 2 = $4,600)
+  const familyPlan = calculateW4Plan(
+    createDefaultW4Input({
+      taxYear: 2027,
+      filingStatus: 'mfj',
+      payFrequency: 'biweekly',
+      annualSalary: 160000,
+      expectedBonusAnnual: 0,
+      otherIncomeStep4a: 0,
+      qualifyingChildrenUnder17: 2,
+    })
+  );
+  assert.equal(familyPlan.childTaxCreditPerChild, 2300);
+  assert.equal(familyPlan.allowableStep3Credits, 4600);
+  assert.equal(familyPlan.ctcPhaseoutReduction, 0);
+  assert.ok(
+    Math.abs(familyPlan.recommendedProjectedRefundOrDue) <= 25,
+    `Family W-4 plan should converge near $0 (got ${familyPlan.recommendedProjectedRefundOrDue})`
+  );
+});
+
+test('Newly verified 2027 states (CT, IA, ID, KY, OH, OR, UT) bring verified 2027 coverage to 33/51 with exact 2027 statutory parameters', () => {
+  const verified2027 = getVerifiedStatesForYear(2027);
+  assert.equal(verified2027.length, 33);
+  for (const code of ['CT', 'IA', 'ID', 'KY', 'OH', 'OR', 'UT'] as const) {
+    assert.equal(getStateRules(code, 2027).status, 'verified', `Expected ${code} 2027 status=verified`);
+  }
+
+  // KY 2027: 3.50% flat + $3,470 Single / $6,940 MFJ standard deduction
+  const ky2027 = getStateRules('KY', 2027);
+  assert.equal(ky2027.flatRate, 0.035);
+  assert.equal(ky2027.standardDeduction.single, 3470);
+  assert.equal(ky2027.standardDeduction.mfj, 6940);
+
+  // OR 2027: Pub 150-206-436 ($2,910/$5,820 std ded, $263/$526 credit, $4,550/$11,400 single brackets, $192,300 PLO cap)
+  const or2027 = getStateRules('OR', 2027);
+  assert.equal(or2027.standardDeduction.single, 2910);
+  assert.equal(or2027.personalExemptionCredit?.single, 263);
+  assert.equal(or2027.brackets?.single[0].max, 4550);
+  assert.equal(or2027.brackets?.single[1].max, 11400);
+  assert.equal(or2027.mandatoryPrograms.find((p) => p.id === 'OR_PLO')?.wageCap, 192300);
+
+  // UT 2026 & 2027: S.B. 60 4.45% flat rate
+  assert.equal(getStateRules('UT', 2026).flatRate, 0.0445);
+  assert.equal(getStateRules('UT', 2027).flatRate, 0.0445);
+
+  // OH 2027 Columbus 2.50% municipal tax calculates cleanly
+  const ohColumbus = calculateAnnualTaxLiability(
+    createDefaultPaycheckInput({
+      taxYear: 2027,
+      payDate: '2027-02-15',
+      stateCode: 'OH',
+      localId: 'OH_COLUMBUS',
+      annualSalary: 100000,
+    })
+  );
+  assert.equal(ohColumbus.localTaxAnnual, 2500);
+  assert.ok(ohColumbus.stateIncomeTaxAnnual > 0);
 });

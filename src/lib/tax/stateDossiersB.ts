@@ -327,7 +327,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     editorialKicker: 'new jersey payroll brief · nj-w4, fli/tdi caps & section 125 add-back',
     editorialHeading: 'Why New Jersey Pay Stubs Are Harder to Reconcile: FLI/TDI Caps & Pre-Tax Add-Backs',
     researchLead:
-      'New Jersey’s Gross Income Tax Act operates independently of the federal Internal Revenue Code—creating two famous paycheck surprises. First, while traditional 401(k) deferrals ARE exempt from NJ state tax (N.J.S.A. 54A:6-21), New Jersey is the only state that taxes BOTH employee Section 125 cafeteria health/FSA premiums (for many non-statutory plans) AND employee HSA contributions! That is why NJ Box 16 state wages routinely exceed Federal Box 1 wages.',
+      'This New Jersey paycheck calculator models NJ’s Gross Income Tax Act, which operates independently of the federal Internal Revenue Code and creates two well-known paycheck surprises. First, while traditional 401(k) deferrals ARE exempt from NJ state tax (N.J.S.A. 54A:6-21), New Jersey taxes BOTH employee Section 125 cafeteria health/FSA premiums (for many non-statutory plans) AND employee HSA contributions, so NJ Box 16 state wages routinely exceed Federal Box 1 wages.',
     researchBody:
       taxYear === 2027
         ? 'Second, every NJ-situs employee pays mandatory NJ Family Leave Insurance (FLI, 0.24% up to $177,100 = $425.04 max), NJ Temporary Disability Insurance (TDI, 0.24% up to $177,100 = $425.04 max), and NJ UI/WF/SWF (0.425% up to $46,400 = $197.20 max). High earners see a crisp mid-year take-home pay jump once YTD wages clear the NJ FLI/TDI ceiling. Meanwhile, PA commuters working in NJ file Form NJ-165 to pay $0 NJ income tax (while NY commuters in Manhattan file dual returns with a NJ resident credit).'
@@ -479,8 +479,8 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     editorialHeading: 'Inside an NYC & New York Pay Stub: Triple Tax Stacking, NY PFL & Convenience Rules',
     researchLead:
       taxYear === 2027
-        ? 'A New York City pay stub is among the most complex in the United States. Five boroughs residents pay Federal Income Tax + FICA + 2027 NY State brackets (lowered on the bottom five tiers to 3.80%–5.80%, topping at 10.90%) + NYC Resident Local Tax (3.078%–3.876% above $50K Single) + mandatory NY Paid Family Leave (0.452% up to $99,957 = $451.81 max) + NY Statutory Disability (DBL, $0.60/week max).'
-        : 'A New York City pay stub is among the most complex in the United States. Five boroughs residents pay Federal Income Tax + FICA + New York State progressive brackets (4.00%–10.90%) + NYC Resident Local Tax (3.078%–3.876% above $50K Single) + mandatory NY Paid Family Leave (0.388% up to $91,374 = $354.53 max) + NY Statutory Disability (DBL, $0.60/week max). Combined marginal withholding easily crosses 40% for mid-to-senior Manhattan earners.',
+        ? 'This NYC paycheck calculator models one of the most layered pay stubs in the United States. Five-borough residents pay Federal Income Tax + FICA + 2027 NY State brackets (lowered on the bottom five tiers to 3.80%–5.80%, topping at 10.90%) + NYC Resident Local Tax (3.078%–3.876% above $50K Single) + mandatory NY Paid Family Leave (0.452% up to $99,957 = $451.81 max) + NY Statutory Disability (DBL, $0.60/week max).'
+        : 'This NYC paycheck calculator models one of the most layered pay stubs in the United States. Five-borough residents pay Federal Income Tax + FICA + New York State progressive brackets (4.00%–10.90%) + NYC Resident Local Tax (3.078%–3.876% above $50K Single) + mandatory NY Paid Family Leave (0.388% up to $91,374 = $354.53 max) + NY Statutory Disability (DBL, $0.60/week max). Combined marginal withholding easily crosses 40% for mid-to-senior Manhattan earners.',
     researchBody:
       'Geography matters enormously right outside the five boroughs. Move north to Yonkers and NYC’s 3.876% disappears—replaced by a 16.75% Yonkers resident surcharge on your net NY State tax (while non-residents working inside Yonkers pay a 0.50% earnings tax). Move to Long Island, Westchester (outside Yonkers), Buffalo, or Albany, and local city tax drops to $0. Meanwhile, New York enforces the nation’s toughest "Convenience of the Employer" rule on out-of-state remote workers assigned to a NY office.',
     withholdingForm: 'Form IT-2104 (New York State, NYC & Yonkers Withholding Allowance Certificate)',
@@ -564,7 +564,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     editorialKicker: `north carolina payroll brief · ${annual} flat rate cut & form nc-4`,
     editorialHeading: `North Carolina’s Drop to ${annual}: How Charlotte & Research Triangle Paychecks Gain`,
     researchLead:
-      `Effective January 1, ${taxYear}, North Carolina’s statutory rate-reduction schedule lowered the flat personal income tax from ${prior} to ${annual} (the lowest rate in modern North Carolina history). Combined with a $12,750 Single / $25,500 MFJ / $19,125 Head of Household standard deduction and zero municipal wage taxes in Charlotte, Raleigh, Durham, or Greensboro, NC’s effective state rate sits near 3.2%–3.5% for most $70K–$120K earners.`,
+      `This North Carolina paycheck calculator applies NC’s January 1, ${taxYear} rate reduction from ${prior} to ${annual} (the lowest rate in modern North Carolina history). Combined with a $12,750 Single / $25,500 MFJ / $19,125 Head of Household standard deduction and zero municipal wage taxes in Charlotte, Raleigh, Durham, or Greensboro, NC’s effective state rate sits near 3.2%–3.5% for most $70K–$120K earners.`,
     researchBody:
       `Two local details matter when checking a North Carolina pay stub: first, NC withholding tables intentionally add a tiny 0.10% buffer (${payroll} withholding rate on NC-4 formulas vs. the ${annual} statutory tax rate) so taxpayers rarely owe a balance due in April; second, Charlotte commuters living just south of the border in Fort Mill or Rock Hill, SC have NO NC–SC reciprocity—meaning South Carolina residents working in Charlotte pay NC ${annual} non-resident tax and claim a credit on SC Form 1040.`,
     withholdingForm: 'Form NC-4 / NC-4 EZ (North Carolina Employee’s Withholding Allowance Certificate)',
@@ -852,13 +852,17 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     code: 'OR',
     layoutArchetype: 'mandatory_leave_focus',
     heroLead:
-      'Oregon stacks steep brackets (8.75% starts at $11,050; 9.90% at $125K), Paid Leave Oregon (0.60%), uncapped 0.10% Transit Tax, and Portland Metro high-earner surtaxes.',
+      taxYear === 2027
+        ? 'Oregon 2027 Pub 150-206-436 stacks indexed brackets (8.75% starts at $11,400; 9.90% at $125K), Paid Leave Oregon (0.60% up to $192,300), 0.10% Transit Tax, and Portland SHS/PFA.'
+        : 'Oregon stacks steep brackets (8.75% starts at $11,050; 9.90% at $125K), Paid Leave Oregon (0.60%), uncapped 0.10% Transit Tax, and Portland Metro high-earner surtaxes.',
     editorialKicker: 'oregon payroll brief · 9.9% bracket, paid leave or, transit & portland shs/pfa',
     editorialHeading: 'Decoding an Oregon Pay Stub: Four State/Local Layers & the Vancouver, WA Bridge Trap',
     researchLead:
-      'Because Oregon has 0% general sales tax, it leans heavily on payroll withholding. Oregon’s 8.75% bracket begins at just $11,050 of taxable income ($22,100 MFJ) and steps to 9.90% above $125,000 ($250,000 MFJ)—though Oregon partially softens this by allowing a federal income tax paid subtraction (up to ~$8,500) on Form OR-40 and a $256 personal exemption credit. On top of state income tax, every Oregon paycheck deducts 0.60% Paid Leave Oregon (capped at the SSA base) AND an uncapped 0.10% Oregon Statewide Transit Tax (STT).',
+      taxYear === 2027
+        ? 'Because Oregon has 0% general sales tax, it leans heavily on payroll withholding. Per 2027 Oregon DOR Pub 150-206-436, the 8.75% bracket starts at $11,400 of taxable income ($22,800 MFJ) and steps to 9.90% above $125,000 ($250,000 MFJ), with a $2,910/$5,820 standard deduction, $263 exemption credit, and an $8,750 federal tax subtraction cap. Every Oregon paycheck also deducts 0.60% Paid Leave Oregon (capped at $192,300) and an uncapped 0.10% Oregon Statewide Transit Tax (STT).'
+        : 'Because Oregon has 0% general sales tax, it leans heavily on payroll withholding. Oregon’s 8.75% bracket begins at just $11,050 of taxable income ($22,100 MFJ) and steps to 9.90% above $125,000 ($250,000 MFJ)—though Oregon partially softens this by allowing a federal income tax paid subtraction (up to ~$8,500) on Form OR-40 and a $256 personal exemption credit. On top of state income tax, every Oregon paycheck deducts 0.60% Paid Leave Oregon (capped at the SSA base) AND an uncapped 0.10% Oregon Statewide Transit Tax (STT).',
     researchBody:
-      'High earners in the Portland Metro / Multnomah County area face a fourth layer: Metro Supportive Housing Services (SHS, 1.00% over $125K Single / $200K MFJ) plus Multnomah County Preschool for All (PFA, 1.50% over $125K/$200K, rising to 3.00% over $250K/$400K)—pushing top Portland marginal rates to 13.90% state+local! Meanwhile, Vancouver, WA residents commuting south across the Columbia River into Portland owe full Oregon 8.75%–9.90% non-resident tax (and Metro SHS if >$125K), whereas remote days worked from Vancouver, WA escape Oregon tax completely.',
+      'High earners in the Portland Metro / Multnomah County area face a fourth layer: Metro Supportive Housing Services (SHS, 1.00% over $125K Single / $200K MFJ) plus Multnomah County Preschool for All (PFA, 1.50% over $125K/$200K and 3.00% over $250K/$400K, after commissioners delayed the scheduled 0.8% hike until January 1, 2028). Meanwhile, Vancouver, WA residents commuting south across the Columbia River into Portland owe full Oregon 8.75%–9.90% non-resident tax (and Metro SHS if >$125K), whereas remote days worked from Vancouver, WA escape Oregon tax completely.',
     withholdingForm: 'Form OR-W-4 (Oregon Employee’s Withholding Statement and Exemption Certificate)',
     supplementalBonusNote:
       'Oregon enforces an 8.00% flat supplemental withholding rate on bonuses and RSU vests, plus 0.60% Paid Leave Oregon (up to SSA cap) and 0.10% uncapped OR Transit Tax.',
@@ -914,7 +918,9 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       'Audit 2026–2027 Oregon salary and hourly take-home pay: 4.75%–9.90% OR tiers, 0.60% Paid Leave OR, 0.10% Transit Tax, Portland SHS/PFA, and Pub 15-T.',
     alternateNames: ['Portland Paycheck Calculator', 'Oregon Paid Leave & SHS Tax Estimator'],
     featureList: [
-      'Oregon 4.75%–9.90% brackets + $256 personal credit',
+      taxYear === 2027
+        ? 'Oregon 2027 indexed brackets (4.75%–9.90%) + $263 credit'
+        : 'Oregon 4.75%–9.90% brackets + $256 personal credit',
       'Paid Leave Oregon (0.60% cap) & uncapped 0.10% Transit Tax',
       'Portland Metro SHS + Multnomah PFA high-earner local toggle',
     ],
@@ -928,7 +934,7 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     editorialKicker: 'pennsylvania payroll brief · 401(k) add-back, philly july 1 rate & eit/lst',
     editorialHeading: 'Pennsylvania Pay Stub Traps: The 401(k) Add-Back, Philly’s July 1 Drop & $52 LST',
     researchLead:
-      'Pennsylvania’s headline 3.07% flat personal income tax looks deceptively low until you examine two PA statutory rules that trip up almost every national paycheck calculator. First, under 72 P.S. § 7303(a)(1), Pennsylvania is the ONLY state in America that taxes employee traditional 401(k) and 403(b) contributions upfront! Put $20,000 into your 401(k), and PA still charges 3.07% ($614) on it today (though PA later exempts qualified retirement distributions in retirement).',
+      'This Pennsylvania paycheck calculator models two PA statutory rules that trip up generic national tools. First, under 72 P.S. § 7303(a)(1), Pennsylvania is the ONLY state in America that taxes employee traditional 401(k) and 403(b) contributions upfront: put $20,000 into your 401(k), and PA still charges 3.07% ($614) on it today (though PA later exempts qualified retirement distributions in retirement).',
     researchBody:
       'Second, municipal wage taxes hit nearly every Pennsylvania worker. Philadelphia levies the steepest city wage tax in the nation, stepping down mid-year on July 1, 2026 from 3.74% to 3.735% for residents (and 3.43% to 3.425% for suburban/NJ commuters)—applying on gross pay including 401(k) deferrals. Outside Philadelphia (Pittsburgh, Harrisburg, Lehigh Valley, Bucks/Montgomery suburbs), municipalities charge Act 32 Earned Income Tax (typically 1.00%–3.00%) plus a $52/year Local Services Tax (exempt if total annual gross wages are under $12,000).',
     withholdingForm: 'PA Residency Certification Form (Local PSD Code) / Form REV-419 (Reciprocity)',
@@ -1356,23 +1362,23 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
     code: 'UT',
     layoutArchetype: 'rate_reform_focus',
     heroLead:
-      'Utah applies a flat 4.50% income tax offset by the Utah Taxpayer Tax Credit (6% of federal standard deduction)—with zero municipal wage taxes across Salt Lake City and Silicon Slopes.',
-    editorialKicker: 'utah payroll brief · 4.50% flat rate & 6% taxpayer tax credit',
-    editorialHeading: 'How Utah’s 4.50% Flat Rate & Phased Taxpayer Tax Credit Shape Silicon Slopes Paychecks',
+      'Utah S.B. 60 lowered the flat income tax to 4.45% (offset by the 6% Utah Taxpayer Tax Credit) with zero municipal wage taxes across Salt Lake City and Silicon Slopes.',
+    editorialKicker: 'utah payroll brief · s.b. 60 4.45% flat rate & 6% taxpayer tax credit',
+    editorialHeading: 'How Utah’s 4.45% Flat Rate & Phased Taxpayer Tax Credit Shape Silicon Slopes Paychecks',
     researchLead:
-      'Rather than giving taxpayers a traditional state standard deduction upfront, Utah taxes Federal Adjusted Gross Income at a flat 4.50% and then subtracts the Utah Taxpayer Tax Credit—worth 6.00% of your federal standard deduction (plus dependent credits), subject to a gentle 1.3% phase-out above statutory AGI thresholds.',
+      'Rather than giving taxpayers a traditional state standard deduction upfront, Utah taxes Federal Adjusted Gross Income at a flat 4.45% (cut from 4.50% under S.B. 60, retroactive to Jan 1, 2026 and continuing in 2027) and then subtracts the Utah Taxpayer Tax Credit, worth 6.00% of your federal standard deduction plus dependent credits, subject to a 1.3% phase-out above statutory AGI thresholds.',
     researchBody:
-      'Notice the subtle mathematical effect of that credit structure: for a Single worker earning $60,000 in Salt Lake City or Lehi, the 6% credit offsets roughly $966+ of tax, pushing effective Utah state tax down to ~2.9%—far below the 4.50% headline rate. Meanwhile, neither Salt Lake City, Provo, Ogden, nor Park City levies local city wage taxes, and Utah relies directly on your federal Form W-4 with no separate state withholding form.',
+      'Notice the subtle mathematical effect of that credit structure: for a Single worker earning $60,000 in Salt Lake City or Lehi, the 6% credit offsets roughly $966–$996 of tax, pushing effective Utah state tax down to ~2.8%—well below the 4.45% headline rate. Neither Salt Lake City, Provo, Ogden, nor Park City levies local city wage taxes, and Utah relies directly on your federal Form W-4 with no separate state withholding form.',
     withholdingForm: 'Federal Form W-4 (Utah Uses Federal Form W-4 Directly)',
     supplementalBonusNote:
-      'Utah does not mandate a separate higher bonus rate; employers typically withhold bonuses at 4.50% flat or aggregate with regular wages.',
-    spotlightTitle: 'Credit Math vs. Deduction Math — Why Middle Earners Pay ~2.9% Effective',
-    spotlightBody: `In ${taxYear}, 6% of the federal standard deduction yields a baseline Utah credit of ~$${taxYear === 2027 ? '996' : '966'} Single / ~$${taxYear === 2027 ? '1,992' : '1,932'} MFJ before dependent additions—worth 33% more per dollar than a standard deduction at 4.50% would be! Above phase-out thresholds, however, the credit tapers off gradually.`,
+      'Utah does not mandate a separate higher bonus rate; employers typically withhold bonuses at 4.45% flat under Publication 14 or aggregate with regular wages.',
+    spotlightTitle: 'Credit Math vs. Deduction Math — Why Middle Earners Pay ~2.8% Effective',
+    spotlightBody: `In ${taxYear}, 6% of the federal standard deduction yields a baseline Utah credit of ~$${taxYear === 2027 ? '996' : '966'} Single / ~$${taxYear === 2027 ? '1,992' : '1,932'} MFJ before dependent additions—worth 35% more per dollar than a standard deduction at 4.45% would be. Above phase-out thresholds, the credit tapers off gradually.`,
     checkpoints: [
       {
         title: 'Utah Taxpayer Tax Credit Phase-Out for High Earners',
         detail:
-          'High-income Silicon Slopes earners see the 6% Taxpayer Tax Credit phase down at 1.3 cents per dollar above statutory AGI cutoffs, converging effective Utah tax toward 4.50%.',
+          'High-income Silicon Slopes earners see the 6% Taxpayer Tax Credit phase down at 1.3 cents per dollar above statutory AGI cutoffs, converging effective Utah tax toward 4.45%.',
       },
       {
         title: 'No Separate Utah State W-4 Form',
@@ -1382,19 +1388,19 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
       {
         title: 'OBBBA Overtime & Tips Apply Federally Only in Utah',
         detail:
-          'Because Utah starts from Federal AGI (Utah Code § 59-10-103), federal Schedule 1-A overtime and voluntary tip deductions lower federal tax without reducing Utah 4.50% taxable wages.',
+          'Because Utah starts from Federal AGI (Utah Code § 59-10-103), federal Schedule 1-A overtime and voluntary tip deductions lower federal tax without reducing Utah 4.45% taxable wages.',
       },
     ],
-    benchmarkHeading: `Utah & Silicon Slopes Net Pay (${taxYear} 4.50% + UT Credit)`,
+    benchmarkHeading: `Utah & Silicon Slopes Net Pay (${taxYear} 4.45% + UT Credit)`,
     benchmarkCaption:
       'Reflects Salt Lake City finance/healthcare, Lehi Silicon Slopes SaaS, and Ogden aerospace/defense wages.',
     referenceSalaries: [48000, 72000, 102000, 145000, 210000],
     referenceHourlyRates: [17, 23, 31, 44, 64],
-    faqHeading: `Utah 4.50% Flat Rate & Taxpayer Credit Q&A (${taxYear})`,
+    faqHeading: `Utah 4.45% Flat Rate & Taxpayer Credit Q&A (${taxYear})`,
     faqs: [
       {
-        question: 'Why does Utah have a $0 standard deduction yet a lower effective rate than 4.50%?',
-        answer: `Utah calculates 4.50% on Federal AGI and then subtracts the Utah Taxpayer Tax Credit equal to 6% of the federal standard deduction (~$${taxYear === 2027 ? '996' : '966'} Single / ~$${taxYear === 2027 ? '1,992' : '1,932'} MFJ in ${taxYear}, subject to AGI phase-out), lowering effective rates substantially for middle earners.`,
+        question: 'Why does Utah have a $0 standard deduction yet a lower effective rate than 4.45%?',
+        answer: `Utah calculates 4.45% (under S.B. 60) on Federal AGI and then subtracts the Utah Taxpayer Tax Credit equal to 6% of the federal standard deduction (~$${taxYear === 2027 ? '996' : '966'} Single / ~$${taxYear === 2027 ? '1,992' : '1,932'} MFJ in ${taxYear}, subject to AGI phase-out), lowering effective rates substantially for middle earners.`,
       },
       {
         question: 'Do Salt Lake City, Provo, or Lehi charge any local municipal paycheck tax?',
@@ -1412,12 +1418,12 @@ export const STATE_DOSSIERS_B: Record<DossierGroupBCode & StateCode, StateDossie
           'No. Utah starts from Federal AGI (Utah Code § 59-10-103), so Schedule 1-A overtime and voluntary tip deductions reduce federal Form 1040 tax only.',
       },
     ],
-    seoTitle: 'Utah Paycheck Calculator 2026–2027 · 4.50% Flat UT & Credit',
+    seoTitle: 'Utah Paycheck Calculator 2026–2027 · 4.45% Flat UT & Credit',
     seoDescription:
-      'Estimate 2026–2027 Utah salary and hourly take-home pay: UT 4.50% flat rate, 6% Taxpayer Tax Credit, zero city wage tax, and IRS Pub 15-T tables.',
+      'Estimate 2026–2027 Utah salary and hourly take-home pay: UT 4.45% S.B. 60 flat rate, 6% Taxpayer Credit, zero city wage tax, and IRS Pub 15-T.',
     alternateNames: ['Salt Lake City Paycheck Calculator', 'Silicon Slopes UT Net Pay Estimator'],
     featureList: [
-      'Utah 4.50% flat tax & 6% Taxpayer Tax Credit formula',
+      'Utah S.B. 60 4.45% flat tax & 6% Taxpayer Tax Credit formula',
       'Zero Salt Lake City / Provo municipal wage taxes',
       'Federal W-4 sync & OBBBA AGI non-conformity notes',
     ],

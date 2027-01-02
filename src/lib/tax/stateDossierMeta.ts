@@ -175,7 +175,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     "heroLead": "Florida’s constitutional ban on state personal income tax means zero state or city wage deductions—making federal W-4 accuracy, pre-tax Section 125 benefits, and OBBBA tip relief your main take-home levers."
   },
   "GA": {
-    "seoTitle": "Georgia Paycheck Calculator (2026–2027) · 4.99% GA Tax",
+    "seoTitle": "Georgia Paycheck Calculator (2026–2027) · Estimator GA",
     "seoDescription": "Paycheck estimator GA for 2026–2027 salary and hourly take-home pay: H.B. 463 4.99% flat tax, $15K/$30K deductions, Form G-4, OBBBA, and Pub 15-T.",
     "alternateNames": [
       "Paycheck Estimator GA",
@@ -240,7 +240,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
   },
   "IN": {
     "seoTitle": "Indiana Paycheck Calculator 2026–2027 · IN & County Taxes",
-    "seoDescription": "Project 2026–2027 Indiana salary and hourly take-home pay: 2.95%/2.90% flat IN tax, Marion/Hamilton/Lake county rates, WH-4 rules, and IRS Pub 15-T.",
+    "seoDescription": "Project 2026–2027 Indiana & Indianapolis salary and hourly take-home pay: 2.95%/2.90% IN tax, Marion/Hamilton county rates, WH-4, and Pub 15-T.",
     "alternateNames": [
       "Indianapolis Paycheck Calculator",
       "Indiana County Tax Estimator"
@@ -336,7 +336,7 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
   },
   "MD": {
     "seoTitle": "Maryland Paycheck Calculator 2026–2027 · MD & County Taxes",
-    "seoDescription": "Audit 2027 Maryland salary and hourly take-home pay: MD 2%–6.50% tiers, county tax (2.25%–3.30%), 0.45% MD FAMLI, Form MW507, and Pub 15-T.",
+    "seoDescription": "Audit 2027 Maryland & Baltimore salary and hourly take-home pay: MD 2%–6.5% tiers, county tax (2.25%–3.30%), 0.45% FAMLI, MW507, and Pub 15-T.",
     "alternateNames": [
       "Baltimore & Montgomery County Paycheck Calculator",
       "Maryland MW507 Estimator"
@@ -614,13 +614,13 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
       "Oregon Paid Leave & SHS Tax Estimator"
     ],
     "featureList": [
-      "Oregon 4.75%–9.90% brackets + $256 personal credit",
+      "Oregon 2027 indexed brackets (4.75%–9.90%) + $263 credit",
       "Paid Leave Oregon (0.60% cap) & uncapped 0.10% Transit Tax",
       "Portland Metro SHS + Multnomah PFA high-earner local toggle"
     ],
     "withholdingForm": "Form OR-W-4 (Oregon Employee’s Withholding Statement and Exemption Certificate)",
     "editorialKicker": "oregon payroll brief · 9.9% bracket, paid leave or, transit & portland shs/pfa",
-    "heroLead": "Oregon stacks steep brackets (8.75% starts at $11,050; 9.90% at $125K), Paid Leave Oregon (0.60%), uncapped 0.10% Transit Tax, and Portland Metro high-earner surtaxes."
+    "heroLead": "Oregon 2027 Pub 150-206-436 stacks indexed brackets (8.75% starts at $11,400; 9.90% at $125K), Paid Leave Oregon (0.60% up to $192,300), 0.10% Transit Tax, and Portland SHS/PFA."
   },
   "PA": {
     "seoTitle": "PA Paycheck Calculator (2026–2027) · Philadelphia & EIT",
@@ -719,20 +719,20 @@ const STATE_DOSSIER_META: Record<StateCode, StateDossierMeta> = {
     "heroLead": "Texas constitutionally prohibits personal income tax—so Austin, Dallas–Fort Worth, Houston, and San Antonio paychecks hinge entirely on federal Pub 15-T accuracy, FICA caps, and pre-tax benefits."
   },
   "UT": {
-    "seoTitle": "Utah Paycheck Calculator 2026–2027 · 4.50% Flat UT & Credit",
-    "seoDescription": "Estimate 2026–2027 Utah salary and hourly take-home pay: UT 4.50% flat rate, 6% Taxpayer Tax Credit, zero city wage tax, and IRS Pub 15-T tables.",
+    "seoTitle": "Utah Paycheck Calculator 2026–2027 · 4.45% Flat UT & Credit",
+    "seoDescription": "Estimate 2026–2027 Utah salary and hourly take-home pay: UT 4.45% S.B. 60 flat rate, 6% Taxpayer Credit, zero city wage tax, and IRS Pub 15-T.",
     "alternateNames": [
       "Salt Lake City Paycheck Calculator",
       "Silicon Slopes UT Net Pay Estimator"
     ],
     "featureList": [
-      "Utah 4.50% flat tax & 6% Taxpayer Tax Credit formula",
+      "Utah S.B. 60 4.45% flat tax & 6% Taxpayer Tax Credit formula",
       "Zero Salt Lake City / Provo municipal wage taxes",
       "Federal W-4 sync & OBBBA AGI non-conformity notes"
     ],
     "withholdingForm": "Federal Form W-4 (Utah Uses Federal Form W-4 Directly)",
-    "editorialKicker": "utah payroll brief · 4.50% flat rate & 6% taxpayer tax credit",
-    "heroLead": "Utah applies a flat 4.50% income tax offset by the Utah Taxpayer Tax Credit (6% of federal standard deduction)—with zero municipal wage taxes across Salt Lake City and Silicon Slopes."
+    "editorialKicker": "utah payroll brief · s.b. 60 4.45% flat rate & 6% taxpayer tax credit",
+    "heroLead": "Utah S.B. 60 lowered the flat income tax to 4.45% (offset by the 6% Utah Taxpayer Tax Credit) with zero municipal wage taxes across Salt Lake City and Silicon Slopes."
   },
   "VT": {
     "seoTitle": "Vermont Paycheck Calculator 2026–2027 · 3.35%–8.75% VT Tax",

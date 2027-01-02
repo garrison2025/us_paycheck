@@ -12,6 +12,7 @@ export const ALL_CANONICAL_PATHS: readonly string[] = [
   '/overtime-tax-calculator/',
   '/tip-tax-calculator/',
   '/bonus-tax-calculator/',
+  '/w4-calculator/',
   '/compare/',
   '/methodology/',
   '/about/',
@@ -31,6 +32,7 @@ export type AppRoute =
   | { page: 'overtime'; search?: string }
   | { page: 'tips'; search?: string }
   | { page: 'bonus'; search?: string }
+  | { page: 'w4'; search?: string }
   | { page: 'compare'; search?: string }
   | { page: 'methodology' }
   | { page: 'about' }
@@ -71,6 +73,9 @@ export function parseRoute(pathname: string, search = ''): AppRoute {
   }
   if (clean === '/bonus-tax-calculator') {
     return { page: 'bonus', search };
+  }
+  if (clean === '/w4-calculator') {
+    return { page: 'w4', search };
   }
   if (clean === '/compare') {
     return { page: 'compare', search };
@@ -232,6 +237,17 @@ export function getSeoMetaForRoute(route: AppRoute): SeoMeta {
         breadcrumbs: [
           { name: 'Home', path: '/' },
           { name: 'Bonus Tax Calculator', path: '/bonus-tax-calculator/' },
+        ],
+      };
+    case 'w4':
+      return {
+        title: 'W-4 Withholding Calculator (2027) – Refund & Step 4(c)',
+        description:
+          'Calculate 2027 IRS Form W-4 Step 3, 4(a), 4(b), and 4(c) entries with Pub 15-T payroll math to forecast April refunds, bonus gaps, and break-even tax.',
+        canonicalPath: '/w4-calculator/',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'W-4 Withholding Calculator', path: '/w4-calculator/' },
         ],
       };
     case 'compare':
@@ -421,6 +437,16 @@ function getRouteStructuredMetadata(route: AppRoute): {
           'IRS Pub 15 22% Flat vs. Aggregate method comparison with 3 precondition checks',
           '37% mandatory federal withholding tier above $1M YTD supplemental wages',
           'YTD Social Security / Additional Medicare caps and year-end refund projection',
+        ],
+      };
+    case 'w4':
+      return {
+        appName: 'W-4 Withholding Calculator — US Paycheck Studio',
+        alternateNames: ['IRS Form W-4 Calculator', 'Tax Withholding & Refund Estimator'],
+        featureList: [
+          'Exact 2027 IRS Form W-4 Step 2(c), Step 3, Step 4(a), 4(b), and 4(c) calibration',
+          'Pub 15-T payroll withholding vs. Rev. Proc. 2026-35 Form 1040 annual liability reconciliation',
+          'Bonus 22% withholding gap adjustment, $2,300 Child Tax Credit phase-out, and mid-year paycheck planning',
         ],
       };
     case 'compare':

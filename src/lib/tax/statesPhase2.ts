@@ -236,7 +236,10 @@ export function buildPhase2StatesForYear(
       taxYear,
       effective_date: `${taxYear}-01-01`,
       source_url: 'https://revenue.ky.gov/Individual/Pages/default.aspx',
-      source_label: 'Kentucky Department of Revenue',
+      source_label:
+        taxYear === 2027
+          ? 'Kentucky Department of Revenue (2027 Withholding Formula)'
+          : 'Kentucky Department of Revenue',
       status: 'verified',
       code: 'KY',
       slug: 'kentucky',
@@ -244,7 +247,10 @@ export function buildPhase2StatesForYear(
       tier: 'B',
       taxType: 'flat',
       flatRate: 0.035,
-      standardDeduction: { single: 3360, mfs: 3360, mfj: 6720, hoh: 3360 },
+      standardDeduction:
+        taxYear === 2027
+          ? { single: 3470, mfs: 3470, mfj: 6940, hoh: 3470 }
+          : { single: 3360, mfs: 3360, mfj: 6720, hoh: 3360 },
       mandatoryPrograms: [],
       neighborStates: ['IN', 'OH', 'TN', 'VA'],
       primaryKeyword: 'Kentucky Paycheck Calculator',
@@ -252,7 +258,9 @@ export function buildPhase2StatesForYear(
       seoDescription:
         'Calculate 2026 & 2027 Kentucky salary and hourly take-home pay with KY’s 3.50% flat state tax, Louisville & Lexington occupational taxes, and IRS Pub 15-T.',
       summaryNote:
-        'Kentucky reduced its flat individual income tax from 4.00% to 3.50% effective Jan 1, 2026, paired with local occupational taxes in Louisville (2.20%) and Lexington (2.25%).',
+        taxYear === 2027
+          ? 'Kentucky retains its 3.50% flat individual income tax for 2027 (HB 1 revenue trigger not met) with an inflation-adjusted $3,470 Single / $6,940 MFJ standard deduction, plus Louisville (2.20%) and Lexington (2.25%) occupational taxes.'
+          : 'Kentucky reduced its flat individual income tax from 4.00% to 3.50% effective Jan 1, 2026 ($3,360/$6,720 std deduction), paired with local occupational taxes in Louisville (2.20%) and Lexington (2.25%).',
       defaultLocalId: 'KY_NONE',
     },
     LA: {
@@ -334,14 +342,14 @@ export function buildPhase2StatesForYear(
       taxYear,
       effective_date: `${taxYear}-01-01`,
       source_url: 'https://incometax.utah.gov/',
-      source_label: 'Utah State Tax Commission',
+      source_label: 'Utah State Tax Commission (S.B. 60 & Pub 14)',
       status: 'verified',
       code: 'UT',
       slug: 'utah',
       name: 'Utah',
       tier: 'B',
       taxType: 'flat',
-      flatRate: 0.045,
+      flatRate: 0.0445,
       standardDeduction: { single: 0, mfs: 0, mfj: 0, hoh: 0 },
       // Utah taxpayer credit equals 6% of federal standard deduction (simplified non-phased baseline)
       personalExemptionCredit: {
@@ -353,11 +361,11 @@ export function buildPhase2StatesForYear(
       mandatoryPrograms: [],
       neighborStates: ['CO', 'AZ', 'NV', 'ID'],
       primaryKeyword: 'Utah Paycheck Calculator',
-      seoTitle: 'Utah Paycheck Calculator (2026–2027) – 4.50% Flat UT Tax',
+      seoTitle: 'Utah Paycheck Calculator (2026–2027) – 4.45% Flat UT Tax',
       seoDescription:
-        'Calculate 2026 & 2027 Utah salary and hourly take-home pay with UT’s 4.50% flat income tax, Utah taxpayer tax credit, IRS Pub 15-T withholding, and FICA.',
+        'Calculate 2026 & 2027 Utah salary and hourly take-home pay with UT’s 4.45% flat income tax (S.B. 60), Utah taxpayer credit, IRS Pub 15-T, and FICA.',
       summaryNote:
-        'Utah levies a flat 4.50% income tax offset by the Utah Taxpayer Tax Credit (6% of federal standard deduction, subject to statutory phase-out) with no local wage taxes.',
+        'Under S.B. 60 (retroactive to Jan 1, 2026 and continuing in 2027), Utah levies a flat 4.45% income tax offset by the Utah Taxpayer Tax Credit (6% of federal standard deduction, subject to statutory phase-out) with no local wage taxes.',
       defaultLocalId: 'UT_NONE',
     },
 
@@ -1237,41 +1245,78 @@ export function buildPhase2StatesForYear(
       taxYear,
       effective_date: `${taxYear}-01-01`,
       source_url: 'https://www.oregon.gov/dor/programs/individuals/pages/default.aspx',
-      source_label: 'Oregon Dept. of Revenue & Paid Leave Oregon',
+      source_label:
+        taxYear === 2027
+          ? 'Oregon DOR (2027 Pub 150-206-436) & Paid Leave Oregon'
+          : 'Oregon Dept. of Revenue & Paid Leave Oregon',
       status: 'verified',
       code: 'OR',
       slug: 'oregon',
       name: 'Oregon',
       tier: 'C',
       taxType: 'progressive',
-      standardDeduction: { single: 2835, mfs: 2835, mfj: 5670, hoh: 4560 },
-      personalExemptionCredit: { single: 256, mfs: 256, mfj: 512, hoh: 256 },
-      brackets: {
-        single: [
-          { min: 0, max: 4400, rate: 0.0475 },
-          { min: 4400, max: 11050, rate: 0.0675 },
-          { min: 11050, max: 125000, rate: 0.0875 },
-          { min: 125000, max: null, rate: 0.099 },
-        ],
-        mfs: [
-          { min: 0, max: 4400, rate: 0.0475 },
-          { min: 4400, max: 11050, rate: 0.0675 },
-          { min: 11050, max: 125000, rate: 0.0875 },
-          { min: 125000, max: null, rate: 0.099 },
-        ],
-        mfj: [
-          { min: 0, max: 8800, rate: 0.0475 },
-          { min: 8800, max: 22100, rate: 0.0675 },
-          { min: 22100, max: 250000, rate: 0.0875 },
-          { min: 250000, max: null, rate: 0.099 },
-        ],
-        hoh: [
-          { min: 0, max: 8800, rate: 0.0475 },
-          { min: 8800, max: 22100, rate: 0.0675 },
-          { min: 22100, max: 250000, rate: 0.0875 },
-          { min: 250000, max: null, rate: 0.099 },
-        ],
-      },
+      standardDeduction:
+        taxYear === 2027
+          ? { single: 2910, mfs: 2910, mfj: 5820, hoh: 4700 }
+          : { single: 2835, mfs: 2835, mfj: 5670, hoh: 4560 },
+      personalExemptionCredit:
+        taxYear === 2027
+          ? { single: 263, mfs: 263, mfj: 526, hoh: 263 }
+          : { single: 256, mfs: 256, mfj: 512, hoh: 256 },
+      brackets:
+        taxYear === 2027
+          ? {
+              single: [
+                { min: 0, max: 4550, rate: 0.0475 },
+                { min: 4550, max: 11400, rate: 0.0675 },
+                { min: 11400, max: 125000, rate: 0.0875 },
+                { min: 125000, max: null, rate: 0.099 },
+              ],
+              mfs: [
+                { min: 0, max: 4550, rate: 0.0475 },
+                { min: 4550, max: 11400, rate: 0.0675 },
+                { min: 11400, max: 125000, rate: 0.0875 },
+                { min: 125000, max: null, rate: 0.099 },
+              ],
+              mfj: [
+                { min: 0, max: 9100, rate: 0.0475 },
+                { min: 9100, max: 22800, rate: 0.0675 },
+                { min: 22800, max: 250000, rate: 0.0875 },
+                { min: 250000, max: null, rate: 0.099 },
+              ],
+              hoh: [
+                { min: 0, max: 9100, rate: 0.0475 },
+                { min: 9100, max: 22800, rate: 0.0675 },
+                { min: 22800, max: 250000, rate: 0.0875 },
+                { min: 250000, max: null, rate: 0.099 },
+              ],
+            }
+          : {
+              single: [
+                { min: 0, max: 4400, rate: 0.0475 },
+                { min: 4400, max: 11050, rate: 0.0675 },
+                { min: 11050, max: 125000, rate: 0.0875 },
+                { min: 125000, max: null, rate: 0.099 },
+              ],
+              mfs: [
+                { min: 0, max: 4400, rate: 0.0475 },
+                { min: 4400, max: 11050, rate: 0.0675 },
+                { min: 11050, max: 125000, rate: 0.0875 },
+                { min: 125000, max: null, rate: 0.099 },
+              ],
+              mfj: [
+                { min: 0, max: 8800, rate: 0.0475 },
+                { min: 8800, max: 22100, rate: 0.0675 },
+                { min: 22100, max: 250000, rate: 0.0875 },
+                { min: 250000, max: null, rate: 0.099 },
+              ],
+              hoh: [
+                { min: 0, max: 8800, rate: 0.0475 },
+                { min: 8800, max: 22100, rate: 0.0675 },
+                { min: 22100, max: 250000, rate: 0.0875 },
+                { min: 250000, max: null, rate: 0.099 },
+              ],
+            },
       mandatoryPrograms: [
         {
           id: 'OR_PLO',
@@ -1301,7 +1346,10 @@ export function buildPhase2StatesForYear(
       seoTitle: 'Oregon Paycheck Calculator (2026–2027) – OR Tax, PLO & Transit',
       seoDescription:
         'Calculate 2026 & 2027 Oregon salary and hourly take-home pay with OR brackets (4.75%–9.90%), 0.60% Paid Leave Oregon, 0.10% OR Transit Tax, and Portland local.',
-      summaryNote: `Oregon stacks progressive brackets (4.75%–9.90%), Paid Leave Oregon (0.60% employee share up to $${ssCap.toLocaleString()}), and 0.10% uncapped Statewide Transit Tax, plus Portland Metro high-earner local taxes.`,
+      summaryNote:
+        taxYear === 2027
+          ? 'Per 2027 Oregon DOR Pub 150-206-436, Oregon stacks indexed brackets (4.75%–9.90%; $2,910/$5,820 std deduction; $263 exemption credit), Paid Leave Oregon (0.60% up to $192,300), and 0.10% uncapped Statewide Transit Tax, plus Portland Metro SHS/PFA (PFA 0.8% hike delayed to 2028).'
+          : `Oregon stacks progressive brackets (4.75%–9.90%), Paid Leave Oregon (0.60% employee share up to $${ssCap.toLocaleString()}), and 0.10% uncapped Statewide Transit Tax, plus Portland Metro high-earner local taxes.`,
       defaultLocalId: 'OR_NONE',
     },
     RI: {

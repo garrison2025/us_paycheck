@@ -746,10 +746,10 @@ test('Verify Diagnostic: incomplete inputs flag Variance Pending Verification & 
 });
 
 // ---------------------------------------------------------------------------
-// 10. All 65 Canonical Routes, SEO Metadata & Static sitemap.xml Parity
+// 10. All 66 Canonical Routes, SEO Metadata & Static sitemap.xml Parity
 // ---------------------------------------------------------------------------
-test('Router exports exactly 65 canonical routes matching static public/sitemap.xml', () => {
-  assert.equal(ALL_CANONICAL_PATHS.length, 65);
+test('Router exports exactly 66 canonical routes matching static public/sitemap.xml', () => {
+  assert.equal(ALL_CANONICAL_PATHS.length, 66);
   const sitemapXml = fs.readFileSync(path.resolve(process.cwd(), 'public/sitemap.xml'), 'utf8');
   for (const routePath of ALL_CANONICAL_PATHS) {
     assert.ok(
@@ -1176,7 +1176,7 @@ test('Verify pay stub FICA variance hint uses capped preTax401kAnnual rather tha
   assert.equal(sec125Cause.estimatedImpactHint, undefined);
 });
 
-test('2027 Federal Rev. Proc. 2026-35 & all 18 core states (26/51 total) are verified with exact statutory rules', () => {
+test('2027 Federal Rev. Proc. 2026-35 & all 18 core states (33/51 total) are verified with exact statutory rules', () => {
   const fed27 = getFederalRules(2027);
   for (const fs of ['single', 'mfs', 'hoh'] as const) {
     assert.equal(fed27.brackets[fs].find((b) => b.rate === 0.32)?.max, 264550);
@@ -1184,7 +1184,7 @@ test('2027 Federal Rev. Proc. 2026-35 & all 18 core states (26/51 total) are ver
   }
 
   const verified27 = getAllStates(2027).filter((s) => s.status === 'verified');
-  assert.equal(verified27.length, 26);
+  assert.equal(verified27.length, 33);
 
   // CO 2027 Amendment 87 progressive brackets & 0.43% FAMLI
   const co27 = getStateRules('CO', 2027);

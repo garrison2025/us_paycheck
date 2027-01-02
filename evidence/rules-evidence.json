@@ -47,7 +47,7 @@
     },
     {
       "artifact": "rules/states-2026.json",
-      "sha256": "99a665f8ebbeff3e477b9a5367989040054d49a773eda43a85b3764fe5d07fcc",
+      "sha256": "6c7efae53b1dd3cd30ef615ccf5a97665b9adc389eaf818ff33037017b0ff46c",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"
@@ -135,7 +135,7 @@
     },
     {
       "artifact": "rules/states-2027.json",
-      "sha256": "0709bf49697fc5079021fe3cc30e89258fae8e9a2b6417996faeb5a1c49b5898",
+      "sha256": "8d4e1394aebc459d34956a5dde57dad9efd827f60f3969939ac8f913f27e8b09",
       "goldenTests": [
         "T01–T18",
         "tests/golden-cases.json"

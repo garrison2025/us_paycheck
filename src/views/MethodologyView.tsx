@@ -240,10 +240,10 @@ export function MethodologyView({ onNavigate }: MethodologyPageProps) {
         <div className="p-6 space-y-4">
           <div>
             <h2 className="font-blueprint text-2xl font-bold text-[#0B0D0E]">
-              2027 Official Federal Parameters Matrix
+              Federal Tax Brackets 2027, Standard Deduction 2027 &amp; Statutory Parameters
             </h2>
             <p className="text-sm text-[#4D5154] mt-1">
-              Side-by-side audit of every federal deduction, credit, FICA wage base, and retirement deferral limit locked in our versioned rule tables.
+              Side-by-side audit of every IRS Rev. Proc. 2026-35 parameter, FICA wage base ($192,300), retirement deferral limit ($25,500), and SECURE 2.0 Roth catch-up threshold ($155,000 prior-year FICA in 2027) locked in our versioned rule tables.
             </p>
           </div>
           <div className="overflow-x-auto">

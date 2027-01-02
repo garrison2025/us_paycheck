@@ -50,6 +50,12 @@
       "evidence": "Canonical route /bonus-tax-calculator/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
     },
     {
+      "id": "kw-w4",
+      "route": "/w4-calculator/",
+      "status": "VERIFIED",
+      "evidence": "Canonical route /w4-calculator/ verified in src/lib/router.ts and prerendered dist output with unique H1, title, description, and single-intent coverage."
+    },
+    {
       "id": "kw-compare",
       "route": "/compare/",
       "status": "VERIFIED",

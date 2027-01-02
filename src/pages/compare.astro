@@ -1,8 +1,10 @@
 ---
+import AstroAdSlot from '../components/AstroAdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CompareIsland } from '../views/islands/CompareIsland';
 ---
 
 <BaseLayout route={{ page: 'compare' }}>
   <CompareIsland client:load />
+  <AstroAdSlot slotKey="COMPARE" />
 </BaseLayout>

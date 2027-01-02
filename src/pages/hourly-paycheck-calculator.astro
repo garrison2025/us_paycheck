@@ -1,8 +1,10 @@
 ---
+import AstroAdSlot from '../components/AstroAdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { HourlyPaycheckIsland } from '../views/islands/HourlyPaycheckIsland';
 ---
 
 <BaseLayout route={{ page: 'hourly' }}>
   <HourlyPaycheckIsland client:load />
+  <AstroAdSlot slotKey="HOURLY" />
 </BaseLayout>

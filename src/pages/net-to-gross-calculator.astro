@@ -1,8 +1,10 @@
 ---
+import AstroAdSlot from '../components/AstroAdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { NetToGrossIsland } from '../views/islands/NetToGrossIsland';
 ---
 
 <BaseLayout route={{ page: 'reverse' }}>
   <NetToGrossIsland client:load />
+  <AstroAdSlot slotKey="REVERSE" />
 </BaseLayout>

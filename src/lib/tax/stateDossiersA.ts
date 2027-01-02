@@ -798,7 +798,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     editorialHeading: 'Georgia After H.B. 463: 4.99% Flat Tax, $15K/$30K Deductions & OBBBA Non-Conformity',
     researchLead:
       taxYear === 2027
-        ? 'Per the official 2027 Georgia Employer’s Tax Guide, Georgia withholds at a flat 4.99% rate (note any further H.B. 463 step-down to 4.865% depends on statutory revenue triggers). Equally important for middle-income paychecks across Metro Atlanta, Savannah, and Augusta is Georgia’s widened standard deduction: $15,000 for Single/Head of Household and $30,000 for Married Filing Jointly (replacing the old $12K/$24K allowances).'
+        ? 'Use this paycheck estimator GA workbench with the official 2027 Georgia Employer’s Tax Guide, where Georgia withholds at a flat 4.99% rate (further H.B. 463 step-downs depend on statutory revenue triggers). Equally important for middle-income paychecks across Metro Atlanta, Savannah, and Augusta is Georgia’s widened standard deduction: $15,000 for Single/Head of Household and $30,000 for Married Filing Jointly (replacing the old $12K/$24K allowances).'
         : 'Georgia accelerated its flat-tax glide path under H.B. 463, lowering the personal income tax rate from 5.19% to 4.99% retroactive to January 1, 2026. Equally important for middle-income paychecks across Metro Atlanta, Savannah, and Augusta is Georgia’s widened standard deduction: $15,000 for Single/Head of Household and $30,000 for Married Filing Jointly (replacing the old $12K/$24K allowances).',
     researchBody:
       'The single biggest trap for Georgia hourly workers in 2026–2027 is federal-state decoupling. Under O.C.G.A. § 48-7-27 fixed-date IRC conformity, Georgia has NOT adopted federal Schedule 1-A deductions for overtime pay or voluntary tips. That means an Atlanta nurse or logistics worker claiming $10,000 of federal overtime relief still owes 4.99% Georgia state tax on every dollar of that overtime.',
@@ -853,7 +853,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
           'Georgia DOR uses a graduated supplemental table (2% for lower annual salaries, scaling up to 4.99% for salaries over $15,000) when bonuses are issued separately from regular paychecks.',
       },
     ],
-    seoTitle: 'Georgia Paycheck Calculator (2026–2027) · 4.99% GA Tax',
+    seoTitle: 'Georgia Paycheck Calculator (2026–2027) · Estimator GA',
     seoDescription:
       'Paycheck estimator GA for 2026–2027 salary and hourly take-home pay: H.B. 463 4.99% flat tax, $15K/$30K deductions, Form G-4, OBBBA, and Pub 15-T.',
     alternateNames: ['Paycheck Estimator GA', 'Atlanta Georgia Net Pay Calculator'],
@@ -1087,7 +1087,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     layoutArchetype: 'metro_local_focus',
     heroLead: `Indiana combines a declining flat state rate (${taxYear === 2027 ? '2.90%' : '2.95%'}) with mandatory county income taxes (1.10%–2.02%+) that can adjust every January 1 and October 1.`,
     editorialKicker: 'indiana payroll brief · scheduled rate cuts & dual-cycle county taxes',
-    editorialHeading: 'Indiana’s Two-Layer Paycheck Tax: Shrinking State Rate Meets Mandatory County Rates',
+    editorialHeading: 'Indiana & Indianapolis Paycheck Tax: Shrinking State Rate Meets Mandatory County LIT',
     researchLead: `Indiana is steadily phasing down its flat individual income tax toward 2.90%—sitting at ${taxYear === 2027 ? '2.90% in 2027 (down from 2.95% in 2026)' : '2.95% in 2026 and scheduled to step down to 2.90% in 2027'}. That low headline state rate can be misleading on its own, however, because every single one of Indiana’s 92 counties levies a mandatory Local Income Tax (LIT) on top of state withholding.`,
     researchBody:
       'County rates vary dramatically across the same metro area: living in Marion County (Indianapolis) adds 2.02% (4.97% combined in 2026), while crossing north into Hamilton County (Carmel, Fishers, Noblesville) drops the county layer to 1.10% (4.05% combined). Your January 1 county of residence controls your local tax rate for the entire calendar year—even if you move counties in March.',
@@ -1143,7 +1143,7 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     ],
     seoTitle: 'Indiana Paycheck Calculator 2026–2027 · IN & County Taxes',
     seoDescription:
-      'Project 2026–2027 Indiana salary and hourly take-home pay: 2.95%/2.90% flat IN tax, Marion/Hamilton/Lake county rates, WH-4 rules, and IRS Pub 15-T.',
+      'Project 2026–2027 Indiana & Indianapolis salary and hourly take-home pay: 2.95%/2.90% IN tax, Marion/Hamilton county rates, WH-4, and Pub 15-T.',
     alternateNames: ['Indianapolis Paycheck Calculator', 'Indiana County Tax Estimator'],
     featureList: [
       'Indiana 2.95% (2026) → 2.90% (2027) statutory flat rate',
@@ -1306,7 +1306,9 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     editorialKicker: 'kentucky payroll brief · 3.50% flat rate & local occupational fees',
     editorialHeading: 'Kentucky’s 3.50% State Cut vs. Mandatory City & County Occupational Taxes',
     researchLead:
-      'Effective January 1, 2026, Kentucky met its statutory revenue triggers and lowered its flat personal income tax from 4.00% to 3.50% (paired with a $3,360 Single / $6,720 MFJ standard deduction). For workers outside major cities, that puts Kentucky among the lowest-tax flat-rate states in the Midwest and South.',
+      taxYear === 2027
+        ? 'For 2027, Kentucky keeps its 3.50% flat individual income tax rate (HB 1 revenue triggers for a 3.00% cut were not met) and adjusts the Kentucky standard deduction for inflation to $3,470 Single / $6,940 MFJ (up from $3,360 / $6,720 in 2026). For workers outside major cities, that keeps Kentucky among the lowest-tax flat-rate states in the Midwest and South.'
+        : 'Effective January 1, 2026, Kentucky met its statutory revenue triggers and lowered its flat personal income tax from 4.00% to 3.50% (paired with a $3,360 Single / $6,720 MFJ standard deduction). For workers outside major cities, that puts Kentucky among the lowest-tax flat-rate states in the Midwest and South.',
     researchBody:
       'However, Kentucky authorizes cities, counties, and school districts to impose local occupational license taxes on gross wages—and these local rates often rival the state tax itself. Louisville Metro / Jefferson County withholds 2.20% for residents (1.45% for non-residents), Lexington-Fayette charges 2.25%, and Northern Kentucky cities like Covington and Newport also levy local occupational fees on workplace wages.',
     withholdingForm: 'Form K-4 (Kentucky Exemption Certificate) / Form 42A809 (7-State Reciprocity)',
@@ -1528,8 +1530,8 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
         : 'maryland payroll brief · dual state + county tax & mw507 reciprocity',
     editorialHeading:
       taxYear === 2027
-        ? 'Maryland 2027: Upper 6.25%/6.50% Brackets, County Tax & MD FAMLI Launch'
-        : 'Maryland’s Mandatory County Tax Layer: Why Zip Codes Swing Take-Home Pay by 1.05%',
+        ? 'Maryland & Baltimore 2027: Upper 6.25%/6.50% Brackets, County Tax & MD FAMLI'
+        : 'Maryland & Baltimore Mandatory County Tax Layer: Why Zip Codes Swing Take-Home by 1.05%',
     researchLead:
       taxYear === 2027
         ? 'Maryland is the only state where every county plus Baltimore City imposes a mandatory local income tax on your state paycheck line—ranging from 2.25% in Worcester County to 3.20% in Montgomery County and Baltimore City and 3.30% in Dorchester and Kent counties. Effective Jan 1, 2025 under HB 352 / BRFA, Maryland replaced its 15%-capped deduction with a flat $3,350 Single / $6,700 MFJ standard deduction and added 6.25% and 6.50% top brackets above $500K/$1M Single; 2027 launches MD FAMLI payroll contributions (0.45% employee share up to $192,300).'
@@ -1611,8 +1613,8 @@ export const STATE_DOSSIERS_A: Record<DossierGroupACode & StateCode, StateDossie
     seoTitle: 'Maryland Paycheck Calculator 2026–2027 · MD & County Taxes',
     seoDescription:
       taxYear === 2027
-        ? 'Audit 2027 Maryland salary and hourly take-home pay: MD 2%–6.50% tiers, county tax (2.25%–3.30%), 0.45% MD FAMLI, Form MW507, and Pub 15-T.'
-        : 'Audit 2026 Maryland salary and hourly take-home pay: MD 2%–6.50% tiers, mandatory county tax (2.25%–3.30%), Form MW507 reciprocity, and Pub 15-T.',
+        ? 'Audit 2027 Maryland & Baltimore salary and hourly take-home pay: MD 2%–6.5% tiers, county tax (2.25%–3.30%), 0.45% FAMLI, MW507, and Pub 15-T.'
+        : 'Audit 2026 Maryland & Baltimore salary and hourly take-home pay: MD 2%–6.5% tiers, county tax (2.25%–3.30%), Form MW507, and IRS Pub 15-T.',
     alternateNames: ['Baltimore & Montgomery County Paycheck Calculator', 'Maryland MW507 Estimator'],
     featureList:
       taxYear === 2027

@@ -1,8 +1,10 @@
 ---
+import AstroAdSlot from '../components/AstroAdSlot.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BonusTaxIsland } from '../views/islands/BonusTaxIsland';
 ---
 
 <BaseLayout route={{ page: 'bonus' }}>
   <BonusTaxIsland client:load />
+  <AstroAdSlot slotKey="BONUS" />
 </BaseLayout>

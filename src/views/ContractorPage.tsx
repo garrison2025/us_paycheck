@@ -371,7 +371,7 @@ export function ContractorPage({
           1099 vs. W-2 Tax &amp; Take-Home Calculator ({input.taxYear})
         </h1>
         <p className="text-[15px] text-[#4D5154] max-w-3xl leading-relaxed">
-          Compare a W-2 employee offer against a 1099 independent contractor rate with real {input.taxYear} IRS math: Schedule SE self-employment tax (15.3% on 92.35% of net profit up to the Social Security cap), the 50% SE tax adjustment, Section 199A 20% QBI deduction, Solo 401(k) limits, quarterly Form 1040-ES payments, and the exact 1099 rate needed to match W-2 take-home.
+          Use this 1099 vs w2 freelance tax calculator, self employment tax calculator, and quarterly tax calculator to compare a W-2 offer against a 1099 contractor rate with real {input.taxYear} IRS math: Schedule SE tax (15.3% on 92.35% of net profit up to the Social Security cap), the 50% SE deduction, Section 199A 20% QBI deduction, Solo 401(k) limits, quarterly Form 1040-ES payments, and the exact break-even 1099 rate.
         </p>
       </div>
 

@@ -1,0 +1,38 @@
+---
+interface Props {
+  /** Primary per-page env var suffix, e.g. "HOURLY" -> PUBLIC_ADSENSE_SLOT_HOURLY */
+  slotKey: string;
+  label?: string;
+}
+
+const { slotKey, label = 'Advertisement' } = Astro.props;
+const env = import.meta.env as Record<string, string | boolean | undefined>;
+const adsenseClient = String(env.PUBLIC_ADSENSE_CLIENT || env.VITE_ADSENSE_CLIENT || '').trim();
+const slotId = String(
+  env[`PUBLIC_ADSENSE_SLOT_${slotKey}`] ||
+    env[`VITE_ADSENSE_SLOT_${slotKey}`] ||
+    env.PUBLIC_ADSENSE_SLOT_TOOL ||
+    env.VITE_ADSENSE_SLOT_TOOL ||
+    ''
+).trim();
+---
+
+{adsenseClient && slotId && (
+  <aside
+    aria-label={label}
+    class="my-6 w-full flex flex-col items-center justify-center rounded-[4px] border border-[#E5E5DF] bg-[#FCFCFA] px-3 py-2 min-h-[90px] sm:min-h-[100px]"
+  >
+    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#6B7073] mb-1">
+      {label}
+    </span>
+    <ins
+      class="adsbygoogle block w-full"
+      style="display:block"
+      data-ad-client={adsenseClient}
+      data-ad-slot={slotId}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
+    />
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </aside>
+)}

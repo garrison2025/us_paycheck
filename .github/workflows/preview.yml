@@ -20,7 +20,7 @@ jobs:
           set -euo pipefail
           for n in {1..12}; do
             if curl -fsS --max-time 10 "$PREVIEW/build-info.json" -o build.json &&
-              jq -e --arg sha "$GITHUB_SHA" '.commit == $sha and .canonicalRoutesCount == 65' build.json; then
+              jq -e --arg sha "$GITHUB_SHA" '.commit == $sha and .canonicalRoutesCount == 66' build.json; then
               cat build.json
               break
             fi
@@ -28,8 +28,8 @@ jobs:
             sleep 15
           done
           curl -fsS --max-time 15 "$PREVIEW/rule-manifest.json" -o manifest.json
-          jq -e --slurpfile build build.json '.releaseId == $build[0].releaseId and (.verifiedStatesByYear["2027"] | contains(["NC","VA","WA","TX"])) and (.freshUntil | sub("[.][0-9]+Z$";"Z") | fromdateiso8601) > now' manifest.json
-          for path in / /paycheck-calculator/north-carolina/ /paycheck-calculator/virginia/ /paycheck-calculator/california/; do
+          jq -e --slurpfile build build.json '.releaseId == $build[0].releaseId and (.verifiedStatesByYear["2027"] | contains(["NC","VA","WA","TX","OH","OR","KY","UT"])) and (.freshUntil | sub("[.][0-9]+Z$";"Z") | fromdateiso8601) > now' manifest.json
+          for path in / /w4-calculator/ /paycheck-calculator/north-carolina/ /paycheck-calculator/virginia/ /paycheck-calculator/california/ /paycheck-calculator/ohio/; do
             curl -fsS --max-time 15 -D headers "$PREVIEW$path" -o page.html
             grep -i '^x-robots-tag:.*noindex' headers
             grep -Eq '<title>[^<]*2027' page.html
