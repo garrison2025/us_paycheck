@@ -482,8 +482,8 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
   const grossPeriod = round2(grossAnnual / periods);
 
   // Pre-tax Section 125 (reduces BOTH federal income tax AND FICA)
-  const section125Annual = round2(Math.min(Math.max(0, input.section125Annual), grossAnnual));
-  const section125Period = round2(section125Annual / periods);
+  let section125Annual = round2(Math.min(Math.max(0, input.section125Annual), grossAnnual));
+  let section125Period = round2(section125Annual / periods);
 
   // Pre-tax Payroll HSA (reduces Federal Income Tax & FICA; added back for CA/NJ state tax)
   const hsaEval = evaluateHsaContribution(
@@ -493,8 +493,8 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
     fed,
     Math.max(0, grossAnnual - section125Annual)
   );
-  const hsaAnnual = hsaEval.allowedHsaAnnual;
-  const hsaPeriod = round2(hsaAnnual / periods);
+  let hsaAnnual = hsaEval.allowedHsaAnnual;
+  let hsaPeriod = round2(hsaAnnual / periods);
 
   // Independent 401(k)/403(b) and 457(b) pools (reduce Federal Income Tax ONLY, NOT FICA)
   const ret = evaluateIndependentRetirementPools(
@@ -520,61 +520,59 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
   const requestedStep4cPerPeriod = Math.max(0, input.w4.step4cExtraWithholdingPerPeriod);
 
   // FICA Withholding: Section 125 & Payroll HSA lower FICA wages; 401(k)/457(b) do NOT!
-  const ficaWagesPeriod = Math.max(0, grossPeriod - section125Period - hsaPeriod);
-  const ficaWagesAnnual = Math.max(0, grossAnnual - section125Annual - hsaAnnual);
-
-  // Current-period SS & Medicare using exact YTD employer fields (or explicit single-check FICA mode)
   const useExactSingleCheckFica =
     Boolean(input.ytd.singleCheckFicaMode) ||
     input.ytd.ytdEmployerSsTaxableWages > 0 ||
     input.ytd.ytdEmployerMedicareTaxableWages > 0;
 
-  let socialSecurityPeriod: number;
-  let socialSecurityAnnual: number;
-  let medicarePeriod: number;
-  let medicareAnnual: number;
-  let additionalMedicarePeriod: number;
-  let additionalMedicareAnnual: number;
+  let socialSecurityPeriod = 0;
+  let socialSecurityAnnual = 0;
+  let medicarePeriod = 0;
+  let medicareAnnual = 0;
+  let additionalMedicarePeriod = 0;
+  let additionalMedicareAnnual = 0;
 
   const ssCap = fed.fica.socialSecurityWageCap;
   const addMedWithholdingThreshold = fed.fica.additionalMedicareWithholdingThreshold; // Strictly $200,000!
 
-  if (useExactSingleCheckFica) {
-    // Exact single-check YTD cap calculation (T15!)
-    const ytdSs = Math.max(0, input.ytd.ytdEmployerSsTaxableWages);
-    const ssTaxableThisCheck = Math.max(0, Math.min(ficaWagesPeriod, ssCap - ytdSs));
-    socialSecurityPeriod = round2(ssTaxableThisCheck * fed.fica.socialSecurityRate);
-    socialSecurityAnnual = round2(Math.min(ficaWagesAnnual, ssCap) * fed.fica.socialSecurityRate);
+  const recomputeFica = () => {
+    const ficaWagesPeriod = Math.max(0, grossPeriod - section125Period - hsaPeriod);
+    const ficaWagesAnnual = Math.max(0, grossAnnual - section125Annual - hsaAnnual);
 
-    const ytdMed = Math.max(0, input.ytd.ytdEmployerMedicareTaxableWages);
-    medicarePeriod = round2(ficaWagesPeriod * fed.fica.medicareRate);
-    medicareAnnual = round2(ficaWagesAnnual * fed.fica.medicareRate);
+    if (useExactSingleCheckFica) {
+      const ytdSs = Math.max(0, input.ytd.ytdEmployerSsTaxableWages);
+      const ssTaxableThisCheck = Math.max(0, Math.min(ficaWagesPeriod, ssCap - ytdSs));
+      socialSecurityPeriod = round2(ssTaxableThisCheck * fed.fica.socialSecurityRate);
+      socialSecurityAnnual = round2(Math.min(ficaWagesAnnual, ssCap) * fed.fica.socialSecurityRate);
 
-    // Additional Medicare (+0.9%) on wages exceeding $200,000 YTD for current employer
-    const prevOver200k = Math.max(0, ytdMed - addMedWithholdingThreshold);
-    const newOver200k = Math.max(0, ytdMed + ficaWagesPeriod - addMedWithholdingThreshold);
-    const addMedTaxableThisCheck = Math.max(0, newOver200k - prevOver200k);
-    additionalMedicarePeriod = round2(addMedTaxableThisCheck * fed.fica.additionalMedicareRate);
-    additionalMedicareAnnual = round2(
-      Math.max(0, ficaWagesAnnual - addMedWithholdingThreshold) * fed.fica.additionalMedicareRate
-    );
-  } else {
-    // Full-year annualized withholding projection (consistent per-period average across all capped taxes)
-    const ssTaxableAnnual = Math.min(ficaWagesAnnual, ssCap);
-    socialSecurityAnnual = round2(ssTaxableAnnual * fed.fica.socialSecurityRate);
-    socialSecurityPeriod = round2(socialSecurityAnnual / periods);
-    medicareAnnual = round2(ficaWagesAnnual * fed.fica.medicareRate);
-    medicarePeriod = round2(ficaWagesPeriod * fed.fica.medicareRate);
+      const ytdMed = Math.max(0, input.ytd.ytdEmployerMedicareTaxableWages);
+      medicarePeriod = round2(ficaWagesPeriod * fed.fica.medicareRate);
+      medicareAnnual = round2(ficaWagesAnnual * fed.fica.medicareRate);
 
-    // Withholding engine triggers Additional Medicare strictly at $200,000 REGARDLESS of filing status (T16!)
-    additionalMedicareAnnual = round2(
-      Math.max(0, ficaWagesAnnual - addMedWithholdingThreshold) * fed.fica.additionalMedicareRate
-    );
-    additionalMedicarePeriod = round2(additionalMedicareAnnual / periods);
-  }
+      const prevOver200k = Math.max(0, ytdMed - addMedWithholdingThreshold);
+      const newOver200k = Math.max(0, ytdMed + ficaWagesPeriod - addMedWithholdingThreshold);
+      const addMedTaxableThisCheck = Math.max(0, newOver200k - prevOver200k);
+      additionalMedicarePeriod = round2(addMedTaxableThisCheck * fed.fica.additionalMedicareRate);
+      additionalMedicareAnnual = round2(
+        Math.max(0, ficaWagesAnnual - addMedWithholdingThreshold) * fed.fica.additionalMedicareRate
+      );
+    } else {
+      const ssTaxableAnnual = Math.min(ficaWagesAnnual, ssCap);
+      socialSecurityAnnual = round2(ssTaxableAnnual * fed.fica.socialSecurityRate);
+      socialSecurityPeriod = round2(socialSecurityAnnual / periods);
+      medicareAnnual = round2(ficaWagesAnnual * fed.fica.medicareRate);
+      medicarePeriod = round2(ficaWagesPeriod * fed.fica.medicareRate);
 
-  // Converge voluntary pre-tax retirement deferrals against mandatory FICA & statutory state taxes
-  // so low-salary over-deferral never produces negative net pay or unbalanced ledgers.
+      additionalMedicareAnnual = round2(
+        Math.max(0, ficaWagesAnnual - addMedWithholdingThreshold) * fed.fica.additionalMedicareRate
+      );
+      additionalMedicarePeriod = round2(additionalMedicareAnnual / periods);
+    }
+  };
+  recomputeFica();
+
+  // Converge voluntary pre-tax retirement deferrals (and extreme Sec. 125 / HSA elections)
+  // against mandatory FICA & statutory state taxes so ledgers stay strictly balanced.
   let marginalFederalRate = 0;
   let stateLocal!: ReturnType<typeof computeStateLocalAndPrograms>;
   let federalIncomeTaxPeriod = 0;
@@ -582,8 +580,9 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
   let totalTaxesPeriod = 0;
   let totalTaxesAnnual = 0;
   let wasReducedForStatutoryTaxes = false;
+  let wasReducedForStatutoryBenefits = false;
 
-  for (let iter = 0; iter < 6; iter += 1) {
+  for (let iter = 0; iter < 8; iter += 1) {
     preTax401kPeriod = round2(allowed401kAnnual / periods);
     preTax457bPeriod = round2(allowed457bAnnual / periods);
 
@@ -684,20 +683,40 @@ export function calculatePayrollWithholding(input: PaycheckInput): PaycheckEngin
     );
     const shortfall = Math.max(shortfallAnnual, round2(shortfallPeriod * periods));
     const currentRetTotal = round2(allowed401kAnnual + allowed457bAnnual);
-    if (shortfall <= 0.01 || currentRetTotal <= 0) {
+    if (shortfall <= 0.01) {
       break;
     }
-    const nextTotal = Math.max(0, round2(currentRetTotal - shortfall));
-    const scale = nextTotal / currentRetTotal;
-    allowed401kAnnual = round2(allowed401kAnnual * scale);
-    allowed457bAnnual =
-      allowed457bAnnual > 0 ? round2(Math.max(0, nextTotal - allowed401kAnnual)) : 0;
-    wasReducedForStatutoryTaxes = true;
+    if (currentRetTotal > 0) {
+      const nextTotal = Math.max(0, round2(currentRetTotal - shortfall));
+      const scale = nextTotal / currentRetTotal;
+      allowed401kAnnual = round2(allowed401kAnnual * scale);
+      allowed457bAnnual =
+        allowed457bAnnual > 0 ? round2(Math.max(0, nextTotal - allowed401kAnnual)) : 0;
+      wasReducedForStatutoryTaxes = true;
+      continue;
+    }
+    if (round2(section125Annual + hsaAnnual) > 0) {
+      const hsaCut = Math.min(hsaAnnual, shortfall);
+      hsaAnnual = round2(hsaAnnual - hsaCut);
+      const sec125Cut = Math.min(section125Annual, round2(shortfall - hsaCut));
+      section125Annual = round2(section125Annual - sec125Cut);
+      hsaPeriod = round2(hsaAnnual / periods);
+      section125Period = round2(section125Annual / periods);
+      wasReducedForStatutoryBenefits = true;
+      recomputeFica();
+      continue;
+    }
+    break;
   }
 
   if (wasReducedForStatutoryTaxes) {
     combinedWarnings.push(
       `Retirement deferral reduced to $${round2(allowed401kAnnual + allowed457bAnnual).toLocaleString()} to leave room for mandatory FICA and statutory payroll taxes.`
+    );
+  }
+  if (wasReducedForStatutoryBenefits) {
+    combinedWarnings.push(
+      `Pre-tax benefits (Section 125 / HSA) capped at $${round2(section125Annual + hsaAnnual).toLocaleString()} to leave room for mandatory statutory payroll taxes.`
     );
   }
 
@@ -823,8 +842,8 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
   const grossAnnual = computeAnnualGross(input);
   const grossPeriod = round2(grossAnnual / periods);
 
-  const section125Annual = round2(Math.min(Math.max(0, input.section125Annual), grossAnnual));
-  const section125Period = round2(section125Annual / periods);
+  let section125Annual = round2(Math.min(Math.max(0, input.section125Annual), grossAnnual));
+  let section125Period = round2(section125Annual / periods);
 
   const hsaEval = evaluateHsaContribution(
     input.hsaAnnual ?? 0,
@@ -833,8 +852,8 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
     fed,
     Math.max(0, grossAnnual - section125Annual)
   );
-  const hsaAnnual = hsaEval.allowedHsaAnnual;
-  const hsaPeriod = round2(hsaAnnual / periods);
+  let hsaAnnual = hsaEval.allowedHsaAnnual;
+  let hsaPeriod = round2(hsaAnnual / periods);
 
   const ret = evaluateIndependentRetirementPools(
     input.retirement401k403b,
@@ -854,27 +873,34 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
   );
 
   // Annual FICA Liability (Section 125 & Payroll HSA reduce FICA; 401(k)/457(b)/OBBBA do NOT)
-  const ficaWagesAnnual = Math.max(0, grossAnnual - section125Annual - hsaAnnual);
   const ssCap = fed.fica.socialSecurityWageCap;
-  const socialSecurityAnnual = round2(Math.min(ficaWagesAnnual, ssCap) * fed.fica.socialSecurityRate);
-  const socialSecurityPeriod = round2(socialSecurityAnnual / periods);
-
-  const medicareAnnual = round2(ficaWagesAnnual * fed.fica.medicareRate);
-  const medicarePeriod = round2(medicareAnnual / periods);
-
-  // Annual Additional Medicare strictly by Filing Status (Single $200K, MFJ $250K, MFS $125K)
   const addMedThreshold = fed.fica.additionalMedicareAnnualThreshold[input.filingStatus];
-  const additionalMedicareAnnual = round2(
-    Math.max(0, ficaWagesAnnual - addMedThreshold) * fed.fica.additionalMedicareRate
-  );
-  const additionalMedicarePeriod = round2(additionalMedicareAnnual / periods);
+  let socialSecurityAnnual = 0;
+  let socialSecurityPeriod = 0;
+  let medicareAnnual = 0;
+  let medicarePeriod = 0;
+  let additionalMedicareAnnual = 0;
+  let additionalMedicarePeriod = 0;
+
+  const recomputeAnnualFica = () => {
+    const ficaWagesAnnual = Math.max(0, grossAnnual - section125Annual - hsaAnnual);
+    socialSecurityAnnual = round2(Math.min(ficaWagesAnnual, ssCap) * fed.fica.socialSecurityRate);
+    socialSecurityPeriod = round2(socialSecurityAnnual / periods);
+    medicareAnnual = round2(ficaWagesAnnual * fed.fica.medicareRate);
+    medicarePeriod = round2(medicareAnnual / periods);
+    additionalMedicareAnnual = round2(
+      Math.max(0, ficaWagesAnnual - addMedThreshold) * fed.fica.additionalMedicareRate
+    );
+    additionalMedicarePeriod = round2(additionalMedicareAnnual / periods);
+  };
+  recomputeAnnualFica();
 
   const stdDed = fed.standardDeduction[input.filingStatus];
   const fedBrackets = fed.brackets[input.filingStatus];
   const availableBudgetAnnual = grossAnnual + Math.max(0, input.w4.step4aOtherIncome);
 
-  // Converge voluntary pre-tax retirement deferrals against mandatory FICA & statutory state taxes
-  // so low-salary over-deferral never produces negative net pay or unbalanced ledgers.
+  // Converge voluntary pre-tax retirement deferrals (and extreme Sec. 125 / HSA elections)
+  // against mandatory FICA & statutory state taxes so ledgers stay strictly balanced.
   let obbbaEval!: ReturnType<typeof computeAllowableObbbaDeductions>;
   let obbbaTotal = 0;
   let federalIncomeTaxAnnual = 0;
@@ -884,8 +910,9 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
   let totalTaxesAnnual = 0;
   let totalTaxesPeriod = 0;
   let wasReducedForStatutoryTaxes = false;
+  let wasReducedForStatutoryBenefits = false;
 
-  for (let iter = 0; iter < 6; iter += 1) {
+  for (let iter = 0; iter < 8; iter += 1) {
     preTax401kPeriod = round2(allowed401kAnnual / periods);
     preTax457bPeriod = round2(allowed457bAnnual / periods);
 
@@ -954,20 +981,40 @@ export function calculateAnnualTaxLiability(input: PaycheckInput): PaycheckEngin
         availableBudgetAnnual
     );
     const currentRetTotal = round2(allowed401kAnnual + allowed457bAnnual);
-    if (shortfall <= 0.01 || currentRetTotal <= 0) {
+    if (shortfall <= 0.01) {
       break;
     }
-    const nextTotal = Math.max(0, round2(currentRetTotal - shortfall));
-    const scale = nextTotal / currentRetTotal;
-    allowed401kAnnual = round2(allowed401kAnnual * scale);
-    allowed457bAnnual =
-      allowed457bAnnual > 0 ? round2(Math.max(0, nextTotal - allowed401kAnnual)) : 0;
-    wasReducedForStatutoryTaxes = true;
+    if (currentRetTotal > 0) {
+      const nextTotal = Math.max(0, round2(currentRetTotal - shortfall));
+      const scale = nextTotal / currentRetTotal;
+      allowed401kAnnual = round2(allowed401kAnnual * scale);
+      allowed457bAnnual =
+        allowed457bAnnual > 0 ? round2(Math.max(0, nextTotal - allowed401kAnnual)) : 0;
+      wasReducedForStatutoryTaxes = true;
+      continue;
+    }
+    if (round2(section125Annual + hsaAnnual) > 0) {
+      const hsaCut = Math.min(hsaAnnual, shortfall);
+      hsaAnnual = round2(hsaAnnual - hsaCut);
+      const sec125Cut = Math.min(section125Annual, round2(shortfall - hsaCut));
+      section125Annual = round2(section125Annual - sec125Cut);
+      hsaPeriod = round2(hsaAnnual / periods);
+      section125Period = round2(section125Annual / periods);
+      wasReducedForStatutoryBenefits = true;
+      recomputeAnnualFica();
+      continue;
+    }
+    break;
   }
 
   if (wasReducedForStatutoryTaxes) {
     combinedWarnings.push(
       `Retirement deferral reduced to $${round2(allowed401kAnnual + allowed457bAnnual).toLocaleString()} to leave room for mandatory FICA and statutory payroll taxes.`
+    );
+  }
+  if (wasReducedForStatutoryBenefits) {
+    combinedWarnings.push(
+      `Pre-tax benefits (Section 125 / HSA) capped at $${round2(section125Annual + hsaAnnual).toLocaleString()} to leave room for mandatory statutory payroll taxes.`
     );
   }
 

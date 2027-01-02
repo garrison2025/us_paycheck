@@ -1311,9 +1311,9 @@ export function PaycheckWorkbench({
             }
           }}
           options={[
-            { value: 'stub', label: 'Paycheck Stub' },
-            { value: 'verify', label: 'Verify Stub' },
-            { value: 'reverse', label: 'Net-to-Gross' },
+            { value: 'stub', label: 'Paycheck Stub', shortLabel: 'Paycheck' },
+            { value: 'verify', label: 'Verify Stub', shortLabel: 'Verify' },
+            { value: 'reverse', label: 'Net-to-Gross', shortLabel: 'Net→Gross' },
           ]}
         />
 

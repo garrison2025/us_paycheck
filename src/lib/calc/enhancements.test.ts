@@ -1616,6 +1616,52 @@ test('Regression: low-salary over-deferral reserves room for mandatory FICA and 
   }
 });
 
+test('Regression: extreme 99%-of-gross Section 125 caps pre-tax benefits to preserve mandatory statutory taxes & exact ledger identity', () => {
+  const states: Array<{ code: 'CA' | 'WA' | 'PA'; localId?: string }> = [
+    { code: 'CA', localId: 'CA_NONE' },
+    { code: 'WA', localId: 'WA_NONE' },
+    { code: 'PA', localId: 'PA_PHILA_RES' },
+  ];
+
+  for (const st of states) {
+    const input = createDefaultPaycheckInput({
+      taxYear: 2027,
+      payDate: '2027-02-15',
+      stateCode: st.code,
+      localId: st.localId,
+      filingStatus: 'single',
+      payFrequency: 'biweekly',
+      annualSalary: 15000,
+      section125Annual: 14800,
+      hsaAnnual: 0,
+      retirement401k403b: { annualContribution: 0, ytdAmount: 0 },
+      postTaxDeductionsAnnual: 0,
+    });
+    for (const run of [calculatePayrollWithholding, calculateAnnualTaxLiability]) {
+      const r = run(input);
+      assert.ok(r.preTaxSection125Annual < 14800, `${st.code} ${r.engine} should cap Sec. 125`);
+      assert.ok(r.netPayAnnual >= 0);
+      const recon = round2(
+        r.grossAnnual -
+          r.preTaxSection125Annual -
+          r.preTaxHsaAnnual -
+          r.preTax401kAnnual -
+          r.preTax457bAnnual -
+          r.totalTaxesAnnual -
+          r.postTaxAnnual
+      );
+      assert.ok(
+        Math.abs(recon - r.netPayAnnual) <= 0.02,
+        `${st.code} ${r.engine} identity drift: ${recon} vs ${r.netPayAnnual}`
+      );
+      assert.ok(
+        r.retirementLimitWarnings.some((w) => /Pre-tax benefits \(Section 125 \/ HSA\) capped/i.test(w)),
+        `${st.code} ${r.engine} missing pre-tax benefits reduction warning`
+      );
+    }
+  }
+});
+
 
 
 

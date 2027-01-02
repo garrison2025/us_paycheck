@@ -71,6 +71,7 @@ export function initHeaderInteractions(): void {
     statesToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     statesChevron?.classList.toggle('rotate-180', open);
     if (open) {
+      statesFilterInput?.focus();
       requestAnimationFrame(() => statesFilterInput?.focus());
     }
   };
@@ -235,6 +236,7 @@ export function initHeaderInteractions(): void {
     if (open) {
       setStatesMenuOpen(false);
       setMobileMenuOpen(false);
+      input?.focus();
       activeIndex = 0;
       void runQuickSearch();
       requestAnimationFrame(() => input?.focus());
